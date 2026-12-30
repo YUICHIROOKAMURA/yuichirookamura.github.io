@@ -1,7 +1,7 @@
 ---
 title: "雑念が浮かんだら、失敗ではない"
 date: 2026-12-30T10:55:00+09:00
-category: 支援技法
+category: 支援
 description: "マインドフルネスの練習と、合わない人のこと。"
 image: /assets/ogp/20261230-mindfulness.png
 published: true

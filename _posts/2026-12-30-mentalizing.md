@@ -1,7 +1,7 @@
 ---
 title: "相手の立場に立っても、相手の心はわからない"
 date: 2026-12-30T11:20:00+09:00
-category: 支援技法
+category: 支援
 description: "想像するよりも、聞いたほうが当たります。"
 image: /assets/ogp/20261230-mentalizing.png
 published: true

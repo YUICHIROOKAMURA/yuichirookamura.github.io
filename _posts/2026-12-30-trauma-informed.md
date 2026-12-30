@@ -1,7 +1,7 @@
 ---
 title: "「何が悪いのか」よりも、「何があったのか」"
 date: 2026-12-30T11:05:00+09:00
-category: 支援技法
+category: 支援
 description: "トラウマインフォームドケアと、その数字の使い方。"
 image: /assets/ogp/20261230-trauma-informed.png
 published: true

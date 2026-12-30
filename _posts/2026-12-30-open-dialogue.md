@@ -1,7 +1,7 @@
 ---
 title: "本人のいないところで、本人の話をしない"
 date: 2026-12-30T11:15:00+09:00
-category: 支援技法
+category: 支援
 description: "オープンダイアローグの考え方と、証拠のいまの状態。"
 image: /assets/ogp/20261230-open-dialogue.png
 published: true

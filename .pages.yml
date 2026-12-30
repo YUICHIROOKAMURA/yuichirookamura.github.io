@@ -37,7 +37,7 @@ content:
         label: 分類
         type: select
         options:
-          values: [考え方, 哲学, 心理学, 仕事, マネジメント, 支援, 支援技法, 障害, 制度, アニメ・本・音楽, 日々のこと]
+          values: [考え方, 哲学, 心理学, 仕事, マネジメント, 支援, 障害, 制度, アニメ・本・音楽, 日々のこと]
       - name: description
         label: 概要（1〜2文。一覧と検索結果に出る）
         type: text

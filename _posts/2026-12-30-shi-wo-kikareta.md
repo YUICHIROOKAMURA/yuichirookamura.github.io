@@ -1,7 +1,7 @@
 ---
 title: "「死にたい」と言われたら"
 date: 2026-12-30T10:35:00+09:00
-category: 支援技法
+category: 支援
 description: "聞いても、気持ちを強めることにはなりません。"
 image: /assets/ogp/20261230-shi-wo-kikareta.png
 published: true

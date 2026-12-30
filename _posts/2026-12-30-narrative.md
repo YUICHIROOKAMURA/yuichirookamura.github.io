@@ -1,7 +1,7 @@
 ---
 title: "人が問題なのではなく、問題が問題だ"
 date: 2026-12-30T11:30:00+09:00
-category: 支援技法
+category: 支援
 description: "ナラティブ・アプローチ。困りごとを、本人の外に置いてみます。"
 image: /assets/ogp/20261230-narrative.png
 published: true
