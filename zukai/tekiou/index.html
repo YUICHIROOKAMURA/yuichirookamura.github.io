@@ -1,0 +1,934 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>過剰適応を知る ― 「よくやっている」の内側で起きていること</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@400;500;600;700;900&family=Noto+Sans+JP:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --navy:#1B2A38;
+  --navy-soft:#2E4256;
+  --teal:#1E6E66;
+  --teal-soft:#e6f0ee;
+  --amber:#B97D33;
+  --amber-soft:#f7ecdd;
+  --cream:#F6F1E7;
+  --cream-deep:#efe6d4;
+  --line:#d9d0bd;
+  --ink-soft:#4a5568;
+  --warn:#9c4a2e;
+  --warn-soft:#f5e4dc;
+}
+*{box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{
+  margin:0;
+  background:var(--cream);
+  color:var(--navy);
+  font-family:"Noto Sans JP",sans-serif;
+  font-weight:400;
+  line-height:1.9;
+  -webkit-font-smoothing:antialiased;
+  overflow-x:hidden;
+}
+h1,h2,h3,h4{
+  font-family:"Noto Serif JP",serif;
+  color:var(--navy);
+  margin:0 0 .6em 0;
+  letter-spacing:.02em;
+}
+p{margin:0 0 1em 0;}
+a{color:var(--teal);}
+img,svg{display:block;}
+
+/* ---------- progress bar ---------- */
+#progressBar{
+  position:fixed;top:0;left:0;height:3px;background:var(--amber);
+  width:0%;z-index:9999;transition:width .1s linear;
+}
+
+/* ---------- top nav ---------- */
+#topNav{
+  position:fixed;top:0;left:0;right:0;z-index:9000;
+  background:rgba(246,241,231,.92);
+  backdrop-filter:blur(6px);
+  border-bottom:1px solid var(--line);
+  padding-top:3px;
+}
+.nav-inner{
+  max-width:900px;margin:0 auto;padding:10px 18px;
+  display:flex;align-items:center;justify-content:space-between;gap:10px;
+}
+.nav-title{
+  font-family:"Noto Serif JP",serif;font-weight:700;font-size:14px;color:var(--navy);
+  white-space:nowrap;
+}
+.nav-toggle{
+  border:1px solid var(--navy);background:transparent;color:var(--navy);
+  border-radius:20px;padding:6px 14px;font-size:12px;font-family:"Noto Sans JP",sans-serif;
+  cursor:pointer;
+}
+#navPanel{
+  max-width:900px;margin:0 auto;
+  max-height:0;overflow:hidden;transition:max-height .35s ease;
+  padding:0 18px;
+}
+#navPanel.open{max-height:400px;padding-bottom:14px;}
+#navPanel a{
+  display:block;padding:8px 4px;font-size:13px;color:var(--navy-soft);
+  border-bottom:1px dashed var(--line);text-decoration:none;
+}
+#navPanel a:active{color:var(--teal);}
+
+/* ---------- layout ---------- */
+.wrap{max-width:640px;margin:0 auto;padding:0 22px;}
+section{padding:70px 0 40px;position:relative;}
+.section-eyebrow{
+  font-size:12px;letter-spacing:.15em;color:var(--teal);font-weight:700;
+  text-transform:uppercase;margin-bottom:10px;display:flex;align-items:center;gap:8px;
+}
+.section-eyebrow .num{
+  width:22px;height:22px;border-radius:50%;background:var(--teal);color:#fff;
+  display:inline-flex;align-items:center;justify-content:center;font-size:11px;font-family:"Noto Sans JP";
+}
+.fade-in{opacity:0;transform:translateY(18px);transition:opacity .7s ease,transform .7s ease;}
+.fade-in.visible{opacity:1;transform:translateY(0);}
+
+/* ---------- hero ---------- */
+#hero{
+  min-height:92vh;display:flex;flex-direction:column;justify-content:center;
+  padding-top:110px;background:
+    radial-gradient(circle at 85% 8%, rgba(185,125,51,.14), transparent 45%),
+    radial-gradient(circle at 10% 95%, rgba(30,110,102,.14), transparent 45%);
+}
+.hero-eyebrow{
+  font-size:12px;letter-spacing:.2em;color:var(--amber);font-weight:700;text-transform:uppercase;
+  margin-bottom:18px;
+}
+.hero-title{
+  font-size:34px;font-weight:900;line-height:1.5;margin-bottom:22px;
+}
+.hero-title .accent{color:var(--teal);}
+.hero-lead{font-size:15.5px;color:var(--navy-soft);margin-bottom:34px;}
+.scrolldown{
+  display:flex;align-items:center;gap:8px;font-size:12px;color:var(--ink-soft);
+  margin-top:10px;
+}
+.scrolldown .arrow{animation:bob 1.6s infinite;}
+@keyframes bob{0%,100%{transform:translateY(0);}50%{transform:translateY(6px);}}
+
+/* ---------- cards / generic ---------- */
+.card{
+  background:#fff;border:1px solid var(--line);border-radius:14px;
+  padding:22px 20px;margin:18px 0;
+}
+.card-title{
+  font-family:"Noto Serif JP",serif;font-weight:700;font-size:16px;margin-bottom:8px;
+  display:flex;align-items:center;gap:10px;
+}
+.quote-block{
+  border-left:3px solid var(--teal);padding:4px 0 4px 16px;margin:16px 0;
+  font-size:14.5px;color:var(--navy-soft);background:var(--teal-soft);
+  border-radius:0 8px 8px 0;padding-top:12px;padding-bottom:12px;padding-right:12px;
+}
+.source-tag{font-size:12px;color:var(--ink-soft);margin-top:6px;}
+
+/* ---------- confidence badge ---------- */
+.badge{
+  display:inline-flex;align-items:center;gap:6px;font-size:11.5px;font-weight:700;
+  padding:4px 10px;border-radius:20px;letter-spacing:.03em;white-space:nowrap;
+}
+.badge-high{background:var(--teal-soft);color:var(--teal);border:1px solid var(--teal);}
+.badge-mid{background:var(--amber-soft);color:var(--amber);border:1px solid var(--amber);}
+.badge-low{background:#efe9df;color:#7a7263;border:1px solid #b9ae98;}
+.badge-dot{width:6px;height:6px;border-radius:50%;background:currentColor;}
+
+/* ---------- icon circle ---------- */
+.icon-circle{
+  width:38px;height:38px;min-width:38px;border-radius:50%;
+  display:flex;align-items:center;justify-content:center;background:var(--navy);
+}
+.icon-circle svg{width:19px;height:19px;stroke:#fff;}
+.icon-circle.teal{background:var(--teal);}
+.icon-circle.amber{background:var(--amber);}
+.icon-circle.warn{background:var(--warn);}
+
+/* ---------- balance / seesaw signature ---------- */
+.balance-wrap{
+  display:flex;flex-direction:column;align-items:center;margin:26px 0 10px;
+}
+.balance-svg{width:100%;max-width:340px;}
+.balance-caption{
+  display:flex;justify-content:space-between;width:100%;max-width:340px;
+  font-size:12.5px;margin-top:6px;color:var(--navy-soft);
+}
+.balance-caption span:first-child{color:var(--amber);font-weight:700;}
+.balance-caption span:last-child{color:var(--teal);font-weight:700;}
+
+/* ---------- lists ---------- */
+.plain-list{margin:0 0 1em 0;padding-left:0;list-style:none;}
+.plain-list li{
+  padding:9px 0 9px 26px;position:relative;border-bottom:1px dashed var(--line);
+  font-size:14.5px;
+}
+.plain-list li:last-child{border-bottom:none;}
+.plain-list li::before{
+  content:"";position:absolute;left:2px;top:17px;width:7px;height:7px;
+  border-radius:50%;background:var(--teal);
+}
+
+/* ---------- accordion ---------- */
+.accordion-item{border:1px solid var(--line);border-radius:12px;margin:14px 0;overflow:hidden;background:#fff;}
+.accordion-head{
+  padding:16px 18px;display:flex;justify-content:space-between;align-items:center;
+  cursor:pointer;gap:10px;
+}
+.accordion-head h4{margin:0;font-size:15px;}
+.accordion-head .plus{
+  width:22px;height:22px;flex:none;border-radius:50%;border:1px solid var(--navy);
+  display:flex;align-items:center;justify-content:center;transition:transform .3s ease;
+  font-size:14px;color:var(--navy);
+}
+.accordion-item.open .plus{transform:rotate(135deg);}
+.accordion-body{max-height:0;overflow:hidden;transition:max-height .4s ease;padding:0 18px;}
+.accordion-item.open .accordion-body{padding-bottom:18px;}
+.accordion-body .meta{font-size:12.5px;color:var(--ink-soft);margin-bottom:10px;}
+
+/* ---------- tabs ---------- */
+.tabs{display:flex;gap:8px;margin:20px 0 0;}
+.tab-btn{
+  flex:1;border:1px solid var(--navy);background:transparent;color:var(--navy);
+  padding:10px 8px;border-radius:10px 10px 0 0;font-size:13px;cursor:pointer;font-family:"Noto Sans JP";
+  border-bottom:none;
+}
+.tab-btn.active{background:var(--navy);color:#fff;}
+.tab-panels{border:1px solid var(--navy);border-radius:0 0 12px 12px;padding:18px;background:#fff;}
+.tab-panel{display:none;}
+.tab-panel.active{display:block;}
+
+/* ---------- data bars ---------- */
+.bar-row{margin:16px 0;}
+.bar-label{display:flex;justify-content:space-between;font-size:13.5px;margin-bottom:6px;}
+.bar-track{background:var(--cream-deep);border-radius:8px;height:14px;overflow:hidden;}
+.bar-fill{height:100%;border-radius:8px;width:0;transition:width 1.1s cubic-bezier(.2,.8,.2,1);}
+
+/* ---------- process steps ---------- */
+.step-row{display:flex;gap:14px;margin:16px 0;}
+.step-num{
+  width:30px;height:30px;min-width:30px;border-radius:50%;background:var(--navy);color:#fff;
+  display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:700;
+}
+.step-body h4{font-size:14.5px;margin-bottom:4px;}
+.step-body p{font-size:13.5px;color:var(--navy-soft);margin-bottom:0;}
+
+/* ---------- warn box ---------- */
+.warn-box{
+  background:var(--warn-soft);border:1px solid #d9b6a5;border-radius:12px;
+  padding:18px 18px;margin:20px 0;
+}
+.warn-box .card-title{color:var(--warn);}
+
+/* ---------- footer ---------- */
+footer{
+  text-align:center;padding:60px 0 50px;color:var(--ink-soft);font-size:13px;
+  font-family:"Noto Serif JP",serif;letter-spacing:.05em;
+}
+
+/* ---------- section divider ---------- */
+.divider{width:44px;height:3px;background:var(--amber);border-radius:2px;margin:0 0 18px;}
+
+/* ---------- sources ---------- */
+.source-item{
+  display:block;padding:12px 0;border-bottom:1px solid var(--line);font-size:13.5px;
+  text-decoration:none;color:var(--navy);
+}
+.source-item .stitle{color:var(--teal);font-weight:600;}
+.source-item:last-child{border-bottom:none;}
+
+/* small screen tweaks */
+@media (max-width:400px){
+  .hero-title{font-size:28px;}
+}
+</style>
+</head>
+<body>
+
+<div id="progressBar"></div>
+<div id="topNav">
+  <div class="nav-inner">
+    <span class="nav-title">過剰適応を知る</span>
+    <button class="nav-toggle" onclick="toggleNav()">目次</button>
+  </div>
+  <div id="navPanel">
+    <a href="javascript:void(0)" onclick="scrollToSection('sec-definition')">① 過剰適応とは何か</a>
+    <a href="javascript:void(0)" onclick="scrollToSection('sec-structure')">② 2つの適応のバランス</a>
+    <a href="javascript:void(0)" onclick="scrollToSection('sec-background')">③ 形成の背景・プロセス</a>
+    <a href="javascript:void(0)" onclick="scrollToSection('sec-blindspot')">④ なぜ気づきにくいのか</a>
+    <a href="javascript:void(0)" onclick="scrollToSection('sec-disability')">⑤ 発達障害の特性との重なり</a>
+    <a href="javascript:void(0)" onclick="scrollToSection('sec-camouflage')">⑥ 隠す・つくろう行動</a>
+    <a href="javascript:void(0)" onclick="scrollToSection('sec-burnout')">⑦ 燃え尽きのサイン</a>
+    <a href="javascript:void(0)" onclick="scrollToSection('sec-cases')">⑧ 現場の事例</a>
+    <a href="javascript:void(0)" onclick="scrollToSection('sec-genba')">⑨ 訓練場面での過剰適応</a>
+    <a href="javascript:void(0)" onclick="scrollToSection('sec-cognitive')">⑩ 認知機能の階層モデル</a>
+    <a href="javascript:void(0)" onclick="scrollToSection('sec-support')">⑪ 支援者にできること</a>
+    <a href="javascript:void(0)" onclick="scrollToSection('sec-tell')">⑫ 本人への伝え方</a>
+    <a href="javascript:void(0)" onclick="scrollToSection('sec-data')">⑬ 職場定着率のデータ</a>
+    <a href="javascript:void(0)" onclick="scrollToSection('sec-critical')">⑭ 批判的に見ておきたいこと</a>
+    <a href="javascript:void(0)" onclick="scrollToSection('sec-summary')">⑮ 現場でのまとめ</a>
+    <a href="javascript:void(0)" onclick="scrollToSection('sec-sources')">参考情報源</a>
+  </div>
+</div>
+
+<div class="wrap">
+<section id="hero">
+  <div class="hero-eyebrow">図解</div>
+  <h1 class="hero-title">「よくやっている」の<br>内側で、<span class="accent">何が</span>起きているか。</h1>
+  <p class="hero-lead">
+  出席も安定していて、指示にもすぐ応じてくれる。困っていることを聞いても「大丈夫です」「頑張ります」と答えてくれる――そんな利用者さんほど、実は心の中で無理を重ねていることがあります。<br><br>
+  この図解では、「<b>過剰適応</b>」という心理学の概念を手がかりに、一見よく適応しているように見える状態の裏側で何が起きているのか、なぜ支援者が気づきにくいのか、そして何ができるのかを、研究知見と現場の事例に沿って5〜10分でたどります。
+  </p>
+  <div class="balance-wrap fade-in">
+    <div class="meter">
+      <div class="meter-col">
+        <div class="meter-track"><div class="meter-fill amber" data-h="30"></div></div>
+      </div>
+      <div class="meter-col">
+        <div class="meter-track"><div class="meter-fill teal" data-h="30"></div></div>
+      </div>
+    </div>
+    <div class="balance-caption"><span>まわりに合わせる力</span><span>自分らしくいられる感覚</span></div>
+  </div>
+  <div class="scrolldown">
+    <span>スクロールして読み進める</span>
+    <span class="arrow">↓</span>
+  </div>
+</section>
+
+<section id="sec-definition">
+  <div class="section-eyebrow"><span class="num">1</span>過剰適応とは何か</div>
+  <div class="divider"></div>
+  <h2>「いい子」「優秀な社員」に見える状態の、心理学的な名前</h2>
+  <p>
+  心理学でいう「適応」は、もともと2つの側面のバランスとして考えられてきました（北村, 1965）。
+  </p>
+  <div class="card">
+    <div class="card-title">
+      <div class="icon-circle amber"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h16M4 20V10l8-6 8 6v10M9 20v-6h6v6"/></svg></div>
+      外的適応 ―「まわりに合わせる力」
+    </div>
+    <p style="margin-bottom:0;font-size:14.5px;">職場や周囲の期待・要求・ルールに応えていく側面。「きちんと仕事をこなせているか」「周りと足並みがそろっているか」に関わります。</p>
+  </div>
+  <div class="card">
+    <div class="card-title">
+      <div class="icon-circle teal"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3.2"/><path d="M12 4v2M12 18v2M4 12h2M18 12h2M6.3 6.3l1.4 1.4M16.3 16.3l1.4 1.4M6.3 17.7l1.4-1.4M16.3 7.7l1.4-1.4"/></svg></div>
+      内的適応 ―「自分らしくいられる感覚」
+    </div>
+    <p style="margin-bottom:0;font-size:14.5px;">心理的な安定・満足、自分の気持ちや欲求を大事にできている側面。「無理をしていないか」「自分の気持ちを後回しにしすぎていないか」に関わります。</p>
+  </div>
+  <p>この2つがバランスしている状態が、本来の「適応」です。しかし――</p>
+  <div class="quote-block">
+    過剰適応とは、<b>「外的適応が過剰なために、内的適応が困難に陥っている状態」</b>と定義されます。つまり、周りに合わせよう・期待に応えようとする努力が行き過ぎた結果、自分の気持ちや欲求を抑え込みすぎてしまっている状態です。
+    <div class="source-tag">出典：桑山（2003）／北村（1965）の適応概念をもとに整理</div>
+  </div>
+  <p><span class="badge badge-high"><span class="badge-dot"></span>確度：高い</span> ― 日本の発達・臨床心理学領域で広く共有されている基礎的な定義です。ただし「過剰適応」自体はDSMやICDに載っている医学的な診断名ではなく、行動・心理状態を記述するための心理学的な概念である点には注意が必要です。</p>
+</section>
+
+<section id="sec-structure">
+  <div class="section-eyebrow"><span class="num">2</span>2つの適応のバランスが崩れる仕組み</div>
+  <div class="divider"></div>
+  <h2>過剰適応は「2つの構造」でできている</h2>
+  <p>
+  研究では、過剰適応は大きく2つの要素からなるとされています（石津・安保, 2008）。
+  </p>
+  <ol class="plain-list" style="list-style:decimal;padding-left:20px;">
+    <li style="padding-left:6px;"><b>過剰な外的適応行動</b>――頼まれたこと以上に頑張る、断れない、常に周りに気を配る、といった「外向き」の行動そのものが行き過ぎている状態。</li>
+    <li style="padding-left:6px;"><b>内的適応の不全</b>――自己不全感（自分はダメだという感覚）が強く、自分の欲求や気持ちに気づきにくくなっている、という「内側」の状態。</li>
+  </ol>
+  <div class="balance-wrap fade-in">
+    <div class="meter">
+      <div class="meter-col"><div class="meter-track"><div class="meter-fill amber" data-h="88"></div></div></div>
+      <div class="meter-col"><div class="meter-track"><div class="meter-fill teal" data-h="22"></div></div></div>
+    </div>
+    <div class="balance-caption"><span>過剰に積み上がる</span><span>すり減っていく</span></div>
+  </div>
+  <div class="warn-box">
+    <div class="card-title">
+      <div class="icon-circle warn"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 9v4M12 17h.01M10.3 3.9L2.6 17a1.8 1.8 0 0 0 1.5 2.7h15.8a1.8 1.8 0 0 0 1.5-2.7L13.7 3.9a1.8 1.8 0 0 0-3.4 0Z"/></svg></div>
+      ここで単純化しすぎない
+    </div>
+    <p style="margin-bottom:0;font-size:14px;">
+    実は「外的適応が過剰＝必ず不健康」とは言い切れないことも分かっています。益子（2009, 2010）は、外的適応の努力を重ねている人の中にも、内的適応（自尊感情や本来感）がむしろ高まり、精神的健康が保たれている一群がいることを指摘しました。中学生を対象にした調査でも、外的側面（他者志向的な適応方略）は学校適応感を支える一方で、ストレス反応も高めるという両面性が示されています（石津・安保, 2008）。<br>
+    <span class="badge badge-mid" style="margin-top:8px;"><span class="badge-dot"></span>確度：中</span> つまり「頑張って周りに合わせていること」自体が問題なのではなく、その頑張りが自分の感覚を犠牲にしてまで続いているかどうかが見きわめのポイントになります。
+    </p>
+  </div>
+</section>
+
+<section id="sec-background">
+  <div class="section-eyebrow"><span class="num">3</span>過剰適応はどこから来るのか</div>
+  <div class="divider"></div>
+  <h2>「長年の適応パターン」を持ち込んでいる</h2>
+  <p style="font-size:14.5px;">
+  就労移行支援の利用者の多くは、過剰適応を「職場に入ってから始めた」わけではありません。幼少期から長年かけて形成された「適応のパターン」を、就労移行支援の訓練場面にも、就職先にも、そのまま持ち込んでいることが多いとされています。
+  </p>
+  <div class="card">
+    <div class="card-title">
+      <div class="icon-circle"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="9" r="3"/><path d="M12 22V12M8 17l4-5 4 5"/></svg></div>
+      発達歴の中で育まれる「いい子」パターン
+    </div>
+    <p style="font-size:14.5px;margin-bottom:0;">
+    桑山（2003）は、「おとなしくて手のかからない子」「いい子」とは、親や大人の期待に敏感で、常に周囲に気を配り、自分の自由な感情表現を抑えてきた子ども——つまり「過剰適応の子ども」とほぼ重なっていることを指摘しています。石津・安保（2009）の中学生を対象にした研究では、<b>不安を感じやすい気質</b>と<b>過干渉・過保護的な養育</b>が、過剰適応的な行動パターンの発達に関連していることが示されています。
+    </p>
+  </div>
+  <div class="card">
+    <div class="card-title">
+      <div class="icon-circle amber"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></div>
+      ASD特性との重なり：「自分の感覚」に気づきにくい
+    </div>
+    <p style="font-size:14.5px;margin-bottom:0;">
+    ASDのある人の中には、自分が「疲れている」「嫌だ」「気持ちが悪い」と感じていることを内側から感知する力（内受容感覚のモニタリング）が弱い場合があります（糸井, 2023）。自己感覚が希薄であるほど、外側の環境・他者の期待に引っ張られる形で適応が進みやすく、結果として過剰適応状態に至りやすいと言えます。
+    </p>
+  </div>
+  <div class="card">
+    <div class="card-title">
+      <div class="icon-circle teal"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2a5 5 0 1 0 0 10A5 5 0 0 0 12 2ZM4 20c0-4 3.6-7 8-7s8 3 8 7"/></svg></div>
+      「成果で自分の価値を証明したい」という自尊感情の構造
+    </div>
+    <p style="font-size:14.5px;margin-bottom:0;">
+    「うまくできた時だけ自分に価値がある」という感覚（随伴性自尊感情：Deci &amp; Ryan, 1995）が強い場合、失敗や評価低下への恐れが強くなり、周囲の期待に応えようとする行動が強化されやすくなります（益子, 2009）。この傾向は、自尊感情の低さが慢性化した人ほど顕著に見られます。
+    </p>
+  </div>
+  <div class="warn-box">
+    <div class="card-title"><div class="icon-circle warn"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 9v4M12 17h.01M10.3 3.9L2.6 17a1.8 1.8 0 0 0 1.5 2.7h15.8a1.8 1.8 0 0 0 1.5-2.7L13.7 3.9a1.8 1.8 0 0 0-3.4 0Z"/></svg></div>「性格の問題」にしない</div>
+    <p style="margin-bottom:0;font-size:14px;">
+    過剰適応的なパターンは、「まじめすぎる性格」ではなく、<b>長年の発達歴・環境・特性の相互作用</b>から形成されたものです。本人自身も、それが過剰適応から来る行動パターンだとは気づけないことが多く（廣川, 2021）、支援者が「ちゃんと頑張れる人だから大丈夫」と見てしまうことが、本人の気づきをさらに遅らせるリスクになります。
+    </p>
+  </div>
+  <p><span class="badge badge-mid"><span class="badge-dot"></span>確度：中</span> 石津・安保（2009）は中学生対象の実証研究ですが、就労場面への直接の適用には解釈上の留意が必要です。ASDの内受容感覚に関する知見は臨床的観察と一致しますが、大規模な統計研究は限られています。</p>
+</section>
+
+<section id="sec-blindspot">
+  <div class="section-eyebrow"><span class="num">4</span>なぜ気づきにくいのか</div>
+  <div class="divider"></div>
+  <h2>「良い子」「良い社員」ほど、見えにくい</h2>
+  <p>過剰適応の厄介さは、本人にも周囲にも自覚されにくいまま進むところにあります。理由はいくつか重なっています。</p>
+  <div class="card">
+    <div class="card-title">
+      <div class="icon-circle"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg></div>
+      場面によるギャップ
+    </div>
+    <p style="margin-bottom:0;font-size:14.5px;">職場や事業所では安定して見えても、帰宅後に崩れる（いらだつ、疲れ果てて動けない）というギャップがあります。支援者が見ている場面はごく一部でしかありません。</p>
+  </div>
+  <div class="card">
+    <div class="card-title">
+      <div class="icon-circle"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v4M12 18v4M4.9 4.9l2.8 2.8M16.3 16.3l2.8 2.8M2 12h4M18 12h4M4.9 19.1l2.8-2.8M16.3 7.7l2.8-2.8"/></svg></div>
+      能力の凸凹によるギャップ
+    </div>
+    <p style="margin-bottom:0;font-size:14.5px;">環境によって発揮できる力に差が出やすい特性があると、「見かけの評価」と「実際に本人が支払っている労力」との差がさらに開きます。</p>
+  </div>
+  <div class="card">
+    <div class="card-title">
+      <div class="icon-circle"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg></div>
+      本人も「進んで」過剰適応する
+    </div>
+    <p style="margin-bottom:0;font-size:14.5px;">「大丈夫です」「頑張りたいです」という言葉が、実際の意欲ではなく、不安や焦りの裏返しであることがあります。本人自身も、この不安・焦燥感と意欲・向上心を取り違えていることが少なくありません。また、支援者・家族が本人の不適応に対し、不安や焦燥感から「働くべき・ねば」という理念を強く押し付ける形で対処しようとすることが、事態を悪化させる場合があります（吉川, 2019）。</p>
+  </div>
+  <div class="quote-block">
+    「期待に応える」「周りと合わせる」ことは、職場でも支援の場でも積極的に評価されがちです。適応を促すこと自体は必要な支援ですが、それが「過剰かどうか」をどう見極めるかは、多くの支援現場に共通する難しさです。
+    <div class="source-tag">出典：千田（2025）企業内ジョブコーチ交流セミナー資料をもとに再構成</div>
+  </div>
+</section>
+
+<section id="sec-disability">
+  <div class="section-eyebrow"><span class="num">5</span>発達障害の特性との重なり</div>
+  <div class="divider"></div>
+  <h2>なぜ就労移行支援の現場で重要なのか</h2>
+  <p>
+  過剰適応は誰にでも起こりうる心理状態ですが、ASD（自閉スペクトラム症）やADHDなどの特性がある人にとっては、特に生じやすい状況があります。
+  </p>
+  <p style="font-size:14.5px;">
+  感覚の過敏さ・鈍麻さ、対人関係や暗黙のルールの読み取りにくさ、こだわりの強さといった特性があると、「与えられた環境に合わせる」「期待や要求をこなす」ためには、特性のない人以上の我慢や努力が必要になります。その我慢が常態化し、無理を伴う頑張りすぎが続くことで、過剰適応の状態に至りやすいと、精神科医を中心とした臨床家からたびたび指摘されています。
+  </p>
+  <div class="card">
+    <div class="card-title">
+      <div class="icon-circle warn"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h4l3 8 4-16 3 8h4"/></svg></div>
+      臨床現場からの報告
+    </div>
+    <ul class="plain-list">
+      <li>就労に挫折した13事例を分析したところ、7例（54%）が過剰適応的に頑張った末の挫折だった（杉山・高橋, 1994）。最長5年ほど良好に働いた後で崩れた例もある。</li>
+      <li>ASDのある子どもが学校に過剰適応し、燃え尽きて不登校になることは珍しくなく、同様のことが成人の職場適応でも起こりうる。この場合、しばしば「うつ病」とだけ診断されてしまうこともある（米田, 2011）。</li>
+      <li>定型発達の人と同じような社会的ふるまいをすること自体が、ASDのある人にとっては過剰適応にあたる可能性がある。適応的な行動が取れていることだけに注目しすぎると、対人関係が表面上「改善」して見える裏で過剰適応が形成され、長期的には二次障害のリスクを高める恐れがある（本田, 2018）。</li>
+    </ul>
+    <p class="source-tag" style="margin-top:4px;">出典：千田（2025）セミナー資料に引用された各文献より要約</p>
+  </div>
+  <p><span class="badge badge-high"><span class="badge-dot"></span>確度：高い</span> 我が国の障害者雇用・就労支援の臨床現場では、比較的古くから（1990年代〜）繰り返し指摘されてきた知見です。</p>
+</section>
+
+<section id="sec-camouflage">
+  <div class="section-eyebrow"><span class="num">6</span>「隠す」「つくろう」行動としての側面</div>
+  <div class="divider"></div>
+  <h2>カモフラージュ・マスキングという海外の視点</h2>
+  <p>
+  海外（主に英語圏）の自閉症研究では、「過剰適応」とほぼ重なる現象が、<b>social camouflaging（社会的カモフラージュ）</b>や<b>masking（マスキング）</b>という言葉で研究されています。
+  </p>
+  <div class="card">
+    <div class="card-title">
+      <div class="icon-circle"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8c0-2 2-4 8-4s8 2 8 4c0 5-3 9-8 12-5-3-8-7-8-12Z"/><path d="M9 11c.5 1 1.5 1.5 3 1.5s2.5-.5 3-1.5"/></svg></div>
+      カモフラージュ・マスキングとは
+    </div>
+    <p style="margin-bottom:0;font-size:14.5px;">
+    社会的な場面にうまく対処するために、ASDの中核的な特性を「隠す」「補う」ようなふるまい（定型発達の人のように見える言動）を、努力して発揮し続けることを指します（Hull et al., 2019）。似た概念に、所属したいという欲求が脅かされる場面で、相手の望む言動を優先し続ける「適応モーフィング」（Lawson, 2020）もあります。
+    </p>
+  </div>
+  <div class="tabs">
+    <button class="tab-btn active" onclick="showTab(event,'camo-pro')">利点</button>
+    <button class="tab-btn" onclick="showTab(event,'camo-con')">不利点</button>
+  </div>
+  <div class="tab-panels">
+    <div class="tab-panel active" id="camo-pro">
+      <p style="margin:0;font-size:14.5px;">偏見やスティグマから自分を守ることができ、社会的に孤立せずに済む、多動や周囲から見て「不適切」とされる行動が目立ちにくくなる、といった側面があります（Hull, 2021）。</p>
+    </div>
+    <div class="tab-panel" id="camo-con">
+      <p style="margin:0;font-size:14.5px;">自分の意思よりも相手が喜ぶ言動を優先し続けることで、本人の内的な葛藤が高まり、内面化された不安やうつにつながりやすいとされています（蜂谷, 2020）。また、特性が周囲に伝わりにくくなることで、診断や必要な支援が遅れるという指摘もあります（Cook et al., 2021）。</p>
+    </div>
+  </div>
+  <p style="margin-top:18px;"><span class="badge badge-mid"><span class="badge-dot"></span>確度：中</span> 過剰適応とカモフラージュ／マスキングは、異なる研究の系譜（日本の発達・臨床心理学と、英語圏の自閉症当事者研究）から生まれた、よく似た概念だと整理されています（蜂谷, 2020ほか）。ただし両者が学術的に同一のものとして統合されているわけではなく、対応関係の整理は現在も議論が続いている段階です。</p>
+</section>
+
+<section id="sec-burnout">
+  <div class="section-eyebrow"><span class="num">7</span>頑張りすぎた先に起きること</div>
+  <div class="divider"></div>
+  <h2>Autistic Burnout（自閉特性に関連する燃え尽き）</h2>
+  <p>
+  ここ数年、当事者コミュニティの発信（SNS上の #AutisticBurnout など）を起点に研究が進んでいる概念に、<b>autistic burnout</b>があります。特性に合わない環境や要求に応え続けることによる、長引く身体的・精神的な消耗を指し、カモフラージュ（過剰適応）がその背景要因のひとつとされています（Raymaker et al., 2020）。
+  </p>
+  <p style="font-size:14.5px;">日本の障害者雇用・就労支援の実務者へのインタビュー調査（千田ほか, 2025）では、燃え尽きに至る過程で、支援者が実際に気づいた変化がテーマごとに整理されています。気づきやすいものと、気づきにくいものが混ざっている点に注目してください。</p>
+  <div class="tabs">
+    <button class="tab-btn active" onclick="showTab(event,'burn-visible')">支援者が気づきやすいサイン</button>
+    <button class="tab-btn" onclick="showTab(event,'burn-hidden')">気づきにくいサイン</button>
+  </div>
+  <div class="tab-panels">
+    <div class="tab-panel active" id="burn-visible">
+      <ul class="plain-list" style="margin-bottom:0;">
+        <li><b>身体の不調</b>――フリーズ、頭痛・腹痛、朝起きられない、不眠など</li>
+        <li><b>勤怠への影響</b>――休職、遅刻・早退が増える</li>
+        <li><b>対人面の変化</b>――被害的になる、特定の人への攻撃、他者への指摘が増える</li>
+        <li><b>行動面の変化</b>――相談が急に増える、これまでにない突発的な行動</li>
+      </ul>
+    </div>
+    <div class="tab-panel" id="burn-hidden">
+      <ul class="plain-list" style="margin-bottom:0;">
+        <li><b>刺激耐性の低下</b>――感覚過敏さの強まりなど、本人の内的な変化であり周囲からは見えにくい</li>
+        <li><b>実行機能の低下</b>――ケアレスミスの増加、過集中、柔軟性の低下として現れるが「本人の怠け」「不注意」と誤解されやすい</li>
+        <li><b>回避・引きこもり</b>――指摘や指導の対象にされやすいが、実際には回復のための手段であることが知られている</li>
+      </ul>
+    </div>
+  </div>
+  <div class="warn-box" style="margin-top:22px;">
+    <div class="card-title"><div class="icon-circle warn"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 9v4M12 17h.01M10.3 3.9L2.6 17a1.8 1.8 0 0 0 1.5 2.7h15.8a1.8 1.8 0 0 0 1.5-2.7L13.7 3.9a1.8 1.8 0 0 0-3.4 0Z"/></svg></div>大切な留意点</div>
+    <p style="margin-bottom:0;font-size:14px;">
+    燃え尽きの結果としての行動は、本来「指摘」や「指導」の対象ではなく、ケアの対象です。それを問題行動として指導してしまうと、解決にならないどころか悪化を招き、深刻な事態（自死を含む）との関連も報告されています（Raymaker et al., 2020；Mantzalas et al., 2022）。
+    </p>
+  </div>
+  <p><span class="badge badge-low"><span class="badge-dot"></span>確度：低〜中</span> autistic burnoutの研究は国際的にもまだ新しく、当事者・支援者への質的インタビューが中心です。上記の日本の調査（千田ほか, 2025）も、支援機関・特例子会社あわせて6組8名という小規模なインタビュー調査であり、大規模な統計データによる裏づけはまだこれからの段階です。</p>
+</section>
+
+<section id="sec-cases">
+  <div class="section-eyebrow"><span class="num">8</span>現場の事例から学ぶ</div>
+  <div class="divider"></div>
+  <h2>2つの事例（特例子会社での実践報告より）</h2>
+  <p style="font-size:14.5px;">
+  企業内ジョブコーチ交流セミナー（2025年）で、特例子会社の人事担当者から報告された事例です。タップして詳細を開いてください。個人が特定されないよう一般化して紹介します。
+  </p>
+
+  <div class="accordion-item">
+    <div class="accordion-head" onclick="toggleAccordion(this)">
+      <h4>事例1　蓄積した疲労と、繰り返す環境変化（Aさん）</h4>
+      <div class="plus">+</div>
+    </div>
+    <div class="accordion-body">
+      <div class="meta">クリーンサービス課・入社15年目・エース的存在として長年キャプテンを歴任</div>
+      <p style="font-size:14px;">まじめで責任感が強く、模範意識も高い。長年「模範となる働き方」を自他ともに求め続けた結果、新しい作業手順の導入や後輩の台頭といった変化が重なった時期から、周囲への不満の訴えが急増。人を変えて同じ内容を1日に何度も訴える、物を投げるといった行動面の変化が見られるようになった。</p>
+      <p style="font-size:14px;"><b>職場の対応：</b>業務量・配置の調整を本人と確認しながら進める／変更内容を記録に残す／チーム作業から外す・刺激の少ない環境にする／こまめな声かけ／休暇取得や休職の提案。</p>
+      <p style="font-size:14px;margin-bottom:0;"><b>現在：</b>落ち着きを取り戻したように見えるが、時短勤務の提案には「大丈夫です」と時間がかかっており、本人の中では葛藤が続いている。</p>
+    </div>
+  </div>
+
+  <div class="accordion-item">
+    <div class="accordion-head" onclick="toggleAccordion(this)">
+      <h4>事例2　配置転換をきっかけに燃え尽きたケース（Bさん）</h4>
+      <div class="plus">+</div>
+    </div>
+    <div class="accordion-body">
+      <div class="meta">入社6年目・ASD／知的障害・接客スキルの高さを買われ新規カフェのオープニングメンバーに抜擢</div>
+      <p style="font-size:14px;">もともと「大丈夫です」が口癖の過剰適応予備軍。見通しの持てない変化に不安を感じやすい特性がありながら、毎日が変化するオープンしたてのカフェへ配属。3か月ほどで胸や胃の痛み、じんましんなどの身体症状が出現し、同僚との比較や「誰よりもうまくやろうとする」言動が目立つようになった。</p>
+      <p style="font-size:14px;"><b>職場の対応：</b>担当業務の一部を本人の得意なハンドドリップ中心に調整／集中して取り組める事務作業を組み込む／気持ちを切り替える時間を確保。しかし異動への不安から「しがみつき」が強まり、状況は改善しなかった。最終的に本人が状況を受け入れ、元の部署（メール室）へ異動。</p>
+      <p style="font-size:14px;margin-bottom:0;"><b>現在：</b>異動後は安定して活躍しているが、「周りはできる人ばかりなので、もっと頑張らないといけない」という発言も残っており、経過観察が続いている。</p>
+    </div>
+  </div>
+  <p class="source-tag">出典：髙梨（2025）「ASDの障害特性と過剰適応」事例提供資料（第4回企業内ジョブコーチ交流セミナー）をもとに要約・一般化</p>
+</section>
+
+<section id="sec-genba">
+  <div class="section-eyebrow"><span class="num">9</span>事業所の訓練場面でも起きている</div>
+  <div class="divider"></div>
+  <h2>訓練の場そのものが、過剰適応を引き出しうる</h2>
+  <p style="font-size:14.5px;">
+  就労移行支援の場は「就職を目指す」という目的を共有した空間です。この構造自体が、利用者にとって「できない」「疲れた」「このプログラムは合わない」と言いにくい状況を生み出している可能性があります。
+  </p>
+  <div class="tabs">
+    <button class="tab-btn active" onclick="showTab(event,'genba-how')">どう現れるか</button>
+    <button class="tab-btn" onclick="showTab(event,'genba-why')">なぜ言いにくいか</button>
+  </div>
+  <div class="tab-panels">
+    <div class="tab-panel active" id="genba-how">
+      <ul class="plain-list" style="margin-bottom:0;">
+        <li><b>個別支援計画・面談での「大丈夫です」</b>――スタッフに良く見せたい、不安や弱さを見せたくない、という動機から本音が出にくくなる。</li>
+        <li><b>プログラムを「こなすモード」で消化する</b>――プログラムの難度や量が自分に合っていなくても「頑張ればこなせる」状態を続ける。</li>
+        <li><b>他の利用者のペースに引っ張られる</b>――グループワークやビジネスマナー訓練などで、他者の就職状況・進捗と自分を比較し、焦りや劣等感から無理をする。</li>
+        <li><b>訓練場面での安定が「本来の状態」と誤解される</b>――スタッフが観察している場面では適応的に見えても、帰宅後に崩れている状態（③で見たギャップ）が見えない。</li>
+      </ul>
+    </div>
+    <div class="tab-panel" id="genba-why">
+      <ul class="plain-list" style="margin-bottom:0;">
+        <li><b>評価される立場の非対称性</b>――スタッフと利用者の関係は、本質的に「見る・評価する側」と「見られる・評価される側」の非対称性がある。この構造は過剰適応を引き出しやすい。</li>
+        <li><b>「就職に向けて頑張る場」という規範</b>――「就職できない・したくない」と思うことへの罪悪感が、正直な状態の開示を妨げる。</li>
+        <li><b>他の利用者の目</b>――グループ場面では利用者同士の比較・評価も生じる。「先に就職した○○さんより遅れている」という意識が、無理を強化する。</li>
+        <li><b>就労移行支援の制度的期限（原則2年）</b>――「2年以内に就職しなければ」というプレッシャーが、本人の余裕を奪い、過剰な努力を引き出しやすい。</li>
+      </ul>
+    </div>
+  </div>
+  <div class="card" style="margin-top:20px;">
+    <div class="card-title"><div class="icon-circle teal"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg></div>スタッフができる「見方」の工夫</div>
+    <ul class="plain-list" style="margin-bottom:0;">
+      <li><b>プログラム外の「ながら観察」を大切にする</b>――休憩中の様子、通所前後の表情・体の動き、雑談でふっと出る言葉が、面談よりも正直な情報を持っていることがある。</li>
+      <li><b>「大丈夫です」の後を丁寧に拾う</b>――「そうか。何か気になることがあったら教えてね」と短くフォローするだけで、次の発言へのハードルが下がることがある。</li>
+      <li><b>「できている」ことを個人の頑張りだけに帰属しない</b>――「よくできていますね」という評価が、本人の過剰適応をさらに強化する場合がある。「環境が合っているからできている」という見立てを持つ。</li>
+      <li><b>「言っていい」文化をスタッフ側が作る</b>――「合わないと感じたら教えて」「つらい時は無理しなくていい」という言葉を、評価文脈とは切り離した場面で繰り返し伝える。</li>
+    </ul>
+  </div>
+  <p><span class="badge badge-low"><span class="badge-dot"></span>確度：低〜中</span> このセクションの内容は、就労移行支援の訓練場面における過剰適応の実態を直接検討した実証研究に基づくものではなく、③・④・⑦等で見た知見と支援実践の臨床的観察を組み合わせた推論です。現場での確認・検討が必要です。</p>
+</section>
+
+<section id="sec-cognitive">
+  <div class="section-eyebrow"><span class="num">10</span>もう一つの理解の仕方</div>
+  <div class="divider"></div>
+  <h2>認知機能の「階層」で見る、頑張りすぎのコスト</h2>
+  <p style="font-size:14.5px;">
+  過剰適応やバーンアウトを、気持ちの持ちようの問題としてだけでなく、脳の働き（認知機能）の階層構造として理解する視点もあります。下の層がきちんと働いてはじめて、上の層が機能するという考え方です。
+  </p>
+  <div class="card">
+    <div class="card-title"><div class="icon-circle"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="4" rx="1"/><rect x="4" y="10" width="16" height="4" rx="1"/><rect x="4" y="16" width="16" height="4" rx="1"/></svg></div>認知機能の階層（下から上へ）</div>
+    <ol class="plain-list" style="list-style:decimal;padding-left:20px;margin-bottom:0;">
+      <li style="padding-left:6px;">覚醒・精神的エネルギー（土台になる部分）</li>
+      <li style="padding-left:6px;">記憶</li>
+      <li style="padding-left:6px;">情報処理</li>
+      <li style="padding-left:6px;">注意・集中力</li>
+      <li style="padding-left:6px;">コントロール・発動性</li>
+      <li style="padding-left:6px;">遂行機能（段取りして動きをコントロールする力）</li>
+      <li style="padding-left:6px;">まとめ力</li>
+      <li style="padding-left:6px;"><b>自己の気づき・理解</b>（もっとも高次の能力）</li>
+    </ol>
+  </div>
+  <p style="font-size:14.5px;">
+  「自分の状態に気づき、自分をコントロールする」という自己理解は、この階層のいちばん上に位置する、最も高度な能力です。土台のエネルギーが枯渇している状態で、本人にいきなり「自己理解を深めよう」「振り返ろう」と求めても、うまくいかないことがあります。
+  </p>
+  <div class="quote-block">
+  「できる」と「できない」のあいだには、<b>「できるけど疲れる」（易疲労性）</b>という状態があります。ASDに限らず、認知機能に負荷のかかりやすい人の多くに起こりうる視点として押さえておきたいところです。
+  <div class="source-tag">出典：立神（2010）の前頭葉機能モデルをもとに、千田（2025）セミナー資料が再構成したものを要約</div>
+  </div>
+  <p><span class="badge badge-low"><span class="badge-dot"></span>確度：低〜中</span> この階層モデルは臨床的な整理・実践知としての枠組みであり、脳科学的に厳密に検証された固定的な階層構造として提示されているわけではありません。「見立てのヒント」として活用するのが適切です。</p>
+</section>
+
+<section id="sec-support">
+  <div class="section-eyebrow"><span class="num">11</span>支援者にできること</div>
+  <div class="divider"></div>
+  <h2>個人に頑張らせるのではなく、環境を調整する</h2>
+  <p style="font-size:14.5px;">
+  実際に燃え尽きに気づいた支援者・企業担当者への調査（千田ほか, 2025）では、気づいた後の対処が次の4つに整理されています。
+  </p>
+  <div class="step-row">
+    <div class="step-num">1</div>
+    <div class="step-body">
+      <h4>職務・環境の支援</h4>
+      <p>個人への指摘・指導だけで終わらせず、業務量やチーム配置、物理的な環境（音・人との距離など）を調整する。</p>
+    </div>
+  </div>
+  <div class="step-row">
+    <div class="step-num">2</div>
+    <div class="step-body">
+      <h4>他機関との連携</h4>
+      <p>医療機関の受診、家族・グループホーム、支援機関などと連携し、就労移行支援・企業だけで抱え込まない。</p>
+    </div>
+  </div>
+  <div class="step-row">
+    <div class="step-num">3</div>
+    <div class="step-body">
+      <h4>負荷の軽減</h4>
+      <p>ペース調整、休憩の確保、勤務・通勤時間の短縮、必要であれば休職の提案など、具体的に負荷そのものを下げる。</p>
+    </div>
+  </div>
+  <div class="step-row">
+    <div class="step-num">4</div>
+    <div class="step-body">
+      <h4>面談・相談機会の確保</h4>
+      <p>こまめな1on1や相談の場を設ける。ただし、認知的な負荷がかかる面談は、すでにバーンアウト状態にある人には逆効果になる場合もあるため（Higgins et al., 2021）、方法・時間・場所の工夫が求められます。</p>
+    </div>
+  </div>
+  <div class="card">
+    <div class="card-title"><div class="icon-circle teal"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg></div>就労初期のアセスメントが特に重要</div>
+    <p style="margin-bottom:0;font-size:14.5px;">
+    合理的配慮は、一般的な障害特性の説明だけでなく、<b>その人とその職場環境の相互作用</b>のアセスメントに基づいて提供される必要があります。特に就労初期は、その職場でどの特性が・どの程度あらわれるかを見極める重要な時期であり、過剰適応やカモフラージュの影響を踏まえたジョブマッチングと支援が求められます。
+    </p>
+  </div>
+</section>
+
+<section id="sec-tell">
+  <div class="section-eyebrow"><span class="num">12</span>本人へどう伝えるか</div>
+  <div class="divider"></div>
+  <h2>「過剰適応しています」と伝える前に知っておくこと</h2>
+  <p style="font-size:14.5px;">
+  支援者が「この人は過剰適応しているかもしれない」と気づいた時、それを本人にどう伝えるかは、慎重に考える必要があります。
+  </p>
+  <div class="warn-box">
+    <div class="card-title"><div class="icon-circle warn"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 9v4M12 17h.01M10.3 3.9L2.6 17a1.8 1.8 0 0 0 1.5 2.7h15.8a1.8 1.8 0 0 0 1.5-2.7L13.7 3.9a1.8 1.8 0 0 0-3.4 0Z"/></svg></div>まず確認したいこと</div>
+    <ul class="plain-list" style="margin-bottom:0;">
+      <li><b>認知機能の状態を見る（⑧を参照）</b>――すでにバーンアウトが進んでいる段階では、自己理解を促す面談そのものが本人の負荷になる。まず「休む・負荷を下げる」が先。</li>
+      <li><b>「過剰適応」という言葉をそのまま使わなくていい</b>――「頑張りすぎていないか」「無理していることはないか」のような問いかけで十分なことが多い。用語を伝えることが目的ではない。</li>
+      <li><b>本人が「そうかもしれない」と感じることが出発点</b>――支援者から告げるものではなく、本人が自分のパターンに気づいていくプロセスを支えるものです。</li>
+    </ul>
+  </div>
+  <div class="card" style="margin-top:18px;">
+    <div class="card-title"><div class="icon-circle"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg></div>段階的な心理教育のアプローチ</div>
+    <div class="step-row">
+      <div class="step-num">1</div>
+      <div class="step-body">
+        <h4>「安全な場所」を作ることが最初の一歩</h4>
+        <p>「ここでは失敗していい」「正直に言っていい」「つらいときは休んでいい」という文化を、言葉と行動で繰り返し示す。本人の「頑張ってしまう」パターンは、「頑張らないと安心・安全が脅かされる」という経験に根ざしていることが多い。</p>
+      </div>
+    </div>
+    <div class="step-row">
+      <div class="step-num">2</div>
+      <div class="step-body">
+        <h4>「身体の声」に気づく練習</h4>
+        <p>「疲れてきた感じがするときはどんな感じ？」「身体のどこかが重くなる？」など、感情より前に身体感覚を問う問いかけが、内受容感覚の弱い人には有効なことがあります。「嫌だ」「しんどい」を言語化する前の、身体レベルの気づきを育てる。</p>
+      </div>
+    </div>
+    <div class="step-row">
+      <div class="step-num">3</div>
+      <div class="step-body">
+        <h4>「頑張ることが得意」という自己理解の書き換え</h4>
+        <p>「よく頑張れる」は本人の強みです。ただし、「自分の限界に気づいて立ち止まれる力」も同じくらい就労継続に必要だ、という視点を一緒に育てる。「頑張りすぎないことの練習」は、「怠けること」ではなく「長く働くための技術」と位置づける。</p>
+      </div>
+    </div>
+    <div class="step-row">
+      <div class="step-num" style="background:var(--teal);">4</div>
+      <div class="step-body">
+        <h4>セルフアドボカシーと過剰適応の関係</h4>
+        <p>自分のニーズや困りごとを適切に伝えるスキル（セルフアドボカシー）は、過剰適応と対極の方向性にあります。ただし、「アサーションを練習させること」だけで過剰適応が解決するわけではなく、「言っていい」という心理的安全が前提条件です。スキルを教える前に関係と環境を整える。</p>
+      </div>
+    </div>
+  </div>
+  <div class="quote-block">
+  「どうしていましたか」「どんな気持ちでしたか」と聞く前に、「しんどくなかったですか」「休めましたか」と聞く。それだけで、本人が「言っていいのかな」と思い始めることがあります。
+  <div class="source-tag">就労支援現場からの観察・実践知（エビデンスではなく実践的指針として）</div>
+  </div>
+  <p><span class="badge badge-low"><span class="badge-dot"></span>確度：低〜中</span> このセクションは、心理教育や当事者への伝え方に関する実証研究ではなく、臨床的実践知・支援者のコンセンサスに基づくものです。本人への心理教育の方法論については、専門職（公認心理師・精神科医）との連携の中で検討することを推奨します。</p>
+</section>
+
+<section id="sec-data">
+  <div class="section-eyebrow"><span class="num">13</span>数字で見る職場定着の重み</div>
+  <div class="divider"></div>
+  <h2>就職後の定着率は、なだらかには下がらない</h2>
+  <p style="font-size:14.5px;">
+  公共職業安定所の紹介で就職した障害者を対象にした全国調査（障害者職業総合センター, 2017）による、就職後3か月・1年時点の職場定着率です。
+  </p>
+  <div class="card">
+    <div class="bar-row">
+      <div class="bar-label"><span>発達障害</span><span>3か月：84.7％／1年：71.5％</span></div>
+      <div class="bar-track"><div class="bar-fill" style="background:var(--teal);" data-w="71.5"></div></div>
+    </div>
+    <div class="bar-row">
+      <div class="bar-label"><span>知的障害</span><span>3か月：85.3％／1年：68.0％</span></div>
+      <div class="bar-track"><div class="bar-fill" style="background:var(--navy-soft);" data-w="68.0"></div></div>
+    </div>
+    <div class="bar-row">
+      <div class="bar-label"><span>身体障害</span><span>3か月：77.8％／1年：60.8％</span></div>
+      <div class="bar-track"><div class="bar-fill" style="background:var(--amber);" data-w="60.8"></div></div>
+    </div>
+    <div class="bar-row" style="margin-bottom:0;">
+      <div class="bar-label"><span>精神障害</span><span>3か月：69.9％／1年：49.3％</span></div>
+      <div class="bar-track"><div class="bar-fill" style="background:var(--warn);" data-w="49.3"></div></div>
+    </div>
+    <p class="source-tag" style="margin-top:10px;">出典：独立行政法人高齢・障害・求職者雇用支援機構 障害者職業総合センター「調査研究報告書No.137 障害者の就業状況等に関する調査研究」（2017年4月、2015〜2016年度実施）</p>
+  </div>
+  <div class="warn-box">
+    <div class="card-title"><div class="icon-circle warn"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 9v4M12 17h.01M10.3 3.9L2.6 17a1.8 1.8 0 0 0 1.5 2.7h15.8a1.8 1.8 0 0 0 1.5-2.7L13.7 3.9a1.8 1.8 0 0 0-3.4 0Z"/></svg></div>このデータの読み方に注意</div>
+    <p style="margin-bottom:0;font-size:14px;">
+    このデータそのものは、離職理由を「過剰適応」として分析したものではありません。離職の背景には人間関係、業務内容の不一致など様々な要因が関わります。ただし、就職から時間が経つほど定着率が下がっていくという傾向は、就労初期には問題なく見えていた人が、時間の経過とともに無理を重ねて崩れていく、という現場の実感（本図解②〜⑦で見てきた内容）と重なる部分があります。<b>数字と、現場での見立てをあわせて読む</b>ことが大切です。
+    </p>
+  </div>
+</section>
+
+<section id="sec-critical">
+  <div class="section-eyebrow"><span class="num">14</span>批判的に見ておきたいこと</div>
+  <div class="divider"></div>
+  <h2>この概念を使うときの限界と留保</h2>
+  <p style="font-size:14.5px;">ここまで紹介してきた内容を、支援の現場で使う際に押さえておきたい留保点をまとめます。</p>
+  <ul class="plain-list">
+    <li><b>診断名ではない。</b>過剰適応はDSMやICDに基づく医学的診断ではなく、行動・心理状態を説明するための心理学的な構成概念です。うつ病や適応障害などの臨床診断と安易に同一視しないよう注意が必要です。</li>
+    <li><b>「過剰適応＝一律に悪い」ではない。</b>外的適応の努力そのものが必ずしも不健康とは限らず、内的適応（本来感・自尊感情）が保たれたまま頑張れている人もいます（益子, 2009, 2010）。「よく頑張っている＝危険」という短絡も避ける必要があります。</li>
+    <li><b>尺度・定義が乱立している。</b>過剰適応の研究は、似たような構成概念を測る尺度が複数の研究者によって独自に作られてきた経緯があり、研究間で知見を単純に比較・統合しにくいという課題が指摘されています（風間, 2022ほか）。「過剰適応」と一口に言っても、測っているものが研究によって微妙に異なる可能性があります。</li>
+    <li><b>個人の性格に矮小化しないこと。</b>「まじめすぎる」「几帳面すぎる」という個人特性の物語だけで説明してしまうと、環境側（要求水準、評価のあり方、職場の余白のなさ）の問題が見えなくなります。過剰適応は、<b>個人と環境の相互作用</b>として捉える必要があります。</li>
+    <li><b>カモフラージュ研究との対応関係は発展途上。</b>日本の「過剰適応」と英語圏の「カモフラージュ／マスキング」は類似した現象を指していると考えられていますが、測定方法や理論的背景が異なる別々の研究の流れであり、単純に置き換えられる概念ではありません。</li>
+    <li><b>小規模な質的研究への依存。</b>特に autistic burnout や、就労場面での気づき・対処に関する知見は、少人数への聞き取り調査が中心です。大規模な追跡調査によるエビデンスの蓄積はこれからの段階です。</li>
+  </ul>
+</section>
+
+<section id="sec-summary">
+  <div class="section-eyebrow"><span class="num">15</span>現場での使い方</div>
+  <div class="divider"></div>
+  <h2>朝礼・ケース会議で持っておきたい視点</h2>
+  <div class="card">
+    <ul class="plain-list" style="margin-bottom:0;">
+      <li>「大丈夫です」「頑張ります」を額面通りに受け取らず、不安や焦りの裏返しである可能性を考える。</li>
+      <li>事業所での様子だけで判断せず、家庭や他の場面での様子もあわせて確認する。</li>
+      <li>頭痛・腹痛・不眠などの身体症状を、本人の性格や気の持ちようとして片づけない。</li>
+      <li>異動・新しい業務手順・繁忙期など「変化」のタイミングは特に注意して見る。</li>
+      <li>できていることを本人の頑張りだけに帰属させず、環境調整（業務量・配置・休憩）を先に検討する。</li>
+      <li>気になるサインがあれば一人で抱え込まず、医療機関や他の支援機関と早めに共有する。</li>
+      <li>「過剰適応かどうか」を断定するのではなく、「今、この人にとって環境との折り合いはどうか」を継続的に確認していく。</li>
+    </ul>
+  </div>
+</section>
+
+<section id="sec-sources">
+  <div class="section-eyebrow">参考情報源</div>
+  <div class="divider"></div>
+  <h2>一次資料・参考文献</h2>
+  <p style="font-size:13.5px;color:var(--ink-soft);">本図解の作成にあたり参照した主な資料です。学術論文はJ-STAGE等で本文を確認できます。</p>
+
+  <a class="source-item" href="https://minna-ikiiki.com/download/04_JcSeminarText.pdf" target="_blank" rel="noopener">
+    <span class="stitle">千田若菜（2025）「ASDの障害特性と過剰適応・バーンアウト」</span><br>第4回企業内ジョブコーチ交流セミナー資料（NPO法人ジョブコーチ・ネットワーク）
+  </a>
+  <a class="source-item" href="https://www.jstage.jst.go.jp/article/jjep1953/56/1/56_23/_article/-char/ja/" target="_blank" rel="noopener">
+    <span class="stitle">石津憲一郎・安保英勇（2008）</span><br>中学生の過剰適応傾向が学校適応感とストレス反応に与える影響　教育心理学研究, 56(1), 23-31.
+  </a>
+  <a class="source-item" href="https://www.jstage.jst.go.jp/article/jsyap/27/1/27_23/_pdf" target="_blank" rel="noopener">
+    <span class="stitle">風間惇希（2015）</span><br>大学生における過剰適応と抑うつの関連　青年心理学研究, 27(1), 23-38.
+  </a>
+  <a class="source-item" href="https://www.jstage.jst.go.jp/article/jsyap/33/2/33_129/_pdf" target="_blank" rel="noopener">
+    <span class="stitle">任玉洁（2022）</span><br>日中大学生における過剰適応研究の今後の課題　青年心理学研究, 33(2), 129-.
+  </a>
+  <a class="source-item" href="https://api.lib.kyushu-u.ac.jp/opac_download_md/1516131/p019.pdf" target="_blank" rel="noopener">
+    <span class="stitle">九州大学心理学研究（2014）</span><br>青年期における過剰適応と自尊感情の研究
+  </a>
+  <a class="source-item" href="https://www.nivr.jeed.go.jp/research/report/houkoku/p8ocur0000000nub-att/houkoku137.pdf" target="_blank" rel="noopener">
+    <span class="stitle">障害者職業総合センター（2017）</span><br>調査研究報告書No.137　障害者の就業状況等に関する調査研究
+  </a>
+  <a class="source-item" href="https://cdgakkai.ws.hosei.ac.jp/wp/wp-content/uploads/2021/05/gb202005.pdf" target="_blank" rel="noopener">
+    <span class="stitle">廣川進　法政大学キャリアデザイン学会</span><br>過剰適応と分人主義に関する研究動向資料
+  </a>
+  <a class="source-item" href="https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/koyou_roudou/koyou/shougaishakoyou/06d.html" target="_blank" rel="noopener">
+    <span class="stitle">厚生労働省</span><br>発達障害者の就労支援
+  </a>
+  <a class="source-item" href="https://cdgakkai.ws.hosei.ac.jp/wp/wp-content/uploads/2021/05/gb202005.pdf" target="_blank" rel="noopener">
+    <span class="stitle">廣川進（2021）</span><br>過剰適応と分人主義（法政大学キャリアデザイン学会誌）―「本人が自覚しにくい」という指摘を含む
+  </a>
+  <p style="font-size:12px;color:var(--ink-soft);margin-top:16px;">
+  ※ 桑山久仁子（2003）、北村晴朗（1965）、益子洋人（2009, 2010）、本田秀夫（2018）、杉山登志郎・高橋脩（1994）、米田衆介（2011）、吉川徹（2019）、蜂谷（2020）、Hull et al.（2019, 2021）、Lawson（2020）、Raymaker et al.（2020）、Mantzalas et al.（2022）、立神粧子（2010）、Higgins et al.（2021）は、上記の千田（2025）セミナー資料および石津・安保（2008）論文中の引用・整理を通じて参照しました。原典未確認の孫引きを含むため、正確な参照が必要な場合は各一次文献にあたることを推奨します。
+  </p>
+</section>
+
+</div>
+
+<footer>
+岡村雄一郎
+</footer>
+
+<script>
+// ---- nav ----
+function toggleNav(){
+  document.getElementById('navPanel').classList.toggle('open');
+}
+function scrollToSection(id){
+  var el = document.getElementById(id);
+  if(el){
+    var y = el.getBoundingClientRect().top + window.pageYOffset - 58;
+    window.scrollTo({top:y, behavior:'smooth'});
+  }
+  document.getElementById('navPanel').classList.remove('open');
+}
+
+// ---- progress bar ----
+function updateProgress(){
+  var h = document.documentElement.scrollHeight - window.innerHeight;
+  var p = h > 0 ? (window.scrollY / h) * 100 : 0;
+  document.getElementById('progressBar').style.width = p + '%';
+}
+window.addEventListener('scroll', updateProgress);
+updateProgress();
+
+// ---- fade-in on scroll ----
+var fadeTargets = document.querySelectorAll('section, .fade-in');
+fadeTargets.forEach(function(el){ el.classList.add('fade-in'); });
+var fadeObserver = new IntersectionObserver(function(entries){
+  entries.forEach(function(entry){
+    if(entry.isIntersecting){
+      entry.target.classList.add('visible');
+    }
+  });
+}, {threshold:0.12});
+fadeTargets.forEach(function(el){ fadeObserver.observe(el); });
+
+// ---- meter & bar fill animation ----
+var fillObserver = new IntersectionObserver(function(entries){
+  entries.forEach(function(entry){
+    if(entry.isIntersecting){
+      var el = entry.target;
+      var h = el.getAttribute('data-h');
+      var w = el.getAttribute('data-w');
+      if(h !== null){ el.style.height = h + '%'; }
+      if(w !== null){ el.style.width = w + '%'; }
+      fillObserver.unobserve(el);
+    }
+  });
+}, {threshold:0.4});
+document.querySelectorAll('.meter-fill, .bar-fill').forEach(function(el){
+  fillObserver.observe(el);
+});
+
+// ---- accordion ----
+function toggleAccordion(headEl){
+  var item = headEl.parentElement;
+  var body = item.querySelector('.accordion-body');
+  var isOpen = item.classList.contains('open');
+  document.querySelectorAll('.accordion-item.open').forEach(function(openItem){
+    if(openItem !== item){
+      openItem.classList.remove('open');
+      openItem.querySelector('.accordion-body').style.maxHeight = null;
+    }
+  });
+  if(isOpen){
+    item.classList.remove('open');
+    body.style.maxHeight = null;
+  } else {
+    item.classList.add('open');
+    body.style.maxHeight = body.scrollHeight + 'px';
+  }
+}
+
+// ---- tabs ----
+function showTab(evt, panelId){
+  var tabsWrap = evt.target.closest('.tabs');
+  var panelsWrap = tabsWrap.nextElementSibling;
+  tabsWrap.querySelectorAll('.tab-btn').forEach(function(b){ b.classList.remove('active'); });
+  evt.target.classList.add('active');
+  panelsWrap.querySelectorAll('.tab-panel').forEach(function(p){ p.classList.remove('active'); });
+  document.getElementById(panelId).classList.add('active');
+}
+</script>
+<p style="margin:0;padding:20px 24px;background:#eff1f1;color:#2c3235;font:15px/1.9 'Hiragino Sans','Noto Sans JP',sans-serif;text-align:center;position:relative;z-index:1"><a href="/zukai/" style="color:#2f5d73;text-decoration:underline;text-underline-offset:4px">図解の一覧へ戻る</a></p></body>
+</html>

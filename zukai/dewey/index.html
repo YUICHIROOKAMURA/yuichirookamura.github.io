@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>問いから始まる支援 デューイの道具主義と就労移行支援</title>
+<meta name="claude:search" content="デューイの道具主義（プラグマティズム）を就労移行支援の実務につなげて読む、縦スクロール型の図解。探究の5段階、道具棚、リスの論争、支援員の信念の点検、利用者本人の考え方の観察、エビデンスとの関係、小さな実験のひな型を収録。">
+<link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@600;700;800&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--paper:#F7F4EF;--ink:#1C1A18;--soft:#4A4643;--blue:#1B6CA8;--blueL:#DCEBF6;--terra:#AD4A2A;--terraL:#F7E8E1;--green:#25694F;--greenL:#DCEFE7;--gold:#83601F;--goldL:#F6EEDA;--rule:#D4CCBF;
+--serif:'Shippori Mincho','Noto Serif CJK JP','Hiragino Mincho ProN','Yu Mincho',serif;--sans:'Zen Kaku Gothic New','Noto Sans CJK JP','Hiragino Sans','Yu Gothic',sans-serif}
+*{box-sizing:border-box;margin:0;padding:0;min-width:0}
+html{scroll-behavior:smooth}
+body{background:var(--paper);color:var(--ink);font:16px/1.9 var(--sans);overflow-x:clip}
+.w{max-width:880px;margin:0 auto;padding:0 24px}
+h1,h2,h3{font-family:var(--serif);line-height:1.4;text-wrap:balance;word-break:auto-phrase}
+h1{font-size:clamp(34px,6vw,60px);font-weight:800;line-height:1.25;margin-bottom:24px}
+h2{font-size:clamp(25px,4vw,36px);margin-bottom:20px}
+h3{font-size:20px;margin-bottom:10px}
+p+p{margin-top:14px}
+a{color:var(--blue)}
+.hero{padding:88px 0 56px}
+.hero p{max-width:620px;color:var(--soft);font-size:17px}
+.toc{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 28px;margin-top:40px;border-top:1px solid var(--rule)}
+.toc a{display:flex;align-items:center;min-height:48px;padding:8px 0;border-bottom:1px solid var(--rule);color:var(--ink);text-decoration:none;font-size:15px;line-height:1.5}
+.toc a:hover{color:var(--blue)}
+section{padding:72px 0;border-top:1px solid var(--rule)}
+.lead{font-size:17px;color:var(--soft);max-width:680px;margin-bottom:36px}
+.kw{background:linear-gradient(transparent 62%,rgba(27,108,168,.2) 62%);font-weight:700}
+.card{background:#fff;border:1px solid var(--rule);border-radius:8px;padding:24px 26px}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.g3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.mt{margin-top:28px}
+.tag{display:inline-block;font-size:13px;font-weight:700;margin-bottom:6px}
+.t{color:var(--terra)}.b{color:var(--blue)}.g{color:var(--green)}.o{color:var(--gold)}
+.genba{background:var(--greenL);border-radius:8px;padding:22px 26px;margin-top:28px}
+.genba>b:first-child{display:block;color:var(--green);font-size:15px;margin-bottom:4px}
+.key{background:#fff;border:2px solid var(--blue);border-radius:8px;padding:22px 26px;margin-top:28px}
+.key>b:first-child{display:block;color:var(--blue);font-size:15px;margin-bottom:4px}
+.src{font-size:13.5px;line-height:1.7;color:var(--soft);margin-top:16px}
+blockquote{background:var(--blueL);border-radius:8px;padding:28px 30px;margin-top:28px;font-family:var(--serif);font-size:20px;font-weight:600;line-height:1.8}
+blockquote footer{font:400 13.5px/1.7 var(--sans);color:var(--soft);margin-top:10px}
+/* 人物 */
+.life{display:grid;grid-template-columns:110px 1fr;gap:4px 20px;margin-top:28px}
+.life dt{font-weight:700;color:var(--blue);padding:10px 0;border-top:1px solid var(--rule)}
+.life dd{padding:10px 0;border-top:1px solid var(--rule)}
+/* 探究 */
+.steps{list-style:none;counter-reset:s}
+.steps li{counter-increment:s;display:grid;grid-template-columns:52px 1fr 1fr;gap:6px 22px;padding:20px 0 26px;position:relative}
+.steps li::before{content:counter(s);width:44px;height:44px;border-radius:50%;background:var(--c);color:#fff;font:700 20px/44px var(--serif);text-align:center;position:relative;z-index:1}
+.steps li:not(:last-child)::after{content:"";position:absolute;left:21px;top:64px;bottom:-20px;width:2px;background:var(--rule)}
+.steps small{display:block;color:var(--soft);font-size:13.5px}
+.steps h3{margin:0}
+.steps .ex{background:#fff;border:1px solid var(--rule);border-radius:8px;padding:14px 18px;font-size:15px;line-height:1.8}
+.loop{margin-left:74px;background:var(--terraL);border-radius:8px;padding:16px 22px}
+/* 道具棚 */
+.shelf{background:var(--goldL);border-radius:8px;padding:28px}
+.shelf .card{padding:18px 20px;border-color:#E3D5B3}
+.shelf b{display:block}
+.shelf span{font-size:15px;line-height:1.75;color:var(--soft);display:block}
+/* リス */
+.sq{display:grid;grid-template-columns:300px 1fr;gap:32px;align-items:center}
+.sq svg{width:100%;max-width:300px;display:block;margin:auto}
+svg text{font-family:var(--sans)}
+/* 表 */
+table{width:100%;border-collapse:collapse;font-size:15px;line-height:1.75;background:#fff}
+th{background:var(--ink);color:#fff;text-align:left;padding:12px 16px;font-size:14px}
+td{padding:14px 16px;border-bottom:1px solid var(--rule);vertical-align:top}
+td:first-child{font-weight:700;color:var(--blue)}
+/* 暗い帯 */
+.dark{background:var(--ink);color:#fff;border-radius:12px;padding:32px}
+.dark .q{border-top:1px solid #ffffff33;padding:16px 0}
+.dark .q b{display:block;font-size:17px}
+.dark .q span{color:#d8d3cc;font-size:15px}
+details{border-top:1px solid #ffffff33}
+summary{cursor:pointer;padding:16px 34px 16px 0;font-weight:500;font-size:17px;line-height:1.7;list-style:none;position:relative}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"＋";position:absolute;right:4px;top:16px;color:#9cc8ea}
+details[open] summary::after{content:"−"}
+details p{padding:0 34px 18px 0;color:#d8d3cc;font-size:15px}
+summary:focus-visible,button:focus-visible,a:focus-visible{outline:3px solid #6fb1e0;outline-offset:3px}
+.crit{border-top:1px solid var(--rule);padding:22px 0}
+.crit h3{color:var(--terra)}
+.crit p+p{border-left:3px solid var(--green);padding-left:16px}
+button{font:700 16px var(--sans);background:var(--blue);color:#fff;border:0;border-radius:6px;min-height:48px;padding:0 24px;cursor:pointer;margin-top:20px}
+#tpl{white-space:pre-wrap;font:15px/1.9 var(--sans);background:var(--paper);border-radius:6px;padding:16px 18px}
+.refs{list-style:none;font-size:14.5px;line-height:1.75}
+.refs li{padding:12px 0;border-top:1px solid var(--rule)}
+.end{padding:40px 0 64px;color:var(--soft);font-size:14px;border-top:1px solid var(--rule)}
+@media(max-width:700px){
+.w{padding:0 18px}.hero{padding:56px 0 40px}section{padding:52px 0}
+.g2,.g3,.sq{grid-template-columns:minmax(0,1fr)}.toc{grid-template-columns:1fr 1fr;gap:0 18px}
+.steps li{grid-template-columns:52px 1fr}.steps .ex{grid-column:2}.loop{margin-left:0}
+.life{grid-template-columns:84px 1fr}.shelf,.dark{padding:22px 18px}
+table,tbody,tr,td{display:block}thead{display:none}tr{border-bottom:2px solid var(--rule);padding:10px 0}td{border:0;padding:4px 14px}
+td[data-l]::before{content:attr(data-l) "：";font-weight:700;color:var(--soft)}}
+@media print{section{break-inside:auto}.card,.genba,.key,blockquote{break-inside:avoid}button{display:none}}
+</style>
+</head>
+<body>
+
+<header class="hero"><div class="w">
+<h1>問いから始まる支援<br>デューイの道具主義と<br>就労移行支援</h1>
+<p>支援計画を丁寧に立てたのに、うまくいかない。そのとき哲学者ジョン・デューイなら、計画が正しいかどうかの前に「いまの状況で働いているか」を問う。</p>
+<p class="src">緑色の枠「支援の場面では」は、デューイの考えを就労移行支援に当てはめた解釈であり、デューイ本人の主張や研究で確かめられた結果ではない。</p>
+<nav class="toc" aria-label="目次">
+<a href="#scene">現場の2つの場面</a><a href="#dewey">デューイという人</a><a href="#inquiry">探究の5段階</a><a href="#tool">知識は道具である</a><a href="#squirrel">意見が割れたとき</a><a href="#trans">人と環境</a><a href="#growth">成長とは何か</a><a href="#work">仕事を通して分かる</a><a href="#belief">支援員の信念を点検する</a><a href="#person">本人の考え方をみる</a><a href="#evidence">エビデンスとの関係</a><a href="#limit">道具主義の限界</a><a href="#exp">小さな実験</a><a href="#ask">持ち帰る問い</a><a href="#refs">参考文献</a>
+</nav>
+</div></header>
+
+<section id="scene"><div class="w">
+<h2>計画は丁寧だった。それでも、うまくいかない</h2>
+<div class="g2">
+<div class="card"><span class="tag t">場面A　実習初日</span><p>アセスメントを重ねて支援計画を立て、利用者Aさんも「やってみます」と言った。ところが実習初日、想定外の指示を受けたAさんは固まってしまった。</p><p><b>「なぜ計画どおりにいかなかったのか」</b></p></div>
+<div class="card"><span class="tag t">場面B　職種の提案</span><p>知能検査の結果から、言葉を扱う力を活かせる職種をBさんに提案した。Bさんは否定しないが、どこか乗り気ではない。</p><p><b>「検査結果は正しいはずなのに、なぜ響かないのか」</b></p></div>
+</div>
+<div class="key"><b>デューイならこう問い返す</b><p>その計画や検査結果は、<span class="kw">いまのAさん、Bさんの状況で働いているか</span>。働いていないなら、それは失敗の証拠であると同時に、次に何を調べればよいかを教える手がかりでもある。</p></div>
+</div></section>
+
+<section id="dewey"><div class="w">
+<h2>デューイは、哲学を教室で試した人</h2>
+<p class="lead">ジョン・デューイ（1859〜1952）は、パース、ジェームズと並ぶプラグマティズムの代表的な哲学者。プラグマティズムとは、考えの意味や確かさを、それを使ったときに生じる結果から捉える立場をいう。</p>
+<dl class="life">
+<dt>1859年</dt><dd>アメリカ・バーモント州バーリントンに生まれる。南北戦争が始まる2年前</dd>
+<dt>1884年</dt><dd>ジョンズ・ホプキンズ大学で博士号を取得。論文「カントの心理学」は現存しない</dd>
+<dt>1896年</dt><dd>シカゴ大学に実験学校を開き、教育についての考えを実際の授業で試す</dd>
+<dt>1910年</dt><dd>『How We Think（思考の方法）』。考えることを5つの段階に分けて示す</dd>
+<dt>1916年</dt><dd>『民主主義と教育』。教育を「経験の作り直し」として論じる</dd>
+<dt>1938年</dt><dd>『論理学　探究の理論』『経験と教育』</dd>
+</dl>
+<div class="key"><b>「道具主義」という名前</b><p>知識や理論を、問題を解くための道具とみる考え方を指す。デューイ自身は「探究の理論」という呼び方を好んだとされる。道具そのものよりも、<span class="kw">道具を使って調べ続けること</span>に重心がある。</p></div>
+<p class="src">出典：Stanford Encyclopedia of Philosophy「John Dewey」</p>
+</div></section>
+
+<section id="inquiry"><div class="w">
+<h2>考えることは、違和感から始まる5段階の探究</h2>
+<p class="lead">うまくいかない、何か引っかかる。デューイは、考えることがこの違和感から始まるとみた。番号の横がデューイの示した段階、白い枠の中が場面Aに当てはめた例。</p>
+<ol class="steps">
+<li style="--c:var(--terra)"><div><h3>困りごとを感じる</h3><small>a felt difficulty</small></div><div class="ex">実習初日、Aさんが固まった。準備はしたはずなのに、と支援員も戸惑う</div></li>
+<li style="--c:var(--gold)"><div><h3>何が問題かを絞る</h3><small>its location and definition</small></div><div class="ex">「緊張しやすい人だから」で止めない。固まったのは、口頭で3つ続けて指示された直後だった</div></li>
+<li style="--c:var(--blue)"><div><h3>解決の案を思いつく</h3><small>suggestion of possible solution</small></div><div class="ex">たぶん、指示を文字で確認できれば動けるだろう</div></li>
+<li style="--c:var(--green)"><div><h3>案の先を考える</h3><small>development by reasoning</small></div><div class="ex">この案が当たっているなら、メモがある日は止まる回数が減るはず。減らなければ、原因は別にある</div></li>
+<li style="--c:var(--terra)"><div><h3>観察と実験で確かめる</h3><small>further observation and experiment</small></div><div class="ex">翌日、実習先に頼んで指示をメモでもらう。止まった回数とAさんの感想を記録する</div></li>
+</ol>
+<div class="loop"><b class="t">予想が外れたら、2に戻る。</b>落ち着いたらいったん終わり、新しい困りごとが出たらまた1から始まる。</div>
+<div class="key"><b>急いで結論を出さない</b><p>デューイは、批判的に考えることの核心を「判断をいったん保留すること」に置いた。問題の正体を調べる前に、解決策へ飛びつかないという意味である。現場で飛ばしやすいのは2と4。</p></div>
+<div class="genba"><b>支援の場面では</b><p>就労移行支援の個別支援計画は、指定基準で3か月に1回以上の見直しが求められている。これを書類の更新ではなく5段階目の「確かめる」と位置づけると、見直しの場で話す内容が変わる。</p></div>
+<p class="src">出典：Dewey『How We Think』(1910) 第6章。訳は筆者。計画の見直し頻度は指定基準（平成18年厚生労働省令第171号）第58条第9項の準用、大津市の自主点検表（2026年度）で確認。</p>
+</div></section>
+
+<section id="tool"><div class="w">
+<h2>アセスメントも診断名も、答えではなく道具</h2>
+<p class="lead">デューイは『哲学の再構成』で、概念や理論を道具にたとえ、道具の価値はそれ自体ではなく<span class="kw">働く力</span>にあり、使った結果に表れると書いた。だから理論は、完成した真理ではなく、試すための仮説として扱う。</p>
+<div class="shelf"><h3 class="o">支援の道具棚</h3><div class="g2">
+<div class="card"><b>アセスメント結果</b><span>その人のいまを知るための地図。測った場面と、これから働く場面は同じではない</span></div>
+<div class="card"><b>診断名・障害の概念</b><span>必要な配慮や制度につなぐ手がかり。その人の全体を説明するものではない</span></div>
+<div class="card"><b>個別支援計画</b><span>現時点で最もよいと考える仮説。状況が変われば書き直す</span></div>
+<div class="card"><b>CBT、ACTなどの心理療法の理論</b><span>困りごとの見立て方と、試す手順をくれる。合う場面と合わない場面がある</span></div>
+<div class="card"><b>求人票、職業適性の情報</b><span>職場との接点を探す材料。能力の格付けではない</span></div>
+<div class="card"><b>履歴書、自己紹介書</b><span>採用担当者に事実を伝える道具。読み手に届く書き方を、本人が納得できる範囲で選ぶ</span></div>
+</div></div>
+<div class="g2 mt">
+<div class="card"><span class="tag t">答えとして使う</span><h3>「この人は回避型だ」</h3><p>合わない行動が出ても「この人らしくない」で済ませ、見立てが古いまま残りやすい。</p></div>
+<div class="card" style="border:2px solid var(--green)"><span class="tag g">仮説として使う</span><h3>「避けることで自分を守っている、と仮に見立てると、どんな支援が考えられるか」</h3><p>見立てを直すことが、間違いを認めることではなく、支援を一歩進めることになる。支援員どうしの見立てが違っても、「どちらが、どの場面で役に立ったか」を比べられる。</p></div>
+</div>
+<div class="key"><b>「役に立てば何でもよい」ではない</b><p>デューイは同じ本で、有用さを個人の利益や気分の満足と取り違えないよう注意している。基準になるのは、<span class="kw">その問題が求めている条件を満たしたか</span>。「支援員が楽になった」は、Aさんの問題が解けたことにはならない。</p></div>
+<p class="src">出典：Dewey『Reconstruction in Philosophy（哲学の再構成）』(1920) 第6章の要約</p>
+</div></section>
+
+<section id="squirrel"><div class="w">
+<h2>意見が割れたら<br>「その違いで、何が変わるか」を問う</h2>
+<div class="sq">
+<svg viewBox="0 0 300 300" role="img" aria-label="木の周りを人が回り、リスはいつも木の反対側にいる図">
+<circle cx="150" cy="150" r="118" fill="none" stroke="#1B6CA8" stroke-width="2.5" stroke-dasharray="7 7"/>
+<circle cx="150" cy="150" r="46" fill="#C9A877" stroke="#83601F" stroke-width="2"/><circle cx="150" cy="150" r="28" fill="none" stroke="#83601F"/><circle cx="150" cy="150" r="12" fill="none" stroke="#83601F"/>
+<circle cx="150" cy="268" r="17" fill="#1B6CA8"/><text x="176" y="292" font-size="16" fill="#1C1A18">人</text>
+<path d="M168 90q24-22 10-34q-12-8-16 10" fill="none" stroke="#AD4A2A" stroke-width="8" stroke-linecap="round"/><ellipse cx="150" cy="94" rx="19" ry="11" fill="#AD4A2A"/><circle cx="130" cy="91" r="8" fill="#AD4A2A"/>
+<text x="84" y="78" font-size="16" fill="#1C1A18">リス</text>
+<path d="M262 164l6-20 10 18z" fill="#1B6CA8"/><path d="M22 136l10 18 6-20z" fill="#1B6CA8"/>
+</svg>
+<div><p>木の幹にリスがしがみついている。人が木の周りを回ると、リスも幹を回って、いつも人の反対側に隠れる。</p><p>人は木の周りを1周した。では、<b>リスの周りも回ったのか</b>。</p><p>ジェームズの答えは「<b>『周りを回る』の意味しだい</b>」。リスの北、東、南、西を順に通ることなら、回った。リスの正面、横、背中を順に通ることなら、回っていない。どちらでも、起きた出来事は同じである。</p></div>
+</div>
+<div class="genba"><b>支援の場面では</b><p>ケース会議で「Cさんは働く準備ができている」「まだ早い」と割れたとき、次の順に確かめる。</p>
+<p>1　「準備ができている」を、それぞれどういう意味で使っているか。週5日通えることか、面接で話せることか。<br>2　どちらの見方をとるかで、来週の支援の何が変わるか。<br>3　変わるなら、何を見れば決められるか。変わらないなら、言葉の違いとして先に進む。</p></div>
+<p class="src">出典：W. James『プラグマティズム』(1907) 第2講。この話はデューイではなくジェームズのもの。</p>
+</div></section>
+
+<section id="trans"><div class="w">
+<h2>困りごとは、人の中だけでなく、人と環境の間で起きる</h2>
+<p class="lead">晩年のデューイは、ベントレーとの共著『知ることと知られるもの』(1949) で、ものごとの捉え方を3つに分けた。場面Aに当てはめると、次のようになる。</p>
+<div class="g3">
+<div class="card"><span class="tag">自己作用</span><h3>「Aさんは固まりやすい人だ」</h3><p>原因を、その人が持つ性質だけに求める見方</p></div>
+<div class="card"><span class="tag">相互作用</span><h3>「Aさんの緊張と、指示の多さがぶつかった」</h3><p>人と環境を別々のものとして置き、影響し合うとみる見方</p></div>
+<div class="card" style="border:2px solid var(--green)"><span class="tag g">トランザクション</span><h3>「この職場の、この指示の場面で起きた」</h3><p>人と環境を先に切り離さず、一つの出来事の両面とみる見方</p></div>
+</div>
+<div class="genba"><b>支援の場面では</b><p>記録の書き方が変わる。「指示理解が弱い」ではなく「口頭で3つ続けて指示されると止まり、メモがあると続けられた」と書く。後者には、次に試せることが含まれている。面談での支援員の聞き方も、この場面の一部になる。</p></div>
+</div></section>
+
+<section id="growth"><div class="w">
+<h2>就職は到達点であり、次の成長の出発点でもある</h2>
+<p class="lead">デューイは、あらかじめ決まった完成形に着くことよりも、経験から学び、次の経験を方向づける力が増していくことを重んじた。</p>
+<blockquote>成長そのものが、唯一の道徳的な「目的」である。<footer>“Growth itself is the only moral ‘end.’”<br>『哲学の再構成』(1920) 第7章（筆者訳）</footer></blockquote>
+<div class="g2 mt">
+<div class="card"><span class="tag t">よくある誤解</span><h3>経験させれば育つ</h3><p>デューイは『経験と教育』で、その後の経験の成長を止めたりゆがめたりする経験は、教育的ではないと述べた。準備のない実習で傷つき、次の挑戦を避けるようになれば、これに当たる。</p></div>
+<div class="card"><span class="tag g">見分ける問い</span><h3>次の経験が開いたか</h3><p>実習のあと、Aさんが選べることは増えたか。自分に合う条件を一つでも言葉にできたか。うまくいったかどうかとは別に、この点を振り返る。</p></div>
+</div>
+<div class="genba"><b>支援の場面では</b><p>就職者数や定着率を軽んじる話ではない。就職は本人が望んで通う理由であり、制度が求める成果でもある。そのうえで、就職後6か月の状況を「成功の証明」だけに使わず、次に何を整えるかの手がかりとして読む。</p></div>
+<p class="src">出典：Dewey『Reconstruction in Philosophy』第7章、『Experience and Education』(1938) 第2章</p>
+</div></section>
+
+<section id="work"><div class="w">
+<h2>仕事のことは、仕事を通して分かっていく</h2>
+<p class="lead">デューイは『民主主義と教育』で、職業について1章を使って論じている。就労支援にいちばん近いのは、この章である。</p>
+<blockquote>自分が何に向いているかを見いだし、それをする機会を得ることが、幸福の鍵である。<footer>“To find out what one is fitted to do and to secure an opportunity to do it is the key to happiness.”<br>『民主主義と教育』(1916) 第23章（筆者訳）</footer></blockquote>
+<div class="g3 mt">
+<div class="card"><h3>向き不向きは、一度では決まらない</h3><p>能力や適性の発見は、成長が続くかぎり終わらない。選んだ仕事は、次の行動を方向づける「下書き」にあたる。</p></div>
+<div class="card"><h3>仕事を通した訓練を重んじる</h3><p>職業のための十分な訓練は、職業を通した訓練だけだと書いた。準備を終えてから働く、という順番への異議である。</p></div>
+<div class="card"><h3>技能訓練だけに縮めない</h3><p>職業教育が、特定の仕事の技能を身につけるだけのものと受け取られる危険を指摘した。</p></div>
+</div>
+<div class="key"><b>研究では、IPSが近い発想をとっている</b><p>IPS（個別就労支援）は、主に重い精神障害のある人の支援で発展し、長い準備訓練を前提とせず、早くから就職活動を始めて働きながら支える。27件のランダム化比較試験をまとめた分析では、一般就労に就いた割合が標準的な職業リハビリテーションの<span class="kw">約2.07倍</span>（95%信頼区間 1.82〜2.35）だった。</p><p>ただし、IPSがデューイの理論から作られたという意味ではない。対象者も制度も就労移行支援とは違うので、この数字をそのまま当てはめることはできない。</p></div>
+<div class="genba"><b>支援の場面では</b><p>「準備ができたら実習へ」だけでなく、「実習に行くと、何の準備が要るかが分かる」とも考えてみる。Aさんが口頭の指示で止まりやすいことも、実習に出て初めて見えた。時期と内容は、本人の希望と体調を確かめて決める。</p></div>
+<p class="src">出典：Dewey『Democracy and Education』第23章／Brinchmann et al. (2020) Acta Psychiatr Scand（要旨で確認）</p>
+</div></section>
+
+<section id="belief"><div class="w">
+<h2>支援員の信念や思考の癖も、点検できる道具</h2>
+<p class="lead">道具棚にあるのは、書類や理論だけではない。「利用者が自分で気づくまで待つべきだ」という支援観も、ある場面では働き、別の場面では妨げになる。</p>
+<table>
+<thead><tr><th>信念の例</th><th>働く場面</th><th>妨げになる場面</th></tr></thead>
+<tbody>
+<tr><td>気づくまで待つ</td><td data-l="働く場面">本人が考えを整理している途中で、口を挟むと止まってしまう</td><td data-l="妨げになる場面">何に困っているかも分からず、「放っておかれている」と感じている</td></tr>
+<tr><td>就職を急がせない</td><td data-l="働く場面">生活リズムが崩れ、通所が週1日に減っている</td><td data-l="妨げになる場面">本人は応募したいのに、支援員の不安から先延ばしになっている</td></tr>
+<tr><td>診断名よりも本人の訴えを優先する</td><td data-l="働く場面">診断名の印象で、本人の希望を狭く見ていた</td><td data-l="妨げになる場面">体調悪化のサインを、本人の「大丈夫です」だけで見過ごす</td></tr>
+</tbody></table>
+<div class="key"><b>「有効なら採用」には、続きがある</b><p>誰にとって有効なのか。「待つ」は、支援員の負担を軽くするという意味でだけ働いているのかもしれない。デューイは民主主義を、制度である前に<span class="kw">経験を伝え合いながら共に生きる暮らし方</span>と捉えた。そこから考えると、有効かどうかは支援員一人で決めず、本人、同僚、スーパーバイザーと確かめることになる。</p></div>
+<div class="g2 mt">
+<div class="card"><span class="tag b">ACTとのつながり</span><p>ACTの土台である機能的文脈主義は、分析の正しさを「目的に照らしてうまく働くか」で判断する。ACTの学会（ACBS）の解説も、源流の一人にデューイを挙げている。考えを「役に立つか」で見直す姿勢が似ているのは、偶然ではない。</p></div>
+<div class="card"><span class="tag b">CBTとの違いは大きくない</span><p>CBTは考えの中身を事実と照らして検討する。ただし「そう考えることは役立つか」も問い、行動実験で試すこともある。事実かどうかを確かめる作業は、デューイの探究にも含まれる。</p></div>
+</div>
+<div class="dark mt"><h3>自分の支援観を点検する4つの問い</h3>
+<div class="q"><b>いつ、どんな場面で身についたか</b><span>前の職場や、過去にうまくいった一人の経験が元になっていないか</span></div>
+<div class="q"><b>いま、この利用者との間で働いているか</b><span>働いていると言える事実を一つ挙げられるか</span></div>
+<div class="q"><b>この信念のせいで見えていないものは何か</b><span>信念は、見えるものを決めると同時に、見えないものも決める</span></div>
+<div class="q"><b>本人や同僚からは、どう見えているか</b><span>想像で済ませず、実際に聞いてみる</span></div></div>
+<p class="src">出典：Association for Contextual Behavioral Science「Truth Criterion」、Stanford Encyclopedia of Philosophy「John Dewey」、『民主主義と教育』第7章</p>
+</div></section>
+
+<section id="person"><div class="w">
+<h2>本人の考え方は、正しいかの前に「何の役に立っているか」をみる</h2>
+<p class="lead">道具として点検できるのは、支援員の信念だけではない。支援員には偏ってみえる考え方が、本人の毎日を支えていることがある。直そうとする前に、その考え方が何をしているのかを観察する。</p>
+<div class="key"><b>有効な考え方なら、採用してよいのか</b><p>おおむね、よい。ただし「有効」は、その場で楽になることではなく、<span class="kw">本人が大切にしたい生き方に近づくこと</span>で測る。採用するか、手放すかを決めるのは本人である。ACTも、行動が有効かどうかを本人の価値に照らして判断する。</p></div>
+<h3 class="mt">「続いている」と「役に立っている」は違う</h3>
+<p>考え方や行動が続くのは、直後に何かよいことがあるからかもしれない。ヘイズらは、つらい気持ちや考えを避けることは、短期的には効くように見えるために続きやすいと論じた。一方で、避けることがすべて不健康だとは述べていない。だから、直後とその先を分けてみる。</p>
+<table class="mt">
+<thead><tr><th>本人の考え方（架空の例）</th><th>助けになっている面</th><th>困りごとにつながる面</th><th>観察すること</th></tr></thead>
+<tbody>
+<tr><td>人一倍準備しないと失敗する</td><td data-l="助けになっている面">提出物のミスが少なく、安心して臨める</td><td data-l="困りごとにつながる面">準備で夜更かしし、翌日の通所を休む</td><td data-l="観察すること">準備した時間と、翌日の体調</td></tr>
+<tr><td>無理だと思ったら休んでいい</td><td data-l="助けになっている面">体調が崩れる前に止まれる</td><td data-l="困りごとにつながる面">応募したい求人を続けて見送り、後で悔やむ</td><td data-l="観察すること">休んだ後に戻れているか、本人がどう振り返るか</td></tr>
+<tr><td>職場で障害のことは話さない</td><td data-l="助けになっている面">詮索されずに済み、仕事に集中できる</td><td data-l="困りごとにつながる面">必要な配慮を頼めず、一人で抱える</td><td data-l="観察すること">困ったときに誰に、どう頼んでいるか</td></tr>
+</tbody></table>
+<h3 class="mt">観察は「場面、考え、行動、直後、その先」の順に</h3>
+<p>Dさん（架空）は、実習中の昼休みをいつも一人で過ごす。</p>
+<dl class="life" style="margin-top:14px">
+<dt>場面</dt><dd>昼休み、実習先の人たちが休憩室に集まる</dd>
+<dt>考え</dt><dd>「自分が入ると、場がしらける」（本人から聞いた言葉）</dd>
+<dt>行動</dt><dd>外に出て、一人で昼食をとる</dd>
+<dt>直後</dt><dd>ほっとする。午後の作業には落ち着いて戻れている</dd>
+<dt>その先</dt><dd>2週間たっても、作業の質問ができる相手がいない</dd>
+</dl>
+<div class="genba"><b>支援の場面では</b><p>この記録からは、一人の昼休みが午後の集中を支えている可能性と、質問できる相手を作りにくくしている可能性の両方が読める。考えを否定して休憩室に誘うよりも、昼休みはそのまま残し、朝に一人だけ質問できる相手を決める、という試し方もある。</p><p>ここまでは支援員の仮説にすぎない。<b>役に立っているかどうかの答え合わせは、本人とする。</b></p></div>
+<div class="g2 mt">
+<div class="card"><span class="tag g">本人に聞く</span><p>「そう考えると、助かるのはどんなときですか」</p><p>「反対に、困るときはありますか」</p><p>「半年後も、この考え方を持っていたいですか」</p><p>「残したいところと、変えてみたいところはありますか」</p></div>
+<div class="card"><span class="tag t">気をつける</span><p>「その考え、役に立っていませんよね」と結論を渡さない。有効かどうかの問いが、説得の道具に変わってしまう。</p><p>働きにくさの原因が職場の側にあるなら、本人の考え方ではなく環境を先に調整する。</p><p>「服薬をやめても大丈夫」「自分は消えたほうがいい」といった考えは、役に立つかどうかで扱わない。すぐにサービス管理責任者や医療機関につなぐ。</p></div>
+</div>
+<p class="src">出典：Hayes et al. (1996) J Consult Clin Psychol 64(6):1152–1168／Association for Contextual Behavioral Science のACT解説（有効性を本人の価値に照らす点）。表とDさんの例は、これらをもとにした筆者の解釈。</p>
+</div></section>
+
+<section id="evidence"><div class="w">
+<h2>エビデンスは、試す順番を決めるための最良の道具</h2>
+<p class="lead">「研究で効果がある」と「Aさんに効いている」は、別の問いへの答えである。どちらか一方で、もう一方の代わりはできない。</p>
+<table>
+<thead><tr><th></th><th>研究のエビデンス</th><th>目の前での確かめ</th></tr></thead>
+<tbody>
+<tr><td>答える問い</td><td data-l="研究">似た条件の人たちで、平均して効果があるか</td><td data-l="目の前">この人の、この状況で働いているか</td></tr>
+<tr><td>探究での役割</td><td data-l="研究">3と4。見込みの高い案を選び、結果を予想する</td><td data-l="目の前">5。予想と実際を比べる</td></tr>
+<tr><td>弱いところ</td><td data-l="研究">研究に参加した人と、目の前の人の条件が違うことがある</td><td data-l="目の前">思い込みや偶然、自然な回復を、支援の効果と取り違えやすい</td></tr>
+</tbody></table>
+<div class="g2 mt">
+<div class="card"><span class="tag t">止まり方1</span><h3>「エビデンスがあるから続ける」</h3><p>Aさんに変化がなくても続けるなら、エビデンスを道具ではなく権威として使っている。</p></div>
+<div class="card"><span class="tag t">止まり方2</span><h3>「現場で効いたから十分」</h3><p>一人の成功を根拠に、研究で効果が乏しいと分かっている方法を選び続ける。道具主義は、この態度の言い訳には使えない。</p></div>
+</div>
+<div class="key"><b>エビデンスに基づく実践も、同じことを言っている</b><p>EBMの代表的な論文でサケットらは、専門家の経験と外部のエビデンスについて「どちらか一方だけでは不十分」と書いた。経験がなければ実践はエビデンスに支配され、エビデンスがなければ実践は時代遅れになる、という趣旨である。</p>
+<p>教育学者のビースタは、デューイも手がかりにしながら、「何が効くか」だけで決めると<span class="kw">何を目指すのか</span>の議論が抜け落ちると批判した。目指す先は、本人の希望と価値観を聞かなければ決まらない。</p></div>
+<p class="src">出典：Sackett et al. (1996) BMJ 312:71–72／Biesta (2007) Educational Theory 57(1):1–22（要旨で確認）</p>
+</div></section>
+
+<section id="limit"><div class="w">
+<h2>道具主義にも、苦手なことがある</h2>
+<div class="crit"><h3>「うまくいった」の基準は、道具主義だけでは決まらない</h3><p>就職の早さ、長く働けること、本人の納得。どれを基準にするかで評価は変わる。バートランド・ラッセルは、考えの真偽を結果と結びつけるデューイの立場を批判し、二人は1940年前後に論争した。</p><p>支援を始める前に、何をもって「うまくいった」とするかを本人と決めておく。後から決めると、都合のよい結果を選べてしまう。</p></div>
+<div class="crit"><h3>「合わなければ替える」が、人に向かう危険がある</h3><p>道具を替える発想が「この利用者は合わない」という見切りにすり替わることがある。</p><p>替えるのは計画、方法、支援員の見方であって、利用者ではない。個別支援会議には原則として本人も同席する。本人は、調べられる側ではなく一緒に調べる側にいる。</p></div>
+<div class="crit"><h3>試してはいけない場面がある</h3><p>希死念慮、服薬の中断、虐待の疑いなどは、「小さく試して様子を見る」対象ではない。</p><p>安全、権利、法令にかかわることは、試行錯誤の外に置く。決められた手順で、すぐにサービス管理責任者や医療機関などにつなぐ。</p></div>
+<div class="crit"><h3>何でも問い直していたら、仕事が回らない</h3><p>すべての手順を毎回疑うことはできない。</p><p>デューイは習慣を、人の行動を支える力とみていた。決まった手順があるから、いつもと違うことに気づける。問い直すのは、違和感が出たときと、3か月ごとの見直しのときでよい。</p></div>
+</div></section>
+
+<section id="exp"><div class="w">
+<h2>明日から使える「小さな実験」</h2>
+<p class="lead">哲学講座「先が見えないときの進み方」のワークを組み替えたもの。1日、1回、1場面で終わる大きさにする。</p>
+<div class="g2">
+<div class="card"><span class="tag g">記入例（架空）</span>
+<p><b>違和感</b><br>面談でBさんが「はい」としか答えない</p>
+<p><b>仮説</b><br>質問が大きすぎて、答えにくいのだろう</p>
+<p><b>小さく試すこと</b><br>次の面談の1問だけ、3つの選択肢を紙に書いて見せる</p>
+<p><b>予想</b><br>当たっていれば、選んだ理由を一言話してくれる</p>
+<p><b>分かったこと</b><br>選択肢は選んだが、理由は出なかった。あとで「決めつけられそうで怖い」と話してくれた。大きすぎる質問だけが原因ではなかった</p></div>
+<div class="card"><span class="tag b">ひな型</span>
+<div id="tpl">【違和感】いつ、どの場面で、何が起きたか：
+【仮説】たぶん、〜だろう：
+【小さく試すこと】1日・1回・1場面で：
+【予想】当たっていれば、何が起きるか：
+【本人への説明と同意】：
+【分かったこと】：
+【次の仮説】：</div>
+<button type="button" id="cp">ひな型をコピーする</button> <span id="msg" role="status"></span></div>
+</div>
+<div class="key"><b>3つのコツ</b><p>予想は<span class="kw">試す前に</span>書く。後から書くと、結果に合わせてしまう。<br>成功か失敗かではなく、何が分かったかを書く。<br>利用者にかかわることは、試す内容と理由を本人に伝え、同意を得てから行う。</p></div>
+</div></section>
+
+<section id="ask"><div class="w">
+<h2>持ち帰る問い</h2>
+<p class="lead">一つだけ選んで、次のケース会議や振り返りで話題にしてほしい。問いを押すと補足が開く。</p>
+<div class="dark">
+<details><summary>今週、「うまくいっていない」と感じた瞬間はあったか</summary><p>その違和感が探究の入口になる。すぐに理由をつけず、起きたことをそのまま一行書いてみる。</p></details>
+<details><summary>最近使った検査や診断名は、支援の何を変えたか</summary><p>何も変わっていないなら、道具として使えていない。結果を本人とどう共有し、どの場面に当てはめるかを考える。</p></details>
+<details><summary>自分の立てた計画を、守ろうとしていないか</summary><p>計画どおりに進めることと、本人の状況がよくなることがずれたとき、どちらを優先しているか。</p></details>
+<details><summary>困りごとを、その人の性質として記録していないか</summary><p>「いつ、どこで、誰と、何をしているときに」を足すと、本人への支援、環境の調整、関わり方の見直しのどこから手をつけるかが見える。</p></details>
+<details><summary>ケース会議は、情報共有だけで終わっていないか</summary><p>終わる前に「次に何を試し、何を見て判断するか」を一つ決める。</p></details>
+<details><summary>本人は、この探究に参加しているか</summary><p>仮説を本人に話し、「どう思いますか」と聞く。本人の見立てが、いちばんよい仮説になることもある。</p></details>
+<details><summary>この資料は、道具として働いたか</summary><p>読んだだけでは、まだ道具の候補にすぎない。一度使ってみて合わなければ、なぜ合わなかったかを教えてほしい。それもこの資料を直す材料になる。</p></details>
+</div></div></section>
+
+<section id="refs"><div class="w">
+<h2>参考文献</h2>
+<ul class="refs">
+<li>Dewey, J. (1910). <a href="https://gutenberg.org/cache/epub/37423/pg37423-images.html" target="_blank" rel="noopener">How We Think</a>. 探究の5段階（第6章）</li>
+<li>Dewey, J. (1916). <a href="https://www.gutenberg.org/cache/epub/852/pg852.txt" target="_blank" rel="noopener">Democracy and Education</a>.（『民主主義と教育』）第6章、第7章、第23章</li>
+<li>Dewey, J. (1920). <a href="https://gutenberg.org/cache/epub/40089/pg40089-images.html" target="_blank" rel="noopener">Reconstruction in Philosophy</a>.（『哲学の再構成』『哲学の改造』）第6章、第7章</li>
+<li>Dewey, J. (1938). Experience and Education.（『経験と教育』）</li>
+<li>Dewey, J. (1938). Logic: The Theory of Inquiry. <a href="https://www.uh.edu/~cfreelan/courses/americanphil/Deweylogic.html" target="_blank" rel="noopener">ヒューストン大学の講義用要約</a></li>
+<li>Dewey, J., &amp; Bentley, A. F. (1949). Knowing and the Known. <a href="https://en.wikipedia.org/wiki/Knowing_and_the_Known" target="_blank" rel="noopener">概要（英語版Wikipedia）</a>。原書は未確認</li>
+<li>James, W. (1907). <a href="https://www.gutenberg.org/ebooks/5116" target="_blank" rel="noopener">Pragmatism</a>. 第2講（邦訳：桝田啓三郎訳『プラグマティズム』岩波文庫）</li>
+<li>Stanford Encyclopedia of Philosophy. <a href="https://plato.stanford.edu/entries/dewey/" target="_blank" rel="noopener">John Dewey</a></li>
+<li>Sackett, D. L., et al. (1996). Evidence based medicine: what it is and what it isn’t. BMJ, 312, 71–72. <a href="https://www.bmj.com/content/312/7023/71" target="_blank" rel="noopener">doi:10.1136/bmj.312.7023.71</a></li>
+<li>Biesta, G. J. J. (2007). Why “what works” won’t work. Educational Theory, 57(1), 1–22. <a href="https://dspace.stir.ac.uk/handle/1893/7523" target="_blank" rel="noopener">doi:10.1111/j.1741-5446.2006.00241.x</a></li>
+<li>Brinchmann, B., et al. (2020). A meta-regression of the impact of policy on the efficacy of individual placement and support. Acta Psychiatrica Scandinavica. <a href="https://munin.uit.no/handle/10037/17267" target="_blank" rel="noopener">doi:10.1111/acps.13129</a></li>
+<li>Hayes, S. C., et al. (1996). Experiential avoidance and behavioral disorders. Journal of Consulting and Clinical Psychology, 64(6), 1152–1168. <a href="https://contextualscience.org/files/184%20Experiential%20avoidance%20JCCP%201996.pdf" target="_blank" rel="noopener">本文PDF</a></li>
+<li>Association for Contextual Behavioral Science. <a href="https://contextualscience.org/book/export/html/10" target="_blank" rel="noopener">ACTの解説</a></li>
+<li>Association for Contextual Behavioral Science. <a href="https://contextualscience.org/truth_criterion" target="_blank" rel="noopener">Truth Criterion</a></li>
+<li>大津市 (2026). <a href="https://www.city.otsu.lg.jp/material/files/group/231/2026tenken-kunrensyuuroukei05.pdf" target="_blank" rel="noopener">訓練・就労系サービスの自主点検表</a>。計画の見直し頻度と、会議への本人の同席の確認に使用。運用は各自治体の最新資料で確認のこと</li>
+</ul></div></section>
+
+<footer class="end"><div class="w">岡村雄一郎</div></footer>
+<script>
+{const b=document.getElementById('cp'),m=document.getElementById('msg'),t=document.getElementById('tpl');
+b.addEventListener('click',async()=>{try{await navigator.clipboard.writeText(t.textContent);m.textContent='コピーしました'}
+catch(e){const r=document.createRange();r.selectNodeContents(t);const s=getSelection();s.removeAllRanges();s.addRange(r);m.textContent='選択しました。コピー操作をしてください'}})}
+</script>
+<p style="margin:0;padding:20px 24px;background:#eff1f1;color:#2c3235;font:15px/1.9 'Hiragino Sans','Noto Sans JP',sans-serif;text-align:center;position:relative;z-index:1"><a href="/zukai/" style="color:#2f5d73;text-decoration:underline;text-underline-offset:4px">図解の一覧へ戻る</a></p></body></html>

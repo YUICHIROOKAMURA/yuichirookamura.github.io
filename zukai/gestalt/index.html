@@ -1,0 +1,526 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ゲシュタルト療法 — 今ここに生きる心理療法</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@300;400;500;700;900&family=Noto+Sans+JP:wght@300;400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+  <style>
+    :root{--bg:#FAFAF5;--bg-alt:#F2F5EF;--bg-dark:#1A2E28;--pr:#2A7A63;--pr-md:#3D9E80;--pr-lt:#6FBF9F;--pr-pl:#D4EDE5;--ac:#C4622D;--ac-lt:#E8895A;--ac-pl:#FAE8DD;--go:#B8913A;--go-pl:#F5E8C8;--pu:#7B5EA7;--pu-pl:#EBE3F5;--dk:#1A2E28;--md:#3A5A52;--lt:#6A8A82;--wh:#FFFFFF;--bd:#D8E8E2;--sh:0 4px 24px rgba(26,46,40,.10);--sh-sm:0 2px 10px rgba(26,46,40,.08);--ra:16px;--ra-s:8px;--tr:.3s cubic-bezier(.4,0,.2,1);--fs:'Noto Serif JP',Georgia,serif;--fn:'Noto Sans JP',system-ui,sans-serif}
+    *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+    html{scroll-behavior:smooth}
+    body{font-family:var(--fn);font-size:16px;line-height:1.8;color:var(--dk);background:var(--bg);overflow-x:hidden}
+    #pb{position:fixed;top:0;left:0;height:3px;width:0%;background:linear-gradient(90deg,var(--pr),var(--ac));z-index:9999;transition:width .1s}
+    .fi{opacity:0;transform:translateY(26px);transition:opacity .7s ease,transform .7s ease}
+    .fi.v{opacity:1;transform:translateY(0)}
+    .fi.d1{transition-delay:.1s}.fi.d2{transition-delay:.2s}.fi.d3{transition-delay:.3s}
+    .c{max-width:900px;margin:0 auto;padding:0 24px}
+    section{padding:80px 0}
+    section.alt{background:var(--bg-alt)}
+    .sn{font-family:var(--fs);font-size:12px;font-weight:300;letter-spacing:.2em;color:var(--pr-lt);text-transform:uppercase;margin-bottom:8px}
+    .st{font-family:var(--fs);font-size:clamp(25px,4vw,35px);font-weight:700;color:var(--dk);line-height:1.4;margin-bottom:10px}
+    .ss{font-size:14px;color:var(--lt);margin-bottom:36px;max-width:620px;line-height:1.8}
+    .dv{width:48px;height:3px;background:linear-gradient(90deg,var(--pr),var(--ac));border-radius:2px;margin:12px 0 32px}
+    /* HERO */
+    #hero{background:var(--bg-dark);min-height:100vh;display:flex;flex-direction:column;justify-content:center;position:relative;overflow:hidden}
+    #hero::before{content:'';position:absolute;top:-180px;right:-180px;width:520px;height:520px;border-radius:50%;background:radial-gradient(circle,rgba(42,122,99,.35) 0%,transparent 70%);pointer-events:none}
+    #hero::after{content:'';position:absolute;bottom:-120px;left:-100px;width:380px;height:380px;border-radius:50%;background:radial-gradient(circle,rgba(196,98,45,.22) 0%,transparent 70%);pointer-events:none}
+    .hr{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:700px;height:700px;pointer-events:none;opacity:.06}
+    .hr circle{fill:none;stroke:var(--wh)}
+    .hc{position:relative;z-index:2;padding:80px 24px;max-width:900px;margin:0 auto}
+    .htg{display:inline-block;font-size:12px;font-weight:500;letter-spacing:.22em;color:var(--pr-lt);text-transform:uppercase;border:1px solid rgba(111,191,159,.4);padding:6px 14px;border-radius:20px;margin-bottom:28px}
+    .htt{font-family:var(--fs);font-size:clamp(38px,8vw,72px);font-weight:900;color:var(--wh);line-height:1.2;margin-bottom:22px}
+    .htt span{color:var(--pr-lt)}
+    .hts{font-family:var(--fs);font-size:clamp(14px,2.2vw,18px);font-weight:300;color:rgba(255,255,255,.7);line-height:1.85;margin-bottom:44px;max-width:580px}
+    .hm{display:flex;flex-wrap:wrap;gap:22px}
+    .hmi{display:flex;align-items:center;gap:8px;color:rgba(255,255,255,.55);font-size:13px}
+    .hmi i{color:var(--pr-lt);font-size:15px}
+    .hsc{position:absolute;bottom:32px;left:50%;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:7px;color:rgba(255,255,255,.3);font-size:11px;letter-spacing:.15em;animation:bn 2.5s infinite}
+    @keyframes bn{0%,100%{transform:translateX(-50%) translateY(0)}50%{transform:translateX(-50%) translateY(8px)}}
+    /* TIMELINE */
+    .tl{position:relative}
+    .tl::before{content:'';position:absolute;left:24px;top:0;bottom:0;width:2px;background:linear-gradient(to bottom,var(--pr),var(--ac))}
+    .tli{display:flex;gap:22px;margin-bottom:28px;position:relative}
+    .tld{flex-shrink:0;width:48px;height:48px;border-radius:50%;background:var(--wh);border:2px solid var(--pr);display:flex;align-items:center;justify-content:center;color:var(--pr);font-size:15px;position:relative;z-index:1;box-shadow:var(--sh-sm)}
+    .tly{font-size:11px;font-weight:700;letter-spacing:.12em;color:var(--pr);text-transform:uppercase;margin-bottom:3px}
+    .tlh{font-family:var(--fs);font-size:17px;font-weight:700;color:var(--dk);margin-bottom:5px}
+    .tlt{font-size:14px;color:var(--md);line-height:1.75}
+    .ig{display:grid;grid-template-columns:repeat(auto-fill,minmax(185px,1fr));gap:12px;margin-top:32px}
+    .ic{background:var(--wh);border:1px solid var(--bd);border-radius:var(--ra-s);padding:13px;display:flex;align-items:flex-start;gap:10px;font-size:13px;color:var(--md);line-height:1.6}
+    .ic i{color:var(--pr);font-size:16px;margin-top:1px;flex-shrink:0}
+    .ic strong{display:block;font-size:12px;font-weight:700;color:var(--dk);margin-bottom:2px}
+    /* PILLARS */
+    .pls{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+    @media(max-width:680px){.pls{grid-template-columns:1fr}}
+    .pl{background:var(--wh);border-radius:var(--ra);padding:30px 24px;box-shadow:var(--sh);position:relative;overflow:hidden;transition:transform var(--tr)}
+    .pl:hover{transform:translateY(-5px)}
+    .pl::before{content:'';position:absolute;top:0;left:0;right:0;height:4px}
+    .pl1::before{background:linear-gradient(90deg,var(--pr),var(--pr-md))}
+    .pl2::before{background:linear-gradient(90deg,var(--ac),var(--ac-lt))}
+    .pl3::before{background:linear-gradient(90deg,var(--go),#D4AA60)}
+    .pli{width:50px;height:50px;border-radius:50%;display:flex;align-items:center;justify-content:center;margin-bottom:16px;font-size:19px}
+    .pl1 .pli{background:var(--pr-pl);color:var(--pr)}
+    .pl2 .pli{background:var(--ac-pl);color:var(--ac)}
+    .pl3 .pli{background:var(--go-pl);color:var(--go)}
+    .pln{font-size:10px;font-weight:700;letter-spacing:.18em;color:var(--lt);text-transform:uppercase;margin-bottom:5px}
+    .plt{font-family:var(--fs);font-size:21px;font-weight:700;color:var(--dk);margin-bottom:3px}
+    .ple{font-size:11px;color:var(--lt);margin-bottom:12px}
+    .pld{font-size:13px;color:var(--md);line-height:1.8}
+    .plq{margin-top:12px;padding:9px 13px;border-left:3px solid var(--pr-lt);background:var(--bg-alt);border-radius:0 var(--ra-s) var(--ra-s) 0;font-size:12px;color:var(--md);font-style:italic}
+    .pl2 .plq{border-color:var(--ac-lt)}.pl3 .plq{border-color:var(--go)}
+    /* CYCLE */
+    .cyw{display:flex;flex-direction:column;align-items:center;gap:28px}
+    #csw{width:100%;max-width:440px;aspect-ratio:1}
+    .cyh{text-align:center;font-size:12px;color:var(--lt);display:flex;align-items:center;justify-content:center;gap:7px}
+    .cyp{display:none;background:var(--wh);border-radius:var(--ra);padding:24px 28px;box-shadow:var(--sh);border-left:5px solid var(--pr);width:100%;max-width:700px;animation:sd .3s ease}
+    @keyframes sd{from{opacity:0;transform:translateY(-8px)}to{opacity:1;transform:translateY(0)}}
+    .cyp.a{display:block}
+    .cph{display:flex;align-items:center;gap:13px;margin-bottom:13px}
+    .cpn{width:36px;height:36px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:14px;color:var(--wh);flex-shrink:0}
+    .cpt{font-family:var(--fs);font-size:19px;font-weight:700}
+    .cpe{font-size:11px;color:var(--lt)}
+    .cpb{font-size:13px;color:var(--md);line-height:1.8;margin-bottom:11px}
+    .cpx,.cpi{border-radius:var(--ra-s);padding:11px 15px;font-size:12px;line-height:1.7;margin-bottom:9px}
+    .cpx{background:var(--bg-alt);color:var(--md)}
+    .cpx strong{display:block;font-size:10px;color:var(--pr);text-transform:uppercase;letter-spacing:.08em;margin-bottom:3px}
+    .cpi{background:#FFF4EE;border:1px solid #FACCAA;color:#7A3010}
+    .cpi strong{display:block;font-size:10px;color:var(--ac);text-transform:uppercase;letter-spacing:.08em;margin-bottom:3px}
+    /* FG */
+    .fgw{display:grid;grid-template-columns:1fr 1fr;gap:44px;align-items:center}
+    @media(max-width:700px){.fgw{grid-template-columns:1fr}}
+    .vw{display:flex;flex-direction:column;align-items:center;gap:14px}
+    #vsv{width:100%;max-width:250px}
+    .vt{display:flex;border:1px solid var(--bd);border-radius:30px;overflow:hidden;background:var(--wh)}
+    .vb{padding:8px 16px;font-size:13px;font-family:var(--fn);border:none;background:transparent;cursor:pointer;color:var(--lt);transition:all .25s}
+    .vb.a{background:var(--pr);color:var(--wh);border-radius:30px}
+    .fgt h3{font-family:var(--fs);font-size:18px;font-weight:700;color:var(--dk);margin-bottom:9px}
+    .fgt p{font-size:13px;color:var(--md);line-height:1.8;margin-bottom:10px}
+    .fgl{display:flex;flex-direction:column;gap:8px;margin-top:14px}
+    .fgi{display:flex;align-items:flex-start;gap:9px;padding:10px 13px;background:var(--wh);border-radius:var(--ra-s);border:1px solid var(--bd);font-size:12px;color:var(--md)}
+    .fgd{width:8px;height:8px;border-radius:50%;margin-top:4px;flex-shrink:0}
+    /* UNFINISHED */
+    .cmp{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:26px}
+    @media(max-width:680px){.cmp{grid-template-columns:1fr}}
+    .cc{background:var(--wh);border-radius:var(--ra);padding:20px;box-shadow:var(--sh-sm)}
+    .cc.gd{border-top:4px solid var(--pr)}.cc.bd{border-top:4px solid var(--ac)}
+    .ccl{font-size:10px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;margin-bottom:8px;display:flex;align-items:center;gap:6px}
+    .gd .ccl{color:var(--pr)}.bd .ccl{color:var(--ac)}
+    .cct{font-family:var(--fs);font-size:16px;font-weight:700;margin-bottom:6px}
+    .ccx{font-size:13px;color:var(--md);line-height:1.75}
+    .ug{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:12px;margin-top:24px}
+    .uc{background:var(--wh);border:1px solid var(--bd);border-radius:var(--ra-s);padding:14px}
+    .ut{font-size:11px;font-weight:700;color:var(--ac);margin-bottom:4px;display:flex;align-items:center;gap:5px}
+    .ux{font-size:12px;color:var(--md);line-height:1.7}
+    /* BOUNDARY */
+    .bg{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+    @media(max-width:800px){.bg{grid-template-columns:repeat(2,1fr)}}
+    @media(max-width:520px){.bg{grid-template-columns:1fr}}
+    .bc{background:var(--wh);border-radius:var(--ra);box-shadow:var(--sh-sm);overflow:hidden;cursor:pointer;border:2px solid transparent;transition:border-color var(--tr),box-shadow var(--tr)}
+    .bc:hover{border-color:var(--pr-pl);box-shadow:var(--sh)}
+    .bc.o{border-color:var(--pr)}
+    .bch{padding:16px 16px 12px;display:flex;flex-direction:column;align-items:flex-start;gap:7px}
+    .bcd{width:100%;height:68px;display:flex;align-items:center;justify-content:center}
+    .bn{font-family:var(--fs);font-size:15px;font-weight:700;color:var(--dk)}
+    .br{font-size:10px;color:var(--lt);letter-spacing:.07em}
+    .bo{font-size:12px;color:var(--md);line-height:1.55}
+    .bcb{display:none;padding:0 16px 16px;border-top:1px solid var(--bd)}
+    .bc.o .bcb{display:block}
+    .bcb>div{margin-top:11px}
+    .bl{font-size:10px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--pr);margin-bottom:3px}
+    .bcb p{font-size:12px;color:var(--md);line-height:1.7}
+    .bw{display:inline-block;margin-top:9px;background:var(--pr-pl);color:var(--pr);font-size:11px;font-weight:700;padding:3px 8px;border-radius:4px}
+    /* TECHNIQUES */
+    .tcl{display:flex;flex-direction:column;gap:10px}
+    .tci{background:var(--wh);border-radius:var(--ra);box-shadow:var(--sh-sm);overflow:hidden}
+    .tch{padding:16px 20px;display:flex;align-items:center;gap:13px;cursor:pointer;transition:background var(--tr)}
+    .tch:hover{background:var(--bg-alt)}
+    .tic{width:40px;height:40px;border-radius:50%;background:var(--pr-pl);color:var(--pr);display:flex;align-items:center;justify-content:center;font-size:16px;flex-shrink:0}
+    .tin{flex:1}
+    .tin h3{font-family:var(--fs);font-size:16px;font-weight:700;color:var(--dk)}
+    .tin span{font-size:11px;color:var(--lt)}
+    .ta{color:var(--lt);transition:transform var(--tr);font-size:14px}
+    .tci.o .ta{transform:rotate(180deg)}
+    .tcb{display:none;padding:0 20px 20px;border-top:1px solid var(--bd)}
+    .tci.o .tcb{display:block}
+    .tcb>*+*{margin-top:11px}
+    .tcb p{font-size:13px;color:var(--md);line-height:1.8}
+    .thw{background:var(--bg-alt);border-radius:var(--ra-s);padding:11px 14px;font-size:12px;color:var(--md)}
+    .thw strong{display:block;font-size:10px;color:var(--pr);text-transform:uppercase;letter-spacing:.08em;margin-bottom:4px}
+    .tn{background:var(--go-pl);border-radius:var(--ra-s);padding:10px 13px;font-size:12px;color:#6B5010;display:flex;gap:8px;align-items:flex-start}
+    .tn i{color:var(--go);margin-top:2px;flex-shrink:0}
+    /* EVIDENCE */
+    .ei{background:var(--wh);border-radius:var(--ra);padding:22px 26px;box-shadow:var(--sh-sm);margin-bottom:24px;border-left:5px solid var(--go);font-size:13px;color:var(--md);line-height:1.8}
+    .eg{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-bottom:24px}
+    @media(max-width:680px){.eg{grid-template-columns:1fr}}
+    .ec{background:var(--wh);border-radius:var(--ra);padding:20px;box-shadow:var(--sh-sm)}
+    .ect{font-family:var(--fs);font-size:15px;font-weight:700;color:var(--dk);margin-bottom:12px;display:flex;align-items:center;gap:6px}
+    .eit{display:flex;align-items:flex-start;gap:8px;margin-bottom:8px;font-size:12px;color:var(--md);line-height:1.65}
+    .eit i{margin-top:2px;flex-shrink:0;font-size:11px}
+    .ec.p .eit i{color:var(--pr)}.ec.n .eit i{color:var(--ac)}
+    .ec.p .ect i{color:var(--pr)}.ec.n .ect i{color:var(--ac)}
+    .eb{background:var(--wh);border-radius:var(--ra);padding:24px 28px;box-shadow:var(--sh-sm)}
+    .eb h3{font-family:var(--fs);font-size:16px;font-weight:700;margin-bottom:20px;color:var(--dk)}
+    .ebar{margin-bottom:16px}
+    .ebh{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:4px}
+    .ebl{font-size:12px;font-weight:500;color:var(--dk)}
+    .ebv{font-size:10px;font-weight:700}
+    .ebt{height:8px;background:var(--bg-alt);border-radius:4px;overflow:hidden}
+    .ebf{height:100%;border-radius:4px;width:0%;transition:width 1.2s cubic-bezier(.4,0,.2,1)}
+    .ebf.s{background:var(--pr)}.ebf.m{background:var(--go)}.ebf.l{background:var(--ac)}.ebf.w{background:#C0C8C5}
+    .ebd{font-size:11px;color:var(--lt);margin-top:3px}
+    /* CRITICAL */
+    .cri{background:#FFF8F0;border:1px solid #FAD5A8;border-radius:var(--ra);padding:20px 24px;margin-bottom:24px;font-size:13px;color:#7A4510;line-height:1.8;display:flex;gap:12px;align-items:flex-start}
+    .cri i{color:var(--ac);font-size:17px;margin-top:2px;flex-shrink:0}
+    .crl{display:flex;flex-direction:column;gap:12px}
+    .crit{background:var(--wh);border-radius:var(--ra);padding:20px 24px;box-shadow:var(--sh-sm);display:flex;gap:16px;align-items:flex-start}
+    .crn{width:32px;height:32px;border-radius:50%;background:var(--ac-pl);color:var(--ac);font-weight:700;font-size:13px;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+    .crc h4{font-family:var(--fs);font-size:15px;font-weight:700;color:var(--dk);margin-bottom:4px}
+    .crc p{font-size:12px;color:var(--md);line-height:1.75}
+    .crr{margin-top:8px;padding:8px 12px;background:var(--pr-pl);border-radius:var(--ra-s);font-size:11px;color:var(--pr);display:flex;gap:7px;align-items:flex-start}
+    /* APPLICATION */
+    .ai{background:var(--pr);color:var(--wh);border-radius:var(--ra);padding:24px 28px;margin-bottom:24px;font-size:13px;line-height:1.85;opacity:.95}
+    .ag{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:16px;margin-bottom:32px}
+    .ap{background:var(--wh);border-radius:var(--ra);padding:20px;box-shadow:var(--sh-sm);border-top:4px solid var(--pr)}
+    .ap:nth-child(2){border-color:var(--ac)}.ap:nth-child(3){border-color:var(--go)}.ap:nth-child(4){border-color:var(--pu)}.ap:nth-child(5){border-color:var(--pr-md)}
+    .at{font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.1em;color:var(--pr);margin-bottom:6px}
+    .ap:nth-child(2) .at{color:var(--ac)}.ap:nth-child(3) .at{color:var(--go)}.ap:nth-child(4) .at{color:var(--pu)}.ap:nth-child(5) .at{color:var(--pr-md)}
+    .as{font-family:var(--fs);font-size:14px;font-weight:700;color:var(--dk);margin-bottom:8px}
+    .ax{font-size:12px;color:var(--md);line-height:1.75;margin-bottom:9px}
+    .ak{display:inline-block;background:var(--bg-alt);border-radius:4px;padding:2px 7px;font-size:11px;font-weight:700;color:var(--pr)}
+    .acn{background:var(--bg-alt);border-radius:var(--ra);padding:24px 28px}
+    .acn h3{font-family:var(--fs);font-size:16px;font-weight:700;color:var(--dk);margin-bottom:12px;display:flex;align-items:center;gap:8px}
+    .cal{list-style:none;display:flex;flex-direction:column;gap:8px}
+    .cal li{display:flex;gap:10px;align-items:flex-start;font-size:12px;color:var(--md);line-height:1.7}
+    .cal li i{color:var(--ac);margin-top:2px;flex-shrink:0}
+    /* CALLOUT */
+    .co{border-radius:var(--ra-s);padding:13px 17px;font-size:12px;line-height:1.75;display:flex;gap:10px;align-items:flex-start;margin-top:16px}
+    .co i{margin-top:2px;flex-shrink:0}
+    .ci{background:var(--pr-pl);color:var(--pr)}.ci i{color:var(--pr)}
+    .cw{background:#FFF4E8;color:#7A4510}.cw i{color:var(--ac)}
+    /* FOOTER */
+    footer{background:var(--bg-dark);color:rgba(255,255,255,.7);padding:56px 0 32px}
+    .fst{font-family:var(--fs);font-size:20px;font-weight:700;color:var(--wh);margin-bottom:24px}
+    .fsl{list-style:none;display:flex;flex-direction:column;gap:10px;margin-bottom:40px}
+    .fsl li{display:flex;gap:10px;align-items:flex-start;font-size:12px;line-height:1.65}
+    .fsl li i{color:var(--pr-lt);margin-top:2px;flex-shrink:0}
+    .fsl a{color:var(--pr-lt);text-decoration:none}
+    .fsl a:hover{color:var(--wh);text-decoration:underline}
+    .fcr{padding-top:24px;border-top:1px solid rgba(255,255,255,.1);display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;font-size:12px}
+    .fnm{font-family:var(--fs);font-size:14px;font-weight:500;color:rgba(255,255,255,.85)}
+    .fnt{font-size:11px;color:rgba(255,255,255,.4);text-align:right}
+  </style>
+</head>
+<body>
+<div id="pb"></div>
+
+<!-- HERO -->
+<section id="hero">
+  <svg class="hr" viewBox="0 0 700 700" xmlns="http://www.w3.org/2000/svg">
+    <circle cx="350" cy="350" r="150" stroke-width="1"/>
+    <circle cx="350" cy="350" r="240" stroke-width="1"/>
+    <circle cx="350" cy="350" r="320" stroke-width=".5"/>
+  </svg>
+  <div class="hc">
+    <div class="htg fi">心理療法の基礎理解</div>
+    <h1 class="htt fi d1">ゲシュタルト<br><span>療法</span></h1>
+    <p class="hts fi d2">「今ここ」に生きる。過去の解釈より、現在の体験を。<br>全体としての人間を理解し、接触の質を問う心理療法。</p>
+    <div class="hm fi d3">
+      <div class="hmi"><i class="fa-solid fa-clock-rotate-left"></i> 1940年代〜現在</div>
+      <div class="hmi"><i class="fa-solid fa-circle-nodes"></i> 人間主義的・実存主義的</div>
+
+    </div>
+  </div>
+  <div class="hsc"><span>SCROLL</span><i class="fa-solid fa-chevron-down"></i></div>
+</section>
+
+<!-- S1 誕生の背景 -->
+<section><div class="c">
+  <div class="sn fi">01 &#8212; Origin</div>
+  <h2 class="st fi">なぜ生まれたのか<br>誕生の背景</h2>
+  <div class="dv fi"></div>
+  <p class="ss fi">ゲシュタルト療法は「フロイトへの批判的応答」として生まれた。過去の記憶を解釈するより、今この瞬間に生きている体験そのものを重視する。</p>
+  <div class="tl fi">
+    <div class="tli"><div class="tld"><i class="fa-solid fa-baby"></i></div><div><div class="tly">1893年</div><div class="tlh">フリッツ・パールズ誕生</div><div class="tlt">ベルリン生まれ。精神科医として訓練を受け、初期はフロイトの精神分析に強く影響を受けた。ヴィルヘルム・ライヒ（身体鎧の概念で有名）に精神分析を受けたことが後の身体志向の着想に大きく影響する。</div></div></div>
+    <div class="tli"><div class="tld"><i class="fa-solid fa-book"></i></div><div><div class="tly">1942年</div><div class="tlh">『自我・飢えと攻撃性』出版</div><div class="tlt">ナチス・ドイツを逃れ南アフリカで著した最初の主著。フロイトの「口唇」論に対して「咀嚼・消化」のメタファーで反論。「食べ物を丸飲みにする（イントロジェクション）」か「噛み砕いて本当の栄養にする」かという対比で精神分析との決別を宣言。</div></div></div>
+    <div class="tli"><div class="tld" style="border-color:var(--ac);color:var(--ac)"><i class="fa-solid fa-star"></i></div><div><div class="tly">1951年</div><div class="tlh">『ゲシュタルト療法』出版（共著）</div><div class="tlt">妻ローラ・パールズ（心理学者）とポール・グッドマン（哲学者）との共著で理論的基礎を確立。「今ここ」「全体性」「接触」という三本柱が体系化された。翌1952年にニューヨークでゲシュタルト療法研究所を設立。</div></div></div>
+    <div class="tli"><div class="tld" style="border-color:var(--go);color:var(--go)"><i class="fa-solid fa-sun"></i></div><div><div class="tly">1960年代</div><div class="tlh">エサレン研究所での活動と普及</div><div class="tlt">カリフォルニア州・エサレン研究所で人間潜在力運動の中心的存在となる。劇的な「デモンストレーション・セラピー」が注目を集めるが、パールズ自身の対立的スタイルが後に批判を招く。このイメージが「ゲシュタルト＝対立的」という誤解の源となっている。</div></div></div>
+    <div class="tli"><div class="tld"><i class="fa-solid fa-arrow-trend-up"></i></div><div><div class="tly">1980年代〜現在</div><div class="tlh">理論の洗練と現代的展開</div><div class="tlt">パールズ没後（1970年）、ローラ・パールズや後継者たちが対立的要素を排し、関係性・対話を重視する方向へ発展。現在はEFT（感情焦点化療法）、スキーマ療法、トラウマインフォームドケアなど他のアプローチとの対話も活発に行われている。</div></div></div>
+  </div>
+  <div class="fi"><p style="font-family:var(--fs);font-size:13px;color:var(--lt);margin:28px 0 13px">主な理論的影響源</p>
+  <div class="ig">
+    <div class="ic"><i class="fa-solid fa-eye"></i><p><strong>ゲシュタルト心理学</strong>「全体は部分の総和以上」「図と地」の知覚理論を心理療法へ応用（ウェルトハイマー、ケーラー）。</p></div>
+    <div class="ic"><i class="fa-solid fa-person"></i><p><strong>実存主義・現象学</strong>ブーバーの「我と汝」対話論、フッサールの現象学が治療関係に影響。</p></div>
+    <div class="ic"><i class="fa-solid fa-magnet"></i><p><strong>場の理論（クルト・レヴィン）</strong>人は「場（フィールド）」の中でしか理解できない。人と環境は不可分の関係にある。</p></div>
+    <div class="ic"><i class="fa-solid fa-yin-yang"></i><p><strong>禅仏教</strong>直接体験・今この瞬間・知的解釈への懐疑。マインドフルネス的要素はゲシュタルトに既に内包されていた。</p></div>
+    <div class="ic"><i class="fa-solid fa-heart-pulse"></i><p><strong>ヴィルヘルム・ライヒ</strong>身体の「筋肉的鎧」概念。心理的防衛は身体にも宿るという視点。</p></div>
+    <div class="ic"><i class="fa-solid fa-brain"></i><p><strong>精神分析（批判的継承）</strong>無意識・防衛機制の概念を継承しつつ、過去解釈より「今ここ」を優先するよう転換。</p></div>
+  </div></div>
+</div></section>
+
+<!-- S2 哲学的柱 -->
+<section class="alt"><div class="c">
+  <div class="sn fi">02 &#8212; Philosophy</div>
+  <h2 class="st fi">人間をどう見るか<br>三つの哲学的柱</h2>
+  <div class="dv fi"></div>
+  <p class="ss fi">ゲシュタルト療法は「技法の集まり」ではなく、人間観・世界観という哲学的土台の上に成り立っている。</p>
+  <div class="pls">
+    <div class="pl pl1 fi d1"><div class="pln">Pillar 01</div><div class="pli"><i class="fa-solid fa-hourglass-half"></i></div><div class="plt">今ここ</div><div class="ple">Here and Now</div><div class="pld">過去は「今ここで思い出されている記憶」として、未来は「今ここで予期されている想像」として存在する。過去そのものは変えられないが、今この瞬間どう体験するかは変えられる。神経症は過去への後悔・未来への不安に生きることで「今ここ」を失うことから生じる。治癒は現在体験の充実を通じて起こる。</div><div class="plq">「今ここで何が起きているか」を問い続けること自体が、すでに治療的作用を持つ。</div></div>
+    <div class="pl pl2 fi d2"><div class="pln">Pillar 02</div><div class="pli"><i class="fa-solid fa-circle"></i></div><div class="plt">全体性</div><div class="ple">Holism</div><div class="pld">人は身体・感情・思考・精神が分離した存在ではなく、統合された一つの有機体（organism）である。思考だけ、感情だけを扱う療法では不十分で、ゲシュタルトは人を「まるごと」見る。また人は常に「場（フィールド）」の中に埋め込まれており、人と環境は「有機体-環境フィールド」として一体的に理解される。</div><div class="plq">「全体は部分の総和以上である」&#8212; Gestalt心理学の根本原理を心理療法へ。</div></div>
+    <div class="pl pl3 fi d3"><div class="pln">Pillar 03</div><div class="pli"><i class="fa-solid fa-arrows-to-dot"></i></div><div class="plt">接触</div><div class="ple">Contact</div><div class="pld">生きることは環境との絶え間ない「接触と退引き（Contact &amp; Withdrawal）」の繰り返しだ。食べる・話す・感じる・働く——これらすべては「自己と環境の境界での接触」である。健全な接触とは、自分であることを失わずに他者・世界と十分に出会い、適切に引き退くことができること。この接触の質が生の充実に直結する。</div><div class="plq">接触は融合でも孤立でもない。境界を保ちながらの「出会い」だ。</div></div>
+  </div>
+  <div class="co ci fi" style="margin-top:24px"><i class="fa-solid fa-circle-info"></i><p><strong>就労移行支援スタッフへの示唆：</strong>クライエントの困難を「症状のリスト」として見るのではなく、「今ここでの体験」「身体・感情・思考の統合」「他者や環境との接触の質」という三つのレンズから理解することがゲシュタルト的視点の出発点となる。</p></div>
+</div></section>
+
+<!-- S3 コンタクト・サイクル -->
+<section><div class="c">
+  <div class="sn fi">03 &#8212; Core Mechanism</div>
+  <h2 class="st fi">中核モデル<br>コンタクト・サイクル</h2>
+  <div class="dv fi"></div>
+  <p class="ss fi">欲求が生まれ、充足し、消えていく自然なプロセスを7段階で示すゲシュタルトの核心モデル。いずれかの段階で遮断が起きると心理的困難が生じる。</p>
+  <div class="cyw fi">
+    <div id="csw"></div>
+    <div class="cyh"><i class="fa-solid fa-hand-pointer"></i><span>各ステージをクリックして詳細を確認</span></div>
+    <div id="cps" style="width:100%;max-width:700px"></div>
+  </div>
+</div></section>
+
+<!-- S4 図と地 -->
+<section class="alt"><div class="c">
+  <div class="sn fi">04 &#8212; Figure &amp; Ground</div>
+  <h2 class="st fi">なぜ「欲求」は変わるのか<br>図と地のダイナミクス</h2>
+  <div class="dv fi"></div>
+  <div class="fgw fi">
+    <div class="vw">
+      <svg id="vsv" viewBox="0 0 300 360" xmlns="http://www.w3.org/2000/svg">
+        <path id="fl" d="M 0,20 L 150,48 C 133,66 109,86 111,110 C 113,134 95,146 99,166 C 103,186 111,203 107,226 C 103,249 119,276 150,308 L 0,350 Z" fill="#2A7A63"/>
+        <path id="fr" d="M 300,20 L 150,48 C 167,66 191,86 189,110 C 187,134 205,146 201,166 C 197,186 189,203 193,226 C 197,249 181,276 150,308 L 300,350 Z" fill="#2A7A63"/>
+        <path id="vs" d="M 150,48 C 133,66 109,86 111,110 C 113,134 95,146 99,166 C 103,186 111,203 107,226 C 103,249 119,276 150,308 C 181,276 197,249 193,226 C 189,203 197,186 201,166 C 205,146 187,134 189,110 C 191,86 167,66 150,48 Z" fill="white"/>
+        <circle id="hl" cx="106" cy="28" r="22" fill="#2A7A63"/>
+        <circle id="hr" cx="194" cy="28" r="22" fill="#2A7A63"/>
+      </svg>
+      <div class="vt"><button class="vb a" id="bf" onclick="setFG('faces')">顔を見る</button><button class="vb" id="bv" onclick="setFG('vase')">壺を見る</button></div>
+      <p style="font-size:11px;color:var(--lt);text-align:center;margin-top:5px">ルビンの壺（1915年、エドガー・ルビン）</p>
+    </div>
+    <div class="fgt">
+      <h3>「図」と「地」は常に入れ替わる</h3>
+      <p>ゲシュタルト心理学が発見したこの知覚現象は、人間の心理にも同じように働く。今この瞬間、最も重要な欲求・感情・課題が「図（フィギュア）」として前景に浮かび上がり、それ以外は「地（グラウンド）」として背景に退く。</p>
+      <p>欲求が充足されると「図」は自然と「地」へ沈み、次の欲求が「図」として現れる。これが健全なコンタクト・サイクルの連続だ。</p>
+      <div class="fgl">
+        <div class="fgi"><div class="fgd" style="background:var(--pr)"></div><p><strong style="color:var(--pr)">空腹のとき：</strong>食べ物に関する情報が「図」として浮かび上がり、他の刺激は「地」に退く。食後はまた逆転する。</p></div>
+        <div class="fgi"><div class="fgd" style="background:var(--ac)"></div><p><strong style="color:var(--ac)">未解決の対立があるとき：</strong>その人と同じ部屋にいるだけで不安が「図」として前景に出続け、本来の仕事に集中できない。</p></div>
+        <div class="fgi"><div class="fgd" style="background:var(--go)"></div><p><strong style="color:var(--go)">過去のトラウマが活性化するとき：</strong>現在の環境刺激が過去の記憶を「図」として呼び起こし、現在への気づきが困難になる。</p></div>
+      </div>
+      <div class="co ci" style="margin-top:14px"><i class="fa-solid fa-lightbulb"></i><p>ゲシュタルト療法は「今ここで何が図として浮かび上がっているか」を丁寧に追う。それ自体が気づき（awareness）の回復につながる。</p></div>
+    </div>
+  </div>
+</div></section>
+
+<!-- S5 未完結の仕事 -->
+<section><div class="c">
+  <div class="sn fi">05 &#8212; Unfinished Business</div>
+  <h2 class="st fi">なぜ同じパターンを繰り返すのか<br>未完結の仕事</h2>
+  <div class="dv fi"></div>
+  <p class="ss fi">「頭ではわかっているのに、どうしても行動が変わらない」——その背後にあるメカニズムをゲシュタルト療法は「未完結の仕事（Unfinished Business）」と呼ぶ。</p>
+  <div class="cmp fi">
+    <div class="cc gd"><div class="ccl"><i class="fa-solid fa-circle-check"></i>健全なコンタクト・サイクル</div><div class="cct">図が現れ、充足し、消える</div><div class="ccx">欲求が「図」として浮かび上がる → 充分に接触してニーズが満たされる → 図は「地」へ沈む → 次の欲求が自然に現れる。このサイクルが流れている状態が、ゲシュタルト的な「健康」。人は「今ここ」に生き、次の体験へと自然に進める。</div></div>
+    <div class="cc bd"><div class="ccl"><i class="fa-solid fa-rotate"></i>未完結の固定ゲシュタルト</div><div class="cct">図が消えないまま残り続ける</div><div class="ccx">欲求が「図」として現れるが何らかの理由でサイクルが完結しない → 「地」に沈めず繰り返し「図」として浮かび上がり続ける → 現在の体験が過去の未完結な感情によって着色・妨害される。これを「固定ゲシュタルト」と呼ぶ。</div></div>
+  </div>
+  <div class="fi" style="margin-top:26px">
+    <p style="font-family:var(--fs);font-size:14px;font-weight:700;color:var(--dk);margin-bottom:12px"><i class="fa-solid fa-triangle-exclamation" style="color:var(--ac);margin-right:6px"></i>就労移行支援で見られる「未完結の仕事」の例</p>
+    <div class="ug">
+      <div class="uc"><div class="ut"><i class="fa-solid fa-briefcase"></i> 過去の職場での失敗</div><div class="ux">前職で理不尽な叱責を受けた体験が未完結のまま。新しい面接官・上司の存在が自動的に「責められる」場面の図を呼び起こし、本来の自分でいられなくなる。</div></div>
+      <div class="uc"><div class="ut"><i class="fa-solid fa-school"></i> 学校でのいじめ・排除体験</div><div class="ux">「集団に入る」「雑談に加わる」という行為が未解決の排除体験と結びついており、職場での人間関係に強い緊張を引き起こす。</div></div>
+      <div class="uc"><div class="ut"><i class="fa-solid fa-house-chimney-crack"></i> 家族との未解決の感情</div><div class="ux">「どうせ失敗する」「自分には価値がない」という強固な信念は、幼少期の親との関係性から取り込まれた未完結の悲しみや怒りである場合がある。</div></div>
+      <div class="uc"><div class="ut"><i class="fa-solid fa-face-sad-tear"></i> 言えなかった言葉・感情</div><div class="ux">誰かに伝えられなかった怒り・感謝・悲しみはエネルギーとして体に残り続ける。頭痛・肩こり・慢性的な緊張として身体症状に現れることもある。</div></div>
+    </div>
+  </div>
+  <div class="co cw fi"><i class="fa-solid fa-triangle-exclamation"></i><p><strong>重要な注意：</strong>「未完結の仕事」という概念は「過去を掘り起こして解釈する」ためのものではない。過去の記憶が「今ここ」の体験にどのように影響しているかを現在において気づき扱うことが目的だ。トラウマを持つクライエントへの安易な適用には訓練された専門家の判断が不可欠。</p></div>
+</div></section>
+
+<!-- S6 接触境界 -->
+<section class="alt"><div class="c">
+  <div class="sn fi">06 &#8212; Contact Boundary Disturbances</div>
+  <h2 class="st fi">接触はどう歪むのか<br>接触境界の障害（6類型）</h2>
+  <div class="dv fi"></div>
+  <p class="ss fi">自己と環境の境界において接触が特有のパターンで歪むことを「接触境界の障害」と呼ぶ。これは病理の分類ではなく、習慣的な「生き残り戦略」として理解される。各カードをクリックして詳細を確認。</p>
+  <div class="bg fi">
+    <div class="bc" onclick="toggleBnd(this)">
+      <div class="bch"><div class="bcd"><svg viewBox="0 0 120 60" xmlns="http://www.w3.org/2000/svg" style="height:54px"><rect x="5" y="18" width="36" height="24" rx="4" fill="#FAE8DD" stroke="#C4622D" stroke-width="1.5"/><text x="23" y="34" text-anchor="middle" font-size="8" fill="#C4622D">信念</text><line x1="41" y1="30" x2="72" y2="30" stroke="#C4622D" stroke-width="2"/><polygon points="72,26 80,30 72,34" fill="#C4622D"/><circle cx="96" cy="30" r="20" fill="#D4EDE5" stroke="#2A7A63" stroke-width="1.5"/><text x="96" y="34" text-anchor="middle" font-size="8" fill="#2A7A63">自己</text></svg></div><div class="bn">イントロジェクション</div><div class="br">Introjection / 取り込み</div><div class="bo">他者の価値観・信念を噛み砕かずに丸ごと飲み込む</div></div>
+      <div class="bcb"><div><div class="bl">メタファー</div><p>食べ物を噛まずに丸飲みすること。「自分のもの」にはなっていない外来の信念が内側を占拠している。</p></div><div><div class="bl">具体例</div><p>「失敗するのは恥だ」「弱音を吐いてはいけない」「完璧でなければ価値がない」などが、親・教師・社会から批判なく取り込まれた状態。「誰がいつそれを言ったのか？」を問う余地がない。</p></div><div><div class="bl">身体サイン</div><p>喉の緊張、飲み込む感覚、「息ができない」感覚。</p></div><span class="bw"><i class="fa-solid fa-briefcase" style="margin-right:3px"></i>就労支援の例：「仕事は苦しくて当然」という信念で無理を続ける</span></div>
+    </div>
+    <div class="bc" onclick="toggleBnd(this)">
+      <div class="bch"><div class="bcd"><svg viewBox="0 0 120 60" xmlns="http://www.w3.org/2000/svg" style="height:54px"><circle cx="24" cy="30" r="20" fill="#D4EDE5" stroke="#2A7A63" stroke-width="1.5"/><text x="24" y="34" text-anchor="middle" font-size="8" fill="#2A7A63">自己</text><line x1="44" y1="30" x2="74" y2="30" stroke="#7B5EA7" stroke-width="2" stroke-dasharray="4,3"/><polygon points="74,26 82,30 74,34" fill="#7B5EA7"/><circle cx="96" cy="30" r="20" fill="#EBE3F5" stroke="#7B5EA7" stroke-width="1.5"/><text x="96" y="34" text-anchor="middle" font-size="8" fill="#7B5EA7">他者</text></svg></div><div class="bn">プロジェクション</div><div class="br">Projection / 投影</div><div class="bo">自分の感情・衝動を他者が持っているとみなす</div></div>
+      <div class="bcb"><div><div class="bl">メタファー</div><p>自分の内側の映像を他者というスクリーンに映し出すプロジェクター。スクリーン（他者）を変えようとするが、問題は映写機（自己）にある。</p></div><div><div class="bl">具体例</div><p>「あの人は私を嫌いだ」（実際は自分が相手を嫌いな気持ちを認められない）。「上司は私をバカにしている」（自分自身の自己評価の低さが投影）。「みんなが批判している」。</p></div><div><div class="bl">身体サイン</div><p>外の世界への過敏な注意、「監視されている」感覚。</p></div><span class="bw"><i class="fa-solid fa-briefcase" style="margin-right:3px"></i>就労支援の例：「面接官は絶対に自分を不採用にしようとしている」</span></div>
+    </div>
+    <div class="bc" onclick="toggleBnd(this)">
+      <div class="bch"><div class="bcd"><svg viewBox="0 0 120 60" xmlns="http://www.w3.org/2000/svg" style="height:54px"><circle cx="56" cy="32" r="22" fill="#D4EDE5" stroke="#2A7A63" stroke-width="1.5"/><text x="56" y="36" text-anchor="middle" font-size="8" fill="#2A7A63">自己</text><path d="M 76 28 Q 105 10 90 45 Q 80 58 56 52" fill="none" stroke="#C4622D" stroke-width="2"/><polygon points="56,48 52,56 60,55" fill="#C4622D"/></svg></div><div class="bn">レトロフレクション</div><div class="br">Retroflection / 内向き転向</div><div class="bo">他者にしたいこと（してほしいこと）を自分に向ける</div></div>
+      <div class="bcb"><div><div class="bl">メタファー</div><p>誰かに怒りをぶつけられない → 自分をつねる。エネルギーが外ではなく内側に向かうブーメラン。</p></div><div><div class="bl">具体例</div><p>上司への怒りを抑えて自己批判に変換する（「私がダメだから怒られる」）。頭痛・肩こり・緊張性腹痛などの身体症状。助けを求めたい → 必要以上に自立する。</p></div><div><div class="bl">身体サイン</div><p>慢性的な筋緊張、肩に力が入る、奥歯をかみしめる。</p></div><span class="bw"><i class="fa-solid fa-briefcase" style="margin-right:3px"></i>就労支援の例：困っていても誰にも助けを求めず一人で抱え込む</span></div>
+    </div>
+    <div class="bc" onclick="toggleBnd(this)">
+      <div class="bch"><div class="bcd"><svg viewBox="0 0 120 60" xmlns="http://www.w3.org/2000/svg" style="height:54px"><circle cx="20" cy="30" r="15" fill="#FAE8DD" stroke="#C4622D" stroke-width="1.5"/><text x="20" y="34" text-anchor="middle" font-size="7" fill="#C4622D">刺激</text><line x1="35" y1="30" x2="56" y2="30" stroke="#C4622D" stroke-width="2"/><path d="M 56 30 Q 68 30 76 14" fill="none" stroke="#B8913A" stroke-width="2"/><polygon points="74,10 80,16 68,16" fill="#B8913A"/><circle cx="94" cy="38" r="18" fill="#D4EDE5" stroke="#2A7A63" stroke-width="1.5" opacity=".7"/><text x="94" y="42" text-anchor="middle" font-size="8" fill="#2A7A63">自己</text></svg></div><div class="bn">ディフレクション</div><div class="br">Deflection / そらし</div><div class="bo">接触の強度を和らげることで圧倒されることを避ける</div></div>
+      <div class="bcb"><div><div class="bl">メタファー</div><p>強い光を直視せず斜めから見ること。直接的な接触を避けるために話をそらす・笑いで濁す・抽象的に話す。</p></div><div><div class="bl">具体例</div><p>「大変だったね」と言われると「でもみんなもっと大変ですよね」と話題を変える。感謝されると素直に受け取れず冗談でかわす。直接的な目線を避ける。</p></div><div><div class="bl">身体サイン</div><p>視線がずれる、笑いながら話す、語尾が曖昧になる。</p></div><span class="bw"><i class="fa-solid fa-briefcase" style="margin-right:3px"></i>就労支援の例：つらいことを毎回「大丈夫です」とそらす</span></div>
+    </div>
+    <div class="bc" onclick="toggleBnd(this)">
+      <div class="bch"><div class="bcd"><svg viewBox="0 0 120 60" xmlns="http://www.w3.org/2000/svg" style="height:54px"><circle cx="42" cy="30" r="22" fill="#D4EDE5" stroke="#2A7A63" stroke-width="1.5" opacity=".7"/><circle cx="78" cy="30" r="22" fill="#EBE3F5" stroke="#7B5EA7" stroke-width="1.5" opacity=".7"/><text x="42" y="34" text-anchor="middle" font-size="8" fill="#2A7A63">自己</text><text x="78" y="34" text-anchor="middle" font-size="8" fill="#7B5EA7">他者</text><line x1="60" y1="8" x2="60" y2="52" stroke="#aaa" stroke-width="1" stroke-dasharray="3,3"/></svg></div><div class="bn">コンフルエンス</div><div class="br">Confluence / 融合</div><div class="bo">自己と他者の境界が失われ、区別がつかなくなる</div></div>
+      <div class="bcb"><div><div class="bl">メタファー</div><p>二つの川が合流して一本になるように「私」と「あなた」の区別がなくなる。表面的には穏やかに見えるが実際には自己が失われている。</p></div><div><div class="bl">具体例</div><p>「私たちはいつも同じ気持ち」（他者の感情と自分を同一視）。相手の気持ちを確認せずに先読みして動く。「No」が言えない。集団から離れると強い不安が生じる。</p></div><div><div class="bl">身体サイン</div><p>誰かといると安心、一人になると強い不安。「どこで自分が終わりあなたが始まるのかわからない」感覚。</p></div><span class="bw"><i class="fa-solid fa-briefcase" style="margin-right:3px"></i>就労支援の例：支援者・同僚の感情を敏感に察知しすぎて消耗する</span></div>
+    </div>
+    <div class="bc" onclick="toggleBnd(this)">
+      <div class="bch"><div class="bcd"><svg viewBox="0 0 120 60" xmlns="http://www.w3.org/2000/svg" style="height:54px"><circle cx="48" cy="32" r="20" fill="#D4EDE5" stroke="#2A7A63" stroke-width="1.5"/><text x="48" y="36" text-anchor="middle" font-size="8" fill="#2A7A63">自己</text><rect x="76" y="22" width="22" height="18" rx="3" fill="#F5E8C8" stroke="#B8913A" stroke-width="1.5"/><ellipse cx="87" cy="31" rx="5" ry="6" fill="none" stroke="#B8913A" stroke-width="1"/><circle cx="87" cy="31" r="2" fill="#B8913A"/><path d="M 66 26 Q 80 14 80 23" fill="none" stroke="#B8913A" stroke-width="1.5" stroke-dasharray="3,2"/><polygon points="80,23 76,17 84,19" fill="#B8913A"/></svg></div><div class="bn">エゴティズム</div><div class="br">Egotism / 自己観察の過剰</div><div class="bo">接触中に自分を過剰に観察・評価し、本物の出会いを妨げる</div></div>
+      <div class="bcb"><div><div class="bl">メタファー</div><p>泳ぎながら常に「今私はどう泳いでいるか」を観察し続けること。観察に注意を向けるあまり泳ぐこと自体ができなくなる。コンフルエンスの逆とも言える。</p></div><div><div class="bl">具体例</div><p>会話中ずっと「今の反応は変じゃないか」「うまく話せているか」と内側で評価し続ける。発表・スピーチの際に過剰に自意識が高まる。親密な関係でも「距離を保ちたい」感覚が強い。</p></div><div><div class="bl">身体サイン</div><p>目が「外」ではなく「内」に向く感覚。頭が常にうるさい、自分をスキャンし続ける緊張感。</p></div><span class="bw"><i class="fa-solid fa-briefcase" style="margin-right:3px"></i>就労支援の例：面接練習でうまくなっているのに「自分はできない」と感じ続ける</span></div>
+    </div>
+  </div>
+  <div class="co ci fi" style="margin-top:24px"><i class="fa-solid fa-circle-info"></i><p><strong>大切な視点：</strong>これらは「障害」という言葉が使われるが、本来は環境への適応として発達した「生存戦略」だ。かつての困難な環境では有効だったが、現在の文脈では硬直化しているパターン——として理解することが支援的・非スティグマ的な活用につながる。</p></div>
+</div></section>
+
+<!-- S7 技法 -->
+<section><div class="c">
+  <div class="sn fi">07 &#8212; Techniques</div>
+  <h2 class="st fi">気づきを取り戻す<br>主な技法・アプローチ</h2>
+  <div class="dv fi"></div>
+  <p class="ss fi">ゲシュタルト療法の「技法」は目的ではなく手段。すべての技法は「今ここでの気づき（Awareness）」を広げ、クライエントが自分の体験の主体として機能を取り戻すための「実験（Experiment）」として提案される。</p>
+  <div class="tcl fi">
+    <div class="tci"><div class="tch" onclick="toggleTch(this)"><div class="tic"><i class="fa-solid fa-chair"></i></div><div class="tin"><h3>空椅子技法</h3><span>Empty Chair Technique</span></div><i class="fa-solid fa-chevron-down ta"></i></div><div class="tcb"><p>目の前に置かれた空の椅子に、別の人物・自分の一側面・未解決の状況などを「そこにいる」として語りかける技法。クライエントは必要に応じて椅子を交換し、相手の立場から反応することもできる。</p><div class="thw"><strong>どのように機能するか</strong>過去の体験を「語る」のではなく「今ここで再び体験する」ことで、言語化できなかった感情やニーズが身体感覚を伴って浮かび上がる。記憶の再解釈ではなく、今現在の体験の完結を目指す。</div><div class="tn"><i class="fa-solid fa-flask-vial"></i><p><strong>エビデンス：</strong>グリーンバーグとマルコム（2002）による研究では、空椅子技法は未解決の対人関係問題に対して共感的傾聴のみの条件と比較して有意な優位性を示した（小サンプルであり一般化には注意が必要）。</p></div><p><strong>就労移行支援での応用：</strong>以前の職場で理不尽な扱いを受けた体験の処理、「採用してほしい」という気持ちと「どうせ無理」という気持ちの対話。訓練を受けた心理士・セラピストのもとで行うことが前提。</p></div></div>
+    <div class="tci"><div class="tch" onclick="toggleTch(this)"><div class="tic"><i class="fa-solid fa-rotate"></i></div><div class="tin"><h3>二椅子技法</h3><span>Two-Chair Work</span></div><i class="fa-solid fa-chevron-down ta"></i></div><div class="tcb"><p>自己の内側にある二つの対立する部分（「前向きな自分」と「どうせ無理という自分」など）を二つの椅子に割り当て、対話を行う。特に自己批判・内的葛藤・決断の困難に対して用いられる。</p><div class="thw"><strong>どのように機能するか</strong>頭の中でぐるぐる回っていた内的対立を「外在化」し、身体を使いながら対話することで、どちらの「声」もより明確に聴こえるようになる。批判者の椅子に座ると声が変わり、その背後にある恐れや願いが見えてくることが多い。</div><div class="tn"><i class="fa-solid fa-flask-vial"></i><p><strong>エビデンス：</strong>ワトソンとグリーンバーグ（1996）は自己批判に対する二椅子技法の有効性を示した。EFTはこの技法を発展させており、より強固な証拠が蓄積されている。</p></div></div></div>
+    <div class="tci"><div class="tch" onclick="toggleTch(this)"><div class="tic"><i class="fa-solid fa-person-walking"></i></div><div class="tin"><h3>ボディワーク（身体への気づき）</h3><span>Body Awareness</span></div><i class="fa-solid fa-chevron-down ta"></i></div><div class="tcb"><p>身体の感覚・姿勢・呼吸・ジェスチャー・表情を、その瞬間の心理状態の「声」として注意を向ける。身体は「全体としての自己」の一部であり、言語化される前の感情や未完結の体験を保持している。</p><div class="thw"><strong>問いかけの例</strong>「今、身体のどこかに何か感じますか？」「肩に力が入っていますね。それはどんな感じですか？」「その緊張は何を言おうとしていますか？」「今、呼吸はどうですか？」</div><p>特にレトロフレクションの探索に有効。ボディワークはトラウマに深く関連する場合があり、安易な導入には十分な注意が必要。</p></div></div>
+    <div class="tci"><div class="tch" onclick="toggleTch(this)"><div class="tic"><i class="fa-solid fa-comment-dots"></i></div><div class="tin"><h3>「私は」の言語化</h3><span>I-Language / Ownership of Experience</span></div><i class="fa-solid fa-chevron-down ta"></i></div><div class="tcb"><p>「〜できない」「〜になってしまう」という言葉を「私は〜する」「私は〜を選んでいる」という形に変換することで、自分の体験の主体としての立場を取り戻す。</p><div class="thw"><strong>変換の例</strong>「（仕事が）できない」→「私は今それをしていない」／「なってしまう」→「私がそうしている」／「みんな私のことが嫌いだ」→「私はみんなに嫌われていると感じている」</div><div class="tn"><i class="fa-solid fa-triangle-exclamation"></i><p><strong>重要：</strong>これは「できない人を責める」ためではない。主体性（agency）を取り戻す実験として、安全な関係性の中で探索的に行うもの。強制的・批判的に使うと非常に有害になる。</p></div></div></div>
+    <div class="tci"><div class="tch" onclick="toggleTch(this)"><div class="tic"><i class="fa-solid fa-flask"></i></div><div class="tin"><h3>実験（Experiment）</h3><span>The Core Methodology</span></div><i class="fa-solid fa-chevron-down ta"></i></div><div class="tcb"><p>ゲシュタルト療法において「実験」は一つの技法ではなく、療法全体の方法論的核心だ。「〜してみたらどうなるか」という探索的・協働的な問いかけによって、クライエントが安全な環境で新しい行動・感情・認識を試してみることができる。</p><div class="thw"><strong>実験の原則</strong>1. セラピストが「正解」を持っているのではなく共に探索する姿勢<br>2. 結果がどうであれ体験そのものが貴重な情報になる<br>3. クライエントが「試してみたい」と感じる範囲で行う（強制しない）<br>4. 失敗することに価値がある（何が起きたかが学びになる）</div><p>「今週、一度だけ困ったときに誰かに声をかけてみるとしたら？」のような提案が実験として機能する。</p></div></div>
+  </div>
+</div></section>
+
+<!-- S8 エビデンス -->
+<section class="alt"><div class="c">
+  <div class="sn fi">08 &#8212; Evidence</div>
+  <h2 class="st fi">正直なエビデンス評価</h2>
+  <div class="dv fi"></div>
+  <div class="ei fi">ゲシュタルト療法は<strong>長い臨床実践の歴史</strong>を持つが、エビデンスの状況は複雑だ。「効果がある」とも「証拠が不十分」とも単純には言えない。以下に現時点での評価を正確に示す。</div>
+  <div class="eg fi">
+    <div class="ec p"><div class="ect"><i class="fa-solid fa-circle-check"></i>支持する根拠</div><div class="eit"><i class="fa-solid fa-check"></i><p>エリオットら（2013）のメタ分析（38研究）：前後比較での効果量 d=1.27（大きい効果）。ただし対照群との比較が少ない点に注意。</p></div><div class="eit"><i class="fa-solid fa-check"></i><p>空椅子技法：グリーンバーグ&amp;マルコム（2002）が共感的傾聴条件と比較して有意な優位性を示した。</p></div><div class="eit"><i class="fa-solid fa-check"></i><p>ゲシュタルトを発展させたEFT（感情焦点化療法）は抑うつ・トラウマでの高品質RCTによる強いエビデンスを持ち、APAの「実証的支持のある治療」リストに含まれる。</p></div><div class="eit"><i class="fa-solid fa-check"></i><p>他の人間主義的療法（人間中心療法）と同等の効果量を示す複数の研究がある。</p></div></div>
+    <div class="ec n"><div class="ect"><i class="fa-solid fa-circle-exclamation"></i>限界・課題</div><div class="eit"><i class="fa-solid fa-xmark"></i><p>米国心理学会（APA）は特定障害に対する「実証的支持のある治療（ESTs）」としてゲシュタルト療法自体を認定していない。</p></div><div class="eit"><i class="fa-solid fa-xmark"></i><p>高品質なランダム化比較試験（RCT）の数が少ない。既存研究の多くは方法論的弱点がある。</p></div><div class="eit"><i class="fa-solid fa-xmark"></i><p>「ゲシュタルト療法」の定義が実践者によって大きく異なり、標準化が困難。研究知見の一般化を難しくしている。</p></div><div class="eit"><i class="fa-solid fa-xmark"></i><p>CBTなどの構造化された療法との直接比較研究が少なく、相対的な有効性が不明確。</p></div></div>
+  </div>
+  <div class="eb fi">
+    <h3>エビデンスの強さ（各側面ごとの評価）</h3>
+    <div class="ebar"><div class="ebh"><span class="ebl">空椅子技法（未解決な関係性）</span><span class="ebv" style="color:var(--go)">中程度</span></div><div class="ebt"><div class="ebf m" data-w="58%"></div></div><div class="ebd">少数の良質な研究あり。グリーンバーグらの研究が比較的高く評価される。</div></div>
+    <div class="ebar"><div class="ebh"><span class="ebl">二椅子技法（自己批判・内的葛藤）</span><span class="ebv" style="color:var(--go)">中程度</span></div><div class="ebt"><div class="ebf m" data-w="52%"></div></div><div class="ebd">EFTの知見が参考になる。自己批判への効果が最も研究されている。</div></div>
+    <div class="ebar"><div class="ebh"><span class="ebl">全体的な心理的苦悩の改善（前後比較）</span><span class="ebv" style="color:var(--pr)">比較的強い</span></div><div class="ebt"><div class="ebf s" data-w="70%"></div></div><div class="ebd">前後比較の効果量は大きい。ただし対照群なしの研究が多く過大推定の可能性あり。</div></div>
+    <div class="ebar"><div class="ebh"><span class="ebl">CBT等との相対的な有効性の比較</span><span class="ebv" style="color:var(--ac)">不十分</span></div><div class="ebt"><div class="ebf l" data-w="28%"></div></div><div class="ebd">直接比較するRCTが極めて少なく、現時点では判断できない。</div></div>
+    <div class="ebar"><div class="ebh"><span class="ebl">就労・職業機能への効果</span><span class="ebv" style="color:#C0C8C5">エビデンスなし</span></div><div class="ebt"><div class="ebf w" data-w="12%"></div></div><div class="ebd">就労移行支援の文脈での研究は存在しない。概念的な応用は可能だが実証なし。</div></div>
+  </div>
+</div></section>
+
+<!-- S9 批判的視点 -->
+<section><div class="c">
+  <div class="sn fi">09 &#8212; Critical Perspectives</div>
+  <h2 class="st fi">批判的視点と限界<br>知っておくべきこと</h2>
+  <div class="dv fi"></div>
+  <div class="cri fi"><i class="fa-solid fa-scale-balanced"></i><p>どの心理療法も万能ではない。ゲシュタルト療法の有効な活用には、その限界と批判を正確に理解することが不可欠だ。支持的に語るだけでなく、批判的な目も持って活用してほしい。</p></div>
+  <div class="crl fi">
+    <div class="crit"><div class="crn">1</div><div class="crc"><h4>個人責任の強調と構造的要因の軽視</h4><p>「I-language」や「責任を取る」という概念は個人の主体性回復に有益だが危険性も孕む。障害・貧困・差別・ハラスメントなど<strong>構造的・社会的要因</strong>による困難まで「個人の選択の問題」にすり替えられる恐れがある。</p><div class="crr"><i class="fa-solid fa-rotate-right"></i>現代的な実践では「場の理論（Field Theory）」を重視し、個人を取り巻く社会・文化・制度的文脈を明示的に扱うことが求められる。</div></div></div>
+    <div class="crit"><div class="crn">2</div><div class="crc"><h4>「今ここ」重視がトラウマへの不注意を招くリスク</h4><p>複雑性PTSDや解離を抱えるクライエントに体験的技法を無準備に行うと<strong>再トラウマ化</strong>を引き起こしうる。感情の「溢れ出し」が安全でない形で起きる危険がある。</p><div class="crr"><i class="fa-solid fa-rotate-right"></i>現代の「トラウマ・インフォームド・ゲシュタルト」では安全の確立・グラウンディング・段階的アプローチを前提とする。就労移行支援では体験的技法は訓練を受けた専門家に限定すべき。</div></div></div>
+    <div class="crit"><div class="crn">3</div><div class="crc"><h4>直接表現の重視と文化的文脈の問題</h4><p>「感情を直接表現する」という志向は西洋の個人主義的文化を前提としている。集団主義・間接コミュニケーションが規範の文化的背景を持つ人々には<strong>文化的ミスマッチ</strong>が生じる可能性がある。日本文化では「コンフルエンス」的な調和的行動が社会的に適応的な場合もある。</p><div class="crr"><i class="fa-solid fa-rotate-right"></i>文化的規範を「境界障害」として病理化せず、クライエントの文化的文脈を尊重した翻訳・適用が不可欠。</div></div></div>
+    <div class="crit"><div class="crn">4</div><div class="crc"><h4>パールズの後期スタイルの問題</h4><p>エサレン時代のパールズの対立的・挑発的スタイルは後に<strong>倫理的問題</strong>として強く批判された。このイメージが「ゲシュタルト＝対立的」という誤解を今も生んでいる。</p><div class="crr"><i class="fa-solid fa-rotate-right"></i>現代のゲシュタルト療法は対話的・関係的アプローチを根幹とし、パールズの後期スタイルとは明確に区別される。ローラ・パールズや後継者たちが修正を加えた。</div></div></div>
+    <div class="crit"><div class="crn">5</div><div class="crc"><h4>「完結」という前提の問い直し</h4><p>「未完結の仕事を完結させる」というモデルはすべての体験に「完結」があるという前提を含む。しかし複雑な悲嘆・重度のトラウマ・喪失においては「完結」が不可能または不適切な目標である場合がある。</p><div class="crr"><i class="fa-solid fa-rotate-right"></i>現代的な実践では「完結」より「統合（integration）」「共に生きる（living with）」という目標設定が採用されつつある。</div></div></div>
+  </div>
+</div></section>
+
+<!-- S10 就労移行支援への活用 -->
+<section class="alt"><div class="c">
+  <div class="sn fi">10 &#8212; Application</div>
+  <h2 class="st fi">就労移行支援スタッフとして<br>ゲシュタルト療法をどう活かすか</h2>
+  <div class="dv fi"></div>
+  <div class="ai fi">就労移行支援の場でゲシュタルト療法を実施するということではない。ゲシュタルトの<strong>概念的レンズ</strong>を持つことで、クライエントの状態をより立体的に理解し、支援的な関わりのヒントを得ることができる。</div>
+  <div class="ag fi">
+    <div class="ap"><div class="at"><i class="fa-solid fa-eye" style="margin-right:3px"></i>理解のレンズ</div><div class="as">「助けを求めない」クライエント</div><div class="ax">困っていても誰にも言わず一人で抱え込む。「自立心が強い」ではなく、他者への欲求を自己に向けるレトロフレクション、または助けを求めることへの過去の否定的体験（未完結の仕事）として理解できる。</div><span class="ak">レトロフレクション / 未完結の仕事</span></div>
+    <div class="ap"><div class="at"><i class="fa-solid fa-eye" style="margin-right:3px"></i>理解のレンズ</div><div class="as">「どうせ無理」が口癖のクライエント</div><div class="ax">「諦めが悪い」や「認知の歪み」として扱う前に、幼少期からの評価・批判を噛み砕かずに取り込んだイントロジェクションとして見ることができる。「誰がいつそれを言ったのか？」という探索が意味を持つ。</div><span class="ak">イントロジェクション</span></div>
+    <div class="ap"><div class="at"><i class="fa-solid fa-comments" style="margin-right:3px"></i>関わりのヒント</div><div class="as">「今ここ」に着地させる関わり</div><div class="ax">面接への漠然とした不安を訴えるクライエントに対して。「今この瞬間、ここで、身体の中で何が起きていますか？」という問いは未来への不安から現在の感覚へ注意を向けさせる。問いかけ自体が気づきを生む。</div><span class="ak">今ここ / 気づきの連続</span></div>
+    <div class="ap"><div class="at"><i class="fa-solid fa-comments" style="margin-right:3px"></i>関わりのヒント</div><div class="as">感情が急激に爆発するクライエント</div><div class="ax">コンタクト・サイクルの視点では「感覚→気づき」段階での気づきが乏しいため、エネルギー動員から一気に外への行動へと流れる可能性がある。早期段階の身体サインへの気づきを育てる支援が有効。</div><span class="ak">コンタクト・サイクル / 身体への気づき</span></div>
+    <div class="ap"><div class="at"><i class="fa-solid fa-shield-halved" style="margin-right:3px"></i>スタッフ自身への示唆</div><div class="as">支援者自身の接触境界を守る</div><div class="ax">クライエントの感情に引き込まれすぎる（コンフルエンス）、困難なクライエントへの怒りや無力感を自己批判に変換する（レトロフレクション）——これはスタッフにも起きる。ゲシュタルト的自己理解はセルフケアの基盤にもなる。</div><span class="ak">接触境界 / スタッフのウェルビーイング</span></div>
+  </div>
+  <div class="acn fi">
+    <h3><i class="fa-solid fa-triangle-exclamation" style="color:var(--ac)"></i>支援現場での使用にあたっての注意点</h3>
+    <ul class="cal">
+      <li><i class="fa-solid fa-circle-exclamation"></i><p><strong>体験的技法（空椅子・二椅子など）は、訓練を受けた心理士・セラピストのみが行うべき。</strong>就労移行支援スタッフが同様の技法をそのまま実施することは適切ではなく、ゲシュタルトは「概念理解のフレーム」として活用することが適切。</p></li>
+      <li><i class="fa-solid fa-circle-exclamation"></i><p>「未完結の仕事」の概念を使ってクライエントの過去に踏み込もうとする際は、スコープと訓練の範囲を明確に保つこと。当事者の安全を最優先に、必要に応じて精神科・心理士へ連携する。</p></li>
+      <li><i class="fa-solid fa-circle-exclamation"></i><p>「I-language」「責任」という概念を、クライエントを責める目的に使ってはならない。エンパワメントを目的とした探索的な使用にのみ意味がある。</p></li>
+      <li><i class="fa-solid fa-circle-exclamation"></i><p>クライエントの文化的背景・障害特性・トラウマ歴によってアプローチの親和性は大きく異なる。普遍的なフレームとして一律に適用しないこと。</p></li>
+    </ul>
+  </div>
+</div></section>
+
+<!-- FOOTER -->
+<footer><div class="c">
+  <div class="fst fi">情報源・参考文献</div>
+  <ul class="fsl fi">
+    <li><i class="fa-solid fa-book"></i><span>Perls, F., Hefferline, R. F., &amp; Goodman, P. (1951). <em>Gestalt Therapy: Excitement and Growth in the Human Personality</em>. Julian Press. &#8212; ゲシュタルト療法の主著。</span></li>
+    <li><i class="fa-solid fa-magnifying-glass-chart"></i><span>Elliott, R., Greenberg, L. S., et al. (2013). Research on humanistic-experiential psychotherapies. In <em>Bergin and Garfield's Handbook of Psychotherapy and Behavior Change</em> (6th ed., pp. 495&#8211;538). Wiley.</span></li>
+    <li><i class="fa-solid fa-file-lines"></i><span>Greenberg, L. S., &amp; Malcolm, W. (2002). Resolving unfinished business. <em>Journal of Consulting and Clinical Psychology, 70</em>(2), 406&#8211;416. <a href="https://doi.org/10.1037/0022-006X.70.2.406" target="_blank" rel="noopener">DOI: 10.1037/0022-006X.70.2.406</a></span></li>
+    <li><i class="fa-solid fa-book-open"></i><span>Yontef, G. M. (1993). <em>Awareness, Dialogue, and Process</em>. Gestalt Journal Press. &#8212; パールズ後のゲシュタルト療法理論の標準的テキスト。</span></li>
+    <li><i class="fa-solid fa-book-open"></i><span>Polster, E., &amp; Polster, M. (1973). <em>Gestalt Therapy Integrated</em>. Brunner/Mazel. &#8212; 接触境界障害の体系的解説において最も参照される文献の一つ。</span></li>
+    <li><i class="fa-solid fa-globe"></i><span>Association for the Advancement of Gestalt Therapy (AAGT). <a href="https://aagt.org" target="_blank" rel="noopener">https://aagt.org</a> &#8212; ゲシュタルト療法の国際学会。研究・倫理指針・訓練基準。</span></li>
+    <li><i class="fa-solid fa-building-columns"></i><span>Rubin, E. (1915). <em>Synsoplevede Figurer</em>. Gyldendalske Boghandel. &#8212; 「ルビンの壺」の出典。図と地の原著。</span></li>
+  </ul>
+  <div class="fcr fi"><div><div class="fnm">岡村雄一郎</div></div><div class="fnt">本資料は教育目的で作成されました。<br>体験的技法の実施は専門的訓練を前提とします。</div></div>
+</div></footer>
+
+<script>
+const CS=[
+  {name:"感覚",en:"Sensation",col:"#6DB58A",desc:"意識の境界に何かが動く。はっきりとした感情や欲求ではなく、身体感覚や漠然とした「何かがある」という気づきの前段階。背景から何かが浮かび上がろうとしている瞬間。",ex:"空腹かどうかまだわからないが、なんとなく胃が気になる。会話中に何か違和感を感じるが、何とは言えない。",int:"この段階での遮断：身体感覚を麻痺させる（「何も感じないようにする」）。慢性的なしびれ・感覚の切り離し。長期的なストレス・トラウマで起きやすい。"},
+  {name:"気づき",en:"Awareness",col:"#4A9980",desc:"漠然とした感覚が「意味」を持ち、何を感じているのか・何を必要としているのかが意識に上る。欲求が「図（フィギュア）」として明確に浮かび上がる段階。",ex:"「あ、お腹が空いているんだ」と気づく。「今、怒っているんだ」と感情に名前がつく。「誰かと話したい」というニーズが明確になる。",int:"この段階での遮断：感情の否定「こんなことで怒ってはいけない」、知的化（感情を分析し体験を避ける）、ディフレクション（話をそらす）。"},
+  {name:"エネルギー動員",en:"Energy Mobilization",col:"#E8C84A",desc:"気づかれた欲求を満たすために、身体と心のエネルギーが行動に向かって集結する。興奮・緊張・準備感が高まる。これは健全な動きであり、抑制されると問題が生じる。",ex:"食べ物を探しに動き出す準備が整う。怒りが「何かを言わなければ」という衝動になる。就職活動への意欲が湧く。",int:"この段階での遮断：興奮・意欲の抑制「やっても無駄」「どうせ失敗する」（イントロジェクション）。身体的には過呼吸・パニック発作として現れることも。"},
+  {name:"行動",en:"Action",col:"#E89040",desc:"集められたエネルギーが実際の行動として外界に向かう。ニーズを満たすために環境に働きかける瞬間。言葉を発する、手を伸ばす、動く。",ex:"実際に食べ物を取りに行く。怒りを伝える言葉を発する。履歴書を書き始める。助けを求めて声をかける。",int:"この段階での遮断：行動の寸前で引き下がる。「できない」という遮断（レトロフレクション：身体を緊張させる）。代わりにやってもらうことで行動の機会を失う場合もある。"},
+  {name:"接触",en:"Contact",col:"#C4572A",desc:"コンタクト・サイクルのクライマックス。自己と環境が十分に「出会う」瞬間。食べるなら食べる体験そのもの。話すなら本当に伝わっている感覚。「今ここ」が最も充実している瞬間。",ex:"食べ物の味を感じながら食べる。言葉が相手に届いたという実感。初めて誰かと本当にわかり合えた瞬間。仕事で「できた！」という充足感。",int:"この段階での遮断：コンフルエンス（融合しすぎて自己を失う）またはエゴティズム（自己観察に注意が向き接触できない）。「なんか薄い」「どこか現実感がない」感覚。"},
+  {name:"充足・解決",en:"Satisfaction",col:"#7B5EA7",desc:"ニーズが満たされ、「図」が解決に向かう。エネルギーが落ち着き、完結感・満足感が生まれる。この段階で「図」は「地」へと沈みはじめる。",ex:"食べ終わった後の満足感。怒りを伝えた後の解放感。仕事が終わった後の達成感。悲しみの後に感じる静かな軽さ。",int:"この段階での遮断：達成しても喜べない（慢性的な自己批判）。完結感を許さない内的禁止。「ちゃんとできたと感じさせてもらえない」環境。"},
+  {name:"引き退き",en:"Withdrawal",col:"#4A85B8",desc:"充足された体験が統合され、有機体が休息・統合のフェーズに入る。「図」が「地」に沈み、次の欲求が現れる準備が整う。これは受動的な退却ではなく、サイクルを完結させる積極的な動き。",ex:"食後にリラックスして別の活動に自然に移行する。一仕事終えたら意識が他のことに自然に向かう。寝る前に今日の体験が静かに落ち着く感覚。",int:"この段階での遮断：休めない・止まれない（過活動）。「引き退き」を「怠け」として否定するイントロジェクション。境界が保てず次の接触への準備ができない。"}
+];
+
+(function(){
+  const wrap=document.getElementById("csw");if(!wrap)return;
+  const cx=220,cy=220,r=155,nr=28,n=CS.length,gap=0.18;
+  let s=`<svg viewBox="0 0 440 440" xmlns="http://www.w3.org/2000/svg" style="overflow:visible;width:100%;height:100%"><defs>`;
+  CS.forEach((_,i)=>{s+=`<marker id="ar${i}" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="strokeWidth" markerWidth="5" markerHeight="5" orient="auto"><path d="M 0 2 L 9 5 L 0 8 Z" fill="${CS[(i+1)%n].col}" opacity=".9"/></marker>`;});
+  s+=`</defs><circle cx="${cx}" cy="${cy}" r="72" fill="white" stroke="#E0EDE8" stroke-width="1.5"/>`;
+  s+=`<text x="${cx}" y="${cy-8}" text-anchor="middle" font-family="Noto Serif JP,serif" font-size="12" font-weight="700" fill="#1A2E28">コンタクト</text>`;
+  s+=`<text x="${cx}" y="${cy+10}" text-anchor="middle" font-family="Noto Serif JP,serif" font-size="12" font-weight="700" fill="#1A2E28">サイクル</text>`;
+  s+=`<text x="${cx}" y="${cy+27}" text-anchor="middle" font-family="Noto Sans JP,sans-serif" font-size="9.5" fill="#6A8A82">クリックで詳細</text>`;
+  for(let i=0;i<n;i++){
+    const sa=-Math.PI/2+(2*Math.PI*i/n)+gap,ea=-Math.PI/2+(2*Math.PI*(i+1)/n)-gap;
+    const x1=cx+r*Math.cos(sa),y1=cy+r*Math.sin(sa),x2=cx+r*Math.cos(ea),y2=cy+r*Math.sin(ea);
+    s+=`<path d="M ${x1.toFixed(1)} ${y1.toFixed(1)} A ${r} ${r} 0 0 1 ${x2.toFixed(1)} ${y2.toFixed(1)}" fill="none" stroke="${CS[(i+1)%n].col}" stroke-width="2.5" stroke-linecap="round" marker-end="url(#ar${(i+1)%n})" opacity=".8"/>`;
+  }
+  for(let i=0;i<n;i++){
+    const ang=-Math.PI/2+(2*Math.PI*i/n);
+    const x=cx+r*Math.cos(ang),y=cy+r*Math.sin(ang);
+    const lo=nr+22,lx=cx+(r+lo)*Math.cos(ang),ly=cy+(r+lo)*Math.sin(ang);
+    let anc="middle";
+    if(Math.cos(ang)<-0.25)anc="end";else if(Math.cos(ang)>0.25)anc="start";
+    s+=`<g style="cursor:pointer" onclick="selCS(${i})"><circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${nr+6}" fill="${CS[i].col}" opacity=".15" id="cg${i}"/><circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${nr}" fill="${CS[i].col}" stroke="white" stroke-width="2.5" id="cc${i}"/><text x="${x.toFixed(1)}" y="${(y-6).toFixed(1)}" text-anchor="middle" font-family="Noto Serif JP,serif" font-size="11" font-weight="700" fill="white">${i+1}</text><text x="${x.toFixed(1)}" y="${(y+7).toFixed(1)}" text-anchor="middle" font-family="Noto Sans JP,sans-serif" font-size="8.5" fill="white">${CS[i].name}</text><text x="${lx.toFixed(1)}" y="${(ly+4).toFixed(1)}" text-anchor="${anc}" font-family="Noto Sans JP,sans-serif" font-size="10" font-weight="500" fill="#3A5A52">${CS[i].name}</text></g>`;
+  }
+  s+="</svg>";
+  wrap.innerHTML=s;
+  const pc=document.getElementById("cps");
+  pc.innerHTML=CS.map((st,i)=>`<div class="cyp" id="cp${i}" style="border-color:${st.col}"><div class="cph"><div class="cpn" style="background:${st.col}">${i+1}</div><div><div class="cpt">${st.name}</div><div class="cpe">${st.en}</div></div></div><div class="cpb">${st.desc}</div><div class="cpx"><strong>具体例</strong>${st.ex}</div><div class="cpi"><strong>この段階での遮断</strong>${st.int}</div></div>`).join("");
+})();
+
+let curCS=-1;
+function selCS(i){
+  if(curCS===i){document.getElementById("cp"+i)?.classList.remove("a");const cc=document.getElementById("cc"+i);if(cc)cc.setAttribute("stroke-width","2.5");curCS=-1;return;}
+  if(curCS>=0){document.getElementById("cp"+curCS)?.classList.remove("a");const cc=document.getElementById("cc"+curCS);if(cc)cc.setAttribute("stroke-width","2.5");}
+  curCS=i;document.getElementById("cp"+i)?.classList.add("a");const cc=document.getElementById("cc"+i);if(cc)cc.setAttribute("stroke-width","4");
+  document.getElementById("cp"+i)?.scrollIntoView({behavior:"smooth",block:"nearest"});
+}
+function setFG(m){
+  const v="#2A7A63",w="white";
+  if(m==="vase"){["fl","fr","hl","hr"].forEach(id=>{const el=document.getElementById(id);if(el)el.setAttribute("fill",w)});const vs=document.getElementById("vs");if(vs)vs.setAttribute("fill",v);document.getElementById("bf")?.classList.remove("a");document.getElementById("bv")?.classList.add("a");}
+  else{["fl","fr","hl","hr"].forEach(id=>{const el=document.getElementById(id);if(el)el.setAttribute("fill",v)});const vs=document.getElementById("vs");if(vs)vs.setAttribute("fill",w);document.getElementById("bv")?.classList.remove("a");document.getElementById("bf")?.classList.add("a");}
+}
+function toggleBnd(el){const o=el.classList.contains("o");document.querySelectorAll(".bc.o").forEach(c=>c.classList.remove("o"));if(!o)el.classList.add("o");}
+function toggleTch(hdr){const item=hdr.closest(".tci");const o=item.classList.contains("o");document.querySelectorAll(".tci.o").forEach(i=>i.classList.remove("o"));if(!o)item.classList.add("o");}
+window.addEventListener("scroll",()=>{const el=document.getElementById("pb");if(el){const p=(window.scrollY/(document.body.scrollHeight-window.innerHeight))*100;el.style.width=p+"%";}});
+const obs=new IntersectionObserver(e=>{e.forEach(en=>{if(en.isIntersecting)en.target.classList.add("v")});},{threshold:.12});
+document.querySelectorAll(".fi").forEach(el=>obs.observe(el));
+const bObs=new IntersectionObserver(e=>{e.forEach(en=>{if(en.isIntersecting){en.target.querySelectorAll(".ebf[data-w]").forEach(b=>{setTimeout(()=>{b.style.width=b.dataset.w;},200);});}});},{threshold:.3});
+const evB=document.querySelector(".eb");if(evB)bObs.observe(evB);
+</script>
+<p style="margin:0;padding:20px 24px;background:#eff1f1;color:#2c3235;font:15px/1.9 'Hiragino Sans','Noto Sans JP',sans-serif;text-align:center;position:relative;z-index:1"><a href="/zukai/" style="color:#2f5d73;text-decoration:underline;text-underline-offset:4px">図解の一覧へ戻る</a></p></body>
+</html>

@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="{{ '/assets/style.css' | relative_url }}">
+{% seo %}
+{% feed_meta %}
+</head>
+<body>
+<a class="skip" href="#main">本文へ</a>
+<header class="top"><div class="in">
+  <a class="name" href="{{ '/' | relative_url }}">{{ site.title }}</a>
+  <nav aria-label="サイト内のページ">
+    <a href="{{ '/about/' | relative_url }}"{% if page.url == '/about/' %} aria-current="page"{% endif %}>私について</a>
+    <a href="{{ '/thinking/' | relative_url }}"{% if page.url == '/thinking/' %} aria-current="page"{% endif %}>考えていること</a>
+    <a href="{{ '/notes/' | relative_url }}"{% if page.url contains '/notes/' %} aria-current="page"{% endif %}>ノート</a>
+    <a href="{{ '/zukai/' | relative_url }}"{% if page.url == '/zukai/' %} aria-current="page"{% endif %}>図解</a>
+    <a href="{{ '/words/' | relative_url }}"{% if page.url == '/words/' %} aria-current="page"{% endif %}>言葉の定義</a>
+    {% assign as = site.pages | where: "url", "/assessment/" | first %}{% if as %}<a href="{{ '/assessment/' | relative_url }}"{% if page.url == '/assessment/' %} aria-current="page"{% endif %}>心理検査</a>{% endif %}
+  </nav>
+</div></header>
+<main id="main">
+{{ content }}
+</main>
+<footer><div class="in"><p>ここに書いているのは個人の考えで、所属する組織の見解ではありません。</p><p>岡村雄一郎</p></div></footer>
+</body>
+</html>

@@ -1,0 +1,1391 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>3つの根拠を、1つの判断へ — エビデンスに基づく実践(EBP)の仕組み</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@500;700;900&family=Noto+Sans+JP:wght@300;400;500;700&display=swap" rel="stylesheet">
+<style>
+/* ============================================
+   0. VARIABLES & RESET
+   ============================================ */
+:root{
+  --bg:#F6F1E6;
+  --surface:#FFFFFF;
+  --surface-alt:#FBF6EC;
+  --ink:#2A2620;
+  --ink-soft:#52493E;
+  --muted:#8A8072;
+  --border:#E6DDC9;
+  --navy:#1C3144;
+  --navy-soft:#3D5A73;
+  --navy-tint:#E4E9EE;
+  --teal:#2B8C82;
+  --teal-tint:#DEEEEC;
+  --amber:#D9923D;
+  --amber-tint:#F7E8D2;
+  --critical:#B0584A;
+  --critical-tint:#F5E3DE;
+  --shadow:0 8px 28px rgba(28,49,68,0.08);
+  --radius-lg:20px;
+  --radius-md:14px;
+  --radius-sm:8px;
+  --serif:'Noto Serif JP',serif;
+  --sans:'Noto Sans JP',sans-serif;
+  --maxw:720px;
+}
+*{box-sizing:border-box;}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;}
+body{
+  margin:0;
+  font-family:var(--sans);
+  background:var(--bg);
+  color:var(--ink);
+  line-height:1.85;
+  font-weight:400;
+  -webkit-font-smoothing:antialiased;
+  font-size:16px;
+}
+h1,h2,h3,h4{
+  font-family:var(--serif);
+  color:var(--navy);
+  line-height:1.4;
+  margin:0;
+  font-weight:700;
+}
+p{margin:0 0 1em;}
+p:last-child{margin-bottom:0;}
+a{color:var(--teal);text-decoration-thickness:1.5px;}
+img,svg{display:block;max-width:100%;}
+button{font-family:inherit;}
+:focus-visible{outline:3px solid var(--teal);outline-offset:2px;border-radius:4px;}
+.icon{width:1em;height:1em;stroke:currentColor;fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;flex-shrink:0;}
+
+/* ============================================
+   1. LAYOUT
+   ============================================ */
+.wrap{max-width:var(--maxw);margin:0 auto;padding:0 24px;}
+.section{padding:72px 0;position:relative;}
+.section--alt{background:var(--surface-alt);}
+.section--alt .wrap{padding:72px 24px;max-width:var(--maxw);}
+.section--alt{padding:0;}
+.divider{height:1px;background:var(--border);margin:0;}
+
+.eyebrow{
+  display:flex;align-items:center;gap:10px;
+  font-family:var(--sans);font-weight:700;font-size:0.78rem;
+  letter-spacing:0.18em;color:var(--teal);text-transform:uppercase;
+  margin-bottom:18px;
+}
+.eyebrow .num{
+  font-family:var(--serif);font-weight:900;font-size:1.05rem;
+  letter-spacing:0;color:var(--navy);
+}
+.eyebrow::after{content:"";flex:1;height:1px;background:var(--border);}
+
+h2.title{font-size:clamp(1.5rem,5.5vw,2.1rem);margin-bottom:0.6em;letter-spacing:0.01em;}
+h3.subtitle{font-size:clamp(1.1rem,4vw,1.35rem);color:var(--navy);margin:2em 0 0.7em;}
+.lead{font-size:1.05rem;color:var(--ink-soft);font-weight:400;}
+.lead strong{color:var(--ink);font-weight:700;}
+
+/* ============================================
+   2. REVEAL ANIMATION
+   ============================================ */
+.reveal{opacity:0;transform:translateY(28px);transition:opacity 0.8s cubic-bezier(.2,.7,.2,1),transform 0.8s cubic-bezier(.2,.7,.2,1);}
+.reveal.is-visible{opacity:1;transform:translateY(0);}
+.reveal-delay-1{transition-delay:0.08s;}
+.reveal-delay-2{transition-delay:0.16s;}
+.reveal-delay-3{transition-delay:0.24s;}
+@media (prefers-reduced-motion: reduce){
+  .reveal{opacity:1;transform:none;transition:none;}
+  html{scroll-behavior:auto;}
+}
+
+/* ============================================
+   3. PROGRESS BAR + NAV
+   ============================================ */
+.progress-bar{position:fixed;top:0;left:0;height:3px;background:linear-gradient(90deg,var(--teal),var(--amber));z-index:200;width:0%;transition:width 0.1s linear;}
+.topnav{
+  position:sticky;top:0;z-index:150;
+  background:rgba(246,241,230,0.92);
+  backdrop-filter:blur(8px);
+  border-bottom:1px solid var(--border);
+  padding-top:3px;
+}
+.topnav-inner{
+  display:flex;gap:6px;overflow-x:auto;padding:10px 16px;
+  -ms-overflow-style:none;scrollbar-width:none;
+}
+.topnav-inner::-webkit-scrollbar{display:none;}
+.topnav a{
+  flex:0 0 auto;display:flex;flex-direction:column;align-items:center;gap:2px;
+  text-decoration:none;color:var(--muted);font-size:0.68rem;font-weight:500;
+  padding:6px 10px;border-radius:10px;white-space:nowrap;
+  transition:color 0.2s,background 0.2s;letter-spacing:0.04em;
+}
+.topnav a .nav-num{font-family:var(--serif);font-weight:900;font-size:0.95rem;color:var(--navy-soft);transition:color 0.2s;}
+.topnav a.active{color:var(--navy);background:var(--surface);}
+.topnav a.active .nav-num{color:var(--teal);}
+
+/* ============================================
+   4. HERO
+   ============================================ */
+.hero{padding:28px 0 8px;overflow:hidden;}
+.hero-inner{padding:32px 0 12px;}
+.hero-kicker{
+  display:inline-flex;align-items:center;gap:8px;
+  font-size:0.78rem;font-weight:700;letter-spacing:0.16em;color:var(--navy-soft);
+  text-transform:uppercase;margin-bottom:20px;
+}
+.hero-kicker::before{content:"";width:28px;height:1px;background:var(--amber);}
+h1.hero-title{
+  font-size:clamp(2.1rem,9vw,3.3rem);
+  line-height:1.32;letter-spacing:0.01em;margin-bottom:0.5em;
+}
+h1.hero-title .accent{color:var(--teal);}
+.hero-lead{font-size:1.08rem;color:var(--ink-soft);max-width:34em;margin-bottom:32px;}
+.hero-tags{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:36px;}
+
+.thread-wrap{position:relative;width:100%;max-width:420px;margin:0 auto 8px;}
+.thread-wrap svg{width:100%;height:auto;}
+.thread-path{fill:none;stroke-width:5;stroke-linecap:round;stroke-dasharray:600;stroke-dashoffset:600;transition:stroke-dashoffset 1.6s cubic-bezier(.3,.7,.2,1);}
+.thread-wrap.is-visible .thread-path.t1{stroke-dashoffset:0;transition-delay:0.1s;}
+.thread-wrap.is-visible .thread-path.t2{stroke-dashoffset:0;transition-delay:0.35s;}
+.thread-wrap.is-visible .thread-path.t3{stroke-dashoffset:0;transition-delay:0.6s;}
+.thread-wrap.is-visible .thread-node{opacity:1;transform:scale(1);transition:opacity 0.5s, transform 0.5s;transition-delay:1.3s;}
+.thread-node{opacity:0;transform:scale(0.6);transform-origin:center;transition:none;}
+.thread-label{font-family:var(--sans);font-size:11px;font-weight:700;fill:var(--ink-soft);}
+.thread-center-label{font-family:var(--serif);font-size:15px;font-weight:900;fill:var(--navy);text-anchor:middle;}
+
+.scroll-cue{display:flex;flex-direction:column;align-items:center;gap:6px;margin:36px 0 4px;color:var(--muted);font-size:0.72rem;letter-spacing:0.12em;}
+.scroll-cue .icon{width:18px;height:18px;animation:bob 1.8s ease-in-out infinite;}
+@keyframes bob{0%,100%{transform:translateY(0);}50%{transform:translateY(6px);}}
+
+/* ============================================
+   5. TAG SYSTEM (3-color framework)
+   ============================================ */
+.tag{
+  display:inline-flex;align-items:center;gap:6px;
+  font-size:0.74rem;font-weight:700;letter-spacing:0.04em;
+  padding:5px 12px;border-radius:999px;line-height:1.2;
+}
+.tag .icon{width:13px;height:13px;}
+.tag-research{background:var(--teal-tint);color:#1F6A62;}
+.tag-expertise{background:var(--navy-tint);color:var(--navy);}
+.tag-context{background:var(--amber-tint);color:#9C6420;}
+.tag-critical{background:var(--critical-tint);color:var(--critical);}
+.tag-neutral{background:var(--border);color:var(--ink-soft);}
+
+/* ============================================
+   6. CARD / CALLOUT
+   ============================================ */
+.card{
+  background:var(--surface);border:1px solid var(--border);
+  border-radius:var(--radius-lg);padding:24px;
+}
+.card + .card{margin-top:14px;}
+.callout{
+  border-radius:var(--radius-md);padding:20px 22px;
+  border:1px solid;display:flex;gap:14px;margin:24px 0;
+}
+.callout .icon{width:22px;height:22px;flex-shrink:0;margin-top:2px;}
+.callout-title{font-weight:700;margin-bottom:4px;display:block;font-size:0.95rem;}
+.callout-critical{background:var(--critical-tint);border-color:#E3C7BE;color:#7A3A2E;}
+.callout-critical .callout-title{color:var(--critical);}
+.callout-critical p{color:#7A3A2E;}
+.callout-note{background:var(--teal-tint);border-color:#C7E2DE;color:#1F4E48;}
+.callout-note .callout-title{color:#1F6A62;}
+.callout-note p{color:#1F4E48;}
+.callout p{font-size:0.95rem;margin-bottom:0.6em;}
+
+/* ============================================
+   7. TOGGLE / EXPANDABLE (generic)
+   ============================================ */
+.toggle{border:1px solid var(--border);border-radius:var(--radius-md);background:var(--surface);overflow:hidden;margin-bottom:10px;}
+.toggle-head{
+  display:flex;align-items:center;gap:14px;width:100%;
+  padding:16px 18px;background:none;border:none;cursor:pointer;
+  text-align:left;font-family:inherit;font-size:1rem;color:var(--ink);
+}
+.toggle-head .ticon{
+  flex-shrink:0;width:38px;height:38px;border-radius:10px;
+  display:flex;align-items:center;justify-content:center;
+  background:var(--navy-tint);color:var(--navy);
+}
+.toggle-head .ticon .icon{width:19px;height:19px;}
+.toggle-head .thead-text{flex:1;}
+.toggle-head .thead-title{font-weight:700;color:var(--navy);font-size:0.98rem;display:block;}
+.toggle-head .thead-sub{font-size:0.8rem;color:var(--muted);display:block;margin-top:2px;}
+.toggle-head .chevron{width:18px;height:18px;color:var(--muted);transition:transform 0.3s;flex-shrink:0;}
+.toggle.is-open .chevron{transform:rotate(180deg);}
+.toggle-body{
+  max-height:0;overflow:hidden;transition:max-height 0.4s cubic-bezier(.3,.8,.4,1);
+}
+.toggle.is-open .toggle-body{max-height:1400px;}
+.toggle-body-inner{padding:0 18px 20px 18px;font-size:0.92rem;color:var(--ink-soft);border-top:1px solid var(--border);padding-top:14px;}
+.toggle-body-inner p{margin-bottom:0.8em;}
+.toggle-body-inner p:last-child{margin-bottom:0;}
+
+/* number badge for sequences */
+.step-num{
+  flex-shrink:0;width:38px;height:38px;border-radius:50%;
+  display:flex;align-items:center;justify-content:center;
+  font-family:var(--serif);font-weight:900;font-size:1.05rem;
+  background:var(--navy);color:#fff;
+}
+
+/* ============================================
+   8. TIMELINE (section 1)
+   ============================================ */
+.timeline{position:relative;margin:32px 0 0;padding-left:28px;border-left:2px solid var(--border);}
+.timeline-item{position:relative;padding-bottom:28px;}
+.timeline-item:last-child{padding-bottom:0;}
+.timeline-item::before{
+  content:"";position:absolute;left:-34px;top:4px;width:11px;height:11px;
+  border-radius:50%;background:var(--surface);border:3px solid var(--teal);
+}
+.timeline-year{font-family:var(--serif);font-weight:900;color:var(--navy);font-size:1.05rem;margin-bottom:2px;}
+.timeline-text{font-size:0.92rem;color:var(--ink-soft);}
+.timeline-text strong{color:var(--ink);}
+
+/* ============================================
+   9. STAT BLOCK
+   ============================================ */
+.stat-block{text-align:center;padding:28px 16px;background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-lg);}
+.stat-num{font-family:var(--serif);font-weight:900;font-size:clamp(2.4rem,12vw,3.6rem);color:var(--navy);line-height:1;letter-spacing:-0.01em;}
+.stat-num .unit{font-size:0.45em;font-weight:700;margin-left:2px;}
+.stat-label{font-size:0.88rem;color:var(--muted);margin-top:8px;}
+
+/* ============================================
+   10. STEP SEQUENCE (section 3)
+   ============================================ */
+.steps{margin:32px 0 0;}
+.step-item{display:flex;gap:16px;position:relative;padding-bottom:30px;}
+.step-item:last-child{padding-bottom:0;}
+.step-item:not(:last-child)::after{
+  content:"";position:absolute;left:18px;top:44px;bottom:-2px;width:2px;background:var(--border);
+}
+.step-content{flex:1;padding-top:7px;}
+.step-content h4{font-size:1.0rem;color:var(--navy);margin-bottom:2px;}
+.step-en{display:block;font-size:0.7rem;color:var(--muted);letter-spacing:0.14em;text-transform:uppercase;margin-bottom:6px;}
+.step-content p{font-size:0.92rem;color:var(--ink-soft);}
+
+/* ============================================
+   11. EVIDENCE STRENGTH (section 4)
+   ============================================ */
+.ticon-num{font-family:var(--serif);font-weight:900;font-size:1.05rem;}
+
+.grade-scale{display:flex;border-radius:var(--radius-sm);overflow:hidden;margin:28px 0 8px;font-size:0.78rem;font-weight:700;text-align:center;}
+.grade-seg{flex:1;padding:12px 4px;color:var(--navy);}
+.grade-seg.lvl-high{background:#2B8C82;color:#fff;}
+.grade-seg.lvl-mod{background:#9FCBC5;}
+.grade-seg.lvl-low{background:#DCE9E7;}
+.grade-seg.lvl-vlow{background:var(--border);}
+.grade-caption{text-align:center;font-size:0.76rem;color:var(--muted);letter-spacing:0.06em;margin-bottom:24px;}
+
+.factor-grid{display:grid;grid-template-columns:1fr;gap:14px;margin:24px 0;}
+@media (min-width:560px){.factor-grid{grid-template-columns:1fr 1fr;}}
+.factor-col{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-md);padding:18px 20px;}
+.factor-col h5{display:flex;align-items:center;gap:8px;font-family:var(--sans);font-weight:700;font-size:0.86rem;margin:0 0 10px;}
+.factor-col h5 .icon{width:15px;height:15px;}
+.factor-down h5{color:var(--critical);}
+.factor-up h5{color:#1F6A62;}
+.factor-col ul{margin:0;padding-left:1.25em;font-size:0.88rem;color:var(--ink-soft);}
+.factor-col li{margin-bottom:0.45em;}
+.factor-col li:last-child{margin-bottom:0;}
+
+.stat-grid{display:grid;grid-template-columns:1fr;gap:14px;margin:24px 0;}
+@media (min-width:560px){.stat-grid{grid-template-columns:1fr 1fr;}}
+.stat-grid .stat-num{font-size:clamp(2rem,9vw,2.8rem);}
+
+/* ============================================
+   12. IPS CASE STUDY (section 5)
+   ============================================ */
+.flow-compare{margin:26px 0;display:flex;flex-direction:column;gap:12px;}
+.flow-compare-row{display:flex;align-items:center;gap:10px;flex-wrap:wrap;background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-lg);padding:14px 16px;}
+.flow-tag{flex-shrink:0;font-size:0.74rem;font-weight:700;padding:4px 10px;border-radius:999px;letter-spacing:0.02em;}
+.flow-tag-old{background:var(--border);color:var(--navy-soft);}
+.flow-tag-ips{background:var(--teal-tint);color:#1F6A62;}
+.flow-step{font-size:0.88rem;font-weight:700;color:var(--navy);padding:6px 12px;background:var(--bg);border-radius:8px;}
+.flow-arrow{width:16px;height:16px;flex-shrink:0;color:var(--muted);}
+@media (min-width:480px){.flow-arrow{transform:rotate(-90deg);}}
+
+.bar-chart{margin:28px 0 8px;}
+.bar-row{margin-bottom:20px;}
+.bar-row:last-child{margin-bottom:0;}
+.bar-row-label{display:flex;justify-content:space-between;align-items:baseline;font-size:0.88rem;font-weight:700;color:var(--navy);margin-bottom:7px;gap:10px;}
+.bar-row-label .pct{font-family:var(--serif);font-size:1.35rem;flex-shrink:0;}
+.bar-track{height:14px;background:var(--border);border-radius:999px;overflow:hidden;}
+.bar-fill{display:block;width:0;height:100%;border-radius:999px;transition:width 1.3s cubic-bezier(.2,.7,.2,1) 0.15s;}
+.reveal.is-visible .bar-fill{width:var(--w);}
+.fill-ips{background:linear-gradient(90deg,var(--teal),#5BA39B);}
+.fill-control{background:var(--muted);}
+.bar-chart-caption{font-size:0.8rem;color:var(--muted);margin-top:12px;}
+.rr-block{text-align:center;padding:32px 20px;background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-lg);margin:24px 0;}
+.rr-block .stat-num{font-size:clamp(2.6rem,14vw,4rem);}
+
+/* ============================================
+   13. JAPAN CASE STUDY (section 6)
+   ============================================ */
+.rct-row{display:flex;gap:10px;margin:24px 0;flex-wrap:wrap;}
+.rct-chip{flex:1;min-width:88px;text-align:center;padding:16px 8px;border-radius:var(--radius-md);border:1px solid var(--border);}
+.rct-chip strong{display:block;font-family:var(--serif);font-size:1rem;margin-bottom:3px;color:var(--navy);}
+.rct-chip span{display:block;font-size:0.78rem;color:var(--ink-soft);}
+.rct-yes{background:var(--teal-tint);border-color:#C7E2DE;}
+.rct-yes strong{color:#1F6A62;}
+.rct-no{background:var(--surface);}
+
+/* ============================================
+   14. ROM CYCLE (section 7)
+   ============================================ */
+.diagram-caption{font-size:0.8rem;color:var(--muted);text-align:center;margin-top:4px;}
+
+/* ============================================
+   15. REFERENCE LIST (section 9)
+   ============================================ */
+.ref-list{margin:28px 0 8px;}
+.ref-item{display:flex;gap:16px;align-items:flex-start;padding:18px 0;border-bottom:1px solid var(--border);}
+.ref-item:last-child{border-bottom:none;padding-bottom:0;}
+.ref-body{flex:1;font-size:0.88rem;color:var(--ink-soft);line-height:1.75;}
+.ref-body strong{color:var(--navy);font-weight:700;}
+.ref-link{display:inline-flex;align-items:center;gap:5px;margin-top:6px;font-size:0.8rem;color:var(--teal);text-decoration:none;word-break:break-all;}
+.ref-link:hover{color:#1F6A62;text-decoration:underline;}
+.ref-link .icon{width:13px;height:13px;flex-shrink:0;}
+
+footer.colophon{padding:48px 0 64px;text-align:center;color:var(--muted);font-size:0.82rem;border-top:1px solid var(--border);margin-top:16px;}
+footer.colophon .name{font-family:var(--serif);font-weight:700;color:var(--navy);font-size:0.95rem;display:block;margin-bottom:6px;}
+</style>
+</head>
+<body>
+
+<!-- ============ ICON SPRITE ============ -->
+<svg style="display:none" aria-hidden="true">
+<defs>
+<symbol id="i-flask" viewBox="0 0 24 24"><path d="M9 2h6M10 2v6.5L4.8 18a2 2 0 0 0 1.7 3h11a2 2 0 0 0 1.7-3L14 8.5V2"/><path d="M7.5 14h9"/></symbol>
+<symbol id="i-compass" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><path d="M15.5 8.5l-2 5-5 2 2-5z"/></symbol>
+<symbol id="i-person-heart" viewBox="0 0 24 24"><circle cx="9" cy="6" r="3"/><path d="M3 21v-2a5 5 0 0 1 5-5h2a5 5 0 0 1 4.2 2.3"/><path d="M18.5 21l-2.9-2.8c-1-1-1.1-2.5-.1-3.4a2.1 2.1 0 0 1 3 0 2.1 2.1 0 0 1 3 0c1 .9.9 2.4-.1 3.4z"/></symbol>
+<symbol id="i-question" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><path d="M9.2 9.3a2.8 2.8 0 1 1 4.8 2c-.9.9-1.9 1.2-1.9 2.6"/><circle cx="12" cy="17.2" r="0.4" fill="currentColor" stroke="none"/></symbol>
+<symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20.5 20.5l-4.5-4.5"/></symbol>
+<symbol id="i-filter" viewBox="0 0 24 24"><path d="M4 5h16M7 12h10M10 19h4"/></symbol>
+<symbol id="i-merge" viewBox="0 0 24 24"><path d="M5 4v6a4 4 0 0 0 4 4h6M5 4l-3 3M5 4l3 3"/><path d="M19 20v-6"/><path d="M22 17l-3 3-3-3"/></symbol>
+<symbol id="i-refresh" viewBox="0 0 24 24"><path d="M3 12a9 9 0 0 1 15.3-6.4M21 12a9 9 0 0 1-15.3 6.4"/><path d="M18.3 2.3V6h-3.7M5.7 21.7V18h3.7"/></symbol>
+<symbol id="i-layers" viewBox="0 0 24 24"><path d="M12 2l9 5-9 5-9-5z"/><path d="M3 12l9 5 9-5M3 16.5l9 5 9-5"/></symbol>
+<symbol id="i-briefcase" viewBox="0 0 24 24"><rect x="2.5" y="7" width="19" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M2.5 12.5h19"/></symbol>
+<symbol id="i-bridge" viewBox="0 0 24 24"><path d="M2 17c2-4 6-6 10-6s8 2 10 6"/><path d="M5 17v-3M19 17v-3M12 11v6M2 20h20"/></symbol>
+<symbol id="i-loop" viewBox="0 0 24 24"><path d="M17.5 12a5.5 5.5 0 1 1-2-4.2"/><path d="M19 4v4h-4"/></symbol>
+<symbol id="i-book" viewBox="0 0 24 24"><path d="M4 4.5A2 2 0 0 1 6 2.5h13a1 1 0 0 1 1 1v15a1 1 0 0 1-1 1H6a2 2 0 0 0-2 2"/><path d="M4 4.5V19a2 2 0 0 0 2 2h12"/></symbol>
+<symbol id="i-chevron" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></symbol>
+<symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7"/></symbol>
+<symbol id="i-alert" viewBox="0 0 24 24"><path d="M12 2.5L22.5 21H1.5z"/><path d="M12 9v4.5"/><circle cx="12" cy="17" r="0.4" fill="currentColor" stroke="none"/></symbol>
+<symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><path d="M12 7v5l3.5 2"/></symbol>
+<symbol id="i-scale" viewBox="0 0 24 24"><path d="M12 3v18M5 7h14M5 7L2.5 13a2.5 2.5 0 0 0 5 0zM19 7l-2.5 6a2.5 2.5 0 0 0 5 0z"/></symbol>
+<symbol id="i-arrow-down" viewBox="0 0 24 24"><path d="M12 4v16M6 14l6 6 6-6"/></symbol>
+<symbol id="i-link" viewBox="0 0 24 24"><path d="M9.5 14.5l5-5M8 13l-2.5 2.5a3.5 3.5 0 0 0 5 5L13 18M16 11l2.5-2.5a3.5 3.5 0 0 0-5-5L11 6"/></symbol>
+</defs>
+</svg>
+
+<div class="progress-bar" id="progressBar"></div>
+
+<nav class="topnav" aria-label="セクション目次">
+  <div class="topnav-inner" id="topnavInner">
+    <a href="#sec1" data-nav="sec1"><span class="nav-num">01</span>背景</a>
+    <a href="#sec2" data-nav="sec2"><span class="nav-num">02</span>正体</a>
+    <a href="#sec3" data-nav="sec3"><span class="nav-num">03</span>仕組み</a>
+    <a href="#sec4" data-nav="sec4"><span class="nav-num">04</span>強さ</a>
+    <a href="#sec5" data-nav="sec5"><span class="nav-num">05</span>実例</a>
+    <a href="#sec6" data-nav="sec6"><span class="nav-num">06</span>日本</a>
+    <a href="#sec7" data-nav="sec7"><span class="nav-num">07</span>現場</a>
+    <a href="#sec8" data-nav="sec8"><span class="nav-num">08</span>まとめ</a>
+    <a href="#sec9" data-nav="sec9"><span class="nav-num">09</span>出典</a>
+  </div>
+</nav>
+
+<!-- ============ HERO ============ -->
+<header class="hero">
+  <div class="wrap hero-inner">
+    <div class="hero-kicker">解説</div>
+    <h1 class="hero-title">3つの根拠を、<br><span class="accent">1つの判断</span>へ。</h1>
+    <p class="hero-lead">「エビデンスに基づく」とは、研究データを正解として押しつけることではない。<strong>研究・経験・本人の声という3つの異なる情報を、目の前の意思決定にどう織り込むか</strong>という考え方の技術である。その仕組みを、実際の支援モデルとともに5分でたどる。</p>
+
+    <div class="hero-tags">
+      <span class="tag tag-research"><svg class="icon"><use href="#i-flask"/></svg>研究知見</span>
+      <span class="tag tag-expertise"><svg class="icon"><use href="#i-compass"/></svg>臨床的専門性</span>
+      <span class="tag tag-context"><svg class="icon"><use href="#i-person-heart"/></svg>本人の価値観・状況</span>
+    </div>
+
+    <div class="thread-wrap" id="threadHero">
+      <svg viewBox="0 0 400 240" aria-hidden="true">
+        <path class="thread-path t1" d="M30,20 C120,60 150,120 195,205" stroke="#2B8C82"/>
+        <path class="thread-path t2" d="M200,15 C200,90 200,140 200,205" stroke="#1C3144"/>
+        <path class="thread-path t3" d="M370,20 C280,60 250,120 205,205" stroke="#D9923D"/>
+        <circle class="thread-node" cx="200" cy="208" r="7" fill="#2A2620"/>
+        <text class="thread-label" x="30" y="12" text-anchor="middle">研究知見</text>
+        <text class="thread-label" x="200" y="10" text-anchor="middle">臨床的専門性</text>
+        <text class="thread-label" x="370" y="12" text-anchor="middle">本人の状況</text>
+        <text class="thread-center-label" x="200" y="232">良い支援判断</text>
+      </svg>
+    </div>
+
+    <div class="scroll-cue">
+      <svg class="icon"><use href="#i-arrow-down"/></svg>
+      SCROLL
+    </div>
+  </div>
+</header>
+
+<main>
+
+<!-- ============ SECTION 1 ============ -->
+<section class="section" id="sec1">
+  <div class="wrap">
+    <div class="eyebrow reveal"><span class="num">01</span>背景</div>
+    <h2 class="title reveal">なぜ今、「エビデンス」という言葉が増えたのか</h2>
+    <p class="lead reveal reveal-delay-1">支援の現場では、これまでも何らかの根拠にもとづいて判断をしてきた。先輩から教わったやり方、研修で習った理論、自分自身の経験——どれも「根拠がない」わけではない。では、「エビデンスに基づく実践(EBP)」は、それらと何が違うのだろうか。</p>
+
+    <div class="reveal reveal-delay-2">
+    <p>1972年、英国の医師アーチー・コクラン(Archie Cochrane)は、医療の現場で行われている判断の多くが、体系的に検証された根拠ではなく、慣習や権威、個人の経験則にもとづいていることを指摘した<sup>2</sup>。「効果があると信じられている治療」と「実際に効果が確認された治療」は、必ずしも一致しない——この指摘が、その後50年にわたる「エビデンスに基づく医療(EBM)」運動の出発点になった。</p>
+    <p>この運動は医療から始まったが、その後、看護・福祉・心理学・教育、さらには政策決定(EBPM:エビデンスに基づく政策立案)にまで広がっている<sup>12</sup>。「エビデンスベースド」という言葉を様々な場面で見かけるようになったのは、決して気のせいではない。</p>
+    </div>
+
+    <h3 class="subtitle reveal">この考え方が育つまでの50年</h3>
+    <div class="timeline reveal reveal-delay-1">
+      <div class="timeline-item">
+        <div class="timeline-year">1972</div>
+        <div class="timeline-text">Archie Cochraneが『Effectiveness and Efficiency』を発表。医療判断の多くが体系的根拠を欠いていることを批判し、<strong>ランダム化比較試験(RCT)の蓄積と活用</strong>を提唱<sup>2</sup>。</div>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-year">1991</div>
+        <div class="timeline-text">カナダ・マクマスター大学のGordon Guyattらが「evidence-based medicine」という語を初めて用いる。「直感」「場当たり的な経験」から、体系的な研究知見へ判断の軸を移す動きが始まる<sup>2</sup>。</div>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-year">1993</div>
+        <div class="timeline-text">Cochrane Collaborationが発足。世界中の臨床研究を体系的にレビューし、整理する国際的な仕組みが整う<sup>2</sup>。</div>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-year">1996</div>
+        <div class="timeline-text">Sackettらが「最良の研究知見と、臨床的専門性を統合すること」という、現在も使われるEBMの定義をBMJ誌に発表<sup>1</sup>。</div>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-year">2005-06</div>
+        <div class="timeline-text">米国心理学会(APA)の特別委員会が、この定義を心理学領域に拡張。「研究知見」に加えて<strong>「臨床的専門性」「クライアントの特性・文化・価値観」</strong>を明示する形へと発展させた<sup>3</sup>。次のセクションで詳しく見ていく。</div>
+      </div>
+    </div>
+
+    <div class="callout callout-note reveal">
+      <svg class="icon"><use href="#i-flask"/></svg>
+      <div>
+        <span class="callout-title">なぜ医療から始まった話が、就労支援に関係するのか</span>
+        <p>支援の質を測る「判断のものさし」として育ってきたのがEBPだからだ。薬や手術と同じように、面談の進め方や就労支援の手法にも「効果が確認されているもの」と「確認されていないもの」がある。次のセクションでは、その「ものさし」の実際の姿——3つの輪のモデル——を見ていく。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ SECTION 2 ============ -->
+<section class="section section--alt" id="sec2">
+  <div class="wrap">
+    <div class="eyebrow reveal"><span class="num">02</span>正体</div>
+    <h2 class="title reveal">EBPの正体——よくある2つの誤解</h2>
+    <p class="lead reveal reveal-delay-1">前のセクションで見たとおり、「エビデンスに基づく」という考え方は、医療現場における「経験則だけに頼った判断」への問い直しから始まった。ただ、この成り立ちだけが伝わると、しばしば2つの方向に誤解されやすい。</p>
+
+    <div class="callout callout-critical reveal">
+      <svg class="icon"><use href="#i-alert"/></svg>
+      <div>
+        <span class="callout-title">誤解① 「エビデンスに基づく」=「研究結果のとおりに実行する」</span>
+        <p>Sackettらが1996年にBMJ誌に発表した論文には、「それが何であり、何でないか(what it is and what it isn't)」という副題が付けられていた。その中で彼らは、EBMが個々の事情を無視した、型通りの「料理本(cookbook)」的な医療ではないと明確に否定している<sup>1</sup>。</p>
+        <p>研究で効果が示された手法であっても、目の前の利用者にそのまま当てはめれば同じ結果が出るとは限らない。年齢、症状の経過、これまでの就労経験、本人が大切にしている価値観は、研究の「平均的な対象者」とは違う。エビデンスは判断の材料であり、判断そのものを代行するものではない。</p>
+      </div>
+    </div>
+
+    <div class="callout callout-critical reveal reveal-delay-1">
+      <svg class="icon"><use href="#i-question"/></svg>
+      <div>
+        <span class="callout-title">誤解② 「エビデンスがない」=「効果がない・やる意味がない」</span>
+        <p>これも論理的には誤りである。「効果が確認されていない」ことと、「効果がないと確認された」ことは、まったく違う。</p>
+        <p>心理・福祉領域の実践の多くは、RCTのような大規模な検証を行うための予算・期間・対象者数の確保が難しく、単に「まだ十分に研究が及んでいない」だけのものも少なくない。EBPが求めているのは「エビデンスのある手法だけしかやってはいけない」という制限ではなく、<strong>「今ある根拠の強さと限界を把握したうえで判断する」</strong>という姿勢である。エビデンスの「強さ」をどう段階的に見極めるかは、セクション4で扱う。</p>
+      </div>
+    </div>
+
+    <h3 class="subtitle reveal">では、「根拠」とは何を指すのか——3つの輪</h3>
+    <div class="reveal">
+    <p>2006年、APAの特別委員会はSackettらの定義をさらに具体化し、心理学における"evidence-based practice"を、次の3つの輪が重なり合う領域として定義した<sup>3</sup>。どれか1つだけを根拠にするのではなく、3つの情報をそのつど持ち寄り、すり合わせること自体が「エビデンスに基づく実践」である。</p>
+    </div>
+
+    <div class="thread-wrap reveal reveal-delay-1" aria-hidden="true">
+      <svg viewBox="0 0 400 365">
+        <circle cx="145" cy="128" r="92" fill="#2B8C82" fill-opacity="0.20" stroke="#2B8C82" stroke-width="2.5"/>
+        <circle cx="255" cy="128" r="92" fill="#1C3144" fill-opacity="0.16" stroke="#1C3144" stroke-width="2.5"/>
+        <circle cx="200" cy="222" r="92" fill="#D9923D" fill-opacity="0.20" stroke="#D9923D" stroke-width="2.5"/>
+        <text class="thread-label" style="fill:#1F6A62" x="103" y="24" text-anchor="middle">研究知見</text>
+        <text class="thread-label" style="fill:#1C3144" x="297" y="24" text-anchor="middle">臨床的専門性</text>
+        <text class="thread-label" style="fill:#9C6420" x="200" y="350" text-anchor="middle">本人の特性・価値観・状況</text>
+        <text class="thread-center-label" x="200" y="172" text-anchor="middle">良い支援判断</text>
+      </svg>
+    </div>
+
+    <div class="toggle reveal">
+      <button class="toggle-head">
+        <span class="ticon"><svg class="icon"><use href="#i-flask"/></svg></span>
+        <span class="thead-text">
+          <span class="thead-title">① 研究知見 — その支援法は、効果が確認されているか</span>
+          <span class="thead-sub">best research evidence</span>
+        </span>
+        <svg class="icon chevron"><use href="#i-chevron"/></svg>
+      </button>
+      <div class="toggle-body">
+        <div class="toggle-body-inner">
+          <p>「研究知見」とは、特定の支援方法が、誰に対してどの程度の効果を持つかを検証したデータの集まりを指す。心理療法であれば認知行動療法(CBT)やACTなどの効果研究、就労支援であれば個別就労支援(IPS)のような支援モデルの効果検証(セクション5)、障害特性に関する研究(ASD/ADHDの特性理解など)もここに含まれる。ただし、研究知見にも「強さ」の違いがある——その見極め方はセクション4で扱う。</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="toggle reveal reveal-delay-1">
+      <button class="toggle-head">
+        <span class="ticon"><svg class="icon"><use href="#i-compass"/></svg></span>
+        <span class="thead-text">
+          <span class="thead-title">② 臨床的専門性 — その知見を、目の前の状況にどう適用するか</span>
+          <span class="thead-sub">clinical expertise</span>
+        </span>
+        <svg class="icon chevron"><use href="#i-chevron"/></svg>
+      </button>
+      <div class="toggle-body">
+        <div class="toggle-body-inner">
+          <p>臨床的専門性とは、単に経験年数のことではない。本人の強みや困りごとの背景を見立てるアセスメント力、関係構築のスキル、複数の情報源(本人の語り、行動観察、家族や他機関からの情報)を統合する力、そして「この研究結果は、この人にはそのまま当てはまらないかもしれない」と気づく感覚——これらすべてが含まれる。研究知見を、目の前の支援に「翻訳」する役割を担っている。</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="toggle reveal reveal-delay-2">
+      <button class="toggle-head">
+        <span class="ticon"><svg class="icon"><use href="#i-person-heart"/></svg></span>
+        <span class="thead-text">
+          <span class="thead-title">③ 本人の特性・価値観・状況 — 本人にとって意味のある支援か</span>
+          <span class="thead-sub">client characteristics, culture &amp; preferences</span>
+        </span>
+        <svg class="icon chevron"><use href="#i-chevron"/></svg>
+      </button>
+      <div class="toggle-body">
+        <div class="toggle-body-inner">
+          <p>同じ診断名・同じ支援プログラムであっても、本人が望む働き方(フルタイムか短時間か、在宅か通勤か、どんな職種か)、生活状況、文化的・家庭的背景、これまでの経験(トラウマ歴を含む)によって「良い結果」の定義は変わる。IPSのような効果検証済みのモデルでも、本人の意向を起点に据えることが原則として組み込まれている(セクション5)。EBPとは、「研究が示す一般的な傾向」を、本人にとっての意味へ翻訳しなおす作業でもある。</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="callout callout-note reveal">
+      <svg class="icon"><use href="#i-merge"/></svg>
+      <div>
+        <span class="callout-title">では、この3つをどう統合するのか</span>
+        <p>3つの輪が「ある」ことは分かった。しかし、実際の面談や支援計画の場で、これらをどのように出し合い、すり合わせていくのか——次のセクションでは、そのための具体的な手順である「5ステップサイクル」を見ていく。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ SECTION 3 ============ -->
+<section class="section" id="sec3">
+  <div class="wrap">
+    <div class="eyebrow reveal"><span class="num">03</span>仕組み</div>
+    <h2 class="title reveal">5ステップサイクル——3つの輪を、実際にどう回すか</h2>
+    <p class="lead reveal reveal-delay-1">「研究知見・臨床的専門性・本人の状況」という3つの輪を、日々の支援の中でどう統合するのか。心理学領域のEBPでは、この統合作業を5つのステップからなる循環的なプロセスとして整理することが多い<sup>4</sup>。</p>
+
+    <div class="steps reveal reveal-delay-2">
+      <div class="step-item">
+        <div class="step-num">1</div>
+        <div class="step-content">
+          <span class="step-en">Ask</span>
+          <h4>疑問を、答えられる形にする</h4>
+          <p>支援の中で生じる「なんとなくの違和感」や「これでいいのか」という感覚を、検証可能な問いに変換する。「Aさんへの面談頻度を増やしたら、定着率は上がるだろうか」「グループワーク形式と個別形式、どちらがBさんの状況に合うか」のように、対象・現在の対応・代替案・期待する変化を具体化する。</p>
+        </div>
+      </div>
+      <div class="step-item">
+        <div class="step-num">2</div>
+        <div class="step-content">
+          <span class="step-en">Acquire</span>
+          <h4>関連する情報・知見を探す</h4>
+          <p>立てた問いに関連する情報を集める。研究論文(PubMedなど)だけでなく、厚生労働省のガイドライン、職能団体の指針、過去の支援記録、同僚の経験も「情報源」になる。すべてのケースで文献検索が必要なわけではないが、「どこにどんな情報があるか」を把握しておくこと自体がEBPの土台になる。</p>
+        </div>
+      </div>
+      <div class="step-item">
+        <div class="step-num">3</div>
+        <div class="step-content">
+          <span class="step-en">Appraise</span>
+          <h4>見つかった情報の質と関連性を評価する</h4>
+          <p>見つかった情報が、どの程度信頼できるか、目の前のケースにどの程度当てはまるかを検討する。1件の体験談と、複数の研究をまとめたレビューでは、根拠としての「強さ」が異なる。この見極め方は、次のセクションで詳しく扱う。</p>
+        </div>
+      </div>
+      <div class="step-item">
+        <div class="step-num">4</div>
+        <div class="step-content">
+          <span class="step-en">Apply</span>
+          <h4>臨床的専門性・本人の状況と統合し、適用する</h4>
+          <p>評価した情報を、臨床的専門性、そして本人の特性・価値観・状況と組み合わせて、実際の支援方針に落とし込む。ここでは本人との対話——インフォームド・チョイス——が欠かせない。「研究ではこういう傾向がある」という情報を伝えたうえで、本人がどう感じるか、何を選びたいかを一緒に検討する。</p>
+        </div>
+      </div>
+      <div class="step-item">
+        <div class="step-num">5</div>
+        <div class="step-content">
+          <span class="step-en">Assess</span>
+          <h4>実施した結果を確認する</h4>
+          <p>適用した結果、実際に何が変わったか(あるいは変わらなかったか)を確認する。うまくいけば継続・標準化の判断材料になり、うまくいかなければ「なぜか」が次のAskにつながる。この振り返りを感覚だけでなく記録・共有する仕組み(ROM)については、セクション7で扱う。</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="callout callout-note reveal">
+      <svg class="icon"><use href="#i-refresh"/></svg>
+      <div>
+        <span class="callout-title">このサイクルは、一度で終わらない</span>
+        <p>Step5の結果は、次のAskの出発点になる。「思ったほど効果がなかった」こと自体が、新たな問い——「では、何が合わなかったのか」——を生み出す。EBPは一度「正解」を見つけて終わる作業ではなく、判断を継続的に更新していくプロセスである。次のセクションでは、Step3「Appraise」で必要になる、エビデンスの「強さ」の見極め方を見ていく。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ SECTION 4 ============ -->
+<section class="section section--alt" id="sec4">
+  <div class="wrap">
+    <div class="eyebrow reveal"><span class="num">04</span>強さ</div>
+    <h2 class="title reveal">エビデンスの「強さ」を見極める</h2>
+    <p class="lead reveal reveal-delay-1">前のセクションのStep3「Appraise(評価する)」では、見つかった情報の「強さ」を見極める必要があると述べた。ここでは、その見極め方を2段階で整理する——①情報の「種類」によるおおまかな序列、②同じ種類でも質には差があるという視点(GRADE)。最後に、序列の上位にある研究にも存在する限界について見ていく。</p>
+
+    <h3 class="subtitle reveal">① 情報の「種類」には、おおまかな序列がある</h3>
+    <div class="reveal">
+    <p>EBMの教育では、情報の「種類」を下から上へ積み上げた、ピラミッド型の図がよく使われる。上にあるほど、「介入そのものの効果」を見誤る要因(バイアス)が統制されやすいとされる。タップして、それぞれの特徴を見てみよう。</p>
+    </div>
+
+    <div class="toggle reveal reveal-delay-1">
+      <button class="toggle-head">
+        <span class="ticon ticon-num" style="background:#2B8C82;color:#fff">5</span>
+        <span class="thead-text">
+          <span class="thead-title">系統的レビュー・メタアナリシス</span>
+          <span class="thead-sub">Systematic Review / Meta-analysis</span>
+        </span>
+        <svg class="icon chevron"><use href="#i-chevron"/></svg>
+      </button>
+      <div class="toggle-body">
+        <div class="toggle-body-inner">
+          <p>複数の研究結果を統合し、全体としての傾向を統計的にまとめたもの。1つの研究だけでは結果が偶然である可能性も否定できないが、多くの研究を束ねることで、より安定した推定が得られる。セクション5で扱うIPSの効果検証も、複数のRCTを統合したメタアナリシスにもとづいている。</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="toggle reveal reveal-delay-1">
+      <button class="toggle-head">
+        <span class="ticon ticon-num" style="background:#5BA39B;color:#fff">4</span>
+        <span class="thead-text">
+          <span class="thead-title">ランダム化比較試験(RCT)</span>
+          <span class="thead-sub">Randomized Controlled Trial</span>
+        </span>
+        <svg class="icon chevron"><use href="#i-chevron"/></svg>
+      </button>
+      <div class="toggle-body">
+        <div class="toggle-body-inner">
+          <p>対象者をランダムに「介入群」と「対照群」に振り分けて比較する研究デザイン。年齢や症状の重さなど、結果に影響しそうな要因が両群に偏らないようにすることで、「介入そのものの効果」を見極めやすくなる。ただし、ランダム化比較試験にも限界がある——このセクションの後半で見ていく。</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="toggle reveal reveal-delay-2">
+      <button class="toggle-head">
+        <span class="ticon ticon-num" style="background:#9FCBC5;color:var(--navy)">3</span>
+        <span class="thead-text">
+          <span class="thead-title">コホート研究(観察研究)</span>
+          <span class="thead-sub">Cohort Study</span>
+        </span>
+        <svg class="icon chevron"><use href="#i-chevron"/></svg>
+      </button>
+      <div class="toggle-body">
+        <div class="toggle-body-inner">
+          <p>介入を割り振るのではなく、実際に行われている支援や治療を受けている集団を、時間を追って観察する研究デザイン。ランダム化はできないため、「介入を受けた人」と「受けなかった人」がそもそも違う特徴を持っている可能性(交絡)を排除しにくい。一方で、RCTでは除外されがちな多様な対象者を含みやすいという利点もある。</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="toggle reveal reveal-delay-2">
+      <button class="toggle-head">
+        <span class="ticon ticon-num" style="background:#DCE9E7;color:var(--navy)">2</span>
+        <span class="thead-text">
+          <span class="thead-title">ケースコントロール研究・横断研究</span>
+          <span class="thead-sub">Case-control / Cross-sectional Study</span>
+        </span>
+        <svg class="icon chevron"><use href="#i-chevron"/></svg>
+      </button>
+      <div class="toggle-body">
+        <div class="toggle-body-inner">
+          <p>すでに結果(例:就労継続/離職)が出ている集団を、その要因をさかのぼって比較する研究デザイン。比較的短期間・低コストで実施できる一方、記憶や記録に依存するため、要因と結果の前後関係を確定しにくい。</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="toggle reveal reveal-delay-3">
+      <button class="toggle-head">
+        <span class="ticon ticon-num" style="background:var(--border);color:var(--navy)">1</span>
+        <span class="thead-text">
+          <span class="thead-title">専門家の意見・症例報告・実践知</span>
+          <span class="thead-sub">Expert Opinion / Case Report</span>
+        </span>
+        <svg class="icon chevron"><use href="#i-chevron"/></svg>
+      </button>
+      <div class="toggle-body">
+        <div class="toggle-body-inner">
+          <p>特定の支援者や専門家の経験、個別の事例報告にもとづく知見。系統的な検証は経ていないが、まだ研究が及んでいない領域での「最初の手がかり」として、また他のエビデンスを臨床的に解釈する際の土台として、重要な役割を持つ(セクション2で見た「臨床的専門性」)。</p>
+        </div>
+      </div>
+    </div>
+
+    <h3 class="subtitle reveal">② 同じ「種類」でも、質には差がある——GRADE</h3>
+    <div class="reveal">
+    <p>ただし、「ピラミッドの上にあるから信頼できる」「下にあるから信頼できない」と機械的に判断するのは早計である。GRADEというシステムでは、エビデンスの確信度を4段階で評価し、研究の「種類」だけでなく個々の研究の「質」を検討する<sup>5</sup>。</p>
+    </div>
+
+    <div class="grade-scale reveal" aria-hidden="true">
+      <div class="grade-seg lvl-high">高</div>
+      <div class="grade-seg lvl-mod">中</div>
+      <div class="grade-seg lvl-low">低</div>
+      <div class="grade-seg lvl-vlow">非常に低い</div>
+    </div>
+    <p class="grade-caption reveal">GRADEによる「確信度」の4段階</p>
+
+    <div class="reveal">
+    <p>重要なのは、この評価が固定ではなく、研究の質に応じて上下する点だ。</p>
+    </div>
+
+    <div class="factor-grid reveal">
+      <div class="factor-col factor-down">
+        <h5><svg class="icon"><use href="#i-arrow-down"/></svg>評価が下がる要因</h5>
+        <ul>
+          <li>バイアスのリスク(研究の実施方法の問題)</li>
+          <li>結果の一貫性のなさ(研究間で結果がばらつく)</li>
+          <li>対象集団・介入の違い(非直接性)</li>
+          <li>精度の低さ(信頼区間が広い)</li>
+          <li>報告バイアスの可能性</li>
+        </ul>
+      </div>
+      <div class="factor-col factor-up">
+        <h5><svg class="icon" style="transform:rotate(180deg)"><use href="#i-arrow-down"/></svg>評価が上がる要因</h5>
+        <ul>
+          <li>非常に大きな効果量</li>
+          <li>用量反応関係が明確</li>
+          <li>交絡因子があってもなお効果が示される</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="reveal">
+    <p>つまり、「RCTだから自動的に質が高い」のではなく、バイアスのリスクなどの問題があれば評価は下がる。逆に観察研究でも、効果が非常に大きい場合などは評価が上がることもある。<strong>ピラミッドは判断の出発点であり、最終的な答えを自動で出してくれる「機械」ではない</strong>。</p>
+    </div>
+
+    <h3 class="subtitle reveal">③ 序列の上位にある研究にも、見落とされやすい限界がある</h3>
+    <div class="reveal">
+    <p>ここまでは「研究の質をどう見極めるか」という話だった。しかし、もう一つ別の論点がある——その研究が、そもそも<strong>「誰を対象に」</strong>行われたものなのか、という点だ。</p>
+    </div>
+
+    <div class="stat-grid reveal reveal-delay-1">
+      <div class="stat-block">
+        <div class="stat-num">77.1<span class="unit">%</span></div>
+        <div class="stat-label">RCT参加候補者のうち、研究対象から除外された人の割合(中央値・50件の研究)</div>
+      </div>
+      <div class="stat-block">
+        <div class="stat-num">96<span class="unit">%</span></div>
+        <div class="stat-label">心理学トップジャーナル掲載研究の対象者のうち、「WEIRD」社会の出身者の割合(その68%は米国内のみ)</div>
+      </div>
+    </div>
+
+    <div class="reveal">
+    <p>身体疾患領域の50件のRCTを分析した研究では、参加候補者のうち実際に研究対象として組み入れられた割合は中央値で22.9%(=除外率77.1%)にとどまり、除外率が25%未満だった研究はわずか5.2%だった<sup>6</sup>。研究の「内部的な精度」を高めるための除外基準が、結果として、複数の困りごとを併せ持つ人や、年齢・状況が「典型的」でない人を、研究対象から遠ざけている可能性がある。</p>
+    <p>対象者の多様性についても、同様の指摘がある。ある分析では、心理学のトップジャーナルに掲載された研究対象者の96%が、世界人口の約12%を占めるに過ぎない「WEIRD」(Western, Educated, Industrialized, Rich, Democratic=欧米の、教育水準が高く、産業化された、豊かな、民主主義的な)社会の出身者であり、そのうち68%はアメリカ国内の対象者だけで占められていた<sup>7</sup>。</p>
+    </div>
+
+    <div class="callout callout-critical reveal">
+      <svg class="icon"><use href="#i-scale"/></svg>
+      <div>
+        <span class="callout-title">「エビデンスがある」と「そのまま当てはまる」は別の話</span>
+        <p>序列の上位にある「質の高い」研究であっても、その対象者は、就労移行支援の現場で出会う一人ひとりとは、年齢層・文化的背景・抱えている困りごとの組み合わせが異なっている可能性がある。<strong>「エビデンスが存在する」ことと、「そのエビデンスが、目の前の利用者にそのまま当てはまる」ことの間には、常に距離がある</strong>。この距離を埋めるのが、セクション2で見た「臨床的専門性」と「本人の状況」という、残り2つの輪である。</p>
+      </div>
+    </div>
+
+    <div class="callout callout-note reveal">
+      <svg class="icon"><use href="#i-briefcase"/></svg>
+      <div>
+        <span class="callout-title">では、実際の支援モデルでは、この「距離」をどう扱っているのか</span>
+        <p>次のセクションでは、ここまでの考え方を、実際に効果検証が積み重ねられてきた支援モデル——個別就労支援(IPS)——に当てはめて見ていく。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ SECTION 5 ============ -->
+<section class="section" id="sec5">
+  <div class="wrap">
+    <div class="eyebrow reveal"><span class="num">05</span>実例</div>
+    <h2 class="title reveal">実例：個別就労支援(IPS)</h2>
+    <p class="lead reveal reveal-delay-1">ここまでで、EBPが「3つの輪」から成る考え方であること(セクション2)、それを実践に落とし込む5ステップのサイクル(セクション3)、そしてエビデンスの「強さ」をどう見極めるか(セクション4)を見てきた。ここからは、これらの視点を、実際に長期間にわたって効果検証が積み重ねられてきた一つの支援モデル——個別就労支援(Individual Placement and Support: IPS)——に当てはめて見ていく。</p>
+
+    <div class="reveal">
+    <p>IPSは、1990年代に米国で開発された、精神疾患のある人を対象とした援助付き雇用(supported employment)モデルである。職業訓練や「就労準備性」の確認を経て段階的に一般就労へ進むという、従来の職業リハビリテーションの発想——訓練してから配置する(train then place)——を逆転させ、まず一般就労の場に入り、必要な支援は働きながら提供する(配置してから訓練する: place then train)という考え方を特徴とする<sup>8</sup>。</p>
+    </div>
+
+    <div class="flow-compare reveal reveal-delay-1" aria-hidden="true">
+      <div class="flow-compare-row">
+        <span class="flow-tag flow-tag-old">従来型</span>
+        <span class="flow-step">訓練・準備</span>
+        <svg class="icon flow-arrow"><use href="#i-arrow-down"/></svg>
+        <span class="flow-step">一般就労</span>
+      </div>
+      <div class="flow-compare-row">
+        <span class="flow-tag flow-tag-ips">IPS</span>
+        <span class="flow-step">一般就労</span>
+        <svg class="icon flow-arrow"><use href="#i-arrow-down"/></svg>
+        <span class="flow-step">働きながらの訓練・支援</span>
+      </div>
+    </div>
+
+    <div class="reveal">
+    <p>この発想の転換を支えているのが、次の8つの基本原則である。タップして、それぞれの内容を見てみよう。</p>
+    </div>
+
+    <h3 class="subtitle reveal">8つの基本原則</h3>
+
+    <div class="toggle reveal reveal-delay-1" data-group="ips">
+      <button class="toggle-head">
+        <span class="ticon"><svg class="icon"><use href="#i-check"/></svg></span>
+        <span class="thead-text">
+          <span class="thead-title">① ゼロエクスクルージョン</span>
+          <span class="thead-sub">zero exclusion</span>
+        </span>
+        <svg class="icon chevron"><use href="#i-chevron"/></svg>
+      </button>
+      <div class="toggle-body">
+        <div class="toggle-body-inner">
+          <p>診断名、症状の重さ、これまでの就労経験、薬物・アルコール使用の有無、「就労準備ができているかどうか」といった基準によって対象者を絞り込まない。本人が一般就労を望んでいるという事実そのものが、利用の出発点となる。</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="toggle reveal reveal-delay-2" data-group="ips">
+      <button class="toggle-head">
+        <span class="ticon"><svg class="icon"><use href="#i-briefcase"/></svg></span>
+        <span class="thead-text">
+          <span class="thead-title">② 一般雇用(競争的雇用)へのフォーカス</span>
+          <span class="thead-sub">competitive employment</span>
+        </span>
+        <svg class="icon chevron"><use href="#i-chevron"/></svg>
+      </button>
+      <div class="toggle-body">
+        <div class="toggle-body-inner">
+          <p>目指すのは、最低賃金以上の賃金が支払われる、地域の一般労働市場における雇用(競争的雇用)である。保護的な作業環境や福祉的就労を、一般就労に至るまでの必須のステップとしては位置づけない。</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="toggle reveal reveal-delay-3" data-group="ips">
+      <button class="toggle-head">
+        <span class="ticon"><svg class="icon"><use href="#i-clock"/></svg></span>
+        <span class="thead-text">
+          <span class="thead-title">③ 迅速な職探し</span>
+          <span class="thead-sub">rapid job search</span>
+        </span>
+        <svg class="icon chevron"><use href="#i-chevron"/></svg>
+      </button>
+      <div class="toggle-body">
+        <div class="toggle-body-inner">
+          <p>長期間の職業訓練や評価を就労前に済ませることを前提とせず、本人の意向が確認できれば、サービス利用開始から概ね1か月程度を目安に、実際の職探しを始める。必要なスキルの多くは、実際の職場で、働きながら身につけていくという発想に立つ。</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="toggle reveal reveal-delay-1" data-group="ips">
+      <button class="toggle-head">
+        <span class="ticon"><svg class="icon"><use href="#i-person-heart"/></svg></span>
+        <span class="thead-text">
+          <span class="thead-title">④ 本人の興味・関心に基づく仕事探し</span>
+          <span class="thead-sub">attention to worker preferences</span>
+        </span>
+        <svg class="icon chevron"><use href="#i-chevron"/></svg>
+      </button>
+      <div class="toggle-body">
+        <div class="toggle-body-inner">
+          <p>職探しは、支援者が「適性がありそうだ」と判断した職種からではなく、本人が「やってみたい」と感じる仕事・働き方・職場の希望から出発する。</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="toggle reveal reveal-delay-2" data-group="ips">
+      <button class="toggle-head">
+        <span class="ticon"><svg class="icon"><use href="#i-search"/></svg></span>
+        <span class="thead-text">
+          <span class="thead-title">⑤ 系統的な職場開拓</span>
+          <span class="thead-sub">systematic job development</span>
+        </span>
+        <svg class="icon chevron"><use href="#i-chevron"/></svg>
+      </button>
+      <div class="toggle-body">
+        <div class="toggle-body-inner">
+          <p>雇用スペシャリストは、本人に代わって応募書類を送るだけの存在ではない。地域の雇用主と継続的な関係を築き、本人の興味や強みに合った求人——時に、公募される前の求人——につなげていく役割を担う。</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="toggle reveal reveal-delay-3" data-group="ips">
+      <button class="toggle-head">
+        <span class="ticon"><svg class="icon"><use href="#i-scale"/></svg></span>
+        <span class="thead-text">
+          <span class="thead-title">⑥ 個別の給付相談</span>
+          <span class="thead-sub">personalized benefits counseling</span>
+        </span>
+        <svg class="icon chevron"><use href="#i-chevron"/></svg>
+      </button>
+      <div class="toggle-body">
+        <div class="toggle-body-inner">
+          <p>就労によって、障害に関する年金・手当などの公的給付がどのように変化しうるかは、本人にとって大きな関心事であり、就労に踏み出すことへの不安要因にもなり得る。IPSでは、これを一般的な説明にとどめず、本人の状況に即した個別の情報提供を行う。</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="toggle reveal reveal-delay-1" data-group="ips">
+      <button class="toggle-head">
+        <span class="ticon"><svg class="icon"><use href="#i-loop"/></svg></span>
+        <span class="thead-text">
+          <span class="thead-title">⑦ 時間制限のない個別フォローアップ</span>
+          <span class="thead-sub">time-unlimited, individualized support</span>
+        </span>
+        <svg class="icon chevron"><use href="#i-chevron"/></svg>
+      </button>
+      <div class="toggle-body">
+        <div class="toggle-body-inner">
+          <p>就職した時点で支援が終了するのではなく、本人が必要とする間は、継続して支援が提供される。職場での困りごとへの対応、働き方の調整に関する相談、必要であれば再就職に向けた支援などが含まれる。</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="toggle reveal reveal-delay-2" data-group="ips">
+      <button class="toggle-head">
+        <span class="ticon"><svg class="icon"><use href="#i-merge"/></svg></span>
+        <span class="thead-text">
+          <span class="thead-title">⑧ 治療チームとの統合</span>
+          <span class="thead-sub">integration with treatment team</span>
+        </span>
+        <svg class="icon chevron"><use href="#i-chevron"/></svg>
+      </button>
+      <div class="toggle-body">
+        <div class="toggle-body-inner">
+          <p>雇用スペシャリストは、医療・心理的な支援を担うチームと定期的に情報を共有し、支援の方向性を揃える。雇用に関する支援と、治療・心理的な支援とが、別々の窓口でつながらないまま進んでしまうことを防ぐ。</p>
+        </div>
+      </div>
+    </div>
+
+    <h3 class="subtitle reveal">効果はどう示されているか</h3>
+    <div class="reveal">
+    <p>この8つの原則に基づく支援は、実際にどの程度の効果を示しているのか。IPS Employment Centerによる、複数のランダム化比較試験(RCT)を概観したまとめでは、IPSによる支援を受けた群と、従来型の職業リハビリテーション(対照群)とを比較した28件のRCTにおける一般就労率の値が示されている<sup>8</sup>。</p>
+    </div>
+
+    <div class="bar-chart reveal">
+      <div class="bar-row">
+        <div class="bar-row-label"><span>個別就労支援(IPS)</span><span class="pct">約55%</span></div>
+        <div class="bar-track"><span class="bar-fill fill-ips" style="--w:55%"></span></div>
+      </div>
+      <div class="bar-row">
+        <div class="bar-row-label"><span>従来型の職業リハビリテーション(対照群)</span><span class="pct">約25%</span></div>
+        <div class="bar-track"><span class="bar-fill fill-control" style="--w:25%"></span></div>
+      </div>
+      <p class="bar-chart-caption">28件のRCTの概観における一般就労率の値<sup>8</sup></p>
+    </div>
+
+    <div class="reveal">
+    <p>より厳密な系統的レビュー・メタアナリシスでも、同様の傾向が確認されている。重度の精神疾患のある人を対象とした17件のRCTを統合した解析では、IPSによる支援を受けた群が一般就労に至るリスク比(risk ratio)は、次のように報告されている。</p>
+    </div>
+
+    <div class="rr-block reveal">
+      <div class="stat-num">2.40<span class="unit">倍</span></div>
+      <div class="stat-label">一般就労に至るリスク比(95%信頼区間 1.99-2.90)。重度の精神疾患を対象とした17件のRCTのメタアナリシスによる<sup>9</sup></div>
+    </div>
+
+    <div class="reveal">
+    <p>この効果は、調査が行われた地域や、その地域の失業率・GDP成長率の違いを統制してもなお、また追跡期間が2年に及ぶ場合でも、一貫して認められたという<sup>9</sup>。特定の好条件下でしか発揮されない「脆い」効果ではないことを示す、重要な知見である。</p>
+    </div>
+
+    <div class="callout callout-critical reveal">
+      <svg class="icon"><use href="#i-question"/></svg>
+      <div>
+        <span class="callout-title">一方で、「他国にもそのまま当てはまるか」には疑問が残る</span>
+        <p>このメタアナリシスについては、「他国への一般化可能性については疑問が呈されている」という指摘もある<sup>9</sup>。分析対象となった17件のRCTの多くは、欧米——とりわけ米国——で実施されたものだ。セクション4で見た「研究対象者の多様性」という論点が、ここでも形を変えて現れている。<strong>効果が確認された支援モデルであっても、それが開発された国・制度的背景と、実践しようとする国の状況が異なれば、「同じように機能する」とは限らない</strong>。</p>
+      </div>
+    </div>
+
+    <div class="callout callout-note reveal">
+      <svg class="icon"><use href="#i-bridge"/></svg>
+      <div>
+        <span class="callout-title">では、日本ではどうなのか</span>
+        <p>次のセクションでは、IPSが日本でどのように検証され、どのように「翻訳」されてきたのかを見ていく。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ SECTION 6 ============ -->
+<section class="section section--alt" id="sec6">
+  <div class="wrap">
+    <div class="eyebrow reveal"><span class="num">06</span>日本</div>
+    <h2 class="title reveal">モデルは、海を越えられるか</h2>
+    <p class="lead reveal reveal-delay-1">前のセクションで見たIPSの効果(一般就労率や、RR=2.40といった数字)は、主に欧米——とりわけ米国——のRCTにもとづくものだった。効果が確認された支援モデルを、文化・制度・労働市場が異なる日本に持ち込むとき、何が問題になるのか。そして、その問題に、どう向き合うことができるのか。</p>
+
+    <div class="reveal">
+    <p>ある支援モデルを別の国・地域で実施するとき、しばしば起こるのが、「名前は同じでも、内容が変わってしまう」という問題である。「IPSを導入した」と言っても、実際には8つの原則のうち一部しか実施されていなかったり、運用の仕方が大きく異なっていたりすれば、それはもはや、セクション5で見た効果が確認された「同じもの」とは言えなくなってしまう。そこで必要になるのが、「このプログラムは、本来のモデルの原則に、どれだけ忠実に沿っているか」を確認するための、共通の「ものさし」——忠実度尺度(fidelity scale)である。</p>
+    </div>
+
+    <h3 class="subtitle reveal">日本での「翻訳」プロセス</h3>
+
+    <div class="steps reveal reveal-delay-1">
+      <div class="step-item">
+        <div class="step-num">1</div>
+        <div class="step-content">
+          <span class="step-en">Evidence — overseas</span>
+          <h4>海外で積み重ねられたエビデンス</h4>
+          <p>セクション5で見た「8つの原則」と、その効果(一般就労率やRR=2.40など)は、主に欧米のRCTによって積み重ねられたものだった。</p>
+        </div>
+      </div>
+      <div class="step-item">
+        <div class="step-num">2</div>
+        <div class="step-content">
+          <span class="step-en">Fidelity Scale — JiSEF</span>
+          <h4>「忠実さ」を測るものさしをつくる</h4>
+          <p>国際的に使われている25項目のIPS忠実度尺度をもとに、日本版の忠実度尺度——JiSEF(Japan IPS Supported Employment Fidelity scale)——が、国立精神・神経医療研究センター(NCNP)の山口創生氏らの研究グループによって開発・検証された(2016〜2019年)<sup>10</sup>。8つの原則それぞれが、実際の支援の中でどの程度実施されているかを点数化する、いわば「採点表」である。</p>
+        </div>
+      </div>
+      <div class="step-item">
+        <div class="step-num">3</div>
+        <div class="step-content">
+          <span class="step-en">RCT — in Japan</span>
+          <h4>日本国内での効果検証</h4>
+          <p>このような忠実度尺度が整備されることで、「同じ原則で動いているプログラム」を対象にした効果検証が可能になる——「同じ名前のプログラム」を比較するだけでは、効果検証として十分とは言えない。日本国内では、このJiSEFを基盤として、3件のRCTが実施された<sup>10</sup>。</p>
+        </div>
+      </div>
+    </div>
+
+    <h3 class="subtitle reveal">結果はどうだったか</h3>
+    <div class="reveal">
+    <p>3件のRCTのうち、2件でIPS群が対照群より統計的に有意に優れた結果を示した<sup>10</sup>。残りの1件では、有意な差は確認されなかった。</p>
+    </div>
+
+    <div class="rct-row reveal reveal-delay-1" aria-hidden="true">
+      <div class="rct-chip rct-yes"><strong>RCT 1</strong><span>有意差あり</span></div>
+      <div class="rct-chip rct-yes"><strong>RCT 2</strong><span>有意差あり</span></div>
+      <div class="rct-chip rct-no"><strong>RCT 3</strong><span>有意差なし</span></div>
+    </div>
+
+    <div class="callout callout-critical reveal">
+      <svg class="icon"><use href="#i-scale"/></svg>
+      <div>
+        <span class="callout-title">「3件中2件で優越性」をどう読むか</span>
+        <p>この結果を、「日本でも(おおむね)効果がある」と受け取ることもできるし、「3件中1件では差がなかった」ことを重く見て、慎重な見方をすることもできる。どちらの解釈にも、一定の根拠がある。重要なのは、結果が一様でないという事実そのものを、過度に楽観的にも、過度に悲観的にも解釈しないことだろう。サンプルサイズ、対照群として設定された支援の内容、対象者の特性など、研究デザイン上の違いが結果に影響する可能性は常にある——セクション4で見た「同じ種類の研究でも、質や文脈によって結果は変わりうる」という視点が、ここでも当てはまる。</p>
+      </div>
+    </div>
+
+    <div class="callout callout-note reveal">
+      <svg class="icon"><use href="#i-loop"/></svg>
+      <div>
+        <span class="callout-title">では、現場の一人ひとりへの支援は、どう確認するのか</span>
+        <p>JiSEFのような忠実度尺度は、「このプログラム全体が、モデルの原則にどれだけ忠実か」を確認するための、組織レベルの仕組みだった。これとは別に——日々の支援の中で、「この人への、この支援は、実際に役立っているか」を継続的に確認する仕組みもある。次のセクションでは、その一つの方法を見ていく。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ SECTION 7 ============ -->
+<section class="section" id="sec7">
+  <div class="wrap">
+    <div class="eyebrow reveal"><span class="num">07</span>現場</div>
+    <h2 class="title reveal">「うまくいっているか」を、どう確かめるか</h2>
+    <p class="lead reveal reveal-delay-1">セクション6では、プログラム全体が「モデルの原則に忠実かどうか」を確認する、組織レベルの仕組み——忠実度尺度——を見た。ここからは視点を変えて、日々の支援の中で、「この人への、この支援は、いま役立っているか」を確認するための、もう一つの仕組みを見ていく。これは、セクション3で見た5ステップサイクルのStep5「Assess(結果を確認する)」を、感覚だけに頼らずに行うための、具体的な方法の一つでもある。</p>
+
+    <div class="reveal">
+    <p>支援の現場では、利用者の状態を、支援者自身の印象や経験から評価することが多い。「Aさんは最近、落ち着いて作業に取り組めている」「Bさんは少し元気がないように見える」——これらの観察は、もちろん重要な情報である。しかし、印象だけに頼っていると、変化に気づくタイミングが遅れたり、本人と支援者の間で認識がずれたりすることもある。そこで、本人自身に、ごく短い質問に定期的に答えてもらい、その結果を支援に活かしていく——この仕組みは、ROM(Routine Outcome Monitoring:定期的なアウトカム測定)と呼ばれている。</p>
+    </div>
+
+    <h3 class="subtitle reveal">「測定→共有→調整」という、小さなサイクル</h3>
+
+    <div class="thread-wrap reveal" aria-hidden="true">
+      <svg viewBox="0 0 400 230">
+        <defs>
+          <marker id="romArrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+            <path d="M0,0 L10,5 L0,10 Z" fill="#8A8072"/>
+          </marker>
+        </defs>
+        <path d="M117,68 L156,68" fill="none" stroke="#8A8072" stroke-width="2.5" marker-end="url(#romArrow)"/>
+        <path d="M242,68 L281,68" fill="none" stroke="#8A8072" stroke-width="2.5" marker-end="url(#romArrow)"/>
+        <path d="M325,110 C325,195 75,195 75,110" fill="none" stroke="#8A8072" stroke-width="2.5" marker-end="url(#romArrow)"/>
+        <circle cx="75" cy="68" r="42" fill="#2B8C82" fill-opacity="0.18" stroke="#2B8C82" stroke-width="2.5"/>
+        <circle cx="200" cy="68" r="42" fill="#1C3144" fill-opacity="0.14" stroke="#1C3144" stroke-width="2.5"/>
+        <circle cx="325" cy="68" r="42" fill="#D9923D" fill-opacity="0.18" stroke="#D9923D" stroke-width="2.5"/>
+        <text class="thread-center-label" style="fill:#1F6A62;font-size:19px" x="75" y="75" text-anchor="middle">測定</text>
+        <text class="thread-center-label" style="font-size:19px" x="200" y="75" text-anchor="middle">共有</text>
+        <text class="thread-center-label" style="fill:#9C6420;font-size:19px" x="325" y="75" text-anchor="middle">調整</text>
+        <text class="thread-label" x="75" y="128" text-anchor="middle">Measure</text>
+        <text class="thread-label" x="200" y="128" text-anchor="middle">Share (feedback)</text>
+        <text class="thread-label" x="325" y="128" text-anchor="middle">Adjust</text>
+      </svg>
+    </div>
+    <p class="diagram-caption reveal">このサイクルを、支援が続く間、繰り返す</p>
+
+    <div class="reveal reveal-delay-1">
+    <p><strong>①測定(Measure)</strong> — 支援の節目ごとに——たとえば数週に一度——本人自身に、ごく短い質問(「今の支援は役に立っていると感じるか」「目標に対する達成度はどのくらいか」など)に、毎回同じ形式で答えてもらう。ポイントは、これが支援者による評価ではなく、本人自身の視点を記録するものだという点である。</p>
+    </div>
+
+    <div class="reveal reveal-delay-2">
+    <p><strong>②共有(Share / feedback)</strong> — 測定した結果を、本人と——必要に応じて支援チームとも——共有する。前回・前々回の結果と並べて見ることで、「良くなっている」「変わっていない」「悪くなっている」という変化の方向が、印象ではなくデータとしても見えてくる。</p>
+    </div>
+
+    <div class="reveal reveal-delay-3">
+    <p><strong>③調整(Adjust)</strong> — 変化の方向が思わしくない場合、それは「この支援のやり方が、いまのこの人には合っていないかもしれない」という、早い段階でのサインになる。サインに気づいた時点で支援の内容・頻度・アプローチを見直す——その結果がまた、次の測定につながっていく。</p>
+    </div>
+
+    <div class="reveal">
+    <p>このような「測定→共有→調整」のサイクル——特に、測定結果を本人やチームに「共有」するプロセスを含む形——は、実際に支援の効果を高めることが、複数の研究で報告されている<sup>11</sup>。</p>
+    <p>しかし、こうした効果が報告されているにもかかわらず、実際にこの仕組みを定期的に活用している専門職の割合は、決して高くない。ある調査では、カナダの心理職のうち、定期的に効果測定を活用していたのは約12%にとどまったと報告されている<sup>11</sup>。</p>
+    </div>
+
+    <div class="callout callout-critical reveal">
+      <svg class="icon"><use href="#i-alert"/></svg>
+      <div>
+        <span class="callout-title">エビデンスがあることと、それが行われていることは、別の話</span>
+        <p>なぜ、効果が報告されているにもかかわらず、現場での活用が進まないのか——時間的な制約、「数値化すること」への心理的な抵抗、既存の業務フローへの組み込みにくさなど、考えられる要因は一つではない。しかし、この「知っていることと、行っていることの間の距離」という構図そのものは、決して新しいものではない。セクション1で見た、コクランによる50年前の指摘——「効果があると信じられている治療」と「実際に効果が確認された治療」は必ずしも一致しない——と、形を変えて、ここにも現れている。</p>
+      </div>
+    </div>
+
+    <div class="callout callout-note reveal">
+      <svg class="icon"><use href="#i-merge"/></svg>
+      <div>
+        <span class="callout-title">ここまでの旅を、もう一度1つに</span>
+        <p>ここまで、EBPという考え方の枠組み(セクション1〜4)、実際の支援モデルでの実例(セクション5〜6)、そして現場での小さな実践(セクション7)を見てきた。最後のセクションでは、これらすべてを、もう一度——最初に見た「3つの輪」に立ち戻って——1つに結びつける。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ SECTION 8 ============ -->
+<section class="section section--alt" id="sec8">
+  <div class="wrap">
+    <div class="eyebrow reveal"><span class="num">08</span>まとめ</div>
+    <h2 class="title reveal">3つの輪が、もう一度1つになる</h2>
+    <p class="lead reveal reveal-delay-1">ここまでの旅を、もう一度たどってみよう。なぜ「エビデンス」という言葉が増えたのか、という背景(セクション1)。EBPとは何なのか、という3つの輪のモデル(セクション2)。それを実践に落とし込む、5ステップのサイクル(セクション3)。そして、それぞれの輪をめぐる4つの具体的な探究——エビデンスの「強さ」の見極め方(セクション4)、強いエビデンスを持つ支援モデルの実例(セクション5)、そのモデルが文脈を越えるときに何が起こるか(セクション6)、現場の一人ひとりへの支援を確認する小さな仕組み(セクション7)。</p>
+
+    <div class="thread-wrap reveal reveal-delay-1" aria-hidden="true">
+      <svg viewBox="0 0 400 365">
+        <circle cx="145" cy="128" r="92" fill="#2B8C82" fill-opacity="0.20" stroke="#2B8C82" stroke-width="2.5"/>
+        <circle cx="255" cy="128" r="92" fill="#1C3144" fill-opacity="0.16" stroke="#1C3144" stroke-width="2.5"/>
+        <circle cx="200" cy="222" r="92" fill="#D9923D" fill-opacity="0.20" stroke="#D9923D" stroke-width="2.5"/>
+        <text class="thread-label" style="fill:#1F6A62" x="103" y="24" text-anchor="middle">研究知見</text>
+        <text class="thread-label" style="fill:#1C3144" x="297" y="24" text-anchor="middle">臨床的専門性</text>
+        <text class="thread-label" style="fill:#9C6420" x="200" y="350" text-anchor="middle">本人の特性・価値観・状況</text>
+        <text class="thread-center-label" x="200" y="172" text-anchor="middle">良い支援判断</text>
+      </svg>
+    </div>
+
+    <div class="reveal">
+    <p>セクション2で見た3つの輪——研究知見、臨床的専門性、そして本人の特性・価値観・状況——は、それぞれが独立した「正しさ」の基準ではない。3つが重なり合う部分、すなわち中央の「良い支援判断」こそが、EBPが目指す場所である。ここまでの探究は、この3つの輪それぞれに、具体的な姿を与えてきた、と見ることができる。</p>
+    </div>
+
+    <div class="reveal">
+    <p>「研究知見」の輪については、セクション4で、その「強さ」をどう見極めるか——エビデンスにも質の差があること、研究対象者の多様性という限界——を見た。セクション5では、実際に強いエビデンスを持つ支援モデル(IPS)がどのようなものかを、8つの原則と、RR=2.40という数字を通じて見た。</p>
+    <p>「本人の特性・価値観・状況」の輪については、セクション6で、エビデンスが確立された「文脈」と、それを実践しようとする「文脈」が異なるとき、何が起こるかを見た。一人の利用者の特性・価値観だけでなく、その人が生きている社会・制度という、より大きな「文脈」もまた、この輪に含まれている。</p>
+    <p>「臨床的専門性」の輪については、セクション7で、支援者の専門性を、感覚や経験だけに依存させず、本人からの定期的なフィードバックによって継続的に更新していく仕組み(ROM)を見た。</p>
+    <p>そして、これら3つの輪を、一度きりではなく繰り返し統合していくプロセスこそが、セクション3で見た5ステップのサイクルである。ROMの「測定→共有→調整」(セクション7)は、この5ステップサイクルの、いわば縮小版でもある。</p>
+    </div>
+
+    <div class="callout callout-note reveal">
+      <svg class="icon"><use href="#i-refresh"/></svg>
+      <div>
+        <span class="callout-title">このページ自体も、「更新され続けるもの」である</span>
+        <p>EBPは、「エビデンスさえあれば、それに従えばよい」という考え方ではない。エビデンスは判断のための材料の一つであり、それをどう使うかは、専門性と、本人との対話に委ねられている。このページで紹介した内容も、それ自体が「最終的な答え」ではなく、新しい研究や、現場での経験によって、今後更新されていくべきものである——それこそが、EBPという考え方が、この50年間、繰り返してきたことそのものだ。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ SECTION 9 ============ -->
+<section class="section" id="sec9">
+  <div class="wrap">
+    <div class="eyebrow reveal"><span class="num">09</span>出典</div>
+    <h2 class="title reveal">出典</h2>
+    <p class="lead reveal reveal-delay-1">本文中の上付き数字(<sup>1</sup>〜<sup>12</sup>)は、以下の出典に対応している。可能な限り、一次資料——原論文のDOI、PubMed、学会・行政機関の公式ページなど——へのリンクを示した。</p>
+
+    <div class="ref-list reveal">
+      <div class="ref-item">
+        <div class="step-num">1</div>
+        <div class="ref-body">
+          Sackett DL, Rosenberg WMC, Gray JAM, Haynes RB, Richardson WS (1996). <strong>BMJ</strong>, 312(7023), 71–72. — 「最良の研究知見と臨床的専門性を統合する」というEBMの定義。
+          <a class="ref-link" href="https://doi.org/10.1136/bmj.312.7023.71" target="_blank" rel="noopener"><svg class="icon"><use href="#i-link"/></svg>doi.org/10.1136/bmj.312.7023.71</a>
+        </div>
+      </div>
+      <div class="ref-item">
+        <div class="step-num">2</div>
+        <div class="ref-body">
+          Encyclopaedia Britannica. "Archibald Leman Cochrane." — Cochrane(1972年)による指摘、Guyattら(1991年)による「evidence-based medicine」という語の使用、Cochrane Collaboration(1993年)発足の経緯について。
+          <a class="ref-link" href="https://www.britannica.com/biography/Archibald-Leman-Cochrane" target="_blank" rel="noopener"><svg class="icon"><use href="#i-link"/></svg>britannica.com/biography/Archibald-Leman-Cochrane</a>
+        </div>
+      </div>
+      <div class="ref-item">
+        <div class="step-num">3</div>
+        <div class="ref-body">
+          APA Presidential Task Force on Evidence-Based Practice (2006). <strong>American Psychologist</strong>, 61(4), 271–285. — EBMの定義を心理学領域に拡張し、「臨床的専門性」「クライアントの特性・文化・価値観」を明示したAPAの声明。
+          <a class="ref-link" href="https://www.apa.org/practice/guidelines/evidence-based-statement" target="_blank" rel="noopener"><svg class="icon"><use href="#i-link"/></svg>apa.org/practice/guidelines/evidence-based-statement</a>
+        </div>
+      </div>
+      <div class="ref-item">
+        <div class="step-num">4</div>
+        <div class="ref-body">
+          Evidence-Based Behavioral Practice (EBBP.org). "Steps of EBBP." — Ask・Acquire・Appraise・Apply・Assessの5ステップサイクル。
+          <a class="ref-link" href="https://ebbp.org/ebbp/steps" target="_blank" rel="noopener"><svg class="icon"><use href="#i-link"/></svg>ebbp.org/ebbp/steps</a>
+        </div>
+      </div>
+      <div class="ref-item">
+        <div class="step-num">5</div>
+        <div class="ref-body">
+          Guyatt GH, et al., for the GRADE Working Group (2008). <strong>BMJ</strong>, 336(7650), 924–926. — エビデンスの「強さ」を評価するGRADEアプローチ。
+          <a class="ref-link" href="https://doi.org/10.1136/bmj.39489.470347.AD" target="_blank" rel="noopener"><svg class="icon"><use href="#i-link"/></svg>doi.org/10.1136/bmj.39489.470347.AD</a>
+        </div>
+      </div>
+      <div class="ref-item">
+        <div class="step-num">6</div>
+        <div class="ref-body">
+          He J, et al. (2020). <strong>Trials</strong>, 21, 228. — RCTにおける参加者の選択基準に関する系統的レビュー(除外率の中央値は77.1%)。
+          <a class="ref-link" href="https://doi.org/10.1186/s13063-020-4139-0" target="_blank" rel="noopener"><svg class="icon"><use href="#i-link"/></svg>doi.org/10.1186/s13063-020-4139-0</a>
+        </div>
+      </div>
+      <div class="ref-item">
+        <div class="step-num">7</div>
+        <div class="ref-body">
+          Henrich J, Heine SJ, Norenzayan A (2010). <strong>Behavioral and Brain Sciences</strong>, 33(2–3), 61–83. — 心理学のトップジャーナル掲載論文の被験者の96%が「WEIRD」(欧米・高学歴・産業化・富裕・民主主義)社会出身であり、68%が米国在住者のみを対象としていたことを示した研究。
+        </div>
+      </div>
+      <div class="ref-item">
+        <div class="step-num">8</div>
+        <div class="ref-body">
+          Drake RE, Bond GR, Becker DR (2012). <strong>Individual Placement and Support: An Evidence-Based Approach to Supported Employment</strong>. Oxford University Press; および IPS Employment Center, "IPS Practice &amp; Principles." — IPSの8つの基本原則、および28件のRCTにおける一般就労率(IPS群 約55% vs 対照群 約25%)について。
+          <a class="ref-link" href="https://ipsworks.org/index.php/documents/ips-practice-and-principles/" target="_blank" rel="noopener"><svg class="icon"><use href="#i-link"/></svg>ipsworks.org/index.php/documents/ips-practice-and-principles</a>
+        </div>
+      </div>
+      <div class="ref-item">
+        <div class="step-num">9</div>
+        <div class="ref-body">
+          Modini M, et al. (2016). <strong>British Journal of Psychiatry</strong>, 209(1), 14–22. — 重度の精神疾患のある人を対象とした17件のRCTのメタアナリシス(IPSによる一般就労のリスク比 RR=2.40, 95%CI 1.99–2.90)。
+          <a class="ref-link" href="https://pubmed.ncbi.nlm.nih.gov/27103678/" target="_blank" rel="noopener"><svg class="icon"><use href="#i-link"/></svg>pubmed.ncbi.nlm.nih.gov/27103678</a>
+        </div>
+      </div>
+      <div class="ref-item">
+        <div class="step-num">10</div>
+        <div class="ref-body">
+          国立精神・神経医療研究センター(NCNP)・山口創生ら. 「JiSEF(Japan IPS Supported Employment Fidelity scale)の開発・検証、および日本国内における効果検証研究」(2016〜2019年)。
+          <a class="ref-link" href="https://www.ncnp.go.jp/nimh/chiiki/research/05.html" target="_blank" rel="noopener"><svg class="icon"><use href="#i-link"/></svg>ncnp.go.jp/nimh/chiiki/research/05.html</a>
+        </div>
+      </div>
+      <div class="ref-item">
+        <div class="step-num">11</div>
+        <div class="ref-body">
+          Barkham M, et al. (2023). <strong>Psychotherapy Research</strong>. — ROM(定期的なアウトカム測定)に関するレビュー。あわせて、De Jong et al.(2021、フィードバックの共有が転帰を改善することを示した研究)、および Ionita &amp; Fitzpatrick(2014、Lampis et al. 2024 所収——カナダの心理職における定期的な効果測定の活用率が約12%であったことを報告)を参照。
+          <a class="ref-link" href="https://doi.org/10.1080/10503307.2023.2181114" target="_blank" rel="noopener"><svg class="icon"><use href="#i-link"/></svg>doi.org/10.1080/10503307.2023.2181114</a>
+        </div>
+      </div>
+      <div class="ref-item">
+        <div class="step-num">12</div>
+        <div class="ref-body">
+          内閣府.「エビデンスに基づく政策立案(EBPM)の推進」
+          <a class="ref-link" href="https://www.cao.go.jp/others/kichou/ebpm/ebpm.html" target="_blank" rel="noopener"><svg class="icon"><use href="#i-link"/></svg>cao.go.jp/others/kichou/ebpm/ebpm.html</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="colophon">
+  <span class="name">岡村雄一郎</span>
+</footer>
+
+<script>
+(function(){
+  "use strict";
+
+  /* ---------- Progress bar ---------- */
+  var progressBar = document.getElementById('progressBar');
+  function updateProgressBar(){
+    var docH = document.documentElement.scrollHeight - window.innerHeight;
+    var scrolled = docH > 0 ? (window.scrollY / docH) * 100 : 0;
+    progressBar.style.width = scrolled + '%';
+  }
+  window.addEventListener('scroll', updateProgressBar, {passive:true});
+  updateProgressBar();
+
+  /* ---------- Scroll-reveal via IntersectionObserver ---------- */
+  var revealEls = document.querySelectorAll('.reveal');
+  var revealObserver = new IntersectionObserver(function(entries){
+    entries.forEach(function(entry){
+      if(entry.isIntersecting){
+        entry.target.classList.add('is-visible');
+        revealObserver.unobserve(entry.target);
+      }
+    });
+  },{threshold:0.15, rootMargin:'0px 0px -40px 0px'});
+  revealEls.forEach(function(el){ revealObserver.observe(el); });
+
+  /* Thread hero animation trigger */
+  var threadEls = document.querySelectorAll('.thread-wrap');
+  var threadObserver = new IntersectionObserver(function(entries){
+    entries.forEach(function(entry){
+      if(entry.isIntersecting){
+        entry.target.classList.add('is-visible');
+        threadObserver.unobserve(entry.target);
+      }
+    });
+  },{threshold:0.3});
+  threadEls.forEach(function(el){ threadObserver.observe(el); });
+
+  /* ---------- Sticky nav: active link highlight ---------- */
+  var navLinks = document.querySelectorAll('.topnav a');
+  var sections = [];
+  navLinks.forEach(function(link){
+    var id = link.getAttribute('data-nav');
+    var sec = document.getElementById(id);
+    if(sec) sections.push({id:id, el:sec, link:link});
+  });
+  function highlightNav(){
+    var pos = window.scrollY + window.innerHeight * 0.35;
+    var current = sections[0];
+    sections.forEach(function(s){
+      if(s.el.offsetTop <= pos) current = s;
+    });
+    navLinks.forEach(function(l){ l.classList.remove('active'); });
+    if(current){
+      current.link.classList.add('active');
+      var inner = document.getElementById('topnavInner');
+      var linkRect = current.link.getBoundingClientRect();
+      var innerRect = inner.getBoundingClientRect();
+      inner.scrollLeft += (linkRect.left - innerRect.left) - innerRect.width/2 + linkRect.width/2;
+    }
+  }
+  window.addEventListener('scroll', highlightNav, {passive:true});
+  highlightNav();
+
+  /* ---------- Generic toggle / accordion ---------- */
+  document.addEventListener('click', function(e){
+    var head = e.target.closest('.toggle-head');
+    if(!head) return;
+    var item = head.closest('.toggle');
+    var wasOpen = item.classList.contains('is-open');
+    if(item.hasAttribute('data-group')){
+      var group = item.getAttribute('data-group');
+      document.querySelectorAll('.toggle[data-group="'+group+'"]').forEach(function(t){
+        if(t !== item) t.classList.remove('is-open');
+      });
+    }
+    item.classList.toggle('is-open', !wasOpen);
+  });
+
+  // EXTRA_JS_INSERT_POINT
+})();
+</script>
+<p style="margin:0;padding:20px 24px;background:#eff1f1;color:#2c3235;font:15px/1.9 'Hiragino Sans','Noto Sans JP',sans-serif;text-align:center;position:relative;z-index:1"><a href="/zukai/" style="color:#2f5d73;text-decoration:underline;text-underline-offset:4px">図解の一覧へ戻る</a></p></body>
+</html>

@@ -1,0 +1,1492 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ASD実践リファレンス｜専門知識</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@300;400;600;700&family=Noto+Sans+JP:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#F8F5EE;--bg2:#FFFFFF;--nv:#1B3A5C;--nv2:#2D5A8E;--tl:#2E7D6E;--tl2:#48A090;--am:#C4773B;--am2:#E8A86A;--rd:#B83A2E;--tx:#1A2332;--tx2:#3D4F6A;--tx3:#5A6B7B;--tx4:#8899AA;--bd:#D5CFC0;--bd2:#ECE8DE}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'Noto Sans JP','Hiragino Kaku Gothic ProN',sans-serif;background:var(--bg);color:var(--tx);line-height:1.85;font-size:15px}
+#pgbar{position:fixed;top:0;left:0;height:3px;background:linear-gradient(90deg,var(--tl),var(--nv2));z-index:9999;width:0;transition:width .1s linear}
+#snav{position:fixed;right:18px;top:50%;transform:translateY(-50%);z-index:200;display:flex;flex-direction:column;gap:5px}
+.ndot{width:7px;height:7px;border-radius:50%;background:var(--bd);cursor:pointer;transition:all .25s;position:relative}
+.ndot.active{background:var(--nv);transform:scale(1.55)}
+.ndot::after{content:attr(data-label);position:absolute;right:calc(100% + 12px);top:50%;transform:translateY(-50%);background:var(--nv);color:#fff;padding:3px 8px;border-radius:3px;font-size:11px;white-space:nowrap;font-family:'Noto Sans JP',sans-serif;opacity:0;pointer-events:none;transition:opacity .2s}
+.ndot:hover::after{opacity:1}
+.wrap{max-width:860px;margin:0 auto;padding:0 28px}
+section{padding:88px 0}
+section:nth-child(even){background:var(--bg2)}
+.rv{opacity:0;transform:translateY(26px);transition:opacity .65s ease,transform .65s ease}
+.rv.on{opacity:1;transform:translateY(0)}
+.d1{transition-delay:.1s}.d2{transition-delay:.2s}.d3{transition-delay:.3s}.d4{transition-delay:.4s}
+.sec-lbl{display:inline-flex;align-items:center;gap:7px;font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--tl);margin-bottom:12px}
+.sec-lbl svg{width:13px;height:13px;stroke:var(--tl);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.sec-ttl{font-family:'Noto Serif JP','Yu Mincho',serif;font-size:1.85rem;font-weight:700;color:var(--nv);line-height:1.3;margin-bottom:10px}
+.sec-sub{font-size:1rem;color:var(--tx3);margin-bottom:38px;line-height:1.75}
+h3.sh{font-family:'Noto Serif JP',serif;font-size:1.1rem;font-weight:600;color:var(--nv);margin:26px 0 10px}
+p{color:var(--tx3);margin-bottom:13px;line-height:1.85}
+strong{color:var(--tx2);font-weight:600}
+#hero{min-height:100vh;background:linear-gradient(145deg,#0A1E38 0%,#1B3A5C 40%,#2D5A8E 75%,#335F80 100%);display:flex;align-items:center;padding:80px 0 100px;position:relative;overflow:hidden}
+#hero::before{content:'';position:absolute;top:-200px;right:-200px;width:550px;height:550px;border-radius:50%;background:rgba(46,125,110,.12)}
+#hero::after{content:'';position:absolute;bottom:-120px;left:-80px;width:320px;height:320px;border-radius:50%;background:rgba(196,119,59,.1)}
+.h-badge{display:inline-block;padding:5px 14px;background:rgba(46,125,110,.25);border:1px solid rgba(46,125,110,.4);border-radius:4px;font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:#7EC8B8;margin-bottom:22px}
+.h-ttl{font-family:'Noto Serif JP',serif;font-size:3rem;font-weight:700;color:#fff;line-height:1.25;margin-bottom:20px}
+.h-ttl span{color:#7EC8B8}
+.h-desc{font-size:1rem;color:rgba(255,255,255,.72);max-width:580px;margin-bottom:36px;line-height:1.9}
+.h-meta{display:flex;gap:24px;flex-wrap:wrap}
+.h-mi{display:flex;align-items:center;gap:7px;font-size:12px;color:rgba(255,255,255,.55)}
+.h-mi svg{stroke:rgba(255,255,255,.45);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;width:14px;height:14px}
+.h-scroll{position:absolute;bottom:30px;left:50%;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:6px;color:rgba(255,255,255,.35);font-size:11px;letter-spacing:.1em;animation:bounce 2s ease-in-out infinite}
+@keyframes bounce{0%,100%{transform:translateX(-50%) translateY(0)}50%{transform:translateX(-50%) translateY(7px)}}
+.h-scroll svg{stroke:rgba(255,255,255,.35);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;width:20px;height:20px}
+.cl{background:var(--bg2);border-left:4px solid var(--nv);border-radius:0 8px 8px 0;padding:15px 19px;margin:20px 0}
+.cl.t{border-color:var(--tl)}.cl.a{border-color:var(--am)}.cl.r{border-color:var(--rd)}
+.cl-hd{font-size:12px;font-weight:700;color:var(--nv);margin-bottom:5px;display:flex;align-items:center;gap:7px}
+.cl.t .cl-hd{color:var(--tl)}.cl.a .cl-hd{color:var(--am)}.cl.r .cl-hd{color:var(--rd)}
+.cl p{margin:0;font-size:13.5px}
+.sg{display:grid;grid-template-columns:repeat(auto-fit,minmax(168px,1fr));gap:13px;margin:26px 0}
+.sc{background:var(--bg2);border:1px solid var(--bd2);border-radius:10px;padding:19px 17px;text-align:center}
+.sn{font-family:'Noto Serif JP',serif;font-size:2.1rem;font-weight:700;color:var(--nv);display:block;line-height:1;margin-bottom:5px}
+.sl{font-size:12px;color:var(--tx3);line-height:1.5}
+.ss{font-size:10px;color:var(--tx4);margin-top:5px}
+.tl-wrap{position:relative;padding-left:30px;margin:26px 0}
+.tl-wrap::before{content:'';position:absolute;left:8px;top:8px;bottom:8px;width:2px;background:var(--bd)}
+.tl-it{position:relative;margin-bottom:23px}
+.tl-it::before{content:'';position:absolute;left:-26px;top:5px;width:12px;height:12px;border-radius:50%;background:var(--nv);border:3px solid var(--bg)}
+.tl-it.t::before{background:var(--tl)}.tl-it.a::before{background:var(--am)}.tl-it.r::before{background:var(--rd)}
+.tl-yr{font-size:11px;font-weight:700;color:var(--tl);letter-spacing:.08em;margin-bottom:3px}
+.tl-ti{font-size:14px;font-weight:600;color:var(--tx);margin-bottom:3px}
+.tl-de{font-size:13px;color:var(--tx3);line-height:1.7}
+.acc{border:1px solid var(--bd2);border-radius:10px;overflow:hidden;margin:18px 0}
+.acc-it{border-bottom:1px solid var(--bd2)}.acc-it:last-child{border-bottom:none}
+.acc-hd{display:flex;align-items:center;justify-content:space-between;padding:14px 17px;cursor:pointer;background:var(--bg2);transition:background .18s;gap:10px}
+.acc-hd:hover{background:var(--bg)}.acc-hd.open{background:rgba(27,58,92,.04)}
+.acc-hl{display:flex;align-items:flex-start;gap:10px}
+.acc-nm{font-size:10px;font-weight:700;color:var(--nv);background:rgba(27,58,92,.08);padding:3px 7px;border-radius:3px;white-space:nowrap;margin-top:2px;flex-shrink:0}
+.acc-tt{font-size:14px;font-weight:600;color:var(--tx);line-height:1.5}
+.acc-tt small{display:block;font-size:11.5px;font-weight:400;color:var(--tx3);margin-top:2px}
+.acc-cv{width:18px;height:18px;stroke:var(--tx4);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;transition:transform .25s;flex-shrink:0}
+.acc-hd.open .acc-cv{transform:rotate(180deg)}
+.acc-bd{max-height:0;overflow:hidden;transition:max-height .38s ease}
+.acc-in{padding:15px 17px 19px 37px;border-top:1px solid var(--bd2)}
+.acc-in p{font-size:13.5px;margin-bottom:9px}.acc-in p:last-child{margin:0}
+.acc-eg{background:rgba(27,58,92,.04);border-radius:6px;padding:10px 12px;font-size:13px;color:var(--tx3);margin-top:8px}
+.acc-eg strong{font-size:11px;font-weight:700;color:var(--nv);text-transform:uppercase;letter-spacing:.05em;display:block;margin-bottom:3px}
+.sev-g{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:20px 0}
+.sev-c{border-radius:8px;padding:15px;border:1px solid}
+.sev-c.l1{border-color:rgba(196,119,59,.3);background:rgba(196,119,59,.04)}
+.sev-c.l2{border-color:rgba(27,58,92,.18);background:rgba(27,58,92,.04)}
+.sev-c.l3{border-color:rgba(46,125,110,.25);background:rgba(46,125,110,.04)}
+.sev-lv{font-size:10px;font-weight:700;letter-spacing:.08em;margin-bottom:6px}
+.sev-c.l1 .sev-lv{color:var(--am)}.sev-c.l2 .sev-lv{color:var(--nv)}.sev-c.l3 .sev-lv{color:var(--tl)}
+.sev-ti{font-size:13px;font-weight:600;color:var(--tx);margin-bottom:5px}
+.sev-de{font-size:12px;color:var(--tx3);line-height:1.6}
+.sen-g{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:13px;margin:22px 0}
+.sen-c{background:var(--bg2);border:1px solid var(--bd2);border-radius:10px;padding:15px;cursor:pointer;transition:all .2s;user-select:none}
+.sen-c:hover{border-color:var(--tl);transform:translateY(-1px)}
+.sen-c.open{border-color:var(--tl);box-shadow:0 4px 14px rgba(46,125,110,.1)}
+.sen-hd{display:flex;align-items:center;gap:9px;margin-bottom:8px}
+.sen-ic{width:31px;height:31px;background:rgba(46,125,110,.08);border-radius:7px;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.sen-ic svg{width:16px;height:16px;stroke:var(--tl);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.sen-nm{font-size:13.5px;font-weight:600;color:var(--tx)}
+.sen-sb{font-size:11px;color:var(--tx4)}
+.sen-ht{font-size:11px;color:var(--tl);margin-top:4px}
+.sen-ex{display:none;margin-top:11px;padding-top:11px;border-top:1px solid var(--bd2)}
+.sen-c.open .sen-ex{display:block}
+.sen-rw{margin-bottom:9px}
+.sen-tp{font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.08em;padding:2px 6px;border-radius:3px;display:inline-block;margin-bottom:3px}
+.sen-tp.hy{color:var(--rd);background:rgba(184,58,46,.08)}
+.sen-tp.ho{color:var(--nv2);background:rgba(27,58,92,.08)}
+.sen-rw p{font-size:12.5px;color:var(--tx3);margin:3px 0 0;line-height:1.6}
+.ef-g{display:grid;grid-template-columns:repeat(auto-fit,minmax(245px,1fr));gap:13px;margin:22px 0}
+.ef-c{background:var(--bg2);border:1px solid var(--bd2);border-radius:10px;padding:17px;cursor:pointer;transition:all .2s}
+.ef-c:hover{border-color:var(--nv2)}.ef-c.open{border-color:var(--nv)}
+.ef-hd{display:flex;align-items:center;gap:9px;margin-bottom:7px}
+.ef-nm-n{width:26px;height:26px;background:var(--nv);color:#fff;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;flex-shrink:0}
+.ef-nm{font-size:13.5px;font-weight:600;color:var(--tx)}
+.ef-nm small{display:block;font-size:11px;font-weight:400;color:var(--tx4)}
+.ef-br{font-size:12.5px;color:var(--tx3);line-height:1.6}
+.ef-bd{display:none;margin-top:11px;padding-top:11px;border-top:1px solid var(--bd2)}
+.ef-c.open .ef-bd{display:block}
+.ef-bd p{font-size:13px;margin-bottom:8px}
+.ef-eg{background:rgba(27,58,92,.04);border-radius:6px;padding:10px 12px;font-size:12.5px;color:var(--tx3);margin-top:7px}
+.ef-eg strong{font-size:10px;font-weight:700;color:var(--nv);text-transform:uppercase;letter-spacing:.05em;display:block;margin-bottom:3px}
+.ef-sp{background:rgba(46,125,110,.05);border-radius:6px;padding:8px 11px;font-size:12px;color:var(--tx3);margin-top:5px}
+.ef-sp strong{font-size:10px;font-weight:700;color:var(--tl);text-transform:uppercase;letter-spacing:.05em;display:block;margin-bottom:3px}
+.en-wr{background:var(--bg2);border:1px solid var(--bd2);border-radius:12px;padding:21px;margin:21px 0}
+.en-ti{font-size:13px;font-weight:600;color:var(--tx);margin-bottom:13px}
+.en-tr{height:28px;background:var(--bd2);border-radius:14px;overflow:hidden;margin-bottom:9px}
+.en-fi{height:100%;border-radius:14px;background:var(--tl);transition:width 1s ease,background 1s ease;display:flex;align-items:center;padding-left:14px;min-width:44px}
+.en-fi span{font-size:12px;font-weight:700;color:#fff}
+.en-no{font-size:12px;color:var(--tx4);margin-bottom:13px;line-height:1.6}
+.en-bt{display:flex;gap:8px;flex-wrap:wrap;margin-top:13px}
+.ebn{padding:7px 12px;border-radius:6px;font-size:12.5px;cursor:pointer;border:1px solid var(--bd);background:var(--bg);color:var(--tx3);font-family:'Noto Sans JP',sans-serif;transition:all .2s}
+.ebn:hover{background:var(--nv);color:#fff;border-color:var(--nv)}
+.ebn-r{padding:7px 12px;border-radius:6px;font-size:12.5px;cursor:pointer;border:1px solid var(--tl);background:transparent;color:var(--tl);font-family:'Noto Sans JP',sans-serif;transition:all .2s}
+.ebn-r:hover{background:var(--tl);color:#fff}
+.mk-g{display:grid;grid-template-columns:repeat(3,1fr);gap:11px;margin:19px 0}
+.mk-c{background:var(--bg2);border:1px solid var(--bd2);border-radius:8px;padding:14px}
+.mk-ti{font-size:12.5px;font-weight:600;color:var(--nv);margin-bottom:6px}
+.mk-de{font-size:12px;color:var(--tx3);line-height:1.6}
+.mk-eg{font-size:11.5px;color:var(--tl);margin-top:5px}
+.bt-tbl{width:100%;border-collapse:collapse;margin:21px 0;font-size:13px}
+.bt-tbl th{background:var(--nv);color:#fff;padding:11px 14px;text-align:left;font-weight:600;font-size:12px}
+.bt-tbl th:first-child{border-radius:8px 0 0 0}.bt-tbl th:last-child{border-radius:0 8px 0 0}
+.bt-tbl td{padding:11px 14px;border-bottom:1px solid var(--bd2);color:var(--tx3);vertical-align:top}
+.bt-tbl tr:nth-child(even) td{background:rgba(27,58,92,.025)}
+.bt-tbl tr:last-child td{border-bottom:none}
+.bt-tbl tr:last-child td:first-child{border-radius:0 0 0 8px}.bt-tbl tr:last-child td:last-child{border-radius:0 0 8px 0}
+.str-g{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin:22px 0}
+.str-c{background:var(--bg2);border:1px solid var(--bd2);border-radius:10px;padding:15px;border-top:3px solid var(--tl)}
+.str-ic{width:29px;height:29px;background:rgba(46,125,110,.08);border-radius:6px;display:flex;align-items:center;justify-content:center;margin-bottom:9px}
+.str-ic svg{width:15px;height:15px;stroke:var(--tl);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.str-ti{font-size:13.5px;font-weight:600;color:var(--tx);margin-bottom:4px}
+.str-de{font-size:12.5px;color:var(--tx3);line-height:1.6}
+.com-l{margin:22px 0}
+.com-it{margin-bottom:17px}
+.com-hd{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:5px}
+.com-na{font-size:13.5px;font-weight:600;color:var(--tx)}
+.com-ra{font-size:13px;font-weight:600;color:var(--nv)}
+.com-tr{height:8px;background:var(--bd2);border-radius:4px;overflow:hidden}
+.com-ba{height:100%;border-radius:4px;background:var(--nv);width:0;transition:width 1.2s ease}
+.com-ba.t{background:var(--tl)}.com-ba.a{background:var(--am)}
+.com-no{font-size:11px;color:var(--tx4);margin-top:4px}
+.de-dg{display:grid;grid-template-columns:1fr 50px 1fr;align-items:center;gap:10px;margin:22px 0;background:var(--bg2);border:1px solid var(--bd2);border-radius:12px;padding:22px}
+.de-ci{border-radius:8px;padding:16px;text-align:center}
+.de-ci.nt{background:rgba(27,58,92,.05);border:1px solid rgba(27,58,92,.12)}
+.de-ci.asd{background:rgba(46,125,110,.05);border:1px solid rgba(46,125,110,.12)}
+.de-ci-t{font-size:12px;font-weight:700;color:var(--nv);margin-bottom:7px;letter-spacing:.04em}
+.de-ci.asd .de-ci-t{color:var(--tl)}
+.de-ci p{font-size:12px;color:var(--tx3);margin:0;line-height:1.6}
+.de-cn{text-align:center;font-size:24px;color:var(--bd);font-weight:300}
+.de-tbl{width:100%;border-collapse:collapse;margin:19px 0;font-size:13px}
+.de-tbl th{background:var(--bg);padding:10px 13px;text-align:left;font-weight:600;font-size:12px;color:var(--tx2);border-bottom:2px solid var(--bd)}
+.de-tbl td{padding:10px 13px;border-bottom:1px solid var(--bd2);color:var(--tx3);vertical-align:top}
+.pr-it{padding:17px 0;border-bottom:1px solid var(--bd2)}
+.pr-it:last-child{border-bottom:none}
+.pr-ti{font-size:14.5px;font-weight:600;color:var(--tx);margin-bottom:4px}
+.pr-de{font-size:13px;color:var(--tx3);margin-bottom:11px}
+.dd-g{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+.do-b{background:rgba(46,125,110,.05);border:1px solid rgba(46,125,110,.18);border-radius:7px;padding:10px 12px}
+.dt-b{background:rgba(184,58,46,.04);border:1px solid rgba(184,58,46,.14);border-radius:7px;padding:10px 12px}
+.do-l{font-size:10px;font-weight:700;color:var(--tl);text-transform:uppercase;letter-spacing:.08em;margin-bottom:4px}
+.dt-l{font-size:10px;font-weight:700;color:var(--rd);text-transform:uppercase;letter-spacing:.08em;margin-bottom:4px}
+.dd-tx{font-size:12.5px;color:var(--tx3);line-height:1.6}
+.my-g{display:grid;grid-template-columns:repeat(auto-fit,minmax(255px,1fr));gap:13px;margin:22px 0}
+.my-c{perspective:1000px;height:185px;cursor:pointer}
+.my-in{position:relative;width:100%;height:100%;transform-style:preserve-3d;transition:transform .55s ease}
+.my-c.fl .my-in{transform:rotateY(180deg)}
+.my-fr,.my-bk{position:absolute;width:100%;height:100%;backface-visibility:hidden;border-radius:10px;padding:19px;display:flex;flex-direction:column;justify-content:center}
+.my-fr{background:var(--bg2);border:1px solid var(--bd2)}
+.my-bk{background:var(--tl);transform:rotateY(180deg)}
+.my-lb{font-size:10px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;margin-bottom:7px}
+.my-fr .my-lb{color:var(--rd)}.my-bk .my-lb{color:rgba(255,255,255,.65)}
+.my-tx{font-size:13.5px;font-weight:600;line-height:1.5;color:var(--tx)}
+.my-bk .my-tx{color:#fff;font-weight:400;font-size:13px}
+.my-ht{font-size:11px;color:var(--tx4);margin-top:9px}
+.rf-l{margin:20px 0}
+.rf-it{padding:12px 0;border-bottom:1px solid var(--bd2);font-size:13px;line-height:1.75;color:var(--tx3)}
+.rf-it:last-child{border-bottom:none}
+.rf-tg{display:inline-block;font-size:10px;font-weight:700;background:rgba(27,58,92,.08);color:var(--nv);padding:2px 6px;border-radius:3px;margin-bottom:3px}
+.rf-a{color:var(--nv2);text-decoration:none;font-weight:500;word-break:break-all}
+.rf-a:hover{text-decoration:underline}
+.in-no{background:rgba(27,58,92,.04);border:1px solid rgba(27,58,92,.1);border-radius:8px;padding:13px 17px;font-size:13px;color:var(--tx3);margin:17px 0}
+.in-no strong{color:var(--nv);font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.05em;display:block;margin-bottom:3px}
+.tag-b{display:inline-block;font-size:11px;font-weight:600;padding:3px 9px;border-radius:4px;margin:0 4px 4px 0;background:rgba(27,58,92,.08);color:var(--nv)}
+.tag-t{display:inline-block;font-size:11px;font-weight:600;padding:3px 9px;border-radius:4px;margin:0 4px 4px 0;background:rgba(46,125,110,.08);color:var(--tl)}
+.sp-wr{background:var(--bg2);border:1px solid var(--bd2);border-radius:12px;padding:22px;margin:22px 0}
+.sp-in{display:grid;grid-template-columns:1fr 290px;gap:26px;align-items:center}
+.sp-lg{margin-top:14px}
+.sp-li{display:flex;align-items:center;gap:8px;margin-bottom:6px;font-size:12.5px;color:var(--tx3)}
+.sp-ld{width:12px;height:12px;border-radius:50%;flex-shrink:0}
+footer{background:var(--nv);color:rgba(255,255,255,.5);text-align:center;padding:26px;font-size:13px}
+.dv{height:1px;background:var(--bd2);margin:30px 0}
+.cg{display:grid;grid-template-columns:repeat(auto-fit,minmax(235px,1fr));gap:12px;margin:19px 0}
+.cc{background:var(--bg2);border:1px solid var(--bd2);border-radius:10px;padding:17px}
+.cc-t{font-size:13.5px;font-weight:600;color:var(--tx);margin-bottom:6px}
+.cc p{font-size:12.5px;color:var(--tx3);margin:0;line-height:1.6}
+@media(max-width:768px){.h-ttl{font-size:2.1rem}.sec-ttl{font-size:1.5rem}#snav{display:none}.sev-g{grid-template-columns:1fr}.mk-g{grid-template-columns:1fr}.dd-g{grid-template-columns:1fr}.de-dg{grid-template-columns:1fr}.de-cn{display:none}.sp-in{grid-template-columns:1fr}}
+@media(max-width:560px){.wrap{padding:0 18px}section{padding:60px 0}.sg{grid-template-columns:repeat(2,1fr)}}
+</style>
+</head>
+<body>
+<div id="pgbar"></div>
+<nav id="snav">
+  <div class="ndot" data-target="s1" data-label="ASDとは"></div>
+  <div class="ndot" data-target="s2" data-label="歴史・変遷"></div>
+  <div class="ndot" data-target="s3" data-label="神経科学"></div>
+  <div class="ndot" data-target="s_sm" data-label="社会モデル"></div>
+  <div class="ndot" data-target="s_cog" data-label="認知モデル"></div>
+  <div class="ndot" data-target="s4" data-label="診断基準"></div>
+  <div class="ndot" data-target="s5" data-label="感覚処理"></div>
+  <div class="ndot" data-target="s6" data-label="社会的コミュニケーション"></div>
+  <div class="ndot" data-target="s7" data-label="実行機能"></div>
+  <div class="ndot" data-target="s8" data-label="マスキング"></div>
+  <div class="ndot" data-target="s_gen" data-label="女性・ジェンダー"></div>
+  <div class="ndot" data-target="s9" data-label="強みと才能"></div>
+  <div class="ndot" data-target="s10" data-label="併存症"></div>
+  <div class="ndot" data-target="s11" data-label="ダブル共感問題"></div>
+  <div class="ndot" data-target="s12" data-label="就労支援実践"></div>
+  <div class="ndot" data-target="s_sys" data-label="日本の支援制度"></div>
+  <div class="ndot" data-target="s13" data-label="よくある誤解"></div>
+  <div class="ndot" data-target="s15" data-label="後期診断"></div>
+  <div class="ndot" data-target="s16" data-label="トラウマ"></div>
+  <div class="ndot" data-target="s17" data-label="自殺・自傷リスク"></div>
+  <div class="ndot" data-target="s18" data-label="薬物療法"></div>
+  <div class="ndot" data-target="s14" data-label="参考文献"></div>
+</nav>
+<!-- HERO -->
+<section id="hero">
+<div class="wrap">
+  <div class="h-badge">図解</div>
+  <h1 class="h-ttl">自閉スペクトラム症（ASD）<br><span>実践リファレンス</span></h1>
+  <p class="h-desc">神経科学・診断・感覚処理・実行機能・就労支援実践をまとめたリファレンスです。</p>
+
+  <div class="h-scroll"><span>SCROLL</span><svg viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg></div>
+</div>
+</section>
+
+<!-- S1: ASDとは -->
+<section id="s1">
+<div class="wrap">
+  <p class="sec-lbl rv"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 8v4M12 16h.01"/></svg>Section 01 — 基礎理解</p>
+  <h2 class="sec-ttl rv d1">ASDとは何か</h2>
+  <p class="sec-sub rv d2">自閉スペクトラム症（ASD）は、脳の神経学的な多様性のひとつです。特定の病気ではなく、情報処理・感覚・社会的相互作用における持続的な差異を特徴とする神経発達の型です。</p>
+  <div class="cl t rv d2">
+    <div class="cl-hd">定義（ICD-11 / DSM-5-TR 共通）</div>
+    <p><strong>①社会的コミュニケーションと相互作用の持続的な差異</strong>および<strong>②制限的・反復的な行動パターン・興味・活動</strong>を特徴とする神経発達症。複数の文脈で現れ、生涯を通じて続きます。</p>
+  </div>
+  <h3 class="sh rv">「スペクトラム」の正しいイメージ</h3>
+  <p class="rv">「軽い⇔重い」という一本線ではありません。感覚処理・コミュニケーション・実行機能・反復行動など<strong>複数の次元が組み合わさった多次元プロファイル</strong>です。同じ診断名でも、一人ひとりのプロファイルは全く異なります。</p>
+  <div class="sp-wr rv d2">
+    <div class="sp-in">
+      <div>
+        <p style="font-size:13.5px;color:var(--tx3)"><strong style="color:var(--tx)">下図は2名の仮想プロファイルです。</strong>どちらもASD診断基準を満たしますが、得意・不得意の分布がまったく異なります。「高機能/低機能」という区分がいかに実態を歪めるかが見えてきます。</p>
+        <div class="sp-lg">
+          <div class="sp-li"><div class="sp-ld" style="background:rgba(45,90,142,.65)"></div>プロファイルA（社会性・感情が高く感覚・EFが低い）</div>
+          <div class="sp-li"><div class="sp-ld" style="background:rgba(46,125,110,.7)"></div>プロファイルB（言語・反復行動が高くEF・感覚が低い）</div>
+        </div>
+        <p style="font-size:11.5px;color:var(--tx4);margin-top:10px">※外側ほど「重い」ではなく、各領域の特性の強度を示します。</p>
+      </div>
+      <svg viewBox="0 0 300 280" width="280" height="280" style="flex-shrink:0">
+        <polygon points="150,115 171.65,127.5 171.65,152.5 150,165 128.35,152.5 128.35,127.5" fill="none" stroke="#ECE8DE" stroke-width="1"/>
+        <polygon points="150,90 193.3,115 193.3,165 150,190 106.7,165 106.7,115" fill="none" stroke="#ECE8DE" stroke-width="1"/>
+        <polygon points="150,65 214.95,102.5 214.95,177.5 150,215 85.05,177.5 85.05,102.5" fill="none" stroke="#ECE8DE" stroke-width="1"/>
+        <polygon points="150,40 236.6,90 236.6,190 150,240 63.4,190 63.4,90" fill="none" stroke="#D5CFC0" stroke-width="1.2"/>
+        <line x1="150" y1="140" x2="150" y2="40" stroke="#D5CFC0" stroke-width="1"/>
+        <line x1="150" y1="140" x2="236.6" y2="90" stroke="#D5CFC0" stroke-width="1"/>
+        <line x1="150" y1="140" x2="236.6" y2="190" stroke="#D5CFC0" stroke-width="1"/>
+        <line x1="150" y1="140" x2="150" y2="240" stroke="#D5CFC0" stroke-width="1"/>
+        <line x1="150" y1="140" x2="63.4" y2="190" stroke="#D5CFC0" stroke-width="1"/>
+        <line x1="150" y1="140" x2="63.4" y2="90" stroke="#D5CFC0" stroke-width="1"/>
+        <polygon points="150,70 227.9,95 193.3,165 150,180 98.04,170 80.72,100" fill="rgba(45,90,142,.15)" stroke="rgba(45,90,142,.65)" stroke-width="2" stroke-linejoin="round"/>
+        <polygon points="150,45 175.98,125 223.61,182.5 150,220 119.69,157.5 106.7,115" fill="rgba(46,125,110,.12)" stroke="rgba(46,125,110,.7)" stroke-width="2" stroke-linejoin="round"/>
+        <text x="150" y="28" text-anchor="middle" font-size="9.5" fill="#5A6B7B" font-family="Noto Sans JP,sans-serif">社会的コミュニケーション</text>
+        <text x="253" y="83" text-anchor="start" font-size="9.5" fill="#5A6B7B" font-family="Noto Sans JP,sans-serif">感覚処理</text>
+        <text x="253" y="200" text-anchor="start" font-size="9.5" fill="#5A6B7B" font-family="Noto Sans JP,sans-serif">反復・こだわり</text>
+        <text x="150" y="260" text-anchor="middle" font-size="9.5" fill="#5A6B7B" font-family="Noto Sans JP,sans-serif">言語・非言語</text>
+        <text x="47" y="200" text-anchor="end" font-size="9.5" fill="#5A6B7B" font-family="Noto Sans JP,sans-serif">実行機能</text>
+        <text x="47" y="83" text-anchor="end" font-size="9.5" fill="#5A6B7B" font-family="Noto Sans JP,sans-serif">感情調整</text>
+        <circle cx="150" cy="140" r="3" fill="#D5CFC0"/>
+      </svg>
+    </div>
+  </div>
+  <div class="sg rv d3">
+    <div class="sc"><span class="sn">1〜3%</span><div class="sl">世界・日本の推計有病率</div><div class="ss">米CDC(2025年4月公表, 2022年調査): 1/31(3.2%), 文科省R3: 約2.3%</div></div>
+    <div class="sc"><span class="sn">〜80%</span><div class="sl">遺伝的寄与率（双生児研究）</div><div class="ss">Tick et al., 2016, J Child Psychol Psychiatry</div></div>
+    <div class="sc"><span class="sn">3〜4:1</span><div class="sl">男女比（女性の過小診断が問題）</div><div class="ss">Loomes et al., 2017, JAACAP</div></div>
+    <div class="sc"><span class="sn">生涯</span><div class="sl">持続する神経発達の差異（治癒概念は不適切）</div><div class="ss">DSM-5-TR, 2022</div></div>
+  </div>
+  <div class="cl a rv d3"><div class="cl-hd">批判的視点：「スペクトラム＝軽症〜重症の連続体」という誤解</div><p>「少しだけASD」「ASDに近い傾向がある」という表現は診断概念と整合しません。スペクトラムは重症度の連続体ではなく、<strong>プロファイルの多様性</strong>を指します。診断の有無が支援の必要性を決定するわけでもありません。</p></div>
+</div>
+</section>
+<!-- S2: 歴史 -->
+<section id="s2">
+<div class="wrap">
+  <p class="sec-lbl rv"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>Section 02 — 歴史的変遷</p>
+  <h2 class="sec-ttl rv d1">ASD概念の歴史</h2>
+  <p class="sec-sub rv d2">概念は80年間で大きく変わりました。現在の理解は複数の仮説の修正・統合・廃棄の積み重ねです。</p>
+  <div class="tl-wrap rv d2">
+    <div class="tl-it t"><div class="tl-yr">1943</div><div class="tl-ti">Leo Kanner「早期幼児自閉症」記述</div><div class="tl-de">米国の精神科医Kannerが11名の症例から「早期幼児自閉症」を記述。社会的孤立・同一性へのこだわり・言語の特異性を特徴として挙げた。「autistic」はギリシャ語の「autos（自己）」に由来。</div></div>
+    <div class="tl-it t"><div class="tl-yr">1944</div><div class="tl-ti">Hans Asperger「自閉的精神病質」</div><div class="tl-de">オーストリアの小児科医Aspergerが独立して類似プロファイルを記述。言語能力が比較的保持された例に焦点を当てた。Asperger論文はドイツ語圏限定で長く未翻訳のままだった。</div></div>
+    <div class="tl-it r"><div class="tl-yr">1967</div><div class="tl-ti">「冷蔵庫マザー」仮説（現在は完全否定）</div><div class="tl-de">Bruno Bettelheimの「母親の愛情不足がASDを引き起こす」という仮説。当時広く信じられたが、遺伝学・神経科学の進展により完全否定。多くの家族に不当な罪悪感を与えた。</div></div>
+    <div class="tl-it"><div class="tl-yr">1980</div><div class="tl-ti">DSM-III：「小児自閉症」として初の公式診断名</div><div class="tl-de">操作的診断基準の導入により研究・臨床の標準化が始まる。</div></div>
+    <div class="tl-it"><div class="tl-yr">1994</div><div class="tl-ti">DSM-IV：アスペルガー障害・PDD-NOS等が分離収載</div><div class="tl-de">広汎性発達障害（PDD）の傘の下に複数の診断名が並立。診断ラベルによって受けられる支援サービスが変わることもあり、社会的格差を生む問題が生じた。</div></div>
+    <div class="tl-it r"><div class="tl-yr">1998〜2010</div><div class="tl-ti">Wakefield論文：MMRワクチンとASDの関連主張→詐欺・撤回</div><div class="tl-de">12名の小規模研究でMMRワクチンとASDの関連を主張（Lancet掲載）。世界的なワクチン忌避を引き起こす。<strong>2010年、データ捏造・倫理違反によりLancetが撤回。英国医師免許剥奪。</strong>その後100万人超の独立した疫学研究が関連を完全否定。</div></div>
+    <div class="tl-it t"><div class="tl-yr">2013</div><div class="tl-ti">DSM-5：「自閉スペクトラム症（ASD）」に統合</div><div class="tl-de">自閉性障害・アスペルガー障害・PDD-NOSを単一診断ASDに統合。重症度レベル（1〜3）を導入。ADHDとの並存診断が初めて認められる。感覚処理の差異がB基準に正式追加。</div></div>
+    <div class="tl-it t"><div class="tl-yr">2022（施行）</div><div class="tl-ti">ICD-11：「自閉スペクトラム症（6A02）」</div><div class="tl-de">WHO国際疾病分類第11版。知的発達症・言語障害の有無を修飾子として記述。日本では2023年より段階的移行。</div></div>
+    <div class="tl-it a"><div class="tl-yr">2023〜2025</div><div class="tl-ti">CDCが米国有病率を段階的に更新：1/36（2023年）→1/31（2025年、2022年調査）</div><div class="tl-de">増加の主因は診断基準の変更・啓発による認識向上・診断アクセスの改善。ASDの発生率変化と診断率変化を混同しないことが重要。</div></div>
+  </div>
+</div>
+</section>
+<!-- S3: 神経科学 -->
+<section id="s3">
+<div class="wrap">
+  <p class="sec-lbl rv"><svg viewBox="0 0 24 24"><path d="M9.5 2C7 2 5 4 5 6.5c0 1.2.5 2.3 1.3 3-1.5.8-2.5 2.4-2.5 4.2 0 1.8.9 3.3 2.3 4.2-.4.7-.6 1.5-.6 2.4C5.5 22 7 23.5 9.5 23.5h5c2.5 0 4-1.5 4-3.7 0-.9-.2-1.7-.6-2.4 1.4-.9 2.3-2.4 2.3-4.2 0-1.8-1-3.4-2.5-4.2.8-.7 1.3-1.8 1.3-3C19 4 17 2 14.5 2h-5z"/></svg>Section 03 — 神経科学・遺伝学</p>
+  <h2 class="sec-ttl rv d1">ASDの神経生物学的基盤</h2>
+  <p class="sec-sub rv d2">ASDは特定の遺伝子変異ではなく、数百の遺伝的要因と脳の発達プロセスの相互作用から生じます。「欠陥」ではなく「異なる設計」として理解することが支援の出発点です。</p>
+  <h3 class="sh rv">遺伝学的要因</h3>
+  <p class="rv">双生児研究のメタ解析（Tick et al., 2016）では遺伝的寄与率を64〜91%と推定。13研究を特定し基準を満たした7研究をメタ解析に使用。一卵性双生児の相関係数は.98で、環境的要因も関与することを示します。SFARI Gene Databaseには1,000件以上の関連遺伝子変異が登録されており、<strong>単一の「ASD遺伝子」は存在しません。</strong></p>
+  <div class="sg rv d2">
+    <div class="sc"><span class="sn">64-91%</span><div class="sl">遺伝的寄与率（双生児メタ解析の推計幅）</div><div class="ss">Tick et al., 2016, J Child Psychol Psychiatry</div></div>
+    <div class="sc"><span class="sn">1,000+</span><div class="sl">関連遺伝子変異の登録数</div><div class="ss">SFARI Gene Database, 2024</div></div>
+    <div class="sc"><span class="sn">約77%</span><div class="sl">一卵性双生児の一致率（単一遺伝子疾患ではない）</div><div class="ss">Bailey et al., 1995</div></div>
+  </div>
+  <h3 class="sh rv d2">脳の構造・機能的差異</h3>
+  <p class="rv d2">ASDにおける脳の差異は広範かつ個人差が大きく、一様ではありません。</p>
+  <div class="cg rv d3">
+    <div class="cc" style="border-top:3px solid var(--nv)"><div class="cc-t">扁桃体（Amygdala）</div><p>感情処理・脅威検出に関与。ASDでは顔や社会的刺激への応答が非定型的。過活性化と低活性化の両方が報告されており、不安症との関連も深い。</p></div>
+    <div class="cc" style="border-top:3px solid var(--nv2)"><div class="cc-t">前頭前野（Prefrontal Cortex）</div><p>計画・抑制・意思決定など実行機能の中枢。ASDでは機能的接続パターンが異なり、実行機能の困難に関連する。</p></div>
+    <div class="cc" style="border-top:3px solid var(--tl)"><div class="cc-t">神経接続パターン</div><p>局所的な過結合（Hyper-connectivity）と長距離の低結合（Hypo-connectivity）の両方が見られる。脳全体のネットワーク構造が典型発達と異なる。</p></div>
+    <div class="cc" style="border-top:3px solid var(--am)"><div class="cc-t">小脳（Cerebellum）</div><p>運動制御だけでなく社会的・感覚的予測にも関与。ASDでは体積・構造差異が報告され、感覚処理や社会的認知との関連が研究されている。</p></div>
+  </div>
+  <div class="cl r rv d3">
+    <div class="cl-hd"><svg viewBox="0 0 24 24" width="13" height="13" stroke="currentColor" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>重要：ワクチンとASDの関係（エビデンス）</div>
+    <p>MMRワクチンとASDの関連を主張したWakefield論文（1998）は<strong>データ捏造・倫理違反により2010年撤回。</strong>デンマーク・英国・日本・米国の独立した疫学研究（計100万人超）で関連は完全否定されています。当該研究者の医師免許は剥奪済み。</p>
+  </div>
+  <div class="cl rv d3"><div class="cl-hd">「ミラーニューロン仮説」への慎重な見方</div><p>「ASDの社会的困難はミラーニューロン系の欠陥によるもの」という仮説は2000年代に注目されましたが、現在は<strong>証拠の不一致</strong>が指摘されており批判的に見られています。ASDの社会性の差異を単一の脳機構に帰属することは科学的に支持されていません。</p></div>
+</div>
+</section>
+<!-- S_SM: 社会モデルで考えると -->
+<section id="s_sm">
+<div class="wrap">
+  <p class="sec-lbl rv"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M6 20v-2a6 6 0 0 1 12 0v2"/></svg>Section 03+ — 視点の転換</p>
+  <h2 class="sec-ttl rv d1">社会モデルで考えると</h2>
+  <p class="sec-sub rv d2">ASDの困難は「個人の中にある問題」なのか、それとも「社会・環境の設計と神経多様性の不一致」なのか。この問いへの答えが、支援の方向性をまったく変えます。</p>
+
+  <h3 class="sh rv">医学モデルと社会モデル</h3>
+  <div class="de-dg rv d2">
+    <div class="de-ci nt">
+      <div class="de-ci-t">医学モデル</div>
+      <p>ASDは個人の脳の「障害・欠陥」。困難は本人の中にある。目標は「改善・治療・正常化」。社会に適応できるよう個人を変える。</p>
+    </div>
+    <div class="de-cn">→</div>
+    <div class="de-ci asd">
+      <div class="de-ci-t">社会モデル</div>
+      <p>困難は個人と環境の不一致から生じる。バリアは社会・制度・物理的環境の側にある。目標は「環境の再設計・バリアの除去」。</p>
+    </div>
+  </div>
+  <p class="rv d2">どちらかが完全に正しいのではありません。神経科学的な差異は実在します（医学モデルの知見は重要）。しかし「困難の原因がどこにあるか」という帰属の方向が、支援の質を根本から変えます。</p>
+
+  <h3 class="sh rv d2">ASDの特性を社会モデルで読み直す</h3>
+  <p class="rv d2">同じ特性でも、どちらのレンズで見るかで「問題の所在」がまったく変わります。</p>
+
+  <table class="bt-tbl rv d3">
+    <thead>
+      <tr><th>特性・困難</th><th>医学モデルの解釈</th><th>社会モデルの解釈</th></tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>感覚過敏</td>
+        <td>本人の感覚処理の「異常」</td>
+        <td>蛍光灯・騒音・香水が飛び交うオープンオフィスという環境設計の問題</td>
+      </tr>
+      <tr>
+        <td>コミュニケーションの違い</td>
+        <td>社会的スキルの欠如</td>
+        <td>定型発達中心のコミュニケーション規範が「標準」として設定されていること自体の問題</td>
+      </tr>
+      <tr>
+        <td>口頭指示に従えない</td>
+        <td>聞く力・記憶力の弱さ</td>
+        <td>書面化・構造化されていない指示伝達システムの設計の問題</td>
+      </tr>
+      <tr>
+        <td>ルーティン変更への混乱</td>
+        <td>柔軟性のなさ・こだわりの強さ</td>
+        <td>予告なしに変更が当然とされる職場文化の問題</td>
+      </tr>
+      <tr>
+        <td>アイコンタクトが少ない</td>
+        <td>礼儀・やる気の欠如</td>
+        <td>アイコンタクト＝誠実さという定型発達的な評価基準の問題</td>
+      </tr>
+      <tr>
+        <td>スティミング</td>
+        <td>奇異な行動・自己制御の欠如</td>
+        <td>感覚調整の手段を許容しない環境規範の問題</td>
+      </tr>
+      <tr>
+        <td>就職面接での苦戦</td>
+        <td>コミュニケーション能力の低さ</td>
+        <td>定型発達的な「印象の良さ」で評価する採用プロセスの設計の問題</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h3 class="sh rv">支援の方向性が変わる</h3>
+  <div class="cg rv d2">
+    <div class="cc" style="border-top:3px solid var(--rd)">
+      <div class="cc-t">医学モデルに基づく支援</div>
+      <p>「アイコンタクトの練習をする」「雑談のスキルを身につける」「感覚刺激に慣れる訓練をする」。本人を定型発達の基準に近づけようとする。</p>
+    </div>
+    <div class="cc" style="border-top:3px solid var(--tl)">
+      <div class="cc-t">社会モデルに基づく支援</div>
+      <p>「照明を変える」「指示を書面化する」「スティミングを許容する」「面接の評価基準を変える交渉をする」。本人ではなく環境を変える。</p>
+    </div>
+  </div>
+
+  <div class="cl t rv d3">
+    <div class="cl-hd">就労移行支援との接点</div>
+    <p>就労移行支援における「職場定着」の核心は、本人のスキル向上だけではなく<strong>職場環境の設計変更と合理的配慮の交渉</strong>です。「この人がうまくいかないのはなぜか」を考えるとき、最初に問うべきは「環境のどこに問題があるか」です。本人の変容だけを求める支援は、社会モデルの視点から見れば不完全です。</p>
+  </div>
+
+  <div class="cl a rv d3">
+    <div class="cl-hd">批判的視点：社会モデルの限界</div>
+    <p>社会モデルは強力な枠組みですが、「すべての困難は環境の問題」と結論づけることにも限界があります。感覚過負荷・実行機能の差異・マスキングの疲弊は、環境を完全に最適化しても残る部分があります。個人へのスキル支援・心理的サポート・医療的介入が必要なことも多い。<strong>社会モデルは個人へのアプローチを否定するものではなく、環境変容を優先的に問い直す視点</strong>として使うことが重要です。また「社会が変わるべき」という主張が、実際に変化するまでの間に本人が受け続ける困難を放置する理由にはなりません。</p>
+  </div>
+</div>
+</section>
+<!-- S_COG: 認知モデル -->
+<section id="s_cog">
+<div class="wrap">
+  <p class="sec-lbl rv"><svg viewBox="0 0 24 24"><path d="M9.5 2C7 2 5 4 5 6.5c0 1.2.5 2.3 1.3 3-1.5.8-2.5 2.4-2.5 4.2 0 1.8.9 3.3 2.3 4.2-.4.7-.6 1.5-.6 2.4C5.5 22 7 23.5 9.5 23.5h5c2.5 0 4-1.5 4-3.7 0-.9-.2-1.7-.6-2.4 1.4-.9 2.3-2.4 2.3-4.2 0-1.8-1-3.4-2.5-4.2.8-.7 1.3-1.8 1.3-3C19 4 17 2 14.5 2h-5z"/></svg>Section 03++ — 認知理論</p>
+  <h2 class="sec-ttl rv d1">ASDの主要な認知モデル</h2>
+  <p class="sec-sub rv d2">「なぜASDのある人はそのように行動し、そのように処理するのか」を説明しようとした理論が複数あります。どれも部分的に正しく、どれも不完全です。複数の視点を持つことが支援の解像度を上げます。</p>
+
+  <div class="acc rv d2">
+    <div class="acc-it">
+      <div class="acc-hd"><div class="acc-hl"><span class="acc-nm">理論①</span><div class="acc-tt">心の理論（Theory of Mind）<small>Baron-Cohen, Leslie &amp; Frith, 1985</small></div></div><svg class="acc-cv" viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg></div>
+      <div class="acc-bd"><div class="acc-in">
+        <p>「他者が自分とは異なる信念・意図・感情・知識を持つことを推測する能力（心の理論）」の差異がASDの社会的困難を説明するという仮説。有名な「サリーとアン課題」では、ASDのある子どもの多くが誤信念課題をパスできないことが示された。</p>
+        <div class="acc-eg"><strong>就労現場での含意</strong>「この発言が相手にどう受け取られるか」「相手が今何を知っているか」を自動的に推測することが困難な場合がある。悪意なく相手を傷つける発言が生じる背景にある。</div>
+        <div class="acc-eg" style="margin-top:8px;background:rgba(184,58,46,.04);border:1px solid rgba(184,58,46,.15)"><strong style="color:var(--rd)">批判・限界</strong>①成人ASDの多くはToMテストをパスする。②ToMの「欠如」はASD固有ではない（統合失調症でも生じる）。③ToMが「あれば社会的に問題ない」わけでもない。④ToM困難がないASDのある人の社会的困難を説明できない。「ToM欠如＝ASD」という単純化は誤り。</div>
+      </div></div>
+    </div>
+    <div class="acc-it">
+      <div class="acc-hd"><div class="acc-hl"><span class="acc-nm">理論②</span><div class="acc-tt">弱い中枢性統合（Weak Central Coherence）<small>Frith, 1989; Happé, 1996</small></div></div><svg class="acc-cv" viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg></div>
+      <div class="acc-bd"><div class="acc-in">
+        <p>典型発達では情報を「全体の文脈」に統合して処理する傾向（中枢性統合）が強い。ASDではこの傾向が弱く、<strong>部分・詳細に焦点を当てた処理スタイル</strong>が優位になるという理論。「木を見て森を見ない」ではなく「木を非常に精密に見る」と言い換える方が正確。</p>
+        <div class="acc-eg"><strong>強みとしての側面</strong>詳細への鋭い注意・パターン認識・エラー検出の優位性につながる。「全体的な意味よりも字義通りの言葉を処理する」傾向も弱い中枢性統合で説明できる。</div>
+        <div class="acc-eg" style="margin-top:8px;background:rgba(184,58,46,.04);border:1px solid rgba(184,58,46,.15)"><strong style="color:var(--rd)">批判・限界</strong>Happéら自身がのちに「弱い中枢性統合」ではなく「局所処理の優位性（Enhanced Local Processing）」と再定式化。「弱い」という命名が欠陥モデルを含意するため現在は「詳細焦点型処理スタイル」という表現が推奨される。全員に当てはまるわけではない。</div>
+      </div></div>
+    </div>
+    <div class="acc-it">
+      <div class="acc-hd"><div class="acc-hl"><span class="acc-nm">理論③</span><div class="acc-tt">実行機能理論<small>Ozonoff et al., 1991</small></div></div><svg class="acc-cv" viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg></div>
+      <div class="acc-bd"><div class="acc-in">
+        <p>ASDにおける計画・抑制・認知的柔軟性・ワーキングメモリなどの実行機能の差異が、反復行動・ルーティンへの固執・変化への困難を説明するという理論。Section 07で詳述した内容の理論的背景がこれにあたる。</p>
+        <div class="acc-eg"><strong>就労現場での含意</strong>「やる気がない」「怠けている」に見える行動の多くを、意志の問題ではなく実行機能の差異として理解できる。</div>
+        <div class="acc-eg" style="margin-top:8px;background:rgba(184,58,46,.04);border:1px solid rgba(184,58,46,.15)"><strong style="color:var(--rd)">批判・限界</strong>実行機能の差異はASD固有ではなく、ADHDや統合失調症でも生じる。実行機能は多次元的な構成概念であり、ASDですべての側面に困難があるわけではない。「実行機能の欠陥」という表現がいわゆる「意志の問題」との区別を曖昧にする。</div>
+      </div></div>
+    </div>
+    <div class="acc-it">
+      <div class="acc-hd"><div class="acc-hl"><span class="acc-nm">理論④</span><div class="acc-tt">強化された知覚機能モデル（EPF）<small>Mottron &amp; Burack, 2001</small></div></div><svg class="acc-cv" viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg></div>
+      <div class="acc-bd"><div class="acc-in">
+        <p>ASDにおける知覚処理は「欠陥」ではなく「強化された能力」であるという理論。音楽・視覚・空間など知覚的な領域での優れた処理能力があり、これが特別な関心・高い集中力・卓越したパターン認識の基盤になるという考え方。</p>
+        <div class="acc-eg"><strong>支援への含意</strong>知覚的強みを活かした職種・業務マッチングの根拠となる。「弱点補強」だけでなく「強みの活用」を支援の軸に置く理論的根拠。</div>
+        <div class="acc-eg" style="margin-top:8px;background:rgba(184,58,46,.04);border:1px solid rgba(184,58,46,.15)"><strong style="color:var(--rd)">批判・限界</strong>全員に当てはまるわけではなく、知覚的困難（感覚過敏）も同時に説明しなければならない矛盾がある。「強化された知覚」が常に強みとして機能するとは言えない。</div>
+      </div></div>
+    </div>
+    <div class="acc-it">
+      <div class="acc-hd"><div class="acc-hl"><span class="acc-nm">理論⑤</span><div class="acc-tt">モノトロピズム<small>Murray, Lesser &amp; Lawson, 2005</small></div></div><svg class="acc-cv" viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg></div>
+      <div class="acc-bd"><div class="acc-in">
+        <p>ASDの注意・関心は単一チャンネルに集中する傾向（モノトロピズム）があるという理論。当事者研究者によって提唱された。関心のある分野への深い没頭と、関心のない分野への開始困難の両方を統一的に説明する。</p>
+        <div class="acc-eg"><strong>就労現場での含意</strong>「好きなことしかできない」ではなく、「注意の配分様式が異なる」として理解できる。タスクの切り替えコスト・マルチタスクの困難の背景にもある。特別な関心が「ハイパーフォーカス」として機能する理由でもある。</div>
+        <div class="acc-eg" style="margin-top:8px;background:rgba(184,58,46,.04);border:1px solid rgba(184,58,46,.15)"><strong style="color:var(--rd)">批判・限界</strong>当事者コミュニティに支持されているが、神経科学的な検証はまだ限定的。定量的測定の困難さから実証研究が少ない。</div>
+      </div></div>
+    </div>
+  </div>
+
+  <div class="cl a rv d3">
+    <div class="cl-hd">「単一理論で説明できる」という誤解に注意</div>
+    <p>ToM・弱い中枢性統合・実行機能・EPF・モノトロピズムはそれぞれASDの<strong>異なる側面</strong>を説明しています。「ASDはToM欠如だ」「弱い中枢性統合だ」という単一理論への還元は誤りです。現在の研究では、これらの理論は相互補完的なものとして理解されており、どれかが「正解」ということはありません。また、いずれの理論も当事者の視点から批判され続けており、支援者として批判的に読む姿勢が必要です。</p>
+  </div>
+</div>
+</section>
+<!-- S4: 診断基準 -->
+<section id="s4">
+<div class="wrap">
+  <p class="sec-lbl rv"><svg viewBox="0 0 24 24"><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><rect x="8" y="2" width="8" height="4" rx="1" ry="1"/></svg>Section 04 — 診断基準</p>
+  <h2 class="sec-ttl rv d1">診断基準（DSM-5-TR / ICD-11）</h2>
+  <p class="sec-sub rv d2">診断基準は行動の意味を読み解く鍵です。各項目をクリックして詳細と就労現場での例を確認してください。</p>
+  <div style="margin:20px 0 6px;font-size:12px;font-weight:700;color:var(--nv);letter-spacing:.05em;text-transform:uppercase" class="rv">A基準 — 社会的コミュニケーション（3項目すべて必要）</div>
+  <div class="acc rv d2">
+    <div class="acc-it">
+      <div class="acc-hd"><div class="acc-hl"><span class="acc-nm">A-1</span><div class="acc-tt">社会的・感情的相互性の欠陥<small>Social-Emotional Reciprocity</small></div></div><svg class="acc-cv" viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg></div>
+      <div class="acc-bd"><div class="acc-in"><p>社会的なやり取りを開始・応答することの困難。会話の双方向性の欠如。感情・関心の共有の減少。<strong>重要：これは「感情がない」ことを意味しません。</strong>感情は豊かでありながら、表現・調整・相互交換の仕方が典型的でない場合が多いです。</p><div class="acc-eg"><strong>就労現場での例</strong>「調子はどうですか？」という挨拶を文字通りに受け取り、体調を詳細に報告しようとする。業務上の礼儀的小話（スモールトーク）の意図がわからず黙ってしまう。</div></div></div>
+    </div>
+    <div class="acc-it">
+      <div class="acc-hd"><div class="acc-hl"><span class="acc-nm">A-2</span><div class="acc-tt">非言語コミュニケーション行動の欠陥<small>Nonverbal Communication Behaviors</small></div></div><svg class="acc-cv" viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg></div>
+      <div class="acc-bd"><div class="acc-in"><p>視線・顔の表情・ジェスチャーなど非言語シグナルの使用・解読の困難。<strong>アイコンタクトについて：</strong>「目が合いにくい」ことは多いですが、興味の欠如ではありません。アイコンタクトが痛みを感じさせるほど強烈に知覚される場合があります。</p><div class="acc-eg"><strong>就労現場での例</strong>面接官の表情から「反応が薄い・やる気がない」と誤解される。相手の微細な感情変化（眉が上がる、口元が引きつる）に気づきにくく空気の変化を察知できない。</div></div></div>
+    </div>
+    <div class="acc-it">
+      <div class="acc-hd"><div class="acc-hl"><span class="acc-nm">A-3</span><div class="acc-tt">関係の発展・維持・理解の欠陥<small>Developing / Maintaining Relationships</small></div></div><svg class="acc-cv" viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg></div>
+      <div class="acc-bd"><div class="acc-in"><p>文脈に合わせた行動調整の困難（職場の人と友人の接し方の切り替えなど）。職場の暗黙のヒエラルキーや関係性ルールの理解が難しい。<strong>これは意図的なマナー違反ではなく、暗黙のルールが「見えない」状態です。</strong></p><div class="acc-eg"><strong>就労現場での例</strong>上司に対しても同僚に対しても同じ距離感・話し方をしてしまう。「立場によって話し方が違う」というルールを明示的に教わらないとわからない。</div></div></div>
+    </div>
+  </div>
+  <div style="margin:26px 0 6px;font-size:12px;font-weight:700;color:var(--nv);letter-spacing:.05em;text-transform:uppercase" class="rv">B基準 — 制限的・反復的行動パターン（4項目中2つ以上必要）</div>
+  <div class="acc rv d2">
+    <div class="acc-it">
+      <div class="acc-hd"><div class="acc-hl"><span class="acc-nm">B-1</span><div class="acc-tt">常同的・反復的な動作・物の使用・発話<small>Stereotyped / Repetitive Motor Movements</small></div></div><svg class="acc-cv" viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg></div>
+      <div class="acc-bd"><div class="acc-in"><p>手を振る・揺れる（スティミング）などの反復的運動、物を並べる動作、エコラリア（反響言語）など。<strong>スティミングは感覚調整・不安軽減・感情表現の機能を持ちます。</strong>「変な癖」ではなく適応的な調整機能として理解することが重要です。無理に抑制させるとかえって認知負荷が高まる場合があります。</p><div class="acc-eg"><strong>就労現場での例</strong>考えているときにペンをリズミカルに叩く、ストレス時に小さく揺れる。これらは本人の調整機能であり、周囲が許容できる環境をつくることが支援の出発点です。</div></div></div>
+    </div>
+    <div class="acc-it">
+      <div class="acc-hd"><div class="acc-hl"><span class="acc-nm">B-2</span><div class="acc-tt">同一性へのこだわり・ルーティンへの固執<small>Insistence on Sameness</small></div></div><svg class="acc-cv" viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg></div>
+      <div class="acc-bd"><div class="acc-in"><p>わずかな変化への強烈な苦痛（予定変更・移動経路変更・食事内容の変化など）。儀式的な行動パターンへの固執。<strong>変化は単なる「こだわり」ではなく、不確実性から生じる神経学的なストレス反応として理解する必要があります。</strong></p><div class="acc-eg"><strong>就労現場での例</strong>急な休憩時間の変更、担当業務の突然の変更、席の移動が引き金となり混乱が生じる。事前予告と理由の説明が決定的に重要。「急に言ってもできないのではなく、急だからできない」。</div></div></div>
+    </div>
+    <div class="acc-it">
+      <div class="acc-hd"><div class="acc-hl"><span class="acc-nm">B-3</span><div class="acc-tt">高度に限定された固着した興味<small>Restricted, Fixated Interests</small></div></div><svg class="acc-cv" viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg></div>
+      <div class="acc-bd"><div class="acc-in"><p>強度・焦点の点で異常な特定分野への没頭。<strong>これは深い専門知識・記憶力・集中力の源泉でもあり、就労支援における強みマッチングに直結します。</strong>「好きなことしかできない」という見方ではなく、関心分野を足がかりにした動機づけの設計として活用できます。</p><div class="acc-eg"><strong>就労支援への応用</strong>特別な関心に関連する業務・役割に就くことで突出したパフォーマンスを発揮することがある。鉄道・コンピュータ・歴史・動物・音楽など関心分野は多様。関心を探るアセスメントが重要。</div></div></div>
+    </div>
+    <div class="acc-it">
+      <div class="acc-hd"><div class="acc-hl"><span class="acc-nm">B-4</span><div class="acc-tt">感覚刺激への過敏性・低反応性<small>Sensory Hyper/Hyporeactivity</small></div></div><svg class="acc-cv" viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg></div>
+      <div class="acc-bd"><div class="acc-in"><p>特定の感覚刺激への過剰反応（蛍光灯が痛い、特定の音が不快）または低反応（痛みに気づきにくい、強い刺激を求める）。同一人物に両方が混在することも多い。<strong>DSM-5でB基準に正式追加されたことで、感覚処理の差異がASDの核心的特徴として認められました。</strong></p><div class="acc-eg"><strong>就労現場での例</strong>エアコンの音・隣席の咀嚼音・香水が集中を著しく妨げる。これは「わがまま」ではなく、神経系が通常よりも強くシグナルを処理しているためです。詳しくはSection 05で解説します。</div></div></div>
+    </div>
+  </div>
+  <h3 class="sh rv d2">重症度レベル（DSM-5-TR）</h3>
+  <p class="rv d2" style="font-size:13.5px">重症度は<strong>支援ニーズの程度</strong>によって分類されます。これはある人の能力・知性・価値を表すものではありません。同じ人でも環境・疲労・ライフステージによって変化します。</p>
+  <div class="sev-g rv d3">
+    <div class="sev-c l1"><div class="sev-lv">LEVEL 1</div><div class="sev-ti">支援が必要</div><div class="sev-de">サポートなしでは社会的コミュニケーションの欠陥が顕在化。行動の柔軟性の欠如が日常に干渉するが、比較的独立して機能できる。</div></div>
+    <div class="sev-c l2"><div class="sev-lv">LEVEL 2</div><div class="sev-ti">相当な支援が必要</div><div class="sev-de">言語・非言語コミュニケーションの顕著な欠陥。行動の変化への適応が困難。コンテキストに応じた切り替えが難しい。</div></div>
+    <div class="sev-c l3"><div class="sev-lv">LEVEL 3</div><div class="sev-ti">非常に大きな支援が必要</div><div class="sev-de">社会的コミュニケーションの重篤な欠陥。反復的行動が日常生活を著しく妨げる。変化への適応が極めて困難。</div></div>
+  </div>
+  <div class="cl a rv d3"><div class="cl-hd">ICD-11（6A02）との主な違い</div><p>ICD-11では知的発達症・言語障害の有無を<strong>修飾子</strong>として記述する形式をとります（例：「知的発達症を伴う」「機能的言語障害を伴う」）。概念は概ね整合しますが、コーディング体系と用語に差異があります。日本では2023年より移行が進んでいます。</p></div>
+</div>
+</section>
+
+<!-- S5: 感覚処理 -->
+<section id="s5">
+<div class="wrap">
+  <p class="sec-lbl rv"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M20.19 7.2A10 10 0 1 0 21 12"/></svg>Section 05 — 感覚処理</p>
+  <h2 class="sec-ttl rv d1">感覚処理の世界</h2>
+  <p class="sec-sub rv d2">ASDのある多くの人は感覚情報の処理が非定型的です。「気にしすぎ」「わがまま」ではなく、神経系が文字通り異なる強度でシグナルを受け取っています。各カードをクリックして詳細を確認してください。</p>
+  <div class="cl rv d2"><div class="cl-hd">Dunnの感覚処理モデル（4パターン）</div><p>Winnie Dunn（1997）の理論では、感覚閾値（どれくらいの刺激で反応するか）と行動反応（受動的か能動的か）の組み合わせで4パターンが生じます。<strong>低登録</strong>（閾値高・受動的）、<strong>感覚探索</strong>（閾値高・能動的）、<strong>感覚過敏</strong>（閾値低・受動的）、<strong>感覚回避</strong>（閾値低・能動的）。ASDでは複数パターンが混在することも多い。</p></div>
+  <p class="rv d2" style="font-size:13.5px"><strong style="color:var(--tx)">8つの感覚チャンネル</strong>（クリックで詳細と就労現場での例が開きます）</p>
+  <div class="sen-g rv d3">
+    <div class="sen-c">
+      <div class="sen-hd"><div class="sen-ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8"/></svg></div><div><div class="sen-nm">視覚</div><div class="sen-sb">Vision</div></div></div>
+      <div class="sen-ht">タップして展開</div>
+      <div class="sen-ex">
+        <div class="sen-rw"><span class="sen-tp hy">過敏（Hyper）</span><p>蛍光灯のチカチカが痛い、特定の色・パターンが不快、人混みで視覚情報が多すぎてパニック。</p></div>
+        <div class="sen-rw"><span class="sen-tp ho">鈍麻（Hypo）</span><p>色や光への反応が薄い、鮮やかな色・強い光を積極的に求める。</p></div>
+        <p style="font-size:12px;color:var(--tx4);margin-top:6px">支援例：蛍光灯をLEDに切り替える、パーティションで視覚刺激を減らす。</p>
+      </div>
+    </div>
+    <div class="sen-c">
+      <div class="sen-hd"><div class="sen-ic"><svg viewBox="0 0 24 24"><path d="M3 18v-6a9 9 0 0 1 18 0v6"/><path d="M21 19a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3z"/><path d="M3 19a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2v-3a2 2 0 0 0-2-2H3z"/></svg></div><div><div class="sen-nm">聴覚</div><div class="sen-sb">Hearing</div></div></div>
+      <div class="sen-ht">タップして展開</div>
+      <div class="sen-ex">
+        <div class="sen-rw"><span class="sen-tp hy">過敏（Hyper）</span><p>掃除機・突然の音でパニック、空調音・咀嚼音が気になる、複数の会話が同時に聞こえて分離できない（カクテルパーティー効果が逆に働く）。</p></div>
+        <div class="sen-rw"><span class="sen-tp ho">鈍麻（Hypo）</span><p>音に気づきにくい、大きな音・強いリズムを求める。名前を呼ばれても気づかない。</p></div>
+        <p style="font-size:12px;color:var(--tx4);margin-top:6px">支援例：ノイズキャンセリングイヤホンの使用許可、静かな作業スペースの確保。</p>
+      </div>
+    </div>
+    <div class="sen-c">
+      <div class="sen-hd"><div class="sen-ic"><svg viewBox="0 0 24 24"><path d="M18 11V6a2 2 0 0 0-2-2v0a2 2 0 0 0-2 2v0"/><path d="M14 10V4a2 2 0 0 0-2-2v0a2 2 0 0 0-2 2v2"/><path d="M10 10.5V6a2 2 0 0 0-2-2v0a2 2 0 0 0-2 2v8"/><path d="M18 8a2 2 0 1 1 4 0v6a8 8 0 0 1-8 8h-2c-2.8 0-4.5-.86-5.99-2.34l-3.6-3.6a2 2 0 0 1 2.83-2.82L7 15"/></svg></div><div><div class="sen-nm">触覚</div><div class="sen-sb">Touch</div></div></div>
+      <div class="sen-ht">タップして展開</div>
+      <div class="sen-ex">
+        <div class="sen-rw"><span class="sen-tp hy">過敏（Hyper）</span><p>タグが痛い、握手が苦痛、特定の素材の衣類が着られない、軽いタッチが不快（重いタッチは平気なことも）。</p></div>
+        <div class="sen-rw"><span class="sen-tp ho">鈍麻（Hypo）</span><p>触れられても気づきにくい、強い圧力・重い荷物を好む。痛みに気づきにくい。</p></div>
+        <p style="font-size:12px;color:var(--tx4);margin-top:6px">支援例：制服の素材への配慮、不意打ちの接触を事前に告げる。</p>
+      </div>
+    </div>
+    <div class="sen-c">
+      <div class="sen-hd"><div class="sen-ic"><svg viewBox="0 0 24 24"><path d="M2 12C2 6.48 6.48 2 12 2s10 4.48 10 10-4.48 10-10 10"/><path d="M12 8v4M12 16h.01"/></svg></div><div><div class="sen-nm">嗅覚</div><div class="sen-sb">Smell</div></div></div>
+      <div class="sen-ht">タップして展開</div>
+      <div class="sen-ex">
+        <div class="sen-rw"><span class="sen-tp hy">過敏（Hyper）</span><p>職場の香水・食べ物の匂いで気分が悪くなる。特定の洗剤・清掃剤の臭いが耐え難い。</p></div>
+        <div class="sen-rw"><span class="sen-tp ho">鈍麻（Hypo）</span><p>匂いへの反応が薄い。強い香りを好んで求める。</p></div>
+        <p style="font-size:12px;color:var(--tx4);margin-top:6px">支援例：職場での香水自粛ルール、食事スペースの分離。</p>
+      </div>
+    </div>
+    <div class="sen-c">
+      <div class="sen-hd"><div class="sen-ic"><svg viewBox="0 0 24 24"><path d="M18 8h1a4 4 0 0 1 0 8h-1"/><path d="M2 8h16v9a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4V8z"/><line x1="6" y1="1" x2="6" y2="4"/><line x1="10" y1="1" x2="10" y2="4"/><line x1="14" y1="1" x2="14" y2="4"/></svg></div><div><div class="sen-nm">味覚</div><div class="sen-sb">Taste</div></div></div>
+      <div class="sen-ht">タップして展開</div>
+      <div class="sen-ex">
+        <div class="sen-rw"><span class="sen-tp hy">過敏（Hyper）</span><p>特定の味・食感・温度を極端に嫌う（偏食の主な神経学的要因のひとつ）。混合した食べ物が食べられない。</p></div>
+        <div class="sen-rw"><span class="sen-tp ho">鈍麻（Hypo）</span><p>辛いものや強い味を好む。食べ物への関心が薄い。</p></div>
+        <p style="font-size:12px;color:var(--tx4);margin-top:6px">支援例：偏食を「わがまま」と捉えず食事環境に柔軟性を。</p>
+      </div>
+    </div>
+    <div class="sen-c">
+      <div class="sen-hd"><div class="sen-ic"><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 1 0 10 10"/><path d="M12 12m-3 0a3 3 0 1 0 6 0a3 3 0 1 0-6 0"/></svg></div><div><div class="sen-nm">固有受容感覚</div><div class="sen-sb">Proprioception</div></div></div>
+      <div class="sen-ht">タップして展開</div>
+      <div class="sen-ex">
+        <p style="font-size:12px;color:var(--tx3);margin-bottom:8px">体の位置・動き・力加減の感覚。「自分の体がどこにあるか」を知る感覚。</p>
+        <div class="sen-rw"><span class="sen-tp hy">過敏（Hyper）</span><p>座り心地への強いこだわり、ちょっとした体の圧力に過剰反応。</p></div>
+        <div class="sen-rw"><span class="sen-tp ho">鈍麻（Hypo）</span><p>物を強く握りすぎる、壁に寄りかかる、重い荷物・強い圧力を求める（体位の把握が難しいため）。</p></div>
+        <p style="font-size:12px;color:var(--tx4);margin-top:6px">支援例：重みのある膝かけ（重力ブランケット）の活用。</p>
+      </div>
+    </div>
+    <div class="sen-c">
+      <div class="sen-hd"><div class="sen-ic"><svg viewBox="0 0 24 24"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg></div><div><div class="sen-nm">前庭感覚</div><div class="sen-sb">Vestibular</div></div></div>
+      <div class="sen-ht">タップして展開</div>
+      <div class="sen-ex">
+        <p style="font-size:12px;color:var(--tx3);margin-bottom:8px">バランス・動き・重力に対する感覚。内耳が主な受容器。</p>
+        <div class="sen-rw"><span class="sen-tp hy">過敏（Hyper）</span><p>乗り物酔いしやすい、高い場所・エスカレーターが怖い、揺れる動作を避ける。</p></div>
+        <div class="sen-rw"><span class="sen-tp ho">鈍麻（Hypo）</span><p>揺れる・回転する動作を長時間続ける（スティミングとして機能することも）。</p></div>
+        <p style="font-size:12px;color:var(--tx4);margin-top:6px">支援例：通勤経路の混雑時間帯を避けるサポート。</p>
+      </div>
+    </div>
+    <div class="sen-c">
+      <div class="sen-hd"><div class="sen-ic"><svg viewBox="0 0 24 24"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg></div><div><div class="sen-nm">内受容感覚</div><div class="sen-sb">Interoception</div></div></div>
+      <div class="sen-ht">タップして展開</div>
+      <div class="sen-ex">
+        <p style="font-size:12px;color:var(--tx3);margin-bottom:8px">体内の状態感覚（空腹・口渇・体温・痛み・心拍・排泄欲求など）。</p>
+        <div class="sen-rw"><span class="sen-tp hy">過敏（Hyper）</span><p>些細な体の変化に過度に反応し不安が高まる。健康不安症と共存することも。</p></div>
+        <div class="sen-rw"><span class="sen-tp ho">鈍麻（Hypo）</span><p><strong>空腹・痛み・疲労・排泄欲求に気づきにくい</strong>（健康管理・疲労蓄積の困難の主要因）。感情の体内シグナルにも気づきにくく、感情認識困難症（アレキシサイミア）と関連。</p></div>
+        <p style="font-size:12px;color:var(--tx4);margin-top:6px">支援例：時間で食事・休憩を促すルーティンの設定。疲労チェックリストの活用。</p>
+      </div>
+    </div>
+  </div>
+  <div class="cl a rv d3"><div class="cl-hd">アレキシサイミア（失感情症）との関連</div><p>ASDのある方の約50%がアレキシサイミアを併せ持つとされています（Bird & Cook, 2013）。内受容感覚の鈍麻と関連し、「今どんな気持ちか」「疲れているか」が自分でわからない状態です。感情の言語化が難しいのは意欲の問題ではなく、体内シグナルへのアクセスそのものが困難なためです。</p></div>
+</div>
+</section>
+<!-- S6: 社会的コミュニケーション -->
+<section id="s6">
+<div class="wrap">
+  <p class="sec-lbl rv"><svg viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>Section 06 — 社会的コミュニケーション</p>
+  <h2 class="sec-ttl rv d1">社会的コミュニケーションの差異</h2>
+  <p class="sec-sub rv d2">コミュニケーションの困難の多くは「スキル不足」ではなく、暗黙のルールが「見えない」構造上の問題です。表面の行動の背後にある機序を理解することが支援の質を変えます。</p>
+  <h3 class="sh rv">暗黙のルールという「氷山」</h3>
+  <p class="rv">対人コミュニケーションの多くは「言外の意味」「場の空気」「常識」で成り立っています。これは氷山の水面上にある見えない部分です。典型発達の人は幼少期から自然に習得するこれらのルールを、ASDのある人は意識的に学ばないと認識できないことが多い。</p>
+  <div class="rv d2" style="display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:22px 0">
+    <div style="background:rgba(27,58,92,.05);border:1px solid rgba(27,58,92,.15);border-radius:10px;padding:18px">
+      <div style="font-size:12px;font-weight:700;color:var(--nv);margin-bottom:10px;text-transform:uppercase;letter-spacing:.05em">言葉の表面（見える部分）</div>
+      <p style="font-size:13px;color:var(--tx3);margin:0;line-height:1.7">「また今度一緒に飲みましょう」<br>「ちょっと考えてみます」<br>「うーん、難しいですね」<br>「いいですよ（でも少し困る）」</p>
+    </div>
+    <div style="background:rgba(196,119,59,.06);border:1px solid rgba(196,119,59,.2);border-radius:10px;padding:18px">
+      <div style="font-size:12px;font-weight:700;color:var(--am);margin-bottom:10px;text-transform:uppercase;letter-spacing:.05em">実際の意味（水面下）</div>
+      <p style="font-size:13px;color:var(--tx3);margin:0;line-height:1.7">社交辞令で具体的な予定はない<br>断りの意思表示<br>NOと言いたい<br>断れないので形式的に承諾</p>
+    </div>
+  </div>
+  <p class="rv d2" style="font-size:13.5px">ASDのある人は言葉を<strong>字義通りに解釈する</strong>ことが多く、社交辞令・遠回しな断り・皮肉・冗談が「言葉通り」に受け取られます。これは認知の誠実さとも言えますが、職場では誤解の原因になります。</p>
+  <h3 class="sh rv">よくあるコミュニケーションの摩擦</h3>
+  <div class="cg rv d2">
+    <div class="cc"><div class="cc-t">「適当にやっておいて」問題</div><p>曖昧な指示が解読できない。「適当に」「いい感じに」「いつもどおり」といった指示は、基準が暗黙であるため行動に移せない。<strong>明確・具体・書面化が基本原則。</strong></p></div>
+    <div class="cc"><div class="cc-t">一方向的な会話</div><p>特別な関心について一方的に話し続けることがある。相手の興味・反応を読み取る処理に認知リソースを使いながら、自分の発言も管理することの二重作業が難しい。</p></div>
+    <div class="cc"><div class="cc-t">直接的すぎる発言</div><p>「その報告書、間違っています」「その考えは論理的でない」など、社交的な緩衝なく事実を述べる。悪意ではなく、言語の緩衝機能の自動化が起きにくいため。</p></div>
+    <div class="cc"><div class="cc-t">コミュニケーション疲弊</div><p>対人場面では言語・非言語情報を同時処理する認知負荷が高く、非常に疲弊する。「仕事中は問題なく話せるが、帰宅後に話す気力がない」状態は典型例。</p></div>
+  </div>
+  <h3 class="sh rv">アイコンタクトの誤解</h3>
+  <p class="rv">「目を見て話さない＝不誠実・やる気がない」という解釈は誤りです。ASDのある人の多くにとって、アイコンタクトは強烈な不快感や認知負荷をもたらします。相手の顔を見ながら会話の内容を処理することが困難なため、目をそらしている方が会話の<strong>質が高まる</strong>ことがあります。アイコンタクトを強要することは百害あって一利なしです。</p>
+  <div class="cl t rv d2"><div class="cl-hd">重要：「共感がない」は誤解です</div><p>ASDのある人が「共感力がない」という誤解は根強いですが、<strong>科学的証拠はこれを支持しません。</strong>むしろ「過度の共感（Hyper-empathy）」を示す方も多く、感情刺激に圧倒されやすいことも。感情の認識・表現・調整の方法が非定型なだけであり、共感そのものの欠如ではありません。また、アレキシサイミア（失感情症）が共感の欠如に見えることもあります。</p></div>
+</div>
+</section>
+<!-- S7: 実行機能 -->
+<section id="s7">
+<div class="wrap">
+  <p class="sec-lbl rv"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 1v4M12 19v4M4.22 4.22l2.83 2.83M16.95 16.95l2.83 2.83M1 12h4M19 12h4M4.22 19.78l2.83-2.83M16.95 7.05l2.83-2.83"/></svg>Section 07 — 実行機能</p>
+  <h2 class="sec-ttl rv d1">実行機能（Executive Function）の差異</h2>
+  <p class="sec-sub rv d2">「やる気はある、でも動けない」「わかっているのにできない」。これは意志力の問題ではなく、脳の管理機能（実行機能）の差異が原因です。各カードをクリックして詳細を確認してください。</p>
+  <div class="in-no rv d2"><strong>実行機能とは</strong>目標に向けた行動を計画・開始・監視・修正する一連の認知機能の総称。前頭前野が中心的な役割を担います。ASDではこれらの機能に非一様な差異が見られ、環境やタスクの性質によって大きく変動します。</div>
+  <div class="ef-g rv d3">
+    <div class="ef-c">
+      <div class="ef-hd"><div class="ef-nm-n">1</div><div class="ef-nm">計画立案<small>Planning</small></div></div>
+      <div class="ef-br">複数工程の業務を前もって整理し、手順を組み立てる能力。</div>
+      <div class="ef-bd"><p>ゴールから逆算してステップを整理し、リソースを配分する能力。ASDでは「見えているゴール」に向けた逆算が困難な場合がある。タスクの全体像が見えにくく、どこから手をつければいいかわからなくなる。</p><div class="ef-eg"><strong>就労現場での例</strong>「来週の発表用に資料を作ってください」と言われたとき、どのフォーマットで、何を書けばよく、いつ始めればよいかが整理できず、締め切り直前まで手がつかない。</div><div class="ef-sp"><strong>支援のポイント</strong>タスクを段階分解して書面化して渡す。「何を・どの順番で・いつまでに」を明確にすることで劇的に改善することが多い。</div></div>
+    </div>
+    <div class="ef-c">
+      <div class="ef-hd"><div class="ef-nm-n">2</div><div class="ef-nm">抑制制御<small>Inhibition</small></div></div>
+      <div class="ef-br">不適切な反応・衝動・思考を抑える能力。</div>
+      <div class="ef-bd"><p>反すう思考（同じことをぐるぐる考え続ける）の停止、会話中の不適切な発言の抑制、タスク中の無関係な刺激への注意を抑える能力。ASDでは抑制のコストが高く、疲弊につながる。</p><div class="ef-eg"><strong>就労現場での例</strong>気になることがあると、場の状況に関係なく発言してしまう。また、頭の中で反すう思考が続き、現在のタスクに集中できない。</div><div class="ef-sp"><strong>支援のポイント</strong>「後で確認するメモ」ボックスの設置。気になったことを書き出すことで反すうを外化し、今のタスクに戻れるようにする。</div></div>
+    </div>
+    <div class="ef-c">
+      <div class="ef-hd"><div class="ef-nm-n">3</div><div class="ef-nm">認知的柔軟性<small>Cognitive Flexibility</small></div></div>
+      <div class="ef-br">計画変更や状況変化に適応する能力。</div>
+      <div class="ef-bd"><p>「見通しの変化」への対応能力。ASDでは特に急な予定変更・ルールの変更・担当者の変更が困難で、強い不安・混乱・フリーズを引き起こすことがある。「こだわりが強い」と見られる行動の多くはこれに由来する。</p><div class="ef-eg"><strong>就労現場での例</strong>予定していたミーティングが急にキャンセルになると、次の行動が取れなくなる。「Aが終わったらBをする」という前提が崩れると全体が止まる。</div><div class="ef-sp"><strong>支援のポイント</strong>変更の可能性を事前に伝える（「もしかしたら変わるかもしれない」）。変更時は理由と代替計画を書面で伝える。</div></div>
+    </div>
+    <div class="ef-c">
+      <div class="ef-hd"><div class="ef-nm-n">4</div><div class="ef-nm">ワーキングメモリ<small>Working Memory</small></div></div>
+      <div class="ef-br">短期的に情報を保持しながら処理する能力。</div>
+      <div class="ef-bd"><p>一時的に情報を「頭の中に置いておく」能力。ASDでは口頭での複数指示を保持することが特に困難な場合がある。メモリの容量が小さいというより、処理と保持の同時進行が難しい。</p><div class="ef-eg"><strong>就労現場での例</strong>「Aをしてから、Bを確認して、CさんにメールしてD部門に連絡して」という指示が途中で「こぼれる」。指示の途中から聞けていない状態になる。</div><div class="ef-sp"><strong>支援のポイント</strong>指示は書面・チャット・チェックリストで渡す。口頭だけの指示は一つずつ。「書いてもらえますか」と自分でお願いできるよう自己開示を支援する。</div></div>
+    </div>
+    <div class="ef-c">
+      <div class="ef-hd"><div class="ef-nm-n">5</div><div class="ef-nm">開始（イニシエーション）<small>Initiation</small></div></div>
+      <div class="ef-br">タスクの最初の一歩を踏み出す能力。</div>
+      <div class="ef-bd"><p>何をすべきかはわかっていても「始められない」状態。これは回避・怠惰とは異なり、神経学的に最初のアクションを起動することが困難な状態。タスクが曖昧なほど困難になる。</p><div class="ef-eg"><strong>就労現場での例</strong>「企画書を作ってください」と言われたが、どのフォーマットで、何から書き始めればよいかわからずに動けない。パソコンの前で1時間何もできないことがある。</div><div class="ef-sp"><strong>支援のポイント</strong>「まず最初の10分でやること」を具体的に指示する。タスクの最初のステップをできるだけ小さくする（「とりあえずファイルを開いて名前をつけてください」）。</div></div>
+    </div>
+    <div class="ef-c">
+      <div class="ef-hd"><div class="ef-nm-n">6</div><div class="ef-nm">自己監視<small>Self-Monitoring</small></div></div>
+      <div class="ef-br">自分の行動・進捗・感情状態を客観的に評価する能力。</div>
+      <div class="ef-bd"><p>自分の状態への気づきが遅れる、または欠如する。内受容感覚の鈍麻とも関連し、「疲弊のシグナル」に気づかず突然ダウンすることがある。進捗の客観的評価も困難なことがある。</p><div class="ef-eg"><strong>就労現場での例</strong>疲労や限界が蓄積しているのに自分では気づけず、突然のメルトダウン・休職につながる。「もう限界」と自分で言えないまま倒れる。</div><div class="ef-sp"><strong>支援のポイント</strong>定期的な疲弊チェック（数値化・可視化）。「8段階で今どれくらい？」という定期的な確認。本人が言えなくても周囲が観察できる兆候を把握しておく。</div></div>
+    </div>
+  </div>
+  <div class="cl a rv d3"><div class="cl-hd">「モノトロピズム」理論（Murray, 2018）</div><p>ASDの注意・関心は<strong>単一チャンネルに集中する傾向（モノトロピズム）</strong>がある、という理論。興味のあることへのフローと、興味のないことへの開始困難の両方を説明する。実行機能の問題の多くはこの注意の特性から理解できる部分が大きい。関心分野と業務の一致度が、EF困難の程度を大きく左右する。</p></div>
+</div>
+</section>
+
+<!-- S8: マスキング -->
+<section id="s8">
+<div class="wrap">
+  <p class="sec-lbl rv"><svg viewBox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>Section 08 — マスキングと燃え尽き</p>
+  <h2 class="sec-ttl rv d1">マスキングと自閉症的燃え尽き</h2>
+  <p class="sec-sub rv d2">「職場では問題なさそう」な方ほど、見えないところで巨大なコストを払っていることがあります。マスキングと自閉症的燃え尽きの理解は、崩壊を未然に防ぐための必須知識です。</p>
+  <h3 class="sh rv">マスキング（カモフラージュ）とは</h3>
+  <p class="rv">ASDの特性を隠すため、意識的・無意識的に「定型発達らしい」行動を演じることを<strong>マスキング（Camouflaging）</strong>と言います。Lai et al.（2017）の体系的レビューで初めて整理され、特に女性・高IQ・後期診断の方に多く見られます。</p>
+  <div class="mk-g rv d2">
+    <div class="mk-c"><div class="mk-ti">同化（Assimilation）</div><div class="mk-de">社会的ルールを学習し、表面的に従う。</div><div class="mk-eg">例：自然には起きないアイコンタクトを意識的に行う。笑うタイミングを頭で計算する。</div></div>
+    <div class="mk-c"><div class="mk-ti">補整（Compensation）</div><div class="mk-de">自分の困難を補う代替方法を使う。</div><div class="mk-eg">例：顔の表情が読めない代わりに言語的な手がかりだけで会話する。</div></div>
+    <div class="mk-c"><div class="mk-ti">同調（Camouflage）</div><div class="mk-de">ASD的な特性を積極的に隠す。</div><div class="mk-eg">例：本当は疲弊しているのにニコニコする。スティミングを我慢する。</div></div>
+  </div>
+  <h3 class="sh rv">エネルギーコストのシミュレーター</h3>
+  <p class="rv" style="font-size:13.5px">マスキングがどれほどのエネルギーを消費するか、ボタンを押して体験してみてください。</p>
+  <div class="en-wr rv d2">
+    <div class="en-ti">エネルギー残量</div>
+    <div class="en-tr"><div class="en-fi" id="enFill" style="width:100%"><span id="enTxt">100%</span></div></div>
+    <div class="en-no">ボタンを押してマスキング活動を追加してください。実際の日常ではこれらが複合的に生じます。</div>
+    <div class="en-bt">
+      <button class="ebn" data-cost="12">アイコンタクトを維持する (-12)</button>
+      <button class="ebn" data-cost="15">スモールトークをこなす (-15)</button>
+      <button class="ebn" data-cost="18">スティミングを我慢する (-18)</button>
+      <button class="ebn" data-cost="20">感覚刺激（騒音）に耐える (-20)</button>
+      <button class="ebn" data-cost="10">ルーティン変更に対応する (-10)</button>
+      <button class="ebn" data-cost="15">暗黙のルールを解読する (-15)</button>
+      <button class="ebn-r" id="enRestore">翌朝回復（リセット）</button>
+    </div>
+  </div>
+  <div class="cl r rv d3"><div class="cl-hd">自閉症的燃え尽き（Autistic Burnout）</div><p>通常の職業性バーンアウトとは異なる状態。Raymaker et al.（2020）は「<strong>長期的なマスキング・支援不足・社会的要求の蓄積による慢性的疲弊</strong>」と定義し、能力・スキルの明確な低下（regression）・感覚過敏の増加・社会的引きこもりを特徴とします。通常の休養では回復せず、数週間〜数年単位の回復期間を要することがあります。</p></div>
+  <h3 class="sh rv">通常のバーンアウトとの比較</h3>
+  <table class="bt-tbl rv d2">
+    <thead><tr><th>項目</th><th>職業性バーンアウト</th><th>自閉症的燃え尽き</th></tr></thead>
+    <tbody>
+      <tr><td>主な原因</td><td>過重労働・職場ストレス</td><td>長期的マスキング・社会的要求の蓄積</td></tr>
+      <tr><td>回復期間</td><td>数週間〜数ヶ月（休職で改善しやすい）</td><td>数ヶ月〜数年（通常の休息では不十分）</td></tr>
+      <tr><td>特徴的症状</td><td>疲弊・意欲低下・効力感の喪失</td><td>能力の退行・感覚過敏増加・スキルの一時喪失</td></tr>
+      <tr><td>社会的引きこもり</td><td>あり（軽度〜中等度）</td><td>重度の引きこもりが多い</td></tr>
+      <tr><td>支援の方向性</td><td>休養・職場環境改善</td><td>マスキング軽減・感覚負荷の除去・安全な空間の提供</td></tr>
+    </tbody>
+  </table>
+  <h3 class="sh rv">就労支援での早期サインの見極め</h3>
+  <div class="cg rv d2">
+    <div class="cc"><div class="cc-t">注意すべき変化</div><p>普段できていた作業の質の突然の低下。対人場面への欠席・回避の増加。スティミングの増加や表情が乏しくなる。「大丈夫です」と言い続けるが行動が明らかに変化している。</p></div>
+    <div class="cc"><div class="cc-t">スタッフが心がけること</div><p>「大丈夫ですか」だけでなく、具体的な行動の変化を観察する。SOSを言語化できないことが多いため、定期的な状態確認を構造化する。遅延せずに早めの相談・環境調整を行う。</p></div>
+  </div>
+  <div class="cl t rv d3"><div class="cl-hd">女性・後期診断の方への特別な配慮</div><p>女性はマスキングが高く診断が平均で数年遅れる傾向があります（Hull et al., 2020）。「問題ない」に見えても、膨大なエネルギーを消費して表面を維持していることが多い。就労移行での女性クライアントは、表面的な適応能力をそのまま「問題がない」と評価しないことが重要です。</p></div>
+</div>
+</section>
+<!-- S_GEN: 女性・ジェンダー多様性 -->
+<section id="s_gen">
+<div class="wrap">
+  <p class="sec-lbl rv"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M6 20v-2a6 6 0 0 1 12 0v2"/></svg>Section 08+ — 女性・ジェンダー多様性</p>
+  <h2 class="sec-ttl rv d1">女性・ジェンダー多様性とASD</h2>
+  <p class="sec-sub rv d2">ASD研究の大半は男性を対象に行われてきました。女性・ノンバイナリー・トランスジェンダーのASDのある方は、研究からも臨床からも長く見えない存在でした。この不均衡を理解することが、発達障害のある方の支援に直接関係します。</p>
+
+  <h3 class="sh rv">診断の性差：なぜ女性は見落とされるのか</h3>
+  <div class="sg rv d2">
+    <div class="sc"><span class="sn">3〜4:1</span><div class="sl">公式診断比（男性:女性）</div><div class="ss">しかし実態はより均等という推計もある</div></div>
+    <div class="sc"><span class="sn">4〜5年</span><div class="sl">女性の平均診断遅延（男性比）</div><div class="ss">Hull et al., 2020; Rutherford et al., 2016</div></div>
+    <div class="sc"><span class="sn">〜80%</span><div class="sl">診断前に他の精神科診断歴を持つ女性ASD</div><div class="ss">Bargiela et al., 2016</div></div>
+    <div class="sc"><span class="sn">3〜6倍</span><div class="sl">非典型的ジェンダーアイデンティティの割合（一般人口比）</div><div class="ss">Van Der Miesen et al., 2018</div></div>
+  </div>
+
+  <h3 class="sh rv d2">女性ASDの特性の「見えにくさ」</h3>
+  <p class="rv d2">女性のASDは男性中心の診断基準・研究では捉えにくい形で現れることが多い。</p>
+  <div class="cg rv d3">
+    <div class="cc"><div class="cc-t">より強いマスキング</div><p>女性は一般的に社会的同調の圧力が強く、ASD特性を隠すマスキングを幼少期から自然に学習している。「社会的に上手にやれている」ように見えるが、膨大なエネルギーコストを払っている。</p></div>
+    <div class="cc"><div class="cc-t">「許容される」特別な関心</div><p>男性のASDに多い鉄道・コンピュータ・数学は「変わった趣味」として認識されやすい一方、女性に多い動物・文学・アイドル・ファッションは「普通の女の子の趣味」として見過ごされる。関心の強度が同じでも評価が変わる。</p></div>
+    <div class="cc"><div class="cc-t">内向化した特性表現</div><p>男性では外向きの行動問題として現れやすい困難が、女性では内向化して不安・うつ・摂食障害として現れやすい。「心の病」として診断され、ASDが見落とされ続ける。</p></div>
+    <div class="cc"><div class="cc-t">社会的模倣の高さ</div><p>女性は定型発達の人のふるまいをより精巧に模倣する傾向がある。診察室でも「ちゃんと話せている」「表情も豊か」として診断対象外とされやすい。診断者自身のバイアスの問題でもある。</p></div>
+  </div>
+
+  <h3 class="sh rv">ジェンダー多様性とASDの関連</h3>
+  <p class="rv">ASDのある人はトランスジェンダー・ノンバイナリー・ジェンダーフルイドなど非典型的なジェンダーアイデンティティを持つ割合が一般人口の3〜6倍という複数の研究があります（Van Der Miesen et al., 2018; Warrier et al., 2020）。</p>
+  <div class="cg rv d2">
+    <div class="cc"><div class="cc-t">なぜ重複するのか（仮説）</div><p>①ジェンダー規範という「暗黙のルール」への自動的な同調が起きにくい。②自己認識と社会的期待のズレへの感受性が高い。③性別に関連した感覚刺激（衣類の素材・体への感覚）への過敏性が性別違和感と重なることがある。いずれも仮説段階であり確定的な説明はない。</p></div>
+    <div class="cc"><div class="cc-t">支援での配慮</div><p>ASDの評価とジェンダーアイデンティティの探索を切り離して考える。どちらかがどちらかの「原因」という説明は避ける。クライアントのアイデンティティをそのまま尊重する姿勢が基本。就労場面での呼称・記録の取り扱いについて本人と確認する。</p></div>
+  </div>
+
+  <div class="cl r rv d3">
+    <div class="cl-hd">「ASDだからジェンダー多様性がある」論への注意</div>
+    <p>「ASDの人はジェンダーがわからないから性別違和感を感じるのでは」という説明は、当事者から強く批判されています。ジェンダーアイデンティティはASDの症状ではなく、本人の本質的な自己認識です。この誤解は支援者として絶対に持ってはいけない偏見のひとつです。</p>
+  </div>
+
+  <h3 class="sh rv">就労移行支援での具体的配慮</h3>
+  <div class="rv d2">
+    <div class="pr-it">
+      <div class="pr-ti">「大丈夫そう」への過信をやめる</div>
+      <div class="pr-de">女性クライアントが面談で「大丈夫です」と言い、感情的に安定しているように見えても、見えないところで大きなコストを払っている可能性を常に念頭に置く。</div>
+      <div class="dd-g">
+        <div class="do-b"><div class="do-l">する</div><div class="dd-tx">定期的な数値化した状態確認（「10段階で今どのくらい？」）。表情・発言の表面だけでなく、行動の変化・疲労のサインを観察する。</div></div>
+        <div class="dt-b"><div class="dt-l">しない</div><div class="dd-tx">「しっかり話せているから問題ない」「前回より明るかったから回復している」という表面的な評価だけで進捗を判断する。</div></div>
+      </div>
+    </div>
+    <div class="pr-it">
+      <div class="pr-ti">ジェンダー多様性のあるクライアントへの記録・呼称</div>
+      <div class="pr-de">名前・呼称・記録上の性別について、本人の希望を最初に確認して記録に反映する。職場開拓の際の配慮事項として企業側と事前に共有する。</div>
+      <div class="dd-g">
+        <div class="do-b"><div class="do-l">する</div><div class="dd-tx">「どのようにお呼びすればいいですか」「記録にはどのようなお名前で記載しますか」を最初の面談で確認する。</div></div>
+        <div class="dt-b"><div class="dt-l">しない</div><div class="dd-tx">戸籍上の性別・名前で自動的に呼称・記録する。「プログラム上みんな同じルールで」として個別対応を避ける。</div></div>
+      </div>
+    </div>
+  </div>
+</div>
+</section>
+<!-- S9: 強みとニューロダイバーシティ -->
+<section id="s9">
+<div class="wrap">
+  <p class="sec-lbl rv"><svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>Section 09 — 強みとニューロダイバーシティ</p>
+  <h2 class="sec-ttl rv d1">強みとニューロダイバーシティ</h2>
+  <p class="sec-sub rv d2">ASDの特性は文脈によっては明確な強みになります。課題と強みは表裏一体であることが多く、支援者が「弱点の補強」だけに焦点を当てると、最大のリソースを見落とします。</p>
+  <div class="cl rv d2"><div class="cl-hd">ニューロダイバーシティとは</div><p>「神経多様性（Neurodiversity）」はJudy Singer（1998）が提唱した概念。脳の多様性を生物的多様性と同様に、<strong>人類にとって価値あるバリエーション</strong>として捉える考え方です。「障害を治す」モデルから「環境を調整し強みを活かす」モデルへのパラダイムシフトを促します。</p></div>
+  <div class="str-g rv d3">
+    <div class="str-c"><div class="str-ic"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg></div><div class="str-ti">パターン認識・詳細処理</div><div class="str-de">細部への鋭い注意（弱い中枢性統合の積極的側面）。ミスの発見、データの異常値の検出、精密な作業に強みを発揮することがある。</div></div>
+    <div class="str-c"><div class="str-ic"><svg viewBox="0 0 24 24"><path d="M12 2a3 3 0 1 0 0 6 3 3 0 0 0 0-6z"/><path d="M12 8c-4.41 0-8 3.59-8 8s3.59 8 8 8 8-3.59 8-8-3.59-8-8-8zm0 14a6 6 0 1 1 0-12 6 6 0 0 1 0 12z"/></svg></div><div class="str-ti">体系化・分類能力</div><div class="str-de">情報・物事・プロセスを体系的に整理する能力（Baron-Cohen, 2006「体系化指数」）。ルール・手順・データの管理に優れることがある。</div></div>
+    <div class="str-c"><div class="str-ic"><svg viewBox="0 0 24 24"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/><polyline points="17 6 23 6 23 12"/></svg></div><div class="str-ti">深い専門的知識</div><div class="str-de">特別な関心領域において、一般人の何倍もの知識・記憶・洞察を持つことがある。専門分野の業務との一致で卓越した成果を生む可能性がある。</div></div>
+    <div class="str-c"><div class="str-ic"><svg viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg></div><div class="str-ti">誠実さ・直接性</div><div class="str-de">社交辞令・ダブルスタンダードが少なく、直接的で正直なコミュニケーションを行う。裏表のない関係を好む人には信頼感をもたらす。</div></div>
+    <div class="str-c"><div class="str-ic"><svg viewBox="0 0 24 24"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg></div><div class="str-ti">高い集中力（フロー状態）</div><div class="str-de">関心のある業務に対して深い集中状態（ハイパーフォーカス）に入りやすい。一定時間、極めて高い質とスピードで作業できる場合がある。</div></div>
+    <div class="str-c"><div class="str-ic"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg></div><div class="str-ti">ルール・手順への適応</div><div class="str-de">明確に定義されたルール・手順・マニュアルを誠実に遵守する。不確実性の低い環境でのルーティン業務の信頼性が高いことがある。</div></div>
+  </div>
+  <div class="cl a rv d3"><div class="cl-hd">重要な注意：強みの「神話化」を避ける</div><p>「ASDの人は必ず○○が得意」という一般化は有害です。強みは個人・環境・タスク・状態によって大きく異なります。支援者の役割は「ASDだからこの仕事が向いている」と決めつけることではなく、<strong>個人のアセスメントを通じてその方の固有の強みを発見すること</strong>です。サバン能力（超常的な記憶・計算能力）を持つ方は全体の約1%と推定されています。</p></div>
+</div>
+</section>
+<!-- S10: 併存症 -->
+<section id="s10">
+<div class="wrap">
+  <p class="sec-lbl rv"><svg viewBox="0 0 24 24"><circle cx="18" cy="18" r="3"/><circle cx="6" cy="6" r="3"/><path d="M13 6h3a2 2 0 0 1 2 2v7"/><line x1="6" y1="9" x2="6" y2="21"/></svg>Section 10 — 併存する状態</p>
+  <h2 class="sec-ttl rv d1">ASDに併存する状態</h2>
+  <p class="sec-sub rv d2">ASDは単独で存在することは実は少なく、多くの場合他の状態と重なっています。これを理解せずにASDのみを見ていると、支援が的外れになります。</p>
+  <div class="cl rv d2"><div class="cl-hd">「診断の境界線」の落とし穴</div><p>ASDの診断がついていても、困難の多くが<strong>併存するADHD・不安症・うつ病</strong>から来ている場合があります。「ASDだから」とひとくくりにせず、何がその行動の主な原因かを丁寧にアセスメントすることが支援精度を高めます。</p></div>
+  <div class="com-l rv d3">
+    <div class="com-it">
+      <div class="com-hd"><span class="com-na">ADHD（注意欠如多動症）</span><span class="com-ra">50〜70%</span></div>
+      <div class="com-tr"><div class="com-ba" data-w="65"></div></div>
+      <div class="com-no">2013年DSM-5より両者の並存診断が認められた。不注意・過活動・衝動性がASDの特性に重なり、鑑別と並存双方の理解が必要。(Leitner, 2014; Antshel et al., 2013)</div>
+    </div>
+    <div class="com-it">
+      <div class="com-hd"><span class="com-na">不安症（Anxiety Disorders）</span><span class="com-ra">40〜60%</span></div>
+      <div class="com-tr"><div class="com-ba t" data-w="50"></div></div>
+      <div class="com-no">社交不安・全般性不安・強迫症・特定の恐怖症が多い。感覚過敏・予測不能な状況への不安が慢性的な不安の引き金になりやすい。(van Steensel et al., 2011)</div>
+    </div>
+    <div class="com-it">
+      <div class="com-hd"><span class="com-na">うつ病・抑うつ状態</span><span class="com-ra">30〜50%</span></div>
+      <div class="com-tr"><div class="com-ba" data-w="40"></div></div>
+      <div class="com-no">長期的マスキング・社会的孤立・失敗体験の積み重ねが要因になりやすい。ASDのうつは表出が非定型で見落とされやすい。(Leyfer et al., 2006)</div>
+    </div>
+    <div class="com-it">
+      <div class="com-hd"><span class="com-na">睡眠障害</span><span class="com-ra">50〜80%</span></div>
+      <div class="com-tr"><div class="com-ba a" data-w="65"></div></div>
+      <div class="com-no">入眠困難・睡眠維持困難・早朝覚醒など。メラトニンリズムの非定型性・感覚過敏・反すう思考が原因として挙げられる。睡眠不足はあらゆる特性を悪化させる。(Richdale & Schreck, 2009)</div>
+    </div>
+    <div class="com-it">
+      <div class="com-hd"><span class="com-na">てんかん（Epilepsy）</span><span class="com-ra">20〜30%</span></div>
+      <div class="com-tr"><div class="com-ba t" data-w="25"></div></div>
+      <div class="com-no">知的発達症を伴うASDで有病率が高まる傾向。就労現場では服薬管理・発作時の対応プランの共有が必要な場合がある。(Amiet et al., 2008)</div>
+    </div>
+    <div class="com-it">
+      <div class="com-hd"><span class="com-na">知的発達症（Intellectual Disability）</span><span class="com-ra">30〜40%</span></div>
+      <div class="com-tr"><div class="com-ba" data-w="35"></div></div>
+      <div class="com-no">ASD=知的発達症ではない。知的発達症を伴わないASDが過半数。ICD-11では修飾子として記述。</div>
+    </div>
+    <div class="com-it">
+      <div class="com-hd"><span class="com-na">胃腸障害（GI Disorders）</span><span class="com-ra">45〜70%</span></div>
+      <div class="com-tr"><div class="com-ba a" data-w="57"></div></div>
+      <div class="com-no">過敏性腸症候群・便秘・下痢など。腸-脳軸の関連が研究されている。体調変動がASD特性の日内変動に影響することがある。(McElhanon et al., 2014)</div>
+    </div>
+  </div>
+  <div class="cl a rv d3"><div class="cl-hd">アレキシサイミア（失感情症）：特記事項</div><p>ASDのある方の約50%がアレキシサイミアを持つとされます（Bird & Cook, 2013）。感情の認識・言語化・表現の困難。「どんな気持ちか聞いても答えられない」のは感情がないのではなく、感情へのアクセスが困難な状態です。支援の際に感情の言語化を強制しないことが重要です。</p></div>
+</div>
+</section>
+
+<!-- S11: ダブル共感問題 -->
+<section id="s11">
+<div class="wrap">
+  <p class="sec-lbl rv"><svg viewBox="0 0 24 24"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>Section 11 — 批判的視点</p>
+  <h2 class="sec-ttl rv d1">ダブル共感問題</h2>
+  <p class="sec-sub rv d2">ASDの社会的困難を「欠陥」として捉えるパラダイムに、根本的な疑問を提示する理論です。支援者として最も深く考えるべき問いです。</p>
+  <div class="cl r rv d2"><div class="cl-hd">Damian Milton（2012）の問い</div><p>「ASDのある人が社会的スキルに欠ける」という従来の説明に対し、Miltonは問いを投げかけました：<strong>「定型発達の人もまた、ASDのある人を理解することに同様に失敗していないか？」</strong>コミュニケーションの失敗は双方向の不一致（双方向的共感問題）であり、一方的な欠陥の問題ではないという視点です。</p></div>
+  <h3 class="sh rv">従来モデルとダブル共感モデルの比較</h3>
+  <div class="de-dg rv d2">
+    <div class="de-ci nt"><div class="de-ci-t">定型発達（NT）の視点</div><p>ASDのある人の行動が「変」「マナー違反」「読みにくい」と感じる。</p></div>
+    <div class="de-cn">⇔</div>
+    <div class="de-ci asd"><div class="de-ci-t">ASDのある人の視点</div><p>定型発達の人の行動が「不明瞭」「暗黙のルールばかり」「疲れる」と感じる。</p></div>
+  </div>
+  <table class="de-tbl rv d2">
+    <thead><tr><th>観点</th><th>従来の欠陥モデル</th><th>ダブル共感問題モデル</th></tr></thead>
+    <tbody>
+      <tr><td>問題の所在</td><td>ASDのある人のスキル不足</td><td>双方向のコミュニケーション不一致</td></tr>
+      <tr><td>解決の方向</td><td>ASDのある人を「定型発達的に」訓練する</td><td>双方の理解を深め、環境・文化を変える</td></tr>
+      <tr><td>根拠</td><td>ASDの人が非ASDと交流すると困難が生じる</td><td>ASD同士の情報共有はNT同士と同等（Crompton et al., 2020; 2025）。ただし混合ペア劣化の証拠は大規模研究で支持されなかった</td></tr>
+      <tr><td>支援への含意</td><td>「社会性訓練」が中心</td><td>「相互適応」「環境設計」が中心</td></tr>
+    </tbody>
+  </table>
+  <div class="cl t rv d3"><div class="cl-hd">エビデンスの現状：2025年大規模検証（N=311）</div><p>Crompton et al.（2020, N=72）はASD同士の情報共有がNT同士と同等であり、<strong>混合ペアで劣化する</strong>ことを報告しました。ダブル共感問題の代表的証拠として広く引用されてきた研究です。同グループは2025年に事前登録の大規模検証（N=311、米英3施設）を<em>Nature Human Behaviour</em>に発表しました。<strong>「ASD同士はNT同士と同等」は再現されました。</strong>しかし<strong>「混合ペアでの劣化」は再現されませんでした。</strong>ラポールについては、NT同士チェーンが最も高い評価を報告した一方、ASDのある参加者はASD相手により高いラポールを感じる傾向が示されました。また<strong>診断を開示することでラポールが改善する</strong>ことも新たに示されています。これは就労場面での自己開示支援の根拠のひとつになります。</p><p style="font-size:13px;color:var(--tx3)">現時点での最も堅固な知見：「ASDのある人は社会的情報共有において一般的な欠陥があるわけではない」。混合ペアの一方的失敗というDEPの主要論拠は、より大規模な検証では支持が弱まっています。DEP自体の枠組みは有用ですが、エビデンスは継続的に更新中です。</p></div>
+  <h3 class="sh rv">支援者への含意</h3>
+  <p class="rv">ダブル共感問題の視点は、支援者自身が「自分のコミュニケーション方法を変える必要がある」ことを示します。ASDのある人を定型発達の基準に合わせようとするのではなく、<strong>互いの違いを理解したコミュニケーション設計</strong>が求められます。</p>
+  <div class="cg rv d2">
+    <div class="cc"><div class="cc-t">旧パラダイムの問い</div><p>「どうすればこの人が普通に話せるようになるか」「社会性を改善するにはどのトレーニングが必要か」</p></div>
+    <div class="cc"><div class="cc-t">新パラダイムの問い</div><p>「私はこの人にとって理解しやすい伝え方をしているか」「この職場環境はASDのある人にとって公平か」</p></div>
+  </div>
+  <div class="cl a rv d3"><div class="cl-hd">批判的検討：ダブル共感問題の限界</div><p>ダブル共感問題は重要な視点を提供しますが、すべての社会的困難を「双方向の問題」に帰属することにも限界があります。実際には支援・スキル習得・明示的なルール教育が必要な場面も多い。「社会性訓練不要論」とは区別し、<strong>何を環境側が変え、何をスキルとして習得するかの判断</strong>が実践的には重要です。</p></div>
+</div>
+</section>
+<!-- S12: 就労支援実践 -->
+<section id="s12">
+<div class="wrap">
+  <p class="sec-lbl rv"><svg viewBox="0 0 24 24"><rect x="2" y="7" width="20" height="14" rx="2" ry="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg>Section 12 — 就労移行支援での実践</p>
+  <h2 class="sec-ttl rv d1">就労移行支援での具体的実践</h2>
+  <p class="sec-sub rv d2">ここまでの理解を就労移行支援の現場に落とし込みます。各項目は原則（なぜそうするか）と実践（具体的な方法）の両方を含んでいます。</p>
+  <div class="rv d2">
+    <div class="pr-it">
+      <div class="pr-ti">1. コミュニケーション設計</div>
+      <div class="pr-de">暗黙のルールに頼らず、明確・具体・書面化が基本原則。ASDのある方は「言えばわかる」ではなく「言わなければわからない」ことを前提に設計する。</div>
+      <div class="dd-g">
+        <div class="do-b"><div class="do-l">する</div><div class="dd-tx">「今日中に」→「今日17時までに」。「いい感じに」→「箇条書き3点で、A4一枚で」。具体的な期待値を書面で渡す。</div></div>
+        <div class="dt-b"><div class="dt-l">しない</div><div class="dd-tx">「適当にやっておいて」「いつもどおりで」「空気を読んで」などの曖昧な指示を口頭のみで伝える。</div></div>
+      </div>
+    </div>
+    <div class="pr-it">
+      <div class="pr-ti">2. タスクの構造化</div>
+      <div class="pr-de">実行機能の差異に対応するため、タスクを「見える化」する。ゴールだけでなくプロセスを段階的に提示することで、開始困難・計画困難を大幅に緩和できる。</div>
+      <div class="dd-g">
+        <div class="do-b"><div class="do-l">する</div><div class="dd-tx">チェックリスト形式でタスク分解。「今日やること」を書面/デジタルツールで提示。「まず最初の10分でこれだけやれば十分」という小目標設定。</div></div>
+        <div class="dt-b"><div class="dt-l">しない</div><div class="dd-tx">「考えてやってみて」「自分で計画して」と曖昧に任せる。進捗を口頭確認だけで済ませる。</div></div>
+      </div>
+    </div>
+    <div class="pr-it">
+      <div class="pr-ti">3. 環境調整</div>
+      <div class="pr-de">感覚処理の差異に対応する環境設計。「できる人には必要ない」ではなく、適切な環境設計によってパフォーマンスが大きく変化する。</div>
+      <div class="dd-g">
+        <div class="do-b"><div class="do-l">する</div><div class="dd-tx">ノイズキャンセリングイヤホンの許可。蛍光灯から暖色LEDへの変更。視覚刺激を減らすパーティションの設置。香水自粛の周知。専用の静かな作業スペースの確保。</div></div>
+        <div class="dt-b"><div class="dt-l">しない</div><div class="dd-tx">感覚の困難を「慣れれば大丈夫」「我慢できる」として放置する。合理的配慮の申請を本人だけに任せてサポートしない。</div></div>
+      </div>
+    </div>
+    <div class="pr-it">
+      <div class="pr-ti">4. フィードバックの方法</div>
+      <div class="pr-de">ASDのある方には直接的・具体的・タイムリーなフィードバックが最も機能する。「なんとなく伝わるだろう」は機能しない。また、批判的フィードバックが強い自己否定につながりやすいため、枠組みの配慮が必要。</div>
+      <div class="dd-g">
+        <div class="do-b"><div class="do-l">する</div><div class="dd-tx">「この報告書の第3段落の事実記述は正確ですが、結論の根拠がもう少し詳しいといいです」と具体的に。良い点と改善点を分けて伝える。</div></div>
+        <div class="dt-b"><div class="dt-l">しない</div><div class="dd-tx">「なんか違う」「もっとちゃんと考えて」「これで大丈夫？」のような曖昧なフィードバック。改善点のみを伝えて良い点を省く。</div></div>
+      </div>
+    </div>
+    <div class="pr-it">
+      <div class="pr-ti">5. 変更・変化の管理</div>
+      <div class="pr-de">認知的柔軟性の差異に対応するため、変更は事前予告・理由説明・代替案提示がセットになる。「急に言っても困る」ではなく「急だから困る」という理解が前提。</div>
+      <div class="dd-g">
+        <div class="do-b"><div class="do-l">する</div><div class="dd-tx">変更は可能な限り前日以前に書面で通知。「なぜ変わるか・何がどう変わるか・代わりにどうするか」を明示。「もしかしたら変わるかもしれない」という事前の可能性提示も有効。</div></div>
+        <div class="dt-b"><div class="dt-l">しない</div><div class="dd-tx">「さっき言ったでしょ」の当日告知。変更の理由を説明しない。変更後のスケジュールを口頭のみで伝える。</div></div>
+      </div>
+    </div>
+    <div class="pr-it">
+      <div class="pr-ti">6. 強みマッチングと自己開示支援</div>
+      <div class="pr-de">就労支援の核心は弱点の補強だけでなく、強みと職種・業務の適合性を高めること。そのためには本人の特別な関心・得意プロファイルを丁寧にアセスメントすることが不可欠。また、職場での合理的配慮申請のための自己開示を支援する。</div>
+      <div class="dd-g">
+        <div class="do-b"><div class="do-l">する</div><div class="dd-tx">特別な関心・過去に没頭した経験・得意な情報処理スタイルを丁寧に聞く。どんな環境条件で力を発揮できるかを言語化するワークを行う。職場への合理的配慮申請の文書作成を一緒に行う。</div></div>
+        <div class="dt-b"><div class="dt-l">しない</div><div class="dd-tx">「ASDだからこの業種が向いている」という固定観念での誘導。弱点の補強だけに焦点を当てた訓練計画。本人の希望を後回しにした就職先の選定。</div></div>
+      </div>
+    </div>
+    <div class="pr-it">
+      <div class="pr-ti">7. メルトダウン・シャットダウンへの対応</div>
+      <div class="pr-de">感情・感覚の過負荷によるメルトダウン（外向きの爆発）またはシャットダウン（内向きのフリーズ・引きこもり）への対応。事後ではなく予防と早期対応が基本。</div>
+      <div class="dd-g">
+        <div class="do-b"><div class="do-l">する</div><div class="dd-tx">事前に「本人が落ち着けるスペース」を確保する。早期サインを本人と一緒に同定しておく。発生時は静かな場所に誘導し刺激を減らす。落ち着いた後に振り返る。</div></div>
+        <div class="dt-b"><div class="dt-l">しない</div><div class="dd-tx">メルトダウン中に論理的な説明や叱責をする。「わがまま」として処理する。集団の前でその場で対処しようとする。シャットダウン中に無理に話させる。</div></div>
+      </div>
+    </div>
+  </div>
+  <div class="cl t rv d3"><div class="cl-hd">合理的配慮（就労場面）の例</div><p>障害者雇用促進法の「合理的配慮」として企業に求めることができる調整の例：作業手順書の文書化・指示の書面提供・静かな作業スペースの確保・フレックスタイムや休憩時間の柔軟化・評価基準の明確化・定期的な面談の実施。就労移行支援スタッフは、職場開拓・雇用前交渉においてこれらを積極的に提案できるスキルを持つことが重要です。</p></div>
+</div>
+</section>
+<!-- S_SYS: 日本の支援制度 -->
+<section id="s_sys">
+<div class="wrap">
+  <p class="sec-lbl rv"><svg viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg>Section 12+ — 日本の支援制度</p>
+  <h2 class="sec-ttl rv d1">日本の支援制度・法制度</h2>
+  <p class="sec-sub rv d2">就労支援の実務には制度知識が不可欠です。どの制度が使えるか・どんな権利があるかを知らないまま支援することは、クライアントの利益を損ないます。2024年の法改正を含む最新情報を整理します。</p>
+
+  <div class="rv d2">
+    <div class="pr-it">
+      <div class="pr-ti">精神障害者保健福祉手帳</div>
+      <div class="pr-de">ASDは「精神障害」として精神障害者保健福祉手帳の対象です。就労移行支援・障害者雇用の利用に手帳は必須ではありませんが、取得により様々なサービス・割引・控除が利用できます。</div>
+      <div class="dd-g">
+        <div class="do-b"><div class="do-l">等級と対象</div><div class="dd-tx">1〜3級（1級が最重度）。ASD単独でも申請可。診断書は精神科・心療内科医が作成。有効期間2年で更新が必要。</div></div>
+        <div class="dt-b"><div class="dt-l">注意点</div><div class="dd-tx">手帳取得＝障害者雇用への移行を強制するものではない。取得のメリット・デメリットを本人と丁寧に話し合う。職場への開示は本人の選択。</div></div>
+      </div>
+    </div>
+    <div class="pr-it">
+      <div class="pr-ti">自立支援医療（精神通院医療）</div>
+      <div class="pr-de">精神疾患（ASDを含む）の治療のための通院医療費を公費で支援する制度。通常3割負担が1割負担に軽減される。</div>
+      <div class="dd-g">
+        <div class="do-b"><div class="do-l">対象・手続き</div><div class="dd-tx">精神科・心療内科への通院が対象。主治医の診断書が必要。市区町村窓口へ申請。有効期間1年（更新制）。世帯の所得に応じた月額上限あり。</div></div>
+        <div class="dt-b"><div class="dt-l">注意点</div><div class="dd-tx">指定医療機関・指定薬局のみ適用。転院・転居時は再申請が必要。就労移行支援を利用中のクライアントで未申請の方には情報提供を行う。</div></div>
+      </div>
+    </div>
+    <div class="pr-it">
+      <div class="pr-ti">障害者雇用促進法と合理的配慮（2024年改正）</div>
+      <div class="pr-de">障害のある方が障害のない方と均等な機会・待遇を受けられるよう事業主に義務を課す法律。2024年4月より民間事業者に対しても合理的配慮提供が義務化されました。</div>
+      <div class="dd-g">
+        <div class="do-b"><div class="do-l">法定雇用率（2024〜）</div><div class="dd-tx">2024年4月：2.5%（従来2.3%）。2026年7月：2.7%。対象企業規模も40人以上→37.5人以上へ拡大。</div></div>
+        <div class="dt-b"><div class="dt-l">合理的配慮の義務化</div><div class="dd-tx">2024年4月より民間事業者にも義務（従来は努力義務）。「過重な負担にならない範囲」での配慮を労働者が申し出た場合、事業主は対応が義務。拒否は法律違反になりうる。</div></div>
+      </div>
+    </div>
+    <div class="pr-it">
+      <div class="pr-ti">就労移行支援・就労定着支援</div>
+      <div class="pr-de">障害者総合支援法に基づく福祉サービス。原則2年以内の就労移行支援と、就職後6ヶ月〜3年の就労定着支援が連続して利用できます。</div>
+      <div class="dd-g">
+        <div class="do-b"><div class="do-l">就労移行支援</div><div class="dd-tx">就労に向けた訓練・職場実習・就職活動支援・定着支援の橋渡しまで。原則2年（必要に応じて1年延長可）。市区町村への支給決定申請が必要。</div></div>
+        <div class="dt-b"><div class="dt-l">就労定着支援</div><div class="dd-tx">就職後6ヶ月〜3年間、職場・本人・医療機関との連絡調整を行うサービス。2018年創設。就労移行支援事業所が継続して担う場合が多い。</div></div>
+      </div>
+    </div>
+    <div class="pr-it">
+      <div class="pr-ti">障害年金</div>
+      <div class="pr-de">ASDを含む精神障害による就労困難に対して支給される公的年金。就労移行支援を利用しながら障害年金を受給している方も多い。</div>
+      <div class="dd-g">
+        <div class="do-b"><div class="do-l">受給要件の概要</div><div class="dd-tx">障害基礎年金（国民年金）または障害厚生年金の対象。精神障害は1〜3級（年金は1・2級のみ）。初診日の特定・保険料納付要件の確認が必要。精神科主治医による診断書が必須。</div></div>
+        <div class="dt-b"><div class="dt-l">就労との関係</div><div class="dd-tx">障害基礎年金2級は就労していても受給可能（所得制限なし）。ただし厚生年金の障害年金は就労状況が考慮される場合あり。支援者は専門家（社労士）への橋渡しが重要。</div></div>
+      </div>
+    </div>
+    <div class="pr-it">
+      <div class="pr-ti">特例子会社制度</div>
+      <div class="pr-de">障害者雇用に特化した子会社を設立することで、親会社の法定雇用率に算入できる制度。ASDのある方が多く在籍する職場環境が整備されているケースが多い。</div>
+      <div class="dd-g">
+        <div class="do-b"><div class="do-l">特徴</div><div class="dd-tx">障害特性に配慮した業務設計・環境整備が進んでいることが多い。大企業グループの安定した雇用が期待できる。令和5年時点で全国562社（厚生労働省）。</div></div>
+        <div class="dt-b"><div class="dt-l">留意点</div><div class="dd-tx">親会社と完全に切り離された職場環境になりやすく、キャリア発展の機会が限られることもある。本人の希望・キャリアビジョンと照らした上で選択肢として提示する。</div></div>
+      </div>
+    </div>
+    <div class="pr-it">
+      <div class="pr-ti">ハローワーク専門援助部門・地域障害者職業センター</div>
+      <div class="pr-de">就労支援に特化した公的機関との連携が、クライアントへの支援の幅を広げます。</div>
+      <div class="dd-g">
+        <div class="do-b"><div class="do-l">主な機関</div><div class="dd-tx"><strong>ハローワーク専門援助部門</strong>：障害者の就職支援専門窓口。求人開拓・就職後のフォロー。<strong>地域障害者職業センター</strong>：職業評価・職業準備支援・ジョブコーチ（職場適応援助者）の派遣。<strong>障害者就業・生活支援センター</strong>：就業と日常生活の一体的支援。</div></div>
+        <div class="dt-b"><div class="dt-l">就労移行との連携</div><div class="dd-tx">就労移行支援事業所は上記機関と積極的に連携することで、支援の切れ目をなくすことができる。ジョブコーチ派遣は職場定着率を大きく向上させる。</div></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="cl t rv d3">
+    <div class="cl-hd">発達障害者支援法（2016年改正）</div>
+    <p>発達障害者支援法は2016年に改正され、<strong>切れ目のない支援・社会的障壁の除去・当事者の意思決定支援</strong>が明文化されました。「発達障害者の意思を尊重しつつ、可能な限り発達障害者が自立した生活を営めるよう支援すること」が国・地方公共団体の責務とされています。就労移行支援はこの法的根拠の上に成り立っています。</p>
+  </div>
+
+  <div class="cl a rv d3">
+    <div class="cl-hd">制度の「落とし穴」：支援格差</div>
+    <p>知識のある支援者がいるかどうかで、同じ状態のクライアントが受けられる支援の量・質に大きな差が生まれます。手帳の申請・自立支援医療・障害年金・ジョブコーチ派遣——これらを「自分から動ける人だけが使える制度」にしないことが支援者の役割です。制度情報の積極的な提供と手続き同行が支援の質を左右します。</p>
+  </div>
+</div>
+</section>
+<!-- S13: よくある誤解 -->
+<section id="s13">
+<div class="wrap">
+  <p class="sec-lbl rv"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>Section 13 — よくある誤解</p>
+  <h2 class="sec-ttl rv d1">よくある誤解とエビデンス</h2>
+  <p class="sec-sub rv d2">カードをクリックして誤解の裏側にある証拠を確認してください。誤情報はクライアント支援の質を下げ、職場の誤解を固定化します。</p>
+  <div class="my-g rv d2">
+    <div class="my-c">
+      <div class="my-in">
+        <div class="my-fr"><div class="my-lb">誤解</div><div class="my-tx">「ASDの人はワクチンで発症する」</div><div class="my-ht">クリックして証拠を確認</div></div>
+        <div class="my-bk"><div class="my-lb">エビデンス</div><div class="my-tx">Wakefield論文（1998）はデータ捏造が判明し2010年撤回。著者の医師免許剥奪。100万人超の独立した疫学研究が関連を完全否定。</div></div>
+      </div>
+    </div>
+    <div class="my-c">
+      <div class="my-in">
+        <div class="my-fr"><div class="my-lb">誤解</div><div class="my-tx">「ASDの人は共感力がない」</div><div class="my-ht">クリックして証拠を確認</div></div>
+        <div class="my-bk"><div class="my-lb">エビデンス</div><div class="my-tx">過度の共感（Hyper-empathy）を示す方も多い。感情の認識・表現・調整の方法が非定型なだけで共感の欠如ではない。アレキシサイミアとの混同も多い。</div></div>
+      </div>
+    </div>
+    <div class="my-c">
+      <div class="my-in">
+        <div class="my-fr"><div class="my-lb">誤解</div><div class="my-tx">「みんな天才的な特技（サバン能力）を持っている」</div><div class="my-ht">クリックして証拠を確認</div></div>
+        <div class="my-bk"><div class="my-lb">エビデンス</div><div class="my-tx">サバン症候群（超常的な記憶・計算・芸術能力）を持つのはASD全体の約1%と推定。一般化は他のASDのある方への偏見を生む。</div></div>
+      </div>
+    </div>
+    <div class="my-c">
+      <div class="my-in">
+        <div class="my-fr"><div class="my-lb">誤解</div><div class="my-tx">「ASDは子どもの障害で大人になると治る」</div><div class="my-ht">クリックして証拠を確認</div></div>
+        <div class="my-bk"><div class="my-lb">エビデンス</div><div class="my-tx">ASDは神経発達の差異であり生涯持続する。大人になると「目立たなくなる」のはマスキングによる隠蔽が多い。隠れているだけで消えてはいない。</div></div>
+      </div>
+    </div>
+    <div class="my-c">
+      <div class="my-in">
+        <div class="my-fr"><div class="my-lb">誤解</div><div class="my-tx">「高機能ASDなら支援は不要」</div><div class="my-ht">クリックして証拠を確認</div></div>
+        <div class="my-bk"><div class="my-lb">エビデンス</div><div class="my-tx">「高機能」は知的能力を表す非公式な表現で診断上の概念ではない。IQが高くても感覚・EF・マスキングのコストは同様に存在する。隠れた支援ニーズが見落とされやすい。</div></div>
+      </div>
+    </div>
+    <div class="my-c">
+      <div class="my-in">
+        <div class="my-fr"><div class="my-lb">誤解</div><div class="my-tx">「話せるなら大丈夫」</div><div class="my-ht">クリックして証拠を確認</div></div>
+        <div class="my-bk"><div class="my-lb">エビデンス</div><div class="my-tx">言語能力とASDの支援ニーズは別の軸。流暢に話せていても感覚処理・EF・マスキングのコストが高く、見えないところで消耗していることがある。</div></div>
+      </div>
+    </div>
+    <div class="my-c">
+      <div class="my-in">
+        <div class="my-fr"><div class="my-lb">誤解</div><div class="my-tx">「見た目でASDかどうかわかる」</div><div class="my-ht">クリックして証拠を確認</div></div>
+        <div class="my-bk"><div class="my-lb">エビデンス</div><div class="my-tx">マスキングにより多くのASDのある方は「普通に見える」。特に成人女性は診断が大幅に遅れる。外見・行動の表面だけで判断することは支援の機会を奪う。</div></div>
+      </div>
+    </div>
+    <div class="my-c">
+      <div class="my-in">
+        <div class="my-fr"><div class="my-lb">誤解</div><div class="my-tx">「ASDの人は友達がいらない・孤独が好き」</div><div class="my-ht">クリックして証拠を確認</div></div>
+        <div class="my-bk"><div class="my-lb">エビデンス</div><div class="my-tx">多くのASDのある方は対人関係を望んでいる。ただし、関係の作り方・維持の仕方が非定型であり、社会的孤立は望んでいるのではなく困難の結果であることが多い。</div></div>
+      </div>
+    </div>
+  </div>
+</div>
+</section>
+
+<!-- S15: 後期診断・成人診断 -->
+<section id="s15">
+<div class="wrap">
+  <p class="sec-lbl rv"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 8v4M12 16h.01"/></svg>Section 15 — 後期診断・成人診断</p>
+  <h2 class="sec-ttl rv d1">後期診断・成人になってからの診断</h2>
+  <p class="sec-sub rv d2">就労移行支援に来るASDのある方の多くは、成人になってから初めて診断を受けています。「なぜ自分はこんなに生きづらいのか」という長年の問いにようやく名前がついた状態であり、診断は終わりではなく新しいプロセスの始まりです。</p>
+  <h3 class="sh rv">後期診断の実態</h3>
+  <p class="rv">ASDの診断が子ども期に見逃される理由は複数あります。知的能力が高いことによる「優秀な子ども」として見過ごされるケース、女性に多いマスキングによる隠蔽、ASD概念の普及前に成長した世代（40代以上）、そして単純に診断リソースへのアクセス困難です。</p>
+  <div class="sg rv d2">
+    <div class="sc"><span class="sn">4〜5年</span><div class="sl">女性ASDの平均診断遅延（男性比）</div><div class="ss">Rutherford et al., 2016; Hull et al., 2020</div></div>
+    <div class="sc"><span class="sn">36歳</span><div class="sl">成人ASD初診断の平均年齢（英国調査）</div><div class="ss">Crane et al., 2019</div></div>
+    <div class="sc"><span class="sn">〜80%</span><div class="sl">診断前に他の精神科診断を受けていた割合</div><div class="ss">Leedham et al., 2020</div></div>
+    <div class="sc"><span class="sn">7割以上</span><div class="sl">成人診断後に「もっと早く知りたかった」と回答</div><div class="ss">NAS Survey, 2016</div></div>
+  </div>
+  <h3 class="sh rv">診断前の「暗中模索」の経験</h3>
+  <p class="rv">後期診断を受けた方の多くは診断以前に長期間にわたって説明のつかない困難を抱えてきました。Leedham et al.（2020）の質的研究では、以下のような経験が繰り返し語られています。</p>
+  <div class="cg rv d2">
+    <div class="cc"><div class="cc-t">「自分がおかしい」という内在化</div><p>なぜ他の人が普通にできることが自分にはできないのかがわからず、努力不足・性格の問題として自己帰属してきた。自尊心への累積的ダメージが大きい。</p></div>
+    <div class="cc"><div class="cc-t">誤診・見立て違いの蓄積</div><p>うつ病・不安症・パーソナリティ症・統合失調症などの診断をつけられてきたケースが多い。ASDと誤診されやすい状態は実際には高率で併存しているため、診断の複雑さは本物でもある。</p></div>
+    <div class="cc"><div class="cc-t">支援の場でのすれ違い</div><p>「やる気がない」「わがまま」「努力が足りない」と言われ続けた経験。支援者からの不当な評価の記憶は、支援への不信感として就労支援にも持ち込まれることがある。</p></div>
+    <div class="cc"><div class="cc-t">マスキングの疲弊の蓄積</div><p>診断されていない状態でも「普通に見せる」努力は続いており、10年・20年単位のマスキングによる疲弊が診断時点で既に積み重なっている。</p></div>
+  </div>
+  <h3 class="sh rv d2">診断後の心理プロセス</h3>
+  <p class="rv d2">診断は一様に「よかった」体験ではありません。複数の感情が同時または順番に生じる複雑なプロセスです。</p>
+  <div class="tl-wrap rv d3">
+    <div class="tl-it t"><div class="tl-yr">安堵</div><div class="tl-ti">「これで説明がついた」</div><div class="tl-de">長年の困難に名前がつき、「自分の欠陥ではなかった」という認知の転換が起きる。「やっとわかった」という解放感。</div></div>
+    <div class="tl-it a"><div class="tl-yr">怒り</div><div class="tl-ti">「なぜもっと早く気づかれなかったのか」</div><div class="tl-de">学校・医療機関・家族が見逃してきたことへの怒り。失われた時間・機会への怒り。これは正当な感情であり、否定してはならない。</div></div>
+    <div class="tl-it r"><div class="tl-yr">悲嘆（グリーフ）</div><div class="tl-ti">「もし早く知っていたら」という喪失</div><div class="tl-de">別の教育・職業・人生があったかもしれないという喪失感。「定型発達の人生」への悲嘆。これはグリーフプロセスであり、時間と承認を必要とする。</div></div>
+    <div class="tl-it"><div class="tl-yr">アイデンティティの再構築</div><div class="tl-ti">「自分とは何か」という問い直し</div><div class="tl-de">これまでの人生経験・困難・強みをASDという文脈で再解釈する作業。「ASDである自分」を新しいアイデンティティの一部として統合していくプロセス。ニューロダイバーシティの枠組みが助けになることもある。</div></div>
+  </div>
+  <div class="cl t rv d3"><div class="cl-hd">就労支援スタッフが心がけること</div><p>診断後すぐの方は「アイデンティティの再構築」の途中にいます。診断名を受け取ったからといって即座に自己理解が深まるわけではない。就労支援での面談では、これまでの経験の<strong>再解釈と強みの言語化を一緒に行う</strong>プロセスが重要です。「なぜできなかったか」ではなく「どんな環境ならできるか」に焦点を当てた対話を心がけましょう。また、診断前の長年の疲弊を踏まえると、<strong>就労準備のペースを急ぎすぎない</strong>ことも重要な判断です。</p></div>
+  <div class="cl a rv d3"><div class="cl-hd">批判的視点：「診断＝すべての答え」という過信</div><p>診断を受けることで「自分のすべてが説明できた」と捉える方もいますが、ASD診断は困難の一側面への説明であり、その人の複雑な人生のすべての答えではありません。診断後に自己理解が深まる反面、「ASDだから○○できない」という新たな制限的信念に置き換わるリスクも存在します。スタッフは診断名への過度な依存も支援の対象と捉えることが必要です。</p></div>
+</div>
+</section>
+<!-- S16: ASDとトラウマ -->
+<section id="s16">
+<div class="wrap">
+  <p class="sec-lbl rv"><svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>Section 16 — ASDとトラウマ</p>
+  <h2 class="sec-ttl rv d1">ASDとトラウマ</h2>
+  <p class="sec-sub rv d2">ASDのある人はトラウマ体験に不均衡にさらされています。かつ、ASDの特性とトラウマ症状が重なり合うため、見逃されやすく、支援も複雑になります。「難しいクライアント」と感じたときの背景にトラウマがある可能性を常に意識してください。</p>
+  <h3 class="sh rv">トラウマ曝露の高さ</h3>
+  <p class="rv">ASDのある人は複数の経路で高率のトラウマ曝露を経験します。</p>
+  <div class="sg rv d2">
+    <div class="sc"><span class="sn">40〜60%</span><div class="sl">ASD成人のいじめ/虐待経験率（一般人口の5〜7倍）</div><div class="ss">Rosen et al., 2018; Weiss et al., 2018</div></div>
+    <div class="sc"><span class="sn">60%以上</span><div class="sl">ASDのある人の生涯PTSDまたはPTSD症状率</div><div class="ss">Haruvi-Lamdan et al., 2020</div></div>
+    <div class="sc"><span class="sn">4倍以上</span><div class="sl">性的被害の経験率（女性ASD、一般女性比）</div><div class="ss">Brown-Lavoie et al., 2014</div></div>
+  </div>
+  <h3 class="sh rv d2">なぜASDのある人はトラウマを受けやすいのか</h3>
+  <div class="cg rv d3">
+    <div class="cc"><div class="cc-t">社会的シグナルの誤読</div><p>「この状況は危険だ」「この人は信頼できない」というシグナルを読み取りにくい。善意で近づいてくる人と悪意の人の区別が困難なことがある。</p></div>
+    <div class="cc"><div class="cc-t">「ノー」と言えない</div><p>社会的ルールの字義的解釈（「従わなければならない」）や権威への服従傾向から、不快な状況でも拒否できないことがある。</p></div>
+    <div class="cc"><div class="cc-t">被害の言語化の困難</div><p>内受容感覚の鈍麻・アレキシサイミアから「何が起きたか・どう感じたか」を言語化することが難しく、被害の申告が遅れる・されないことがある。</p></div>
+    <div class="cc"><div class="cc-t">慢性的な微小ストレス（Microtrauma）</div><p>毎日の社会的要求・マスキング・感覚過負荷の積み重ねも、単回の大きな出来事と同様にトラウマ的影響を持ちうる。「慢性的に傷ついてきた」という感覚。</p></div>
+  </div>
+  <h3 class="sh rv">ASD症状とトラウマ症状の重複</h3>
+  <p class="rv">ASDとトラウマ（特にC-PTSD）の症状は大幅に重複するため、臨床的な鑑別は困難であり、両者が独立して、また相互に影響しながら共存することが多い。</p>
+  <table class="bt-tbl rv d2">
+    <thead><tr><th>症状・特徴</th><th>ASD</th><th>C-PTSD / トラウマ</th></tr></thead>
+    <tbody>
+      <tr><td>感情調整困難</td><td>神経学的な感情処理の非定型性</td><td>過覚醒・感情の麻痺・爆発</td></tr>
+      <tr><td>対人関係の困難</td><td>社会的コミュニケーションの差異</td><td>人間不信・回避・依存</td></tr>
+      <tr><td>過敏性の増大</td><td>感覚処理の非定型</td><td>トリガーへの過反応</td></tr>
+      <tr><td>解離</td><td>シャットダウン・情報処理オーバーロード</td><td>解離症状・離人感</td></tr>
+      <tr><td>自己否定感</td><td>長年の社会的失敗体験の蓄積</td><td>「自分が悪い」という中核的信念</td></tr>
+      <tr><td>過覚醒・フリーズ</td><td>環境変化への反応・感覚過負荷</td><td>闘争・逃走・凍結反応</td></tr>
+    </tbody>
+  </table>
+  <div class="cl r rv d3"><div class="cl-hd">「インスティテューショナルトラウマ」への注意</div><p>学校・医療機関・支援機関での経験自体がトラウマになっているケースがあります。「ちゃんとやれ」と繰り返された叱責、強制的なアイコンタクト指導、スティミングの禁止、「普通にできるはず」という否定。<strong>就労移行支援の場そのものがトラウマのリマインダーになる可能性</strong>があることを支援者は自覚する必要があります。</p></div>
+  <h3 class="sh rv">トラウマインフォームドケア（TIC）とASD支援の接続</h3>
+  <p class="rv">TICの5原則（安全・信頼・選択・協働・エンパワメント）はASD支援の原則とほぼ一致します。ASD支援を行う際に自然にTICが組み込まれていれば、トラウマを持つ方へのリスクを大きく下げられます。</p>
+  <div class="cg rv d2">
+    <div class="cc"><div class="cc-t">安全な環境の構造化</div><p>予測可能なルーティン・静かな空間・明確なルールはASD支援の基本でありながら、トラウマのある方にとっても安全感の基盤になる。</p></div>
+    <div class="cc"><div class="cc-t">選択と主体性の確保</div><p>「何をいつどのように行うか」の選択権を可能な限り本人に渡す。支援者が先回りして決めることへの注意。</p></div>
+    <div class="cc"><div class="cc-t">「なぜそうするか」の透明性</div><p>何のためにその活動をするのかを説明することで、状況の意味を理解できるようにする。説明なしの強制はトラウマ反応を誘発しやすい。</p></div>
+    <div class="cc"><div class="cc-t">専門機関との連携</div><p>ASDとトラウマが重複している場合、就労支援のみで対応することには限界がある。心理士・精神科医との適切な連携が必要。</p></div>
+  </div>
+</div>
+</section>
+<!-- S17: 自殺・自傷リスク -->
+<section id="s17">
+<div class="wrap">
+  <p class="sec-lbl rv"><svg viewBox="0 0 24 24"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>Section 17 — 自殺・自傷リスク</p>
+  <h2 class="sec-ttl rv d1">自殺・自傷リスク</h2>
+  <p class="sec-sub rv d2">ASDのある成人の自殺リスクは一般人口と比較して著しく高く、就労移行支援スタッフが知っておくべき最重要の安全管理知識のひとつです。「問題なさそうに見える」方が最も危険な状態にあることがあります。</p>
+  <div class="cl r rv d2"><div class="cl-hd">エビデンス：リスクの規模</div><p>Cassidy et al.（2014, Lancet Psychiatry）の臨床コホート研究（新診断のアスペルガー症候群374名）では<strong>自殺念慮66%、自殺計画・企図35%</strong>が報告されました。Cassidy et al.（2018, Molecular Autism）では、ASDのある成人の<strong>72%がSBQ-Rの推奨カットオフを超える自殺リスク</strong>を示し、非ASD群（33%）と比較して有意に高率でした。同研究では一般人口比で自殺念慮4倍・自殺企図3.5倍・<strong>自殺死亡9倍</strong>と報告。Hirvikoski et al.（2016）のスウェーデン大規模コホート研究（N=27,122）では、ASDのある人の全死亡リスクは一般人口の<strong>約2.5倍</strong>であり、自殺は知的発達症を伴わないASDにおける主要な超過死亡原因でした。</p></div>
+  <h3 class="sh rv">ASD特有のリスクメカニズム</h3>
+  <div class="cg rv d2">
+    <div class="cc"><div class="cc-t">マスキングと燃え尽きの直接的関連</div><p>長期的マスキングによる自閉症的燃え尽きが自殺念慮と強く関連する（Cassidy et al., 2018）。「もう演じ続けられない」という疲弊が限界点になる。</p></div>
+    <div class="cc"><div class="cc-t">危機のシグナルに気づけない</div><p>内受容感覚の鈍麻から、自分が限界に近いことに気づけない。「突然」に見えるが実際には長期にわたって蓄積してきた疲弊。</p></div>
+    <div class="cc"><div class="cc-t">SOSを言語化できない</div><p>アレキシサイミアや直接的な感情表現の困難から「助けてほしい」「限界です」と言えない。「大丈夫です」と言いながら危機状態にある。</p></div>
+    <div class="cc"><div class="cc-t">社会的孤立</div><p>長年の人間関係での失敗体験から孤立している方が多く、危機時に頼れる人間関係がない。</p></div>
+    <div class="cc"><div class="cc-t">「字義通りの思考」と自殺念慮</div><p>「自分は役に立たない存在だ」「誰も必要としていない」という考えを比喩や認知の歪みではなく、事実として受け取りやすい。認知再構成が困難なことがある。</p></div>
+    <div class="cc"><div class="cc-t">就労の失敗体験の蓄積</div><p>複数回の離職・不採用・ハラスメント体験が「自分は社会に居場所がない」という認知と結びつく。就労支援の場でこの経験の重さを理解することが重要。</p></div>
+  </div>
+  <h3 class="sh rv d2">ASD特有の「見えにくい危機サイン」</h3>
+  <p class="rv d2">一般的な自殺リスクのサインに加え、ASDのある方に特有のパターンがあります。通常の危機サインが現れにくい場合があるため、行動の変化を観察することが重要です。</p>
+  <div class="rv d3">
+    <div class="pr-it">
+      <div class="pr-ti">行動の突然の「正常化」</div>
+      <div class="pr-de">長期的な苦しみの後に急に落ち着いてみえる、問題が解決したかのように明るくなる。「決断」をしたことで逆に落ち着いて見えることがある。</div>
+    </div>
+    <div class="pr-it">
+      <div class="pr-ti">ルーティンの突然の放棄</div>
+      <div class="pr-de">これまで守っていたルーティン・大切にしていたこだわりへの無関心。「もう関係ない」という状態。</div>
+    </div>
+    <div class="pr-it">
+      <div class="pr-ti">特別な関心への没頭の突然の消滅</div>
+      <div class="pr-de">生きがいとなっていた特別な関心への興味を突然失う。活力の源が失われた状態。</div>
+    </div>
+    <div class="pr-it">
+      <div class="pr-ti">言語的・間接的なサイン</div>
+      <div class="pr-de">「もう頑張れない」「消えてしまいたい」「迷惑をかけるだけ」という発言。比喩と字義の境界が曖昧なため、これらを「比喩的表現」として流してはいけない。</div>
+    </div>
+  </div>
+  <h3 class="sh rv">スタッフとしての具体的対応</h3>
+  <div class="cg rv d2">
+    <div class="cc"><div class="cc-t">直接的に確認する</div><p>「死にたいという気持ちはありますか」と直接聞くことは、自殺念慮を増加させないことがエビデンスで示されています。遠回しな聞き方よりも直接的な確認が安全。ASDのある方には特に直接的な表現が伝わりやすい。</p></div>
+    <div class="cc"><div class="cc-t">定期的な構造化された確認</div><p>「今どれくらい大変ですか（10段階で）」のような数値化した定期確認を面談に組み込む。言語化が難しい方でも数字は答えやすい。</p></div>
+    <div class="cc"><div class="cc-t">安全計画の作成</div><p>危機時に誰に連絡するか・どこに行くかを事前に書面で整理しておく。「こうなったらここに電話する」という具体的な手順書をつくる。抽象的な「困ったら相談して」は機能しにくい。</p></div>
+    <div class="cc"><div class="cc-t">適切な専門機関への連携</div><p>自殺リスクが疑われる場合は就労支援の範囲を超えている。主治医・精神科医・心理士への速やかな連携が最優先。「支援者だけで抱える」ことのリスクを理解する。</p></div>
+  </div>
+  <div class="cl t rv d3"><div class="cl-hd">非自殺的自傷（NSSI）について</div><p>ASDのある方の自傷（頭を打ちつける・皮膚を傷つけるなど）は、死を目的としない感情調整・感覚刺激の機能を持つことがあります（非自殺的自傷：NSSI）。スティミングとNSSIの連続性・非連続性は個人によって異なります。NSSIを発見した場合も、「死にたいかどうか」の確認と専門家への連携が必要です。自傷を「死ぬ気がないなら大丈夫」と過小評価しないことが重要です。</p></div>
+  <div class="in-no rv d3"><strong>緊急時のリソース</strong>いのちの電話：0120-783-556（無料）/ よりそいホットライン：0120-279-338（24時間）/ こころの健康相談統一ダイヤル：0570-064-556 / かかりつけ精神科・心療内科への即日連絡を優先することも重要です。</div>
+</div>
+</section>
+<!-- S18: 薬物療法 -->
+<section id="s18">
+<div class="wrap">
+  <p class="sec-lbl rv"><svg viewBox="0 0 24 24"><path d="M10.5 20H4a2 2 0 0 1-2-2V5c0-1.1.9-2 2-2h3.93a2 2 0 0 1 1.66.9l.82 1.2a2 2 0 0 0 1.66.9H20a2 2 0 0 1 2 2v3"/><path d="m21 15-3 3 3 3"/><path d="m15 21 3-3-3-3"/></svg>Section 18 — 薬物療法</p>
+  <h2 class="sec-ttl rv d1">薬物療法</h2>
+  <p class="sec-sub rv d2">「ASDを治す薬」は存在しません。薬物療法はASD特性そのものではなく、日常生活に支障をきたす<strong>特定の症状・併存症</strong>を対象にします。就労支援スタッフが知るべきは、誰が何のために何を飲んでいるかを理解し、服薬管理の支援と医療連携の判断ができる基礎知識です。</p>
+  <div class="cl r rv d2"><div class="cl-hd">大前提：ASDを「治す」薬はない</div><p>ASDは神経発達の差異であり疾患ではないため、ASD特性自体を変える薬は存在しません。米FDA承認はアリピプラゾール・リスペリドンのみですが、これらも「ASDの治療」ではなく<strong>「ASDに関連する過敏性・興奮・自傷行動」の症状緩和</strong>です。薬物療法は支援の補助手段であり、環境調整・心理社会的支援の代替ではありません。</p></div>
+  <h3 class="sh rv d2">主な処方パターンと対象症状</h3>
+  <div class="rv d2">
+    <div class="pr-it">
+      <div class="pr-ti">ADHD併存への対応（最も多い処方群）</div>
+      <div class="pr-de">ASDとADHDの併存率は50〜70%。ADHDへの適切な薬物療法は、実行機能・集中力・衝動制御を改善し、就労準備に大きく寄与することがある。</div>
+      <div class="dd-g">
+        <div class="do-b"><div class="do-l">主な薬剤</div><div class="dd-tx"><strong>メチルフェニデート</strong>（コンサータ）/ <strong>アトモキセチン</strong>（ストラテラ）/ <strong>グアンファシン</strong>（インチュニブ）。ADHDガイドに詳細記載。</div></div>
+        <div class="dt-b"><div class="dt-l">注意点</div><div class="dd-tx">ASD単独の場合、興奮・不安が増強するケースがある。少量から開始し反応を丁寧に観察する。効果が出るまで時間差がある薬もある。</div></div>
+      </div>
+    </div>
+    <div class="pr-it">
+      <div class="pr-ti">不安症・強迫症への対応</div>
+      <div class="pr-de">ASDのある方の40〜60%が不安症を併存。日常の不確実性・感覚過負荷が慢性的な不安の背景にあることが多い。</div>
+      <div class="dd-g">
+        <div class="do-b"><div class="do-l">主な薬剤</div><div class="dd-tx"><strong>SSRI</strong>（フルボキサミン、エスシタロプラム等）が第一選択。強迫症状にも有効なことがある。</div></div>
+        <div class="dt-b"><div class="dt-l">注意点</div><div class="dd-tx">ASDのある方は賦活症候群（開始直後の不安・焦燥増大）が出やすい。通常より低用量からの開始が推奨される。</div></div>
+      </div>
+    </div>
+    <div class="pr-it">
+      <div class="pr-ti">睡眠障害への対応</div>
+      <div class="pr-de">ASDのある方の50〜80%が睡眠障害を持つ。入眠困難・中途覚醒が翌日のすべての特性を悪化させる。</div>
+      <div class="dd-g">
+        <div class="do-b"><div class="do-l">主な薬剤</div><div class="dd-tx"><strong>メラトニン受容体作動薬</strong>（ラメルテオン：ロゼレム）/ <strong>スボレキサント</strong>（ベルソムラ）/ <strong>メラトニン製剤</strong>（小児適応あり）</div></div>
+        <div class="dt-b"><div class="dt-l">注意点</div><div class="dd-tx">睡眠衛生指導（光・温度・ルーティン）を薬物療法より先行させることが推奨される。依存リスクの少ない薬剤から検討。</div></div>
+      </div>
+    </div>
+    <div class="pr-it">
+      <div class="pr-ti">興奮・自傷・攻撃性への対応</div>
+      <div class="pr-de">感覚過負荷・変化への反応として生じる強い興奮・自傷に対して使用されることがある。入院レベルの重篤なケースに限定されることが多い。</div>
+      <div class="dd-g">
+        <div class="do-b"><div class="do-l">主な薬剤</div><div class="dd-tx"><strong>アリピプラゾール</strong>（エビリファイ）/ <strong>リスペリドン</strong>（リスパダール）。これらのみがASD関連症状への適応（FDA承認）を持つ。</div></div>
+        <div class="dt-b"><div class="dt-l">注意点</div><div class="dd-tx">体重増加・眠気・錐体外路症状などの副作用に注意。原因となっている環境・感覚因子の除去が優先されるべき。行動で「楽にさせる」ための使用は倫理的問題がある。</div></div>
+      </div>
+    </div>
+    <div class="pr-it">
+      <div class="pr-ti">うつ病・抑うつ状態への対応</div>
+      <div class="pr-de">ASDのある方のうつは症状表出が非定型（過眠・引きこもり・こだわりの増大など）で見落とされやすい。就労支援中に発症・悪化することも多い。</div>
+      <div class="dd-g">
+        <div class="do-b"><div class="do-l">主な薬剤</div><div class="dd-tx"><strong>SSRI・SNRI</strong>（エスシタロプラム、デュロキセチン等）が一般的。</div></div>
+        <div class="dt-b"><div class="dt-l">注意点</div><div class="dd-tx">ASDのうつへの薬物療法エビデンスは一般成人うつに比べ限定的。マスキング・燃え尽きへの対処なしに薬だけで改善は難しい。</div></div>
+      </div>
+    </div>
+  </div>
+  <h3 class="sh rv d2">感覚過敏と副作用</h3>
+  <p class="rv d2">ASDのある方は内受容感覚が過敏・または鈍麻であるため、薬の副作用への反応が非典型的です。</p>
+  <div class="cg rv d3">
+    <div class="cc"><div class="cc-t">副作用への過敏性</div><p>感覚過敏のある方は軽微な副作用（軽い吐き気・頭痛・胃の不快感）を耐え難いレベルで経験することがある。「副作用を大げさに言っている」と誤解しないこと。</p></div>
+    <div class="cc"><div class="cc-t">副作用への気づきにくさ</div><p>内受容感覚が鈍麻な方は、副作用が生じていても気づかない・言語化できないことがある。定期的な観察と確認が必要。</p></div>
+    <div class="cc"><div class="cc-t">少量から開始の重要性</div><p>ASDのある方への薬物療法は一般的に「Start Low, Go Slow」（少量開始・緩徐増量）が推奨される。通常の開始量でも強い反応が出ることがある。</p></div>
+  </div>
+  <h3 class="sh rv">就労支援での服薬管理サポート</h3>
+  <div class="rv d2">
+    <div class="pr-it">
+      <div class="pr-ti">服薬忘れへの構造化支援</div>
+      <div class="pr-de">実行機能の差異から服薬管理が難しい方がいる。</div>
+      <div class="dd-g">
+        <div class="do-b"><div class="do-l">支援例</div><div class="dd-tx">アラーム設定・ピルケース活用・ルーティンへの組み込み（朝食前に必ず服薬する等）を一緒に設計する。</div></div>
+        <div class="dt-b"><div class="dt-l">注意</div><div class="dd-tx">服薬管理の支援はできても、服薬を強制・誘導することはスタッフの職域外。あくまで本人の選択を支援する立場。</div></div>
+      </div>
+    </div>
+    <div class="pr-it">
+      <div class="pr-ti">医療連携のタイミングと判断</div>
+      <div class="pr-de">服薬に関して就労支援スタッフが気づいたことを主治医に適切に伝えることで、治療精度が上がる。</div>
+      <div class="dd-g">
+        <div class="do-b"><div class="do-l">連携すべき状況</div><div class="dd-tx">服薬後に明らかな行動変化・副作用が疑われる変化・服薬を突然やめようとしている・「薬を飲みたくない」と言い始めた場合。</div></div>
+        <div class="dt-b"><div class="dt-l">越えてはいけない線</div><div class="dd-tx">服薬の必要性について支援者が本人に意見を言うこと・処方内容への口出し・医師の判断への干渉は禁止。</div></div>
+      </div>
+    </div>
+  </div>
+  <div class="cl a rv d3"><div class="cl-hd">「薬が効いているかどうか」の評価の難しさ</div><p>ASDのある方は内受容感覚の鈍麻やアレキシサイミアから「薬が効いているかどうかわからない」と答えることが多い。就労支援の観察記録（作業の質・対人場面の状態・疲労の蓄積速度）が医療機関へのフィードバックとして非常に有用です。本人の主観報告だけに頼らない多角的な評価が重要です。</p></div>
+</div>
+</section>
+<!-- S14: 参考文献 -->
+<section id="s14">
+<div class="wrap">
+  <p class="sec-lbl rv"><svg viewBox="0 0 24 24"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>Section 14 — 参考文献</p>
+  <h2 class="sec-ttl rv d1">参考文献・学習リソース</h2>
+  <p class="sec-sub rv d2">本資料で引用した主な文献と、さらに学びを深めるためのリソースです。</p>
+  <div class="rf-l rv d2">
+    <div class="rf-it"><span class="rf-tag">診断基準</span><br>American Psychiatric Association (2022). <em>Diagnostic and Statistical Manual of Mental Disorders, Fifth Edition, Text Revision (DSM-5-TR).</em> APA.<br><a class="rf-a" href="https://www.psychiatry.org/psychiatrists/practice/dsm" target="_blank">https://www.psychiatry.org/psychiatrists/practice/dsm</a></div>
+    <div class="rf-it"><span class="rf-tag">診断基準</span><br>World Health Organization (2022). <em>International Classification of Diseases, 11th Revision (ICD-11).</em> WHO. 6A02 Autism spectrum disorder.<br><a class="rf-a" href="https://icd.who.int/browse/2024-01/mms/en#437815624" target="_blank">https://icd.who.int/browse/2024-01/mms/en#437815624</a></div>
+    <div class="rf-it"><span class="rf-tag">遺伝学</span><br>Tick, B., Bolton, P., Happé, F., Rutter, M., &amp; Rijsdijk, F. (2016). Heritability of autism spectrum disorders: a meta-analysis of twin studies. <em>Journal of Child Psychology and Psychiatry, 57</em>(5), 585–595. doi:<a class="rf-a" href="https://doi.org/10.1111/jcpp.12499" target="_blank">10.1111/jcpp.12499</a></div>
+    <div class="rf-it"><span class="rf-tag">有病率（最新）</span><br>Maenner, M. J., et al. (2025). Prevalence and early identification of autism spectrum disorder among children aged 4 and 8 years — ADDM Network, 16 sites, United States, 2022. <em>MMWR Surveillance Summaries, 74</em>(2), 1–22. doi:<a class="rf-a" href="https://doi.org/10.15585/mmwr.ss7402a1" target="_blank">10.15585/mmwr.ss7402a1</a><br><span style="font-size:12px;color:var(--tx4)">2022年調査・2025年4月公表。8歳児における有病率1/31（3.2%）。男女比3.4:1。</span></div>
+    <div class="rf-it"><span class="rf-tag">遺伝子データベース</span><br>SFARI Gene Database (2024). Simons Foundation Autism Research Initiative.<br><a class="rf-a" href="https://gene.sfari.org" target="_blank">https://gene.sfari.org</a></div>
+    <div class="rf-it"><span class="rf-tag">有病率</span><br>Maenner, M. J., et al. (2023). Prevalence and characteristics of autism spectrum disorder among children aged 8 years — Autism and Developmental Disabilities Monitoring Network, 11 sites, United States, 2020. <em>MMWR Surveillance Summaries, 72</em>(2), 1–14.<br><a class="rf-a" href="https://www.cdc.gov/mmwr/volumes/72/ss/ss7202a1.htm" target="_blank">https://www.cdc.gov/mmwr/volumes/72/ss/ss7202a1.htm</a></div>
+    <div class="rf-it"><span class="rf-tag">感覚処理</span><br>Dunn, W. (1997). The impact of sensory processing abilities on the daily lives of young children and their families. <em>Infants & Young Children, 9</em>(4), 23–35.</div>
+    <div class="rf-it"><span class="rf-tag">マスキング</span><br>Lai, M. C., et al. (2017). Camouflaging in women with and without autism spectrum conditions. <em>Autism, 21</em>(6), 714–724. doi:<a class="rf-a" href="https://doi.org/10.1177/1362361316671012" target="_blank">10.1177/1362361316671012</a></div>
+    <div class="rf-it"><span class="rf-tag">自閉症的燃え尽き</span><br>Raymaker, D. M., et al. (2020). "Having all of your internal resources exhausted beyond measure and being left with no clean-up crew": Defining autistic burnout. <em>Autism in Adulthood, 2</em>(2), 132–143. doi:<a class="rf-a" href="https://doi.org/10.1089/aut.2019.0079" target="_blank">10.1089/aut.2019.0079</a></div>
+    <div class="rf-it"><span class="rf-tag">ダブル共感問題</span><br>Milton, D. E. M. (2012). On the ontological status of autism: the "double empathy problem." <em>Disability & Society, 27</em>(6), 883–887. doi:<a class="rf-a" href="https://doi.org/10.1080/09687599.2012.710008" target="_blank">10.1080/09687599.2012.710008</a></div>
+    <div class="rf-it"><span class="rf-tag">ASD同士のコミュニケーション（原著）</span><br>Crompton, C. J., et al. (2020). Autistic peer-to-peer information transfer is highly effective. <em>Autism, 24</em>(7), 1704–1712. doi:<a class="rf-a" href="https://doi.org/10.1177/1362361320919286" target="_blank">10.1177/1362361320919286</a></div>
+    <div class="rf-it"><span class="rf-tag">ASD同士のコミュニケーション（大規模検証・2025）</span><br>Crompton, C. J., et al. (2025). Information transfer within and between autistic and non-autistic people. <em>Nature Human Behaviour, 9</em>(7), 1488–1500. doi:<a class="rf-a" href="https://doi.org/10.1038/s41562-025-02163-z" target="_blank">10.1038/s41562-025-02163-z</a><br><span style="font-size:12px;color:var(--tx4)">事前登録Registered Report（N=311, 3施設）。ASD同士の情報共有能力はNT同士と同等を確認。混合ペア劣化は再現されず。診断開示がラポール改善に寄与。</span></div>
+    <div class="rf-it"><span class="rf-tag">ADHD併存</span><br>Leitner, Y. (2014). The co-occurrence of autism and attention deficit hyperactivity disorder in children – what do we know? <em>Frontiers in Human Neuroscience, 8</em>, 268. doi:<a class="rf-a" href="https://doi.org/10.3389/fnhum.2014.00268" target="_blank">10.3389/fnhum.2014.00268</a></div>
+    <div class="rf-it"><span class="rf-tag">不安症併存</span><br>van Steensel, F. J. A., Bögels, S. M., & Perrin, S. (2011). Anxiety disorders in children and adolescents with autistic spectrum disorders. <em>Clinical Child and Family Psychology Review, 14</em>(3), 302–317. doi:<a class="rf-a" href="https://doi.org/10.1007/s10567-011-0097-0" target="_blank">10.1007/s10567-011-0097-0</a></div>
+    <div class="rf-it"><span class="rf-tag">アレキシサイミア</span><br>Bird, G., & Cook, R. (2013). Mixed emotions: The contribution of alexithymia to the emotional symptoms of autism. <em>Translational Psychiatry, 3</em>(7), e285. doi:<a class="rf-a" href="https://doi.org/10.1038/tp.2013.61" target="_blank">10.1038/tp.2013.61</a></div>
+    <div class="rf-it"><span class="rf-tag">女性とマスキング</span><br>Hull, L., et al. (2020). Developing the Camouflaging Autistic Traits Questionnaire (CAT-Q). <em>Journal of Autism and Developmental Disorders, 49</em>(3), 819–833. doi:<a class="rf-a" href="https://doi.org/10.1007/s10803-018-3792-6" target="_blank">10.1007/s10803-018-3792-6</a></div>
+    <div class="rf-it"><span class="rf-tag">日本の現状</span><br>文部科学省（2022）「通常の学級に在籍する特別な教育的支援を必要とする児童生徒に関する調査結果」<br><a class="rf-a" href="https://www.mext.go.jp/b_menu/houdou/2022/1421569_00005.htm" target="_blank">https://www.mext.go.jp/b_menu/houdou/2022/1421569_00005.htm</a></div>
+    <div class="rf-it"><span class="rf-tag">モノトロピズム</span><br>Murray, D., Lesser, M., & Lawson, W. (2005). Attention, monotropism and the diagnostic criteria for autism. <em>Autism, 9</em>(2), 139–156. doi:<a class="rf-a" href="https://doi.org/10.1177/1362361305051398" target="_blank">10.1177/1362361305051398</a></div>
+    <div class="rf-it"><span class="rf-tag">後期診断</span><br>Leedham, A., Thompson, A. R., Smith, R., & Freeth, M. (2020). 'I was exhausted trying to figure it out': The experiences of autistic women diagnosed in adulthood with either autism, ADHD or both conditions. <em>Autism, 24</em>(6), 1554–1567. doi:<a class="rf-a" href="https://doi.org/10.1177/1362361320920576" target="_blank">10.1177/1362361320920576</a></div>
+    <div class="rf-it"><span class="rf-tag">後期診断・女性</span><br>Crane, L., et al. (2019). Experiences of autism diagnosis: A survey of autistic adults, parents and professionals. <em>Autism, 23</em>(6), 1519–1529. doi:<a class="rf-a" href="https://doi.org/10.1177/1362361318822813" target="_blank">10.1177/1362361318822813</a></div>
+    <div class="rf-it"><span class="rf-tag">ASDとトラウマ</span><br>Rumball, F., Happé, F., & Grey, N. (2020). Experience of trauma and PTSD symptoms in autistic adults: risk of PTSD development following DSM-5 and non-DSM-5 traumatic life events. <em>Autism Research, 13</em>(12), 2122–2132. doi:<a class="rf-a" href="https://doi.org/10.1002/aur.2306" target="_blank">10.1002/aur.2306</a></div>
+    <div class="rf-it"><span class="rf-tag">ASDとトラウマ</span><br>Haruvi-Lamdan, N., Horesh, D., Zohar, S., Kraus, M., & Golan, O. (2020). Autism spectrum disorder and post-traumatic stress disorder: An unexplored co-occurrence of conditions. <em>Autism, 24</em>(4), 884–898. doi:<a class="rf-a" href="https://doi.org/10.1177/1362361320924326" target="_blank">10.1177/1362361320924326</a></div>
+    <div class="rf-it"><span class="rf-tag">自殺リスク</span><br>Cassidy, S., Bradley, L., Shaw, R., & Baron-Cohen, S. (2018). Risk markers for suicidality in autistic adults. <em>Molecular Autism, 9</em>(1), 42. doi:<a class="rf-a" href="https://doi.org/10.1186/s13229-018-0226-4" target="_blank">10.1186/s13229-018-0226-4</a></div>
+    <div class="rf-it"><span class="rf-tag">死亡率・自殺</span><br>Hirvikoski, T., et al. (2016). Premature mortality in autism spectrum disorder. <em>The British Journal of Psychiatry, 208</em>(3), 232–238. doi:<a class="rf-a" href="https://doi.org/10.1192/bjp.bp.114.160192" target="_blank">10.1192/bjp.bp.114.160192</a></div>
+  </div>
+</div>
+</section>
+<footer>岡村雄一郎</footer>
+
+<script>
+// Progress bar
+window.addEventListener('scroll', function() {
+  var st = window.scrollY;
+  var dh = document.body.scrollHeight - window.innerHeight;
+  document.getElementById('pgbar').style.width = (dh > 0 ? (st / dh) * 100 : 0) + '%';
+});
+
+// Reveal animations
+var revealObs = new IntersectionObserver(function(entries) {
+  entries.forEach(function(e) {
+    if (e.isIntersecting) e.target.classList.add('on');
+  });
+}, { threshold: 0.08 });
+document.querySelectorAll('.rv').forEach(function(el) { revealObs.observe(el); });
+
+// Section observer for nav
+var sections = document.querySelectorAll('section[id]');
+var dots = document.querySelectorAll('.ndot');
+var secObs = new IntersectionObserver(function(entries) {
+  entries.forEach(function(e) {
+    if (e.isIntersecting) {
+      dots.forEach(function(d) { d.classList.remove('active'); });
+      var active = document.querySelector('.ndot[data-target="' + e.target.id + '"]');
+      if (active) active.classList.add('active');
+    }
+  });
+}, { threshold: 0.3 });
+sections.forEach(function(s) { secObs.observe(s); });
+
+// Nav dot click
+dots.forEach(function(d) {
+  d.addEventListener('click', function() {
+    var t = document.getElementById(d.dataset.target);
+    if (t) t.scrollIntoView({ behavior: 'smooth' });
+  });
+});
+
+// Accordion
+document.querySelectorAll('.acc-hd').forEach(function(hd) {
+  hd.addEventListener('click', function() {
+    var bd = hd.nextElementSibling;
+    var wasOpen = hd.classList.contains('open');
+    // Close all in same accordion
+    var acc = hd.closest('.acc');
+    acc.querySelectorAll('.acc-hd.open').forEach(function(oh) {
+      oh.classList.remove('open');
+      oh.nextElementSibling.style.maxHeight = null;
+    });
+    if (!wasOpen) {
+      hd.classList.add('open');
+      bd.style.maxHeight = bd.scrollHeight + 'px';
+    }
+  });
+});
+
+// Sensory cards
+document.querySelectorAll('.sen-c').forEach(function(c) {
+  c.addEventListener('click', function() {
+    c.classList.toggle('open');
+  });
+});
+
+// EF cards
+document.querySelectorAll('.ef-c').forEach(function(c) {
+  c.addEventListener('click', function() {
+    c.classList.toggle('open');
+  });
+});
+
+// Myth flip cards
+document.querySelectorAll('.my-c').forEach(function(c) {
+  c.addEventListener('click', function() {
+    c.classList.toggle('fl');
+  });
+});
+
+// Energy bar
+var energy = 100;
+function updateEnergy() {
+  var fill = document.getElementById('enFill');
+  var txt = document.getElementById('enTxt');
+  if (!fill || !txt) return;
+  if (energy > 65) {
+    fill.style.background = '#2E7D6E';
+  } else if (energy > 30) {
+    fill.style.background = '#C4773B';
+    if (energy < 40) {
+      var note = fill.closest('.en-wr').querySelector('.en-no');
+      if (note) note.textContent = '残量が低下しています。マスキングによる疲弊が蓄積しています。';
+    }
+  } else {
+    fill.style.background = '#B83A2E';
+    var note2 = fill.closest('.en-wr').querySelector('.en-no');
+    if (note2) note2.textContent = '危険水域です。この状態が続くと自閉症的燃え尽きに移行するリスクがあります。';
+  }
+  if (energy <= 0) {
+    fill.style.width = '4px';
+    txt.textContent = '0%';
+  } else {
+    fill.style.width = energy + '%';
+    txt.textContent = energy + '%';
+  }
+}
+document.querySelectorAll('.ebn').forEach(function(btn) {
+  btn.addEventListener('click', function() {
+    var cost = parseInt(btn.dataset.cost) || 10;
+    energy = Math.max(0, energy - cost);
+    updateEnergy();
+  });
+});
+var restoreBtn = document.getElementById('enRestore');
+if (restoreBtn) {
+  restoreBtn.addEventListener('click', function() {
+    energy = 100;
+    var fill = document.getElementById('enFill');
+    var note = fill.closest('.en-wr').querySelector('.en-no');
+    if (note) note.textContent = 'ボタンを押してマスキング活動を追加してください。実際の日常ではこれらが複合的に生じます。';
+    updateEnergy();
+  });
+}
+
+// Comorbidity bars animation
+var barObs = new IntersectionObserver(function(entries) {
+  entries.forEach(function(e) {
+    if (e.isIntersecting) {
+      e.target.style.width = (e.target.dataset.w || '50') + '%';
+    }
+  });
+}, { threshold: 0.4 });
+document.querySelectorAll('.com-ba').forEach(function(b) { barObs.observe(b); });
+</script>
+<p style="margin:0;padding:20px 24px;background:#eff1f1;color:#2c3235;font:15px/1.9 'Hiragino Sans','Noto Sans JP',sans-serif;text-align:center;position:relative;z-index:1"><a href="/zukai/" style="color:#2f5d73;text-decoration:underline;text-underline-offset:4px">図解の一覧へ戻る</a></p></body>
+</html>

@@ -1,0 +1,170 @@
+# 管理画面（Pages CMS）の設定。普段は触らない
+media:
+  input: assets/images
+  output: /assets/images
+  categories: [image]
+  rename: random
+  maxsize: 3MB
+
+content:
+  - name: notes
+    label: ノート（記事）
+    type: collection
+    path: _posts
+    subfolders: false
+    filename: '{year}-{month}-{day}-{hour}{minute}{second}.md'
+    view:
+      fields: [title, category, date, published]
+      primary: title
+      sort: [date, title]
+      default:
+        sort: date
+        order: desc
+    fields:
+      - name: title
+        label: タイトル
+        type: string
+        required: true
+      - name: date
+        label: 日付
+        type: date
+        required: true
+        options:
+          time: true
+          timezone: Asia/Tokyo
+          format: "yyyy-MM-dd'T'HH:mm:ssXXX"
+      - name: category
+        label: 分類
+        type: select
+        options:
+          values: [考え方, 哲学, 心理学, 仕事, マネジメント, 支援, 支援技法, 障害, 制度, アニメ・本・音楽, 日々のこと]
+      - name: description
+        label: 概要（1〜2文。一覧と検索結果に出る）
+        type: text
+      - {name: image, label: 共有用の画像, type: string, hidden: true}
+      - name: published
+        label: 公開する
+        type: boolean
+        default: true
+      - name: body
+        label: 本文
+        type: rich-text
+
+  - name: zukai
+    label: 図解（リンク集）
+    type: file
+    path: _data/zukai.yml
+    list: true
+    fields:
+      - {name: title, label: 題名, type: string, required: true}
+      - name: category
+        label: 分類
+        type: select
+        required: true
+        options:
+          values: [支援の技法, 支援の見方と関わり方, 障害と心の仕組み, 仕事と働き方, 制度, 哲学と考え方]
+      - {name: url, label: リンク先, type: string, required: true}
+      - {name: description, label: ひとこと説明, type: text}
+      - {name: notes, label: 関連するノート（ファイル名の日付よりも後ろの部分）, type: string, list: true}
+
+  - name: about
+    label: 私について
+    type: file
+    path: about.md
+    fields:
+      - name: title
+        label: タイトル
+        type: string
+        required: true
+      - {name: description, label: 概要（検索結果に出る）, type: text}
+      - {name: image, label: 共有用の画像, type: string, hidden: true}
+      - name: body
+        label: 本文
+        type: rich-text
+
+  - name: thinking
+    label: 考えていること
+    type: file
+    path: thinking.md
+    fields:
+      - name: title
+        label: タイトル
+        type: string
+        required: true
+      - {name: description, label: 概要（検索結果に出る）, type: text}
+      - {name: image, label: 共有用の画像, type: string, hidden: true}
+      - name: body
+        label: 本文
+        type: rich-text
+
+  - name: assessment
+    label: 心理検査について
+    type: file
+    path: assessment.md
+    fields:
+      - name: title
+        label: タイトル
+        type: string
+        required: true
+      - name: published
+        label: 公開する
+        type: boolean
+        default: false
+      - name: form_url
+        label: 申し込みフォームのURL
+        type: string
+      - name: body
+        label: 本文
+        type: rich-text
+
+  - name: words
+    label: 言葉の定義
+    type: file
+    path: _data/words.yml
+    list: true
+    fields:
+      - name: word
+        label: 言葉
+        type: string
+        required: true
+      - name: meaning
+        label: 定義
+        type: text
+        required: true
+      - name: source
+        label: 出典
+        type: string
+
+  - name: home
+    label: トップページの言葉
+    type: file
+    path: _data/home.yml
+    fields:
+      - name: photo
+        label: 顔写真（縦長が合う。トップと「私について」に出る）
+        type: image
+      - name: lead
+        label: 大きい一文
+        type: string
+      - name: intro
+        label: 自己紹介
+        type: text
+      - name: mission
+        label: 何のために働くか
+        type: string
+        list: true
+      - name: vision
+        label: どんな社会をつくりたいか
+        type: string
+        list: true
+      - name: values
+        label: 信じていること
+        type: object
+        list: true
+        fields:
+          - name: name
+            label: 見出し
+            type: string
+          - name: text
+            label: 内容
+            type: text

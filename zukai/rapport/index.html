@@ -1,0 +1,1049 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ラポール形成 — 支援関係の基盤を理解する</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@300;400;500;700&family=Noto+Sans+JP:wght@300;400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<style>
+:root {
+  --bg: #F4F1EB;
+  --surface: #FFFFFF;
+  --surface-warm: #F0EBE0;
+  --primary: #1B4B6A;
+  --primary-mid: #265E80;
+  --primary-light: #3B7EA1;
+  --accent: #C96A30;
+  --accent-light: #F5E6D4;
+  --accent-lighter: #FAF4EC;
+  --text: #1C1C1C;
+  --text-muted: #58636D;
+  --text-light: #8A9299;
+  --border: #D5CEC5;
+  --border-light: #E8E3DA;
+  --green: #2D7A5F;
+  --green-light: #E5F4EE;
+  --warning: #7A5C0E;
+  --warning-bg: #FEF8E7;
+  --shadow-sm: 0 2px 10px rgba(27,75,106,0.07);
+  --shadow-md: 0 6px 24px rgba(27,75,106,0.11);
+  --shadow-lg: 0 16px 48px rgba(27,75,106,0.15);
+  --radius: 12px;
+  --radius-lg: 20px;
+  --serif: 'Noto Serif JP', serif;
+  --sans: 'Noto Sans JP', sans-serif;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font-family:var(--sans);font-size:16px;line-height:1.8;-webkit-font-smoothing:antialiased}
+
+/* Progress */
+#progress{position:fixed;top:0;left:0;height:3px;background:linear-gradient(to right,var(--accent),#E8934A);z-index:9999;width:0;transition:width .08s linear}
+
+/* Scroll Reveal */
+.r{opacity:0;transform:translateY(28px);transition:opacity .65s ease,transform .65s ease}
+.r.on{opacity:1;transform:translateY(0)}
+.r.d1{transition-delay:.1s}.r.d2{transition-delay:.2s}.r.d3{transition-delay:.3s}.r.d4{transition-delay:.4s}.r.d5{transition-delay:.5s}
+
+/* Layout */
+.wrap{max-width:820px;margin:0 auto;padding:0 28px}
+section{padding:88px 0}
+.sec-label{font-size:11px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--primary-light);margin-bottom:12px}
+.sec-title{font-family:var(--serif);font-size:clamp(1.85rem,4vw,2.7rem);font-weight:700;color:var(--primary);line-height:1.25;margin-bottom:18px}
+.sec-sub{font-size:1rem;color:var(--text-muted);line-height:1.9;max-width:650px}
+.rule{width:44px;height:3px;background:var(--accent);border-radius:2px;margin:18px 0}
+
+/* ─── HERO ─── */
+.hero{min-height:100vh;background:var(--primary);display:flex;align-items:center;position:relative;overflow:hidden;padding:80px 0}
+.hero::before{content:'';position:absolute;top:-280px;right:-180px;width:680px;height:680px;border-radius:50%;background:rgba(59,126,161,.13)}
+.hero::after{content:'';position:absolute;bottom:-180px;left:-120px;width:520px;height:520px;border-radius:50%;background:rgba(201,106,48,.07)}
+.hero-inner{position:relative;z-index:2}
+.hero-badge{display:inline-flex;align-items:center;gap:8px;background:rgba(255,255,255,.09);border:1px solid rgba(255,255,255,.18);border-radius:100px;padding:6px 18px;font-size:12px;font-weight:500;color:rgba(255,255,255,.75);letter-spacing:.08em;margin-bottom:36px}
+.hero-title{font-family:var(--serif);font-size:clamp(3.5rem,9vw,6rem);font-weight:700;color:#fff;line-height:1;margin-bottom:10px}
+.hero-en{display:block;font-family:var(--sans);font-size:clamp(1rem,2vw,1.4rem);font-weight:300;color:rgba(255,255,255,.5);letter-spacing:.18em;margin-bottom:32px}
+.hero-desc{font-size:1.05rem;color:rgba(255,255,255,.72);max-width:520px;line-height:1.95;margin-bottom:52px}
+.hero-scroll{display:flex;align-items:center;gap:14px;color:rgba(255,255,255,.4);font-size:12px;letter-spacing:.08em}
+.hero-line{width:44px;height:1px;background:rgba(255,255,255,.25)}
+/* hero decorative arc */
+.hero-arc{position:absolute;right:0;bottom:0;width:52%;max-width:500px;opacity:.07;pointer-events:none}
+
+/* ─── EVIDENCE ─── */
+.ev-sect{background:var(--surface)}
+.ev-callout{background:var(--primary);border-radius:var(--radius-lg);padding:40px 44px;margin:44px 0;position:relative;overflow:hidden}
+.ev-callout::before{content:'"';position:absolute;top:-30px;left:20px;font-size:220px;font-family:Georgia,serif;color:rgba(255,255,255,.04);line-height:1;pointer-events:none}
+.ev-callout-text{font-family:var(--serif);font-size:clamp(1.1rem,2.5vw,1.55rem);color:#fff;line-height:1.7;position:relative;z-index:1}
+.ev-callout-text em{color:#F5A868;font-style:normal;font-weight:700}
+.ev-callout-src{font-size:11.5px;color:rgba(255,255,255,.45);margin-top:18px;position:relative;z-index:1}
+
+/* Chart */
+.chart-box{background:var(--bg);border-radius:var(--radius-lg);padding:36px}
+.chart-head{font-family:var(--serif);font-size:.95rem;font-weight:500;color:var(--primary);margin-bottom:28px}
+.c-row{margin-bottom:22px}
+.c-meta{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}
+.c-label{font-size:14px;color:var(--text)}
+.c-val{font-size:14px;font-weight:700;color:var(--primary)}
+.c-track{background:var(--border-light);border-radius:100px;height:11px;overflow:hidden}
+.c-bar{height:100%;border-radius:100px;width:0;transition:width 1.3s cubic-bezier(.4,0,.2,1)}
+.bar-a{background:var(--text-light)}
+.bar-b{background:var(--accent)}
+.bar-c{background:var(--primary-light)}
+.bar-d{background:var(--primary)}
+.chart-note{font-size:12.5px;color:var(--text-light);margin-top:22px;padding-top:18px;border-top:1px solid var(--border-light);line-height:1.75}
+.chart-note cite{font-style:italic}
+
+/* ─── ETYMOLOGY ─── */
+.ety-sect{background:var(--bg)}
+.word-card{background:var(--surface);border-radius:var(--radius-lg);padding:40px;border:1px solid var(--border-light);margin:36px 0}
+.word-fr{font-family:var(--serif);font-size:3.2rem;font-weight:700;color:var(--primary);margin-bottom:4px}
+.word-ph{font-size:.95rem;color:var(--text-muted);margin-bottom:22px}
+.word-arrow{color:var(--accent);font-size:1.3rem;margin:14px 0}
+.word-body{font-size:1rem;color:var(--text);line-height:1.9}
+.word-body strong{color:var(--accent)}
+
+.def-box{background:var(--accent-light);border:1px solid rgba(201,106,48,.2);border-radius:var(--radius-lg);padding:32px 40px;margin:28px 0}
+.def-lbl{font-size:11px;font-weight:700;letter-spacing:.15em;text-transform:uppercase;color:var(--accent);margin-bottom:12px}
+.def-text{font-family:var(--serif);font-size:1.1rem;color:var(--text);line-height:1.95}
+.def-text strong{color:var(--primary)}
+
+.tl{margin-top:36px;display:grid;gap:14px}
+.tl-item{display:flex;gap:18px;background:var(--surface);border-radius:var(--radius);padding:20px 24px;border-left:3px solid var(--primary-light)}
+.tl-year{font-size:11.5px;font-weight:700;color:var(--primary-light);white-space:nowrap;min-width:90px;padding-top:3px}
+.tl-body{font-size:14px;color:var(--text-muted);line-height:1.8}
+.tl-body strong{color:var(--text)}
+
+/* ─── THREE LAYERS ─── */
+.layers-sect{background:var(--surface)}
+.layers-list{display:grid;gap:18px;margin-top:36px}
+.lcard{background:var(--bg);border-radius:var(--radius);padding:26px;display:flex;gap:20px;align-items:flex-start;border:1px solid var(--border-light)}
+.lcard-ico{width:46px;height:46px;border-radius:11px;display:flex;align-items:center;justify-content:center;font-size:19px;flex-shrink:0}
+.ico-a{background:rgba(27,75,106,.1);color:var(--primary)}
+.ico-b{background:rgba(59,126,161,.1);color:var(--primary-light)}
+.ico-c{background:var(--accent-light);color:var(--accent)}
+.lcard-title{font-weight:700;font-size:1rem;color:var(--primary);margin-bottom:3px}
+.lcard-sub{font-size:12.5px;color:var(--accent);margin-bottom:8px}
+.lcard-desc{font-size:13.5px;color:var(--text-muted);line-height:1.8}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.tag{background:var(--surface);border:1px solid var(--border-light);border-radius:100px;padding:3px 11px;font-size:12px;color:var(--text-muted)}
+
+/* Visual: stacked bar for 3 layers */
+.layers-visual{margin:36px 0}
+.lv-title{font-size:13px;font-weight:700;color:var(--text-muted);margin-bottom:16px;text-align:center;letter-spacing:.06em}
+.lv-stack{display:flex;border-radius:var(--radius);overflow:hidden;height:56px;box-shadow:var(--shadow-sm)}
+.lv-seg{display:flex;align-items:center;justify-content:center;flex-direction:column;transition:flex .4s ease}
+.lv-seg-title{font-size:12px;font-weight:700;color:#fff;white-space:nowrap}
+.lv-seg-pct{font-size:18px;font-weight:700;color:rgba(255,255,255,.9);line-height:1}
+.seg-v{background:var(--primary);flex:7}
+.seg-p{background:var(--primary-light);flex:38}
+.seg-nv{background:var(--primary-mid);flex:55}
+.lv-legend{display:flex;gap:24px;justify-content:center;margin-top:14px;flex-wrap:wrap}
+.lv-leg-item{display:flex;align-items:center;gap:7px;font-size:12.5px;color:var(--text-muted)}
+.lv-dot{width:10px;height:10px;border-radius:3px;flex-shrink:0}
+.dot-a{background:var(--primary)}
+.dot-b{background:var(--primary-light)}
+.dot-c{background:var(--primary-mid)}
+
+.meh-note{background:var(--warning-bg);border:1px solid rgba(122,92,14,.18);border-radius:var(--radius);padding:16px 20px;font-size:13px;color:var(--warning);margin-top:22px;line-height:1.75}
+.meh-note strong{font-weight:700}
+
+/* ─── MECHANISM ─── */
+.mech-sect{background:var(--bg)}
+.mflow{position:relative;margin:44px 0}
+.mflow::before{content:'';position:absolute;left:27px;top:48px;bottom:48px;width:2px;background:linear-gradient(to bottom,var(--primary-light),var(--accent))}
+.mstep{display:flex;gap:24px;margin-bottom:30px;position:relative}
+.mnum{width:56px;height:56px;border-radius:50%;background:var(--primary);color:#fff;display:flex;align-items:center;justify-content:center;font-family:var(--serif);font-size:1.3rem;font-weight:700;flex-shrink:0;position:relative;z-index:1;box-shadow:0 4px 16px rgba(27,75,106,.25)}
+.mcontent{background:var(--surface);border-radius:var(--radius);padding:26px;flex:1;box-shadow:var(--shadow-sm);border:1px solid var(--border-light)}
+.mplain{font-size:11.5px;font-weight:700;color:var(--accent);letter-spacing:.06em;margin-bottom:6px}
+.mtitle{font-family:var(--serif);font-size:1.05rem;font-weight:700;color:var(--primary);margin-bottom:10px}
+.mdesc{font-size:14px;color:var(--text-muted);line-height:1.85}
+.mdetail{margin-top:14px;padding-top:14px;border-top:1px solid var(--border-light);font-size:12.5px;color:var(--text-light);line-height:1.8}
+
+/* ─── CONTEXT ─── */
+.ctx-sect{background:var(--primary);color:#fff}
+.ctx-sect .sec-label{color:rgba(255,255,255,.45)}
+.ctx-sect .sec-title{color:#fff}
+.ctx-sect .rule{background:var(--accent)}
+.ctx-sect .sec-sub{color:rgba(255,255,255,.68)}
+.ctx-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:44px}
+@media(max-width:600px){.ctx-grid{grid-template-columns:1fr}}
+.ctx-card{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.11);border-radius:var(--radius);padding:26px}
+.ctx-ico{width:40px;height:40px;background:rgba(255,255,255,.1);border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:16px;color:rgba(255,255,255,.65);margin-bottom:16px}
+.ctx-card-title{font-weight:700;font-size:.95rem;color:#fff;margin-bottom:8px}
+.ctx-card-desc{font-size:13px;color:rgba(255,255,255,.62);line-height:1.8}
+.ctx-note{background:rgba(255,255,255,.05);border-left:3px solid var(--accent);border-radius:0 var(--radius) var(--radius) 0;padding:26px 30px;margin-top:32px}
+.ctx-note-title{font-size:12px;font-weight:700;color:rgba(255,255,255,.5);letter-spacing:.1em;text-transform:uppercase;margin-bottom:12px}
+.ctx-note-text{font-family:var(--serif);font-size:1rem;color:rgba(255,255,255,.8);line-height:1.9}
+
+/* ─── PRACTICE ─── */
+.prac-sect{background:var(--surface)}
+.accord{margin-top:36px;border:1px solid var(--border-light);border-radius:var(--radius-lg);overflow:hidden}
+.ac-item{border-bottom:1px solid var(--border-light)}
+.ac-item:last-child{border-bottom:none}
+.ac-btn{width:100%;background:none;border:none;padding:22px 28px;display:flex;align-items:center;gap:16px;cursor:pointer;text-align:left;transition:background .2s;font-family:var(--sans)}
+.ac-btn:hover{background:var(--bg)}
+.ac-num{width:32px;height:32px;border-radius:8px;background:var(--primary);color:#fff;font-size:13px;font-weight:700;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.ac-title{flex:1;font-family:var(--serif);font-size:1rem;font-weight:500;color:var(--primary)}
+.ac-arr{width:26px;height:26px;border-radius:50%;background:var(--bg);display:flex;align-items:center;justify-content:center;font-size:12px;color:var(--text-muted);transition:transform .3s,background .2s;flex-shrink:0}
+.ac-item.open .ac-arr{transform:rotate(180deg);background:var(--primary);color:#fff}
+.ac-body{max-height:0;overflow:hidden;transition:max-height .4s cubic-bezier(.4,0,.2,1)}
+.ac-inner{padding:4px 28px 24px 76px;font-size:14px;color:var(--text-muted);line-height:1.85}
+.ptip{background:var(--green-light);border-radius:8px;padding:12px 16px;font-size:13px;color:var(--green);margin-top:12px}
+.pcaut{background:var(--warning-bg);border-radius:8px;padding:12px 16px;font-size:13px;color:var(--warning);margin-top:8px}
+
+/* ─── CRITICAL ─── */
+.crit-sect{background:var(--bg)}
+.misc-grid{display:grid;gap:16px;margin-top:36px}
+.misc-card{background:var(--surface);border-radius:var(--radius);padding:26px;display:flex;gap:18px;border:1px solid var(--border-light);box-shadow:var(--shadow-sm)}
+.misc-ico{width:36px;height:36px;border-radius:50%;background:rgba(201,106,48,.1);color:var(--accent);display:flex;align-items:center;justify-content:center;font-size:14px;flex-shrink:0;margin-top:2px}
+.misc-wrong{font-size:13px;font-weight:700;color:var(--accent);margin-bottom:6px}
+.misc-right{font-size:14px;color:var(--text);line-height:1.8}
+.misc-right strong{color:var(--primary)}
+.crit-note{background:var(--primary);color:#fff;border-radius:var(--radius-lg);padding:36px 40px;margin-top:40px}
+.crit-note-title{font-family:var(--serif);font-size:1.15rem;font-weight:700;color:#fff;margin-bottom:20px;display:flex;align-items:center;gap:10px}
+.crit-note-title i{color:var(--accent)}
+.crit-list{list-style:none;display:grid;gap:14px}
+.crit-list li{display:flex;gap:14px;font-size:13.5px;color:rgba(255,255,255,.78);line-height:1.8}
+.crit-list li::before{content:'';width:6px;height:6px;border-radius:50%;background:var(--accent);flex-shrink:0;margin-top:8px}
+
+/* ─── SUMMARY ─── */
+.summ-sect{background:var(--surface)}
+.summ-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:36px}
+@media(max-width:600px){.summ-grid{grid-template-columns:1fr}}
+.summ-card{background:var(--bg);border-radius:var(--radius);padding:28px;text-align:center}
+.summ-ico{font-size:26px;color:var(--primary);margin-bottom:14px}
+.summ-title{font-weight:700;font-size:.95rem;color:var(--primary);margin-bottom:8px}
+.summ-desc{font-size:13px;color:var(--text-muted);line-height:1.75}
+.summ-quote{background:var(--accent-light);border-radius:var(--radius-lg);padding:40px;margin-top:40px;text-align:center}
+.summ-q-text{font-family:var(--serif);font-size:1.1rem;color:var(--primary);line-height:1.95;margin-bottom:12px}
+.summ-q-src{font-size:12px;color:var(--accent)}
+
+/* ─── SOURCES ─── */
+.src-sect{background:var(--bg);border-top:1px solid var(--border-light)}
+.src-list{margin-top:28px;display:grid;gap:12px}
+.src-link{background:var(--surface);border-radius:var(--radius);padding:18px 22px;display:flex;gap:14px;align-items:flex-start;text-decoration:none;border:1px solid var(--border-light);transition:border-color .2s,box-shadow .2s}
+.src-link:hover{border-color:var(--primary-light);box-shadow:var(--shadow-sm)}
+.src-ico{color:var(--primary-light);font-size:14px;margin-top:3px;flex-shrink:0}
+.src-text{font-size:13px;color:var(--text);line-height:1.65}
+.src-text cite{font-style:italic;color:var(--text-muted)}
+.src-text .note{display:block;font-size:12px;color:var(--text-light);margin-top:3px}
+
+/* ─── FOOTER ─── */
+footer{background:var(--primary);color:rgba(255,255,255,.35);text-align:center;padding:36px;font-size:12px;letter-spacing:.06em}
+footer strong{color:rgba(255,255,255,.55)}
+
+/* Responsive */
+@media(max-width:640px){
+  section{padding:64px 0}
+  .hero-arc{display:none}
+  .mflow::before{left:27px}
+  .ev-callout{padding:28px}
+  .crit-note{padding:28px}
+  .word-fr{font-size:2.5rem}
+}
+</style>
+</head>
+<body>
+
+<div id="progress"></div>
+
+<!-- ════════════════════════════
+     HERO
+════════════════════════════ -->
+<section class="hero">
+  <div class="wrap hero-inner">
+    <div class="hero-badge r">
+      <i class="fas fa-user-group"></i>
+      基礎理解
+    </div>
+    <h1 class="hero-title r d1">ラポール<br>形成</h1>
+    <span class="hero-en r d2">Rapport — 支援関係の土台を知る</span>
+    <p class="hero-desc r d3">
+      なぜ同じ支援技法を使っても効果に差が生まれるのか。<br>
+      その答えの多くは、「関係性の質」にある。<br>
+      語源から始まり、メカニズム・実践・批判的視点まで、<br>
+      ラポールの全体像を丁寧に解説します。
+    </p>
+    <div class="hero-scroll r d4">
+      <div class="hero-line"></div>
+      スクロールして読む
+    </div>
+  </div>
+  <!-- Decorative SVG arc -->
+  <svg class="hero-arc" viewBox="0 0 500 400" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <ellipse cx="250" cy="380" rx="220" ry="180" stroke="white" stroke-width="2"/>
+    <ellipse cx="250" cy="380" rx="160" ry="130" stroke="white" stroke-width="1.5"/>
+    <ellipse cx="250" cy="380" rx="100" ry="80" stroke="white" stroke-width="1"/>
+    <circle cx="90" cy="340" r="18" stroke="white" stroke-width="2"/>
+    <circle cx="410" cy="340" r="18" stroke="white" stroke-width="2"/>
+    <line x1="108" y1="340" x2="180" y2="270" stroke="white" stroke-width="1.5"/>
+    <line x1="392" y1="340" x2="320" y2="270" stroke="white" stroke-width="1.5"/>
+    <path d="M180 270 C215 240 285 240 320 270" stroke="white" stroke-width="2" fill="none"/>
+    <circle cx="250" cy="255" r="8" fill="white" opacity=".6"/>
+  </svg>
+</section>
+
+<!-- ════════════════════════════
+     EVIDENCE
+════════════════════════════ -->
+<section class="ev-sect">
+  <div class="wrap">
+    <div class="r">
+      <div class="sec-label">Evidence First</div>
+      <h2 class="sec-title">まず、驚くべき<br>エビデンスから始める</h2>
+      <div class="rule"></div>
+      <p class="sec-sub">ラポールを学ぶ前に、「なぜ今これを学ぶのか」を数字で確認しましょう。直感に反するかもしれない研究結果が、支援の優先事項を問い直します。</p>
+    </div>
+
+    <div class="ev-callout r d1">
+      <p class="ev-callout-text">
+        心理療法の効果を生み出す要因のうち、<br>
+        「治療技法そのものの効果」はわずか <em>15%</em> にすぎない。<br>
+        一方、「治療関係（ラポール・作業同盟）」の寄与は <em>30%</em>——<br>
+        技法の <em>2倍</em> の説明力を持つ。
+      </p>
+      <p class="ev-callout-src">Lambert, M.J. (1992). Implications of outcome research for psychotherapy integration.</p>
+    </div>
+
+    <div class="chart-box r d2">
+      <p class="chart-head">心理療法の治療効果に寄与する要因の内訳（Lambert, 1992 のメタ分析より）</p>
+
+      <div class="c-row">
+        <div class="c-meta">
+          <span class="c-label">治療外因子（個人の強さ・社会的サポートなど）</span>
+          <span class="c-val">40%</span>
+        </div>
+        <div class="c-track"><div class="c-bar bar-a" data-w="40"></div></div>
+      </div>
+
+      <div class="c-row">
+        <div class="c-meta">
+          <span class="c-label" style="font-weight:700;color:var(--primary)">治療関係（ラポール・作業同盟）</span>
+          <span class="c-val" style="color:var(--accent)">30%</span>
+        </div>
+        <div class="c-track"><div class="c-bar bar-b" data-w="30"></div></div>
+      </div>
+
+      <div class="c-row">
+        <div class="c-meta">
+          <span class="c-label">期待・希望効果（プラセボ的要因）</span>
+          <span class="c-val">15%</span>
+        </div>
+        <div class="c-track"><div class="c-bar bar-c" data-w="15"></div></div>
+      </div>
+
+      <div class="c-row">
+        <div class="c-meta">
+          <span class="c-label">治療技法の特異的効果</span>
+          <span class="c-val">15%</span>
+        </div>
+        <div class="c-track"><div class="c-bar bar-d" data-w="15"></div></div>
+      </div>
+
+      <p class="chart-note">
+        ※ このモデルは心理療法のメタ分析に基づくものであり、就労移行支援は厳密な「心理療法」とは異なります。
+        ただし「支援関係の質が成果に与える影響は技法を上回る」という知見は、対人支援領域全般で広く支持されています。
+        参照：Wampold, B.E. (2001). <cite>The Great Psychotherapy Debate.</cite> Lawrence Erlbaum Associates.
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- ════════════════════════════
+     ETYMOLOGY & DEFINITION
+════════════════════════════ -->
+<section class="ety-sect">
+  <div class="wrap">
+    <div class="r">
+      <div class="sec-label">Definition &amp; Etymology</div>
+      <h2 class="sec-title">「ラポール」とは何か<br>——語源から丁寧に</h2>
+      <div class="rule"></div>
+      <p class="sec-sub">言葉の意味と起源を知ることで、概念の輪郭が鮮明になります。「何となく知っている」から「本質を理解している」へ。</p>
+    </div>
+
+    <div class="word-card r d1">
+      <p class="word-fr">rapport</p>
+      <p class="word-ph">[ ラポール ／ ra-ˈpɔːr ]　——　フランス語</p>
+      <div class="word-arrow"><i class="fas fa-arrow-down"></i></div>
+      <p class="word-body">
+        動詞 <strong>rapporter</strong>「持ち帰る・橋渡しをする」から派生。<br>
+        さらに遡ると <strong>re-（再び）+ apporter（持ってくる）</strong> という構造。<br>
+        「二者の間で何かを往復させる」という<strong>動的なイメージ</strong>が語源にある。<br>
+        単なる「仲の良さ」ではなく、<strong>往来し続ける関係性の動き</strong>を指す言葉。
+      </p>
+    </div>
+
+    <div class="def-box r d2">
+      <div class="def-lbl">心理学的定義</div>
+      <p class="def-text">
+        ラポールとは、<strong>二者間に相互的な信頼・調和・理解が存在する状態</strong> のことである。
+        「仲良し」という感情的な状態ではなく、
+        「この人は私を理解しようとしている、安心して話せる」という
+        <strong>認知的・情動的な安全感に基づく関係性の質</strong> を指す。
+        それは一度築けば終わりではなく、関わりのたびに更新・維持・修復されていくものである。
+      </p>
+    </div>
+
+    <div class="tl r d3">
+      <div class="tl-item">
+        <span class="tl-year">18世紀</span>
+        <p class="tl-body">
+          フランスの医師 <strong>フランツ・アントン・メスメル</strong> が「磁気療法」の文脈でrapportという語を使用。
+          術者と患者の間の「磁気的なつながり」を意味した。
+          その後催眠研究者たちが引き継ぎ、治療的関係性を示す語として定着し始める。
+        </p>
+      </div>
+      <div class="tl-item">
+        <span class="tl-year">20世紀初頭</span>
+        <p class="tl-body">
+          <strong>フロイト</strong>が「転移」の概念を論じる中で、治療関係の重要性を記述。
+          精神分析においてラポールは治療効果の前提条件として位置づけられるようになる。
+        </p>
+      </div>
+      <div class="tl-item">
+        <span class="tl-year">1950〜60年代</span>
+        <p class="tl-body">
+          <strong>カール・ロジャーズ</strong> が来談者中心療法を発展させ、
+          「無条件の肯定的配慮」「共感的理解」「自己一致」の三条件を提唱。
+          ラポールの土台となる支援者の姿勢が実証的に記述される。
+        </p>
+      </div>
+      <div class="tl-item">
+        <span class="tl-year">1979年〜</span>
+        <p class="tl-body">
+          <strong>Edward Bordin</strong> が「作業同盟（Working Alliance）」概念を提唱。
+          ①目標への合意、②課題への合意、③情緒的絆 の三要素として操作化され、
+          測定・研究が大幅に進展。ラポール研究に実証的基盤が整う。
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ════════════════════════════
+     THREE LAYERS
+════════════════════════════ -->
+<section class="layers-sect">
+  <div class="wrap">
+    <div class="r">
+      <div class="sec-label">Structure</div>
+      <h2 class="sec-title">ラポールをつくる<br>3つのコミュニケーション層</h2>
+      <div class="rule"></div>
+      <p class="sec-sub">「話す内容」だけがコミュニケーションではない。言葉・声・身体という3つの層が重なり合うことで、ラポールの質が決まる。</p>
+    </div>
+
+    <div class="layers-visual r d1">
+      <p class="lv-title">コミュニケーションの3層（各層の相対的な比重のイメージ）</p>
+      <div class="lv-stack">
+        <div class="lv-seg seg-v">
+          <span class="lv-seg-title">言語</span>
+        </div>
+        <div class="lv-seg seg-p">
+          <span class="lv-seg-title">準言語</span>
+        </div>
+        <div class="lv-seg seg-nv">
+          <span class="lv-seg-title">非言語</span>
+        </div>
+      </div>
+      <div class="lv-legend">
+        <div class="lv-leg-item"><div class="lv-dot dot-a"></div>言語（何を言うか）</div>
+        <div class="lv-leg-item"><div class="lv-dot dot-b"></div>準言語（どのように言うか）</div>
+        <div class="lv-leg-item"><div class="lv-dot dot-c"></div>非言語（身体が語るもの）</div>
+      </div>
+    </div>
+
+    <div class="layers-list r d2">
+      <div class="lcard">
+        <div class="lcard-ico ico-a"><i class="fas fa-comment-dots"></i></div>
+        <div>
+          <p class="lcard-title">言語コミュニケーション</p>
+          <p class="lcard-sub">Verbal Communication ── 「何を言うか」</p>
+          <p class="lcard-desc">
+            言葉そのものの意味・内容。使う語彙、話題の選択、質問の仕方。
+            ラポール形成では、相手の言葉を使って返すこと・正確な言い換えで「理解している」ことを示すことが重要。
+            オープンクエスチョン（「どうでしたか？」）はクローズドクエスチョン（「大丈夫でしたか？」）より相手の主体的な語りを引き出す。
+          </p>
+          <div class="tags">
+            <span class="tag">相手の言葉を繰り返す</span>
+            <span class="tag">オープンクエスチョン</span>
+            <span class="tag">要約・言い換え</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="lcard">
+        <div class="lcard-ico ico-b"><i class="fas fa-wave-square"></i></div>
+        <div>
+          <p class="lcard-title">準言語コミュニケーション</p>
+          <p class="lcard-sub">Para-verbal Communication ── 「どのように言うか」</p>
+          <p class="lcard-desc">
+            声のトーン・高さ・速さ・間の取り方・強調のリズム。
+            同じ「大丈夫ですよ」でも、声のトーンが冷たければ関係は壊れる。
+            相手の話すペースや声のトーンに自然に合わせること（ペーシング）は、
+            「分かり合っている感」を無意識に生み出すと言われる。
+          </p>
+          <div class="tags">
+            <span class="tag">声のトーン・高さ</span>
+            <span class="tag">話すスピード</span>
+            <span class="tag">間・沈黙の使い方</span>
+            <span class="tag">ペーシング</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="lcard">
+        <div class="lcard-ico ico-c"><i class="fas fa-person"></i></div>
+        <div>
+          <p class="lcard-title">非言語コミュニケーション</p>
+          <p class="lcard-sub">Non-verbal Communication ── 「身体が語るもの」</p>
+          <p class="lcard-desc">
+            表情・視線・姿勢・身体の向き・物理的な距離（プロクセミクス）。
+            ラポール研究で最も注目されてきた層。
+            自然に生じる姿勢・動作の模倣（ミラーリング）は親近感を高めるとされるが、
+            意図的な模倣は逆効果になりうるため、技法として単純に扱うことへの注意も必要。
+          </p>
+          <div class="tags">
+            <span class="tag">表情・アイコンタクト</span>
+            <span class="tag">身体の向き・姿勢</span>
+            <span class="tag">物理的距離</span>
+            <span class="tag">自然なミラーリング</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="meh-note r d3">
+      <strong><i class="fas fa-circle-info" style="margin-right:7px"></i>「7–38–55 の法則」について ── 引用の注意点</strong><br>
+      アルバート・メラビアンの研究は「言語7%・準言語38%・非言語55%」として広く引用されますが、
+      これは「感情的な内容（好き嫌い）を伝える際に、言語と声調・表情が矛盾している場合」という極めて限定的な状況での結果です。
+      あらゆるコミュニケーションに一般化するのは誤りであり、<strong>メラビアン自身もそう明示しています</strong>。
+      ただし「非言語・準言語が言語コンテンツ以上に感情的メッセージを左右する場面がある」という原則は、多くの後続研究で支持されています。
+    </div>
+  </div>
+</section>
+
+<!-- ════════════════════════════
+     MECHANISM
+════════════════════════════ -->
+<section class="mech-sect">
+  <div class="wrap">
+    <div class="r">
+      <div class="sec-label">Mechanism</div>
+      <h2 class="sec-title">ラポールはどのように<br>形成されるか</h2>
+      <div class="rule"></div>
+      <p class="sec-sub">ラポールは突然「できる」ものではなく、複数の心理的プロセスが積み重なることで形成される。以下は心理学・神経科学的に確認されている主要なメカニズム。</p>
+    </div>
+
+    <div class="mflow">
+      <div class="mstep r d1">
+        <div class="mnum">1</div>
+        <div class="mcontent">
+          <p class="mplain">安全の感知</p>
+          <p class="mtitle">安心感の確立（Psychological Safety）</p>
+          <p class="mdesc">
+            ラポール形成の絶対的前提は「この場所は安全だ」という感覚。
+            脅威を感じているとき、神経系は防衛モードになり、
+            正直な開示も協力的な関与も起きない。
+            支援者の一貫した態度・穏やかなトーン・評価しない姿勢が、この安全感をつくる。
+          </p>
+          <p class="mdetail">
+            Porges のポリヴェーガル理論（2011）によれば、
+            腹側迷走神経複合体が活性化した「安全モード」においてのみ
+            真の社会的関与・協力が可能になるとされる。
+            すなわち安全感は「関係の副産物」ではなく「関係の先行条件」である。
+          </p>
+        </div>
+      </div>
+
+      <div class="mstep r d2">
+        <div class="mnum">2</div>
+        <div class="mcontent">
+          <p class="mplain">気持ちが届く感覚</p>
+          <p class="mtitle">情動的アテューンメント（Emotional Attunement）</p>
+          <p class="mdesc">
+            アテューンメントとは「情動的な同調」のこと。
+            相手の感情状態を正確に感知し、それを言語・非言語で返すプロセス。
+            「つらいですね」という言葉より、どんな表情・声でその言葉を言うかが、
+            「本当に分かってもらえた」という感覚を左右する。
+          </p>
+          <p class="mdetail">
+            発達心理学者 Daniel Stern（1985）が乳幼児と養育者の相互作用で提唱した概念。
+            成人間の治療的関係でも中心的なプロセスと位置づけられている。
+            感情を言語で名指すだけでなく、表情・声のトーン・タイミングが合致することが「本物の同調」として体験される。
+          </p>
+        </div>
+      </div>
+
+      <div class="mstep r d3">
+        <div class="mnum">3</div>
+        <div class="mcontent">
+          <p class="mplain">自然に同調する</p>
+          <p class="mtitle">行動同調とミラーリング（Behavioral Synchrony）</p>
+          <p class="mdesc">
+            ラポールが生まれているとき、二者の動作・話速・声のリズムは自然に似てくる。
+            これは「意図的に真似る」のではなく「自然と同調する」現象。
+            無意識のミラーリングは親近感・好意を高めることが実験的に確認されている。
+          </p>
+          <p class="mdetail">
+            鏡像ニューロン（Mirror Neuron）研究は共感の神経基盤を示唆するが、
+            人間のデータはまだ発展途上。「意図的なミラーリング技法」は、
+            相手に気づかれると著しく逆効果になるため、スキルとして教えることには限界がある。
+            自然な同調は「関係の結果」であり「手段」として操作できる性質のものではない。
+          </p>
+        </div>
+      </div>
+
+      <div class="mstep r d4">
+        <div class="mnum">4</div>
+        <div class="mcontent">
+          <p class="mplain">信頼の積み重ね</p>
+          <p class="mtitle">一貫性と予測可能性（Consistency）</p>
+          <p class="mdesc">
+            信頼は一度の行動ではなく、「毎回変わらない態度」の積み重ねで生まれる。
+            小さな約束を守ること、一貫したルールで接すること、
+            機嫌による対応の変化を最小にすること——これらが信頼の基盤となる。
+          </p>
+          <p class="mdetail">
+            特にトラウマ体験を持つ利用者にとって、予測可能な環境は安全感の根幹をなす。
+            「この人はいつも同じように接してくれる」という経験の反復が、
+            ラポールを徐々に安定したものにしていく。
+            逆に「今日は機嫌が違う」という体験が積み重なると、信頼の基盤は崩れやすい。
+          </p>
+        </div>
+      </div>
+
+      <div class="mstep r d5">
+        <div class="mnum">5</div>
+        <div class="mcontent">
+          <p class="mplain">壊れても戻れる関係</p>
+          <p class="mtitle">破綻と修復（Rupture &amp; Repair）</p>
+          <p class="mdesc">
+            ラポールは一度壊れると終わりではない。
+            むしろ「壊れた関係を誠実に修復する経験」が、
+            より深い信頼を生む。謝罪・説明・関係を大切にする姿勢の表明——
+            修復そのものが治療的価値を持つ。
+          </p>
+          <p class="mdetail">
+            Safran &amp; Muran（2000）による作業同盟の破綻・修復研究では、
+            破綻を適切に修復したケースで治療成果が向上したことが示されている。
+            「ラポールを壊すまい」という回避的な姿勢が、
+            かえって関係を硬直させ、必要な直面化を妨げる場合があることにも注意が必要。
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ════════════════════════════
+     CONTEXT
+════════════════════════════ -->
+<section class="ctx-sect">
+  <div class="wrap">
+    <div class="r">
+      <div class="sec-label">Context</div>
+      <h2 class="sec-title">就労移行支援という<br>特殊な文脈</h2>
+      <div class="rule"></div>
+      <p class="sec-sub">一般的な相談支援以上に、就労移行支援の現場ではラポール形成が難しく、同時にそれ以上に重要になる。その理由を正確に把握しておく必要がある。</p>
+    </div>
+
+    <div class="ctx-grid r d1">
+      <div class="ctx-card">
+        <div class="ctx-ico"><i class="fas fa-shield-halved"></i></div>
+        <p class="ctx-card-title">「支援される」ことへの抵抗</p>
+        <p class="ctx-card-desc">
+          多くの利用者は「支援が必要な自分」という現実に、
+          羞恥心・自尊心の傷つきを感じている。
+          支援者への本音の開示には、まず「この人は批判しない」という確信が必要。
+          この確信なしに、支援の内容はどれだけ優れていても届かない。
+        </p>
+      </div>
+      <div class="ctx-card">
+        <div class="ctx-ico"><i class="fas fa-triangle-exclamation"></i></div>
+        <p class="ctx-card-title">過去の支援失敗体験</p>
+        <p class="ctx-card-desc">
+          学校・職場・医療機関で「理解されなかった」「裏切られた」経験を持つ利用者は少なくない。
+          初期の不信感は当然の自己防衛反応であり、
+          「警戒する利用者」を問題行動として捉えないことが出発点になる。
+        </p>
+      </div>
+      <div class="ctx-card">
+        <div class="ctx-ico"><i class="fas fa-scale-balanced"></i></div>
+        <p class="ctx-card-title">支援者は評価者でもある</p>
+        <p class="ctx-card-desc">
+          就労移行支援では、支援者は同時に利用者の状態を記録・評価する立場にある。
+          この制度的な権力差が、ラポールの「純粋な信頼」を複雑にする。
+          利用者はこの非対称な構造を、支援者が思う以上に敏感に感知している。
+        </p>
+      </div>
+      <div class="ctx-card">
+        <div class="ctx-ico"><i class="fas fa-brain"></i></div>
+        <p class="ctx-card-title">神経発達・精神疾患の影響</p>
+        <p class="ctx-card-desc">
+          ASD傾向のある利用者は、暗黙の非言語的ルールに基づくラポール形成を苦手とする場合がある。
+          うつ・不安障害では「試し行動」や「距離感の揺れ」が現れやすい。
+          画一的なアプローチは機能しない——個別理解が前提となる。
+        </p>
+      </div>
+    </div>
+
+    <div class="ctx-note r d2">
+      <p class="ctx-note-title">現場からの視点</p>
+      <p class="ctx-note-text">
+        障害のある当事者にとって、支援者との関係は単なる手続きの場ではなく、
+        しばしば「自分が社会から受け入れられるかどうかの縮図」として体験される。
+        ラポールの有無は、利用者が支援の場に居続けられるかどうかを、
+        そして本音で語れるかどうかを左右しうる。
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- ════════════════════════════
+     PRACTICE
+════════════════════════════ -->
+<section class="prac-sect">
+  <div class="wrap">
+    <div class="r">
+      <div class="sec-label">Practice</div>
+      <h2 class="sec-title">実践のポイント<br>——具体的に何をするか</h2>
+      <div class="rule"></div>
+      <p class="sec-sub">以下はエビデンスと実践知から導かれたアプローチです。ただし「技法として実施する」ことへの根本的な限界も各所に記しています。クリックで展開。</p>
+    </div>
+
+    <div class="accord r d1">
+
+      <div class="ac-item">
+        <button class="ac-btn" onclick="tog(this)">
+          <div class="ac-num">1</div>
+          <span class="ac-title">一貫した存在であること</span>
+          <div class="ac-arr"><i class="fas fa-chevron-down"></i></div>
+        </button>
+        <div class="ac-body">
+          <div class="ac-inner">
+            毎回変わらない態度・表情・声のトーンで接すること。機嫌や体調によって対応が変わると、利用者は「今日はどちらの顔か」を読もうとすることに認知的エネルギーを費やすことになる。支援者の「予測可能性」が、利用者の安全感を根底から支える。
+            <div class="ptip"><i class="fas fa-check" style="margin-right:7px;color:var(--green)"></i>自分の体調が悪い日は「今日は少し調子が悪いのでいつもと違うかもしれません」と一言伝えることも、誠実な一貫性の表れになる。</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="ac-item">
+        <button class="ac-btn" onclick="tog(this)">
+          <div class="ac-num">2</div>
+          <span class="ac-title">小さな約束を守る</span>
+          <div class="ac-arr"><i class="fas fa-chevron-down"></i></div>
+        </button>
+        <div class="ac-body">
+          <div class="ac-inner">
+            「次回までに確認しておきます」「〇日にご連絡します」などの小さな約束を確実に守る。信頼は「大きな約束を守ること」より「小さな約束を繰り返し守ること」で積み上がる。守れない約束はしない——これがラポールを守る基本姿勢。
+            <div class="ptip"><i class="fas fa-check" style="margin-right:7px;color:var(--green)"></i>忘れた場合は「うっかりしていました、申し訳ありません」と誠実に伝えること自体が修復の機会になる。隠したり誤魔化したりすることが信頼を最も傷つける。</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="ac-item">
+        <button class="ac-btn" onclick="tog(this)">
+          <div class="ac-num">3</div>
+          <span class="ac-title">「診断名」ではなく「その人」として関わる</span>
+          <div class="ac-arr"><i class="fas fa-chevron-down"></i></div>
+        </button>
+        <div class="ac-body">
+          <div class="ac-inner">
+            「ASDの利用者」ではなく「Aさん」として接すること。診断名・障害名から行動を予測・解釈することは、実際の個人の言葉に耳を傾けるより「先に正解を知っている」姿勢になりやすい。それは利用者に敏感に感知される。
+            <div class="ptip"><i class="fas fa-check" style="margin-right:7px;color:var(--green)"></i>「この方はASDだから〇〇が苦手なはず」ではなく、「Aさんはどうでしたか？」と、まず本人に聞く。診断の知識は理解の補助であって、個人を覆い隠すフィルターにしてはならない。</div>
+            <div class="pcaut"><i class="fas fa-circle-exclamation" style="margin-right:7px;"></i>これは診断理解を軽視することではない。個人の言葉が診断的知識に先行するということ。</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="ac-item">
+        <button class="ac-btn" onclick="tog(this)">
+          <div class="ac-num">4</div>
+          <span class="ac-title">沈黙を受け入れる</span>
+          <div class="ac-arr"><i class="fas fa-chevron-down"></i></div>
+        </button>
+        <div class="ac-body">
+          <div class="ac-inner">
+            沈黙は「何も起きていない」のではなく、「言葉が準備されている時間」。支援者が沈黙に耐えられず次々と質問を重ねると、利用者は「考える前に答えなければいけない」というプレッシャーを感じる。沈黙を静かに共にいられる力が、深い信頼を生む。
+            <div class="ptip"><i class="fas fa-check" style="margin-right:7px;color:var(--green)"></i>沈黙が続いたら「急がなくて大丈夫ですよ」と一言添えるだけで、利用者の緊張が解けることがある。沈黙を「埋める」のではなく「共にいる」という姿勢が伝わる。</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="ac-item">
+        <button class="ac-btn" onclick="tog(this)">
+          <div class="ac-num">5</div>
+          <span class="ac-title">適切な自己開示（Appropriate Self-Disclosure）</span>
+          <div class="ac-arr"><i class="fas fa-chevron-down"></i></div>
+        </button>
+        <div class="ac-body">
+          <div class="ac-inner">
+            支援者が自分自身の経験・感情を適切に開示することは、「同じ人間として関わっている」という感覚を強め、ラポールを深める効果がある。ただし「自己開示のための自己開示」は会話の焦点を自分に移してしまう。開示の基準は常に「この開示が利用者にとって有益か」。
+            <div class="pcaut"><i class="fas fa-circle-exclamation" style="margin-right:7px;"></i>支援者の個人的な悩みの吐露・愚痴・相談等の「過剰な自己開示」は役割境界を曖昧にし、利用者に支援者を気遣わせるという不本意な負担を生む。</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="ac-item">
+        <button class="ac-btn" onclick="tog(this)">
+          <div class="ac-num">6</div>
+          <span class="ac-title">破綻を恐れず、修復を丁寧に</span>
+          <div class="ac-arr"><i class="fas fa-chevron-down"></i></div>
+        </button>
+        <div class="ac-body">
+          <div class="ac-inner">
+            「ラポールを壊したくない」という意識が、必要な直面化を避けさせ、関係を「表面的な調和」に固定させることがある。本当のラポールは、摩擦・誤解・不満を通り抜けた先にある。破綻に気づいたら回避せず、誠実に話し合うことが修復の始まりになる。
+            <div class="ptip"><i class="fas fa-check" style="margin-right:7px;color:var(--green)"></i>「先日の私の言葉でご不快にさせてしまったかもしれません。その後いかがでしたか？」と問える関係が、本当の安全な関係。修復を経験した関係は、経験しなかった関係より強固になることが研究で示されている。</div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ════════════════════════════
+     CRITICAL
+════════════════════════════ -->
+<section class="crit-sect">
+  <div class="wrap">
+    <div class="r">
+      <div class="sec-label">Critical Perspective</div>
+      <h2 class="sec-title">よくある誤解と<br>批判的視点</h2>
+      <div class="rule"></div>
+      <p class="sec-sub">ラポールは支援において重要だが、その重要性を強調するあまり生じやすい誤解がある。批判的な目線を持つことが、より誠実な実践につながる。</p>
+    </div>
+
+    <div class="misc-grid r d1">
+      <div class="misc-card">
+        <div class="misc-ico"><i class="fas fa-xmark"></i></div>
+        <div>
+          <p class="misc-wrong">誤解 ①「ラポール＝仲良くなること」</p>
+          <p class="misc-right">
+            ラポールは「好かれること」でも「友達になること」でもない。
+            <strong>相手が自分と共にいることで安全を感じ、正直に話せる状態</strong>のこと。
+            「好い人でいたい」という支援者の欲求からラポールを演じると、
+            往々にして利用者に見透かされ、むしろ不信感を生む。
+          </p>
+        </div>
+      </div>
+      <div class="misc-card">
+        <div class="misc-ico"><i class="fas fa-xmark"></i></div>
+        <div>
+          <p class="misc-wrong">誤解 ②「技法として習得・実施できる」</p>
+          <p class="misc-right">
+            ラポールをスキルとして教えることには根本的な逆説がある。
+            「ミラーリングをしよう」「名前を呼ぼう」と技術的に実施した関わりは、
+            <strong>不自然さとして相手に伝わる</strong>ことが多い。
+            技法は理解の補助であって、関わりの代替にはならない。
+          </p>
+        </div>
+      </div>
+      <div class="misc-card">
+        <div class="misc-ico"><i class="fas fa-xmark"></i></div>
+        <div>
+          <p class="misc-wrong">誤解 ③「支援者の評価でラポールがわかる」</p>
+          <p class="misc-right">
+            「ラポールが取れている」という判断は支援者側の主観であることが多い。
+            研究では<strong>支援者と利用者のラポール評価が一致しないこと</strong>が繰り返し確認されている。
+            利用者自身の言葉・態度・行動の変化で確認することが重要。
+          </p>
+        </div>
+      </div>
+      <div class="misc-card">
+        <div class="misc-ico"><i class="fas fa-xmark"></i></div>
+        <div>
+          <p class="misc-wrong">誤解 ④「ラポールがあれば支援は成功する」</p>
+          <p class="misc-right">
+            ラポールは必要条件だが十分条件ではない。
+            また<strong>過度なラポールは依存・役割境界の混乱を生む</strong>リスクがある。
+            支援の目的は「良い関係」ではなく「利用者の自立と就労」であることを常に意識する。
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <div class="crit-note r d2">
+      <p class="crit-note-title"><i class="fas fa-landmark"></i>構造的に見逃されやすい視点</p>
+      <ul class="crit-list">
+        <li>就労移行支援の支援者と利用者の間には制度的な権力差が存在する。支援者は同時に評価者・記録者であり、「純粋な対等な信頼関係」は制度の外では成立しない。この非対称性を自覚した上で誠実に関わること自体が倫理的実践の核心となる。</li>
+        <li>ラポール研究の多くは欧米・北米のデータに基づく。目線の合わせ方・物理的距離・自己開示の程度には文化差・個人差・障害特性による差があり、「標準的なラポール技法」の日本の文脈への直接適用は批判的に検討する必要がある。</li>
+        <li>ラポールが深まると「別れ」の難しさが生じる。支援の終結・担当変更・卒業は、形成されたラポールを壊すように感じられることがある。終結の準備もラポール形成の最初から視野に入れておくことが、依存を防ぎ自立を支える。</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ════════════════════════════
+     SUMMARY
+════════════════════════════ -->
+<section class="summ-sect">
+  <div class="wrap">
+    <div class="r">
+      <div class="sec-label">Summary</div>
+      <h2 class="sec-title">ラポールの本質——<br>三つのキーワード</h2>
+      <div class="rule"></div>
+    </div>
+
+    <div class="summ-grid r d1">
+      <div class="summ-card">
+        <div class="summ-ico"><i class="fas fa-shield"></i></div>
+        <p class="summ-title">安全</p>
+        <p class="summ-desc">ラポールの土台は「ここは安全だ」という感覚。判断されない、裏切られない、という経験の積み重ねが関係を作る。安全なしに関係はない。</p>
+      </div>
+      <div class="summ-card">
+        <div class="summ-ico"><i class="fas fa-eye"></i></div>
+        <p class="summ-title">存在の承認</p>
+        <p class="summ-desc">「あなたはここにいていい」という非言語的な伝達。診断名ではなく、その人そのものへの関心と敬意が核心にある。</p>
+      </div>
+      <div class="summ-card">
+        <div class="summ-ico"><i class="fas fa-arrows-rotate"></i></div>
+        <p class="summ-title">継続的な修復</p>
+        <p class="summ-desc">壊れないラポールではなく、壊れても戻れる関係性。修復の経験が深い信頼の礎になる。完璧な関係より誠実な関係。</p>
+      </div>
+    </div>
+
+    <div class="summ-quote r d2">
+      <p class="summ-q-text">
+        「変化をもたらすのは技法ではなく、<br>
+        その技法が届く関係性の質である。<br>
+        技法は関係という土壌なくしては育たない。」
+      </p>
+      <p class="summ-q-src">Norcross, J.C. (2011). Psychotherapy Relationships That Work (2nd ed.) をもとに要約</p>
+    </div>
+  </div>
+</section>
+
+<!-- ════════════════════════════
+     SOURCES
+════════════════════════════ -->
+<section class="src-sect">
+  <div class="wrap">
+    <div class="r">
+      <div class="sec-label">Sources</div>
+      <h2 class="sec-title" style="font-size:1.6rem;">参考文献・情報ソース</h2>
+      <p style="font-size:13.5px;color:var(--text-muted);margin-top:8px;line-height:1.7">クリックで外部リンクへ移動します（一部はPubMed等の文献検索が必要な学術論文です）</p>
+    </div>
+
+    <div class="src-list r d1">
+      <a class="src-link" href="https://psycnet.apa.org/record/1992-97590-006" target="_blank" rel="noopener">
+        <i class="fas fa-book-open src-ico"></i>
+        <p class="src-text">
+          <strong>Lambert, M.J. (1992)</strong> — Implications of outcome research for psychotherapy integration.
+          <cite>In Norcross &amp; Goldfried (Eds.), Handbook of psychotherapy integration.</cite>
+          <span class="note">＊「治療関係 30%・技法 15%」のメタ分析の原典</span>
+        </p>
+      </a>
+      <a class="src-link" href="https://www.routledge.com/The-Great-Psychotherapy-Debate-The-Evidence-for-What-Makes-Psychotherapy/Wampold-Imel/p/book/9780415519670" target="_blank" rel="noopener">
+        <i class="fas fa-book-open src-ico"></i>
+        <p class="src-text">
+          <strong>Wampold, B.E. (2001)</strong> — The Great Psychotherapy Debate: Models, methods, and findings.
+          <cite>Lawrence Erlbaum Associates.</cite>
+          <span class="note">＊コモンファクターモデルの集大成的著作。共通因子（関係性）の優位性を論じる</span>
+        </p>
+      </a>
+      <a class="src-link" href="https://psycnet.apa.org/record/1979-25190-001" target="_blank" rel="noopener">
+        <i class="fas fa-file-lines src-ico"></i>
+        <p class="src-text">
+          <strong>Bordin, E.S. (1979)</strong> — The generalizability of the psychoanalytic concept of the working alliance.
+          <cite>Psychotherapy: Theory, Research &amp; Practice, 16(3), 252–260.</cite>
+          <span class="note">＊作業同盟（目標・課題・絆の三要素）の原論文</span>
+        </p>
+      </a>
+      <a class="src-link" href="https://psycnet.apa.org/record/1991-15399-001" target="_blank" rel="noopener">
+        <i class="fas fa-file-lines src-ico"></i>
+        <p class="src-text">
+          <strong>Horvath, A.O. &amp; Symonds, B.D. (1991)</strong> — Relation between working alliance and outcome in psychotherapy.
+          <cite>Journal of Counseling Psychology, 38(2), 139–149.</cite>
+          <span class="note">＊作業同盟と治療成果の相関を示したメタ分析</span>
+        </p>
+      </a>
+      <a class="src-link" href="https://www.apa.org/pubs/books/4317213" target="_blank" rel="noopener">
+        <i class="fas fa-book-open src-ico"></i>
+        <p class="src-text">
+          <strong>Norcross, J.C. (Ed.) (2011)</strong> — Psychotherapy Relationships That Work (2nd ed.).
+          <cite>Oxford University Press.</cite>
+          <span class="note">＊治療関係のエビデンスを網羅的にまとめた必読書。APA Div.29のタスクフォースによる</span>
+        </p>
+      </a>
+      <a class="src-link" href="https://wwnorton.com/books/9780393707007" target="_blank" rel="noopener">
+        <i class="fas fa-book-open src-ico"></i>
+        <p class="src-text">
+          <strong>Safran, J.D. &amp; Muran, J.C. (2000)</strong> — Negotiating the Therapeutic Alliance: A Relational Treatment Guide.
+          <cite>Guilford Press.</cite>
+          <span class="note">＊作業同盟の破綻と修復（Rupture &amp; Repair）研究の代表的著作</span>
+        </p>
+      </a>
+      <a class="src-link" href="https://wwnorton.com/books/9780393704709" target="_blank" rel="noopener">
+        <i class="fas fa-book-open src-ico"></i>
+        <p class="src-text">
+          <strong>Porges, S.W. (2011)</strong> — The Polyvagal Theory: Neurophysiological Foundations of Emotions, Attachment, Communication, and Self-regulation.
+          <cite>W.W. Norton &amp; Company.</cite>
+          <span class="note">＊安全感・社会的関与とポリヴェーガル理論。安心感の神経科学的基盤を記述</span>
+        </p>
+      </a>
+      <a class="src-link" href="https://psycnet.apa.org/record/1972-09027-001" target="_blank" rel="noopener">
+        <i class="fas fa-file-lines src-ico"></i>
+        <p class="src-text">
+          <strong>Mehrabian, A. (1972)</strong> — Nonverbal Communication.
+          <cite>Aldine-Atherton.</cite>
+          <span class="note">＊「7–38–55」が示された原著。適用範囲の限定性に注意が必要（本文参照）</span>
+        </p>
+      </a>
+      <a class="src-link" href="https://www.guilford.com/books/The-Interpersonal-World-of-the-Infant/Daniel-Stern/9780465095896" target="_blank" rel="noopener">
+        <i class="fas fa-book-open src-ico"></i>
+        <p class="src-text">
+          <strong>Stern, D.N. (1985)</strong> — The Interpersonal World of the Infant.
+          <cite>Basic Books.</cite>
+          <span class="note">＊情動的アテューンメント（Emotional Attunement）概念の原著</span>
+        </p>
+      </a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <strong>岡村雄一郎</strong>
+</footer>
+
+<script>
+// Progress bar
+window.addEventListener('scroll', () => {
+  const p = window.scrollY / (document.documentElement.scrollHeight - window.innerHeight) * 100;
+  document.getElementById('progress').style.width = p + '%';
+});
+
+// Scroll reveal
+const obs = new IntersectionObserver(entries => {
+  entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('on'); obs.unobserve(e.target); } });
+}, { threshold: 0.08, rootMargin: '0px 0px -32px 0px' });
+document.querySelectorAll('.r').forEach(el => obs.observe(el));
+
+// Chart bar animation
+const cobs = new IntersectionObserver(entries => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      const bar = e.target;
+      setTimeout(() => { bar.style.width = bar.dataset.w + '%'; }, 250);
+      cobs.unobserve(bar);
+    }
+  });
+}, { threshold: 0.5 });
+document.querySelectorAll('.c-bar').forEach(b => cobs.observe(b));
+
+// Accordion
+function tog(btn) {
+  const item = btn.parentElement;
+  const body = item.querySelector('.ac-body');
+  const open = item.classList.contains('open');
+  document.querySelectorAll('.ac-item').forEach(i => {
+    i.classList.remove('open');
+    i.querySelector('.ac-body').style.maxHeight = '0';
+  });
+  if (!open) {
+    item.classList.add('open');
+    body.style.maxHeight = body.scrollHeight + 'px';
+  }
+}
+</script>
+<p style="margin:0;padding:20px 24px;background:#eff1f1;color:#2c3235;font:15px/1.9 'Hiragino Sans','Noto Sans JP',sans-serif;text-align:center;position:relative;z-index:1"><a href="/zukai/" style="color:#2f5d73;text-decoration:underline;text-underline-offset:4px">図解の一覧へ戻る</a></p></body>
+</html>

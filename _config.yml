@@ -1,0 +1,26 @@
+title: それでも、それでもと
+tagline: 岡村雄一郎
+description: 公認心理師、岡村雄一郎の個人サイト。仕事、支援、心理学、マネジメントについて考えたことを書いています。
+url: "https://yuichirookamura.github.io"
+baseurl: ""
+lang: ja
+author: 岡村雄一郎
+timezone: Asia/Tokyo
+future: true
+permalink: /notes/:year:month:day-:title/
+plugins:
+  - jekyll-seo-tag
+  - jekyll-sitemap
+  - jekyll-feed
+exclude: [README.md]
+defaults:
+  - scope: {path: ""}
+    values: {image: /assets/ogp.png}
+  - scope: {path: "", type: posts}
+    values: {layout: post}
+  - scope: {path: "about.md"}
+    values: {layout: page, permalink: /about/}
+  - scope: {path: "thinking.md"}
+    values: {layout: page, permalink: /thinking/}
+  - scope: {path: "assessment.md"}
+    values: {layout: page, permalink: /assessment/}

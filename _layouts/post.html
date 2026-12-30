@@ -1,0 +1,15 @@
+---
+layout: default
+---
+<article class="in read">
+  <h1>{{ page.title }}</h1>
+  <p class="meta"><time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: "%Y年%-m月%-d日" }}</time>{% if page.category and page.category != "" %}<span>{{ page.category }}</span>{% endif %}</p>
+  <div class="body">{{ content }}</div>
+  {% assign zs = "" | split: "" %}{% for z in site.data.zukai %}{% if z.notes contains page.slug %}{% assign zs = zs | push: z %}{% endif %}{% endfor %}{% if zs.size > 0 %}
+  <section class="zu"><h2>関連する図解</h2>
+  <ul>{% for z in zs %}<li><a href="{{ z.url | relative_url }}">{{ z.title }}</a><span>{{ z.description }}</span></li>{% endfor %}</ul></section>{% endif %}
+  <nav class="pn" aria-label="前後のノート">
+    {% if page.previous %}<a href="{{ page.previous.url | relative_url }}"><small>前のノート</small>{{ page.previous.title }}</a>{% endif %}
+    {% if page.next %}<a href="{{ page.next.url | relative_url }}"><small>次のノート</small>{{ page.next.title }}</a>{% endif %}
+  </nav>
+</article>

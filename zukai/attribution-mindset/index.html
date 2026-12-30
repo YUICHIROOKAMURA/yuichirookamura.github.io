@@ -1,0 +1,602 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>原因帰属理論とマインドセット</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@300;400;500;700;900&family=Noto+Serif+JP:wght@400;700&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: #1a1a2e;
+    --ink-light: #3d3d5c;
+    --paper: #f8f6f0;
+    --paper-dark: #edeae0;
+    --accent-primary: #c0392b;
+    --accent-secondary: #2980b9;
+    --accent-warm: #e67e22;
+    --accent-green: #27ae60;
+    --accent-purple: #8e44ad;
+    --line: #c8c4b8;
+    --white: #ffffff;
+    --serif: 'Noto Serif JP', serif;
+    --sans: 'Noto Sans JP', sans-serif;
+    --mono: 'DM Mono', monospace;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { background: var(--paper); color: var(--ink); font-family: var(--sans); font-size: 16px; line-height: 1.8; overflow-x: hidden; }
+  #progress-bar { position: fixed; top: 0; left: 0; height: 3px; width: 0%; background: var(--accent-primary); z-index: 1000; transition: width 0.1s; }
+  .hero { min-height: 100vh; background: var(--ink); display: flex; flex-direction: column; justify-content: center; align-items: center; padding: 80px 24px; position: relative; overflow: hidden; }
+  .hero::before { content: ''; position: absolute; inset: 0; background: radial-gradient(ellipse 60% 50% at 20% 50%, rgba(192,57,43,0.15) 0%, transparent 70%), radial-gradient(ellipse 50% 60% at 80% 30%, rgba(41,128,185,0.12) 0%, transparent 70%); }
+  .hero-grid { position: absolute; inset: 0; background-image: linear-gradient(rgba(255,255,255,0.03) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.03) 1px, transparent 1px); background-size: 60px 60px; }
+  .hero-badge { font-family: var(--mono); font-size: 11px; letter-spacing: 0.2em; color: rgba(255,255,255,0.4); text-transform: uppercase; margin-bottom: 32px; position: relative; z-index: 1; border: 1px solid rgba(255,255,255,0.15); padding: 6px 16px; border-radius: 2px; }
+  .hero-title { font-family: var(--serif); font-size: clamp(26px, 4.5vw, 52px); font-weight: 700; color: var(--white); text-align: center; line-height: 1.4; position: relative; z-index: 1; max-width: 800px; }
+  .hero-title span { color: var(--accent-primary); }
+  .hero-subtitle { font-size: 15px; color: rgba(255,255,255,0.55); text-align: center; margin-top: 20px; position: relative; z-index: 1; max-width: 520px; line-height: 2; }
+  .hero-meta { display: flex; gap: 40px; margin-top: 48px; position: relative; z-index: 1; flex-wrap: wrap; justify-content: center; }
+  .hero-meta-item { text-align: center; }
+  .hero-meta-item .num { font-family: var(--mono); font-size: 28px; color: var(--white); display: block; }
+  .hero-meta-item .label { font-size: 11px; color: rgba(255,255,255,0.4); letter-spacing: 0.1em; }
+  .scroll-hint { position: absolute; bottom: 36px; left: 50%; transform: translateX(-50%); display: flex; flex-direction: column; align-items: center; gap: 8px; color: rgba(255,255,255,0.3); font-size: 11px; letter-spacing: 0.15em; z-index: 1; animation: bounce 2s infinite; }
+  .scroll-arrow { width: 20px; height: 20px; border-right: 1.5px solid rgba(255,255,255,0.3); border-bottom: 1.5px solid rgba(255,255,255,0.3); transform: rotate(45deg); }
+  @keyframes bounce { 0%, 100% { transform: translateX(-50%) translateY(0); } 50% { transform: translateX(-50%) translateY(8px); } }
+  .section { max-width: 860px; margin: 0 auto; padding: 80px 24px; }
+  .section-label { font-family: var(--mono); font-size: 10px; letter-spacing: 0.25em; text-transform: uppercase; color: var(--accent-primary); margin-bottom: 12px; display: flex; align-items: center; gap: 12px; }
+  .section-label::after { content: ''; flex: 1; height: 1px; background: var(--line); max-width: 60px; }
+  h2 { font-family: var(--serif); font-size: clamp(22px, 3.5vw, 34px); font-weight: 700; color: var(--ink); line-height: 1.4; margin-bottom: 16px; }
+  h3 { font-family: var(--serif); font-size: 20px; font-weight: 700; color: var(--ink); margin-bottom: 12px; }
+  p { color: var(--ink-light); margin-bottom: 16px; font-size: 15px; line-height: 1.9; }
+  .scenario-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 2px; background: var(--line); border: 1px solid var(--line); border-radius: 4px; overflow: hidden; margin: 32px 0; }
+  .scenario-card { background: var(--white); padding: 28px 24px; }
+  .scenario-card.highlight { background: #f8feff; }
+  .scenario-type { font-family: var(--mono); font-size: 10px; letter-spacing: 0.15em; text-transform: uppercase; margin-bottom: 12px; display: inline-block; padding: 3px 8px; border-radius: 2px; }
+  .scenario-type.a { background: #fdecea; color: var(--accent-primary); }
+  .scenario-type.b { background: #e8f4fd; color: var(--accent-secondary); }
+  .scenario-thought { font-size: 15px; color: var(--ink); font-style: italic; line-height: 1.7; font-family: var(--serif); border-left: 3px solid var(--line); padding-left: 16px; margin: 12px 0; }
+  .scenario-result { font-size: 13px; color: var(--ink-light); margin: 0; }
+  .lineage { position: relative; padding: 40px 0; }
+  .lineage::before { content: ''; position: absolute; left: 50%; top: 0; bottom: 0; width: 1px; background: var(--line); transform: translateX(-50%); }
+  .lineage-item { display: flex; align-items: flex-start; gap: 32px; margin-bottom: 56px; position: relative; }
+  .lineage-item:nth-child(even) { flex-direction: row-reverse; }
+  .lineage-item:nth-child(even) .lineage-content { text-align: right; }
+  .lineage-dot { position: absolute; left: 50%; transform: translateX(-50%); width: 12px; height: 12px; border-radius: 50%; background: var(--accent-primary); border: 2px solid var(--paper); top: 6px; z-index: 1; }
+  .lineage-content { flex: 1; max-width: calc(50% - 32px); }
+  .lineage-year { font-family: var(--mono); font-size: 12px; color: var(--accent-primary); letter-spacing: 0.1em; margin-bottom: 6px; }
+  .lineage-name { font-family: var(--serif); font-size: 17px; font-weight: 700; color: var(--ink); margin-bottom: 8px; }
+  .lineage-desc { font-size: 13px; color: var(--ink-light); line-height: 1.7; margin: 0; }
+  .model-section { background: var(--ink); padding: 80px 24px; }
+  .model-inner { max-width: 860px; margin: 0 auto; }
+  .model-section .section-label { color: rgba(255,255,255,0.35); }
+  .model-section .section-label::after { background: rgba(255,255,255,0.1); }
+  .model-section h2 { color: var(--white); }
+  .model-section p { color: rgba(255,255,255,0.6); }
+  .dimension-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin: 40px 0; }
+  .dimension-card { border: 1px solid rgba(255,255,255,0.12); border-radius: 4px; padding: 28px 20px; position: relative; overflow: hidden; }
+  .dimension-card::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 2px; }
+  .dimension-card.d1::before { background: var(--accent-primary); }
+  .dimension-card.d2::before { background: var(--accent-secondary); }
+  .dimension-card.d3::before { background: var(--accent-warm); }
+  .dim-label { font-family: var(--mono); font-size: 10px; letter-spacing: 0.15em; text-transform: uppercase; margin-bottom: 8px; }
+  .dim-label.d1 { color: var(--accent-primary); }
+  .dim-label.d2 { color: var(--accent-secondary); }
+  .dim-label.d3 { color: var(--accent-warm); }
+  .dim-name { font-family: var(--serif); font-size: 18px; color: var(--white); margin-bottom: 12px; }
+  .dim-desc { font-size: 13px; color: rgba(255,255,255,0.55); line-height: 1.7; margin: 0; }
+  .dim-poles { display: flex; justify-content: space-between; margin-top: 16px; padding-top: 16px; border-top: 1px solid rgba(255,255,255,0.08); }
+  .pole { font-family: var(--mono); font-size: 11px; color: rgba(255,255,255,0.35); }
+  .combo-section { background: var(--paper-dark); padding: 80px 24px; }
+  .combo-inner { max-width: 860px; margin: 0 auto; }
+  .combo-table { width: 100%; border-collapse: collapse; margin-top: 32px; font-size: 14px; }
+  .combo-table th { background: var(--ink); color: var(--white); padding: 14px 16px; text-align: left; font-family: var(--mono); font-size: 11px; letter-spacing: 0.1em; font-weight: 400; }
+  .combo-table td { padding: 16px; border-bottom: 1px solid var(--line); vertical-align: top; background: var(--white); color: var(--ink-light); }
+  .combo-table tr:last-child td { border-bottom: none; }
+  .combo-table td:first-child { font-family: var(--serif); font-weight: 700; font-size: 14px; color: var(--ink); width: 22%; }
+  .outcome-badge { display: inline-block; font-family: var(--mono); font-size: 10px; padding: 3px 8px; border-radius: 2px; margin-bottom: 6px; letter-spacing: 0.08em; }
+  .outcome-good { background: #e8f8f0; color: var(--accent-green); }
+  .outcome-bad { background: #fdecea; color: var(--accent-primary); }
+  .outcome-neutral { background: #fef3e8; color: var(--accent-warm); }
+  .bridge-section { padding: 80px 24px; background: var(--white); }
+  .bridge-inner { max-width: 860px; margin: 0 auto; }
+  .bridge-diagram { display: flex; align-items: center; gap: 0; margin: 40px 0; }
+  .bridge-box { flex: 1; border: 1px solid var(--line); border-radius: 4px; padding: 24px 20px; text-align: center; }
+  .bridge-box.upstream { border-color: var(--accent-purple); background: #fdf8ff; }
+  .bridge-box.downstream { border-color: var(--accent-secondary); background: #f0f7ff; }
+  .bridge-box-label { font-family: var(--mono); font-size: 10px; letter-spacing: 0.15em; text-transform: uppercase; margin-bottom: 10px; }
+  .bridge-box.upstream .bridge-box-label { color: var(--accent-purple); }
+  .bridge-box.downstream .bridge-box-label { color: var(--accent-secondary); }
+  .bridge-box-title { font-family: var(--serif); font-size: 18px; font-weight: 700; color: var(--ink); margin-bottom: 10px; }
+  .bridge-box-desc { font-size: 13px; color: var(--ink-light); line-height: 1.6; margin: 0; }
+  .bridge-arrow { width: 80px; flex-shrink: 0; display: flex; flex-direction: column; align-items: center; gap: 6px; }
+  .bridge-arrow-line { width: 100%; height: 1px; background: var(--ink); position: relative; }
+  .bridge-arrow-line::after { content: ''; position: absolute; right: -1px; top: -5px; width: 0; height: 0; border-left: 10px solid var(--ink); border-top: 5px solid transparent; border-bottom: 5px solid transparent; }
+  .bridge-arrow-label { font-family: var(--mono); font-size: 10px; color: var(--ink-light); text-align: center; line-height: 1.4; letter-spacing: 0.05em; }
+  .mindset-compare { display: grid; grid-template-columns: 1fr 1fr; gap: 2px; background: var(--line); border-radius: 4px; overflow: hidden; margin: 32px 0; }
+  .mindset-col { padding: 32px 28px; }
+  .mindset-col.fixed { background: #fff8f8; }
+  .mindset-col.growth { background: #f0f9f4; }
+  .mindset-col-label { font-family: var(--mono); font-size: 11px; letter-spacing: 0.15em; text-transform: uppercase; padding: 4px 10px; border-radius: 2px; display: inline-block; margin-bottom: 20px; }
+  .mindset-col.fixed .mindset-col-label { background: #fdecea; color: var(--accent-primary); }
+  .mindset-col.growth .mindset-col-label { background: #e4f5ec; color: var(--accent-green); }
+  .mindset-col h3 { font-size: 16px; margin-bottom: 16px; }
+  .mindset-list { list-style: none; padding: 0; }
+  .mindset-list li { font-size: 14px; color: var(--ink-light); padding: 10px 0; border-bottom: 1px solid var(--line); display: flex; align-items: flex-start; gap: 10px; line-height: 1.6; }
+  .mindset-list li:last-child { border-bottom: none; }
+  .list-icon { flex-shrink: 0; margin-top: 2px; }
+  .caution-box { background: #fffbf0; border: 1px solid #f0d080; border-left: 4px solid var(--accent-warm); border-radius: 4px; padding: 24px 28px; margin: 32px 0; }
+  .caution-title { font-family: var(--mono); font-size: 11px; letter-spacing: 0.15em; text-transform: uppercase; color: var(--accent-warm); margin-bottom: 12px; display: flex; align-items: center; gap: 8px; }
+  .caution-box p { font-size: 14px; color: var(--ink); margin: 0; line-height: 1.8; }
+  .evidence-section { background: var(--paper-dark); padding: 80px 24px; }
+  .evidence-inner { max-width: 860px; margin: 0 auto; }
+  .evidence-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; margin-top: 32px; }
+  .evidence-card { background: var(--white); border-radius: 4px; padding: 28px 24px; border-top: 3px solid var(--line); }
+  .evidence-card.support { border-top-color: var(--accent-green); }
+  .evidence-card.caution { border-top-color: var(--accent-warm); }
+  .evidence-card.critique { border-top-color: var(--accent-primary); }
+  .evidence-card.context { border-top-color: var(--accent-secondary); }
+  .evidence-tag { font-family: var(--mono); font-size: 10px; letter-spacing: 0.12em; text-transform: uppercase; margin-bottom: 12px; display: inline-block; padding: 3px 8px; border-radius: 2px; }
+  .evidence-tag.support { background: #e4f5ec; color: var(--accent-green); }
+  .evidence-tag.caution { background: #fef3e8; color: var(--accent-warm); }
+  .evidence-tag.critique { background: #fdecea; color: var(--accent-primary); }
+  .evidence-tag.context { background: #e8f4fd; color: var(--accent-secondary); }
+  .evidence-ref { font-family: var(--mono); font-size: 11px; color: var(--ink-light); margin-bottom: 8px; }
+  .evidence-finding { font-size: 14px; color: var(--ink); line-height: 1.7; margin: 0; }
+  .practice-section { padding: 80px 24px; background: var(--white); }
+  .practice-inner { max-width: 860px; margin: 0 auto; }
+  .practice-step { display: flex; gap: 24px; margin-bottom: 40px; align-items: flex-start; position: relative; }
+  .practice-step:not(:last-child)::after { content: ''; position: absolute; left: 22px; top: 48px; bottom: -16px; width: 1px; background: var(--line); }
+  .step-num { width: 44px; height: 44px; border-radius: 50%; background: var(--ink); color: var(--white); display: flex; align-items: center; justify-content: center; font-family: var(--mono); font-size: 14px; flex-shrink: 0; z-index: 1; position: relative; }
+  .step-content { flex: 1; padding-top: 6px; }
+  .step-title { font-family: var(--serif); font-size: 17px; font-weight: 700; color: var(--ink); margin-bottom: 8px; }
+  .step-desc { font-size: 14px; color: var(--ink-light); line-height: 1.8; margin-bottom: 12px; }
+  .step-example { background: var(--paper); border-left: 3px solid var(--accent-secondary); padding: 12px 16px; font-size: 13px; color: var(--ink-light); line-height: 1.7; font-style: italic; font-family: var(--serif); }
+  .two-layer { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin: 32px 0; }
+  .layer-card { background: var(--paper); border-radius: 4px; padding: 28px 24px; border-top: 3px solid var(--accent-purple); }
+  .layer-card:last-child { border-top-color: var(--accent-secondary); }
+  .layer-tag { font-family: var(--mono); font-size: 10px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--accent-purple); margin-bottom: 12px; }
+  .layer-card:last-child .layer-tag { color: var(--accent-secondary); }
+  .layer-title { font-family: var(--serif); font-size: 16px; font-weight: 700; color: var(--ink); margin-bottom: 10px; }
+  .layer-desc { font-size: 13px; color: var(--ink-light); line-height: 1.7; margin: 0; }
+  .summary-section { background: var(--ink); padding: 80px 24px; }
+  .summary-inner { max-width: 860px; margin: 0 auto; }
+  .summary-section .section-label { color: rgba(255,255,255,0.35); }
+  .summary-section .section-label::after { background: rgba(255,255,255,0.1); }
+  .summary-section h2 { color: var(--white); }
+  .takeaway-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin: 40px 0; }
+  .takeaway-card { border: 1px solid rgba(255,255,255,0.1); border-radius: 4px; padding: 28px 20px; }
+  .takeaway-num { font-family: var(--mono); font-size: 32px; color: rgba(255,255,255,0.1); line-height: 1; margin-bottom: 16px; }
+  .takeaway-text { font-size: 14px; color: rgba(255,255,255,0.7); line-height: 1.8; margin: 0; }
+  .takeaway-text strong { color: var(--white); display: block; margin-bottom: 6px; font-family: var(--serif); font-size: 16px; }
+  .ref-section { padding: 60px 24px; background: var(--paper-dark); }
+  .ref-inner { max-width: 860px; margin: 0 auto; }
+  .ref-label { font-family: var(--mono); font-size: 10px; letter-spacing: 0.25em; text-transform: uppercase; color: var(--ink-light); margin-bottom: 24px; }
+  .ref-list { list-style: none; display: grid; grid-template-columns: 1fr 1fr; gap: 12px 40px; }
+  .ref-list li { font-size: 12px; color: var(--ink-light); line-height: 1.7; padding-bottom: 12px; border-bottom: 1px solid var(--line); }
+  .ref-list a { color: var(--accent-secondary); text-decoration: none; font-family: var(--mono); font-size: 11px; letter-spacing: 0.05em; display: inline-block; margin-top: 4px; }
+  .ref-list a:hover { text-decoration: underline; }
+  .footer { background: var(--ink); padding: 32px 24px; text-align: center; border-top: 1px solid rgba(255,255,255,0.06); }
+  .footer p { font-size: 12px; color: rgba(255,255,255,0.25); margin: 0; font-family: var(--mono); letter-spacing: 0.05em; }
+  .fade-in { opacity: 0; transform: translateY(20px); transition: opacity 0.6s ease, transform 0.6s ease; }
+  .fade-in.visible { opacity: 1; transform: translateY(0); }
+  @media (max-width: 680px) {
+    .scenario-grid, .dimension-grid, .mindset-compare, .evidence-grid, .two-layer, .takeaway-grid, .ref-list { grid-template-columns: 1fr; }
+    .bridge-diagram { flex-direction: column; align-items: stretch; }
+    .bridge-arrow { transform: rotate(90deg); width: 48px; align-self: center; }
+    .lineage::before { left: 20px; }
+    .lineage-item, .lineage-item:nth-child(even) { flex-direction: column; padding-left: 52px; }
+    .lineage-item .lineage-content, .lineage-item:nth-child(even) .lineage-content { max-width: 100%; text-align: left; }
+    .lineage-dot { left: 14px; }
+  }
+</style>
+</head>
+<body>
+<div id="progress-bar"></div>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-grid"></div>
+  <div class="hero-badge">心理学理論ガイド</div>
+  <h1 class="hero-title">原因帰属理論と<span>マインドセット</span></h1>
+  <p class="hero-subtitle">原因帰属理論とマインドセット研究から読み解く<br>動機づけの仕組みと支援者の関わり方</p>
+  <div class="hero-meta">
+    <div class="hero-meta-item"><span class="num">2</span><span class="label">主要理論</span></div>
+    <div class="hero-meta-item"><span class="num">8+</span><span class="label">実証研究</span></div>
+    <div class="hero-meta-item"><span class="num">4</span><span class="label">実践ステップ</span></div>
+  </div>
+  <div class="scroll-hint"><span>SCROLL</span><div class="scroll-arrow"></div></div>
+</section>
+
+<!-- OPENING -->
+<section style="background: var(--white); padding: 80px 24px;">
+  <div class="section fade-in" style="padding:0; max-width:860px; margin:0 auto;">
+    <div class="section-label">問いの設定</div>
+    <h2>同じ「不採用通知」を受け取っても<br>反応が分かれるのはなぜか</h2>
+    <p>就労移行の現場では、同じような状況に直面した利用者が、全く異なる行動をとることがあります。この差は「意志の強さ」や「障害の程度」だけでは説明できません。<strong>その差を生んでいるのは、出来事の「原因をどう解釈するか」という認知のパターン</strong>です。</p>
+    <div class="scenario-grid">
+      <div class="scenario-card">
+        <div class="scenario-type a">パターンA</div>
+        <h3 style="font-size:15px; margin-bottom:8px;">同じ不採用通知を受けて</h3>
+        <div class="scenario-thought">「やっぱり自分には無理だ。どうせ次も同じだ。準備しても意味がない。」</div>
+        <p class="scenario-result">→ 活動停止。次の応募に踏み出せない。自己効力感が低下し続ける。</p>
+      </div>
+      <div class="scenario-card highlight">
+        <div class="scenario-type b">パターンB</div>
+        <h3 style="font-size:15px; margin-bottom:8px;">同じ不採用通知を受けて</h3>
+        <div class="scenario-thought">「面接の練習が足りなかったかな。今回の経験を次に活かせばいい。」</div>
+        <p class="scenario-result">→ 振り返りを行い、次の準備を開始。失敗を情報として活用できる。</p>
+      </div>
+    </div>
+    <p>この差を体系的に説明しようとしたのが<strong>原因帰属理論（Attribution Theory）</strong>であり、その上流にある信念構造を扱ったのが<strong>マインドセット研究（Dweck）</strong>です。</p>
+  </div>
+</section>
+
+<!-- LINEAGE -->
+<section style="background: var(--paper); padding: 80px 24px;">
+  <div class="section fade-in" style="padding:0; max-width:860px; margin:0 auto;">
+    <div class="section-label">理論の系譜</div>
+    <h2>この問いを追い続けた<br>研究者たちの流れ</h2>
+    <p>帰属理論は一人の研究者の産物ではなく、数十年にわたる実証研究の積み重ねです。</p>
+    <div class="lineage">
+      <div class="lineage-item">
+        <div class="lineage-content">
+          <div class="lineage-year">1958</div>
+          <div class="lineage-name">Fritz Heider</div>
+          <p class="lineage-desc">「素朴心理学（Naive Psychology）」の提唱。人は出来事の原因を<strong>内部要因（能力・努力）か外部要因（状況・運）</strong>に帰属させて理解しようとすると論じた。帰属理論の出発点。</p>
+        </div>
+        <div class="lineage-dot"></div>
+        <div class="lineage-content"></div>
+      </div>
+      <div class="lineage-item">
+        <div class="lineage-content"></div>
+        <div class="lineage-dot"></div>
+        <div class="lineage-content">
+          <div class="lineage-year">1979–1985（主要論文）</div>
+          <div class="lineage-name">Bernard Weiner</div>
+          <p class="lineage-desc">Heiderのモデルを拡張し、<strong>3次元モデル（内外・安定性・統制可能性）</strong>を構築。3次元モデルの定式化は主に1985年の<em>Psychological Review</em>論文で完成。特に「統制可能性」次元が感情・期待・動機づけに与える影響を実証。</p>
+        </div>
+      </div>
+      <div class="lineage-item">
+        <div class="lineage-content">
+          <div class="lineage-year">1978</div>
+          <div class="lineage-name">Abramson, Seligman, Teasdale</div>
+          <p class="lineage-desc">学習性無力感の改訂版理論。<strong>「内的・安定・全般的」な失敗帰属スタイルが抑うつの脆弱性</strong>になると提唱。ただし因果方向については現在も議論継続中。</p>
+        </div>
+        <div class="lineage-dot"></div>
+        <div class="lineage-content"></div>
+      </div>
+      <div class="lineage-item">
+        <div class="lineage-content"></div>
+        <div class="lineage-dot"></div>
+        <div class="lineage-content">
+          <div class="lineage-year">1988–2006（研究開始〜著書）</div>
+          <div class="lineage-name">Carol Dweck</div>
+          <p class="lineage-desc">帰属研究の流れを汲み、Dweck & Leggett（1988）で暗黙の知能観の理論的枠組みを提唱。<strong>「能力そのものをどう捉えるか」という上位信念</strong>に焦点を移す。著書<em>Self-Theories</em>（1999）・<em>Mindset</em>（2006）で一般に広まる。</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- WEINER 3D -->
+<section class="model-section fade-in">
+  <div class="model-inner">
+    <div class="section-label">Weinerの3次元モデル</div>
+    <h2>「なぜ失敗したか」の<br>解釈を分解する3つの軸</h2>
+    <p>私たちが出来事の原因を説明するとき、無意識のうちに3つの次元で判断しています。この3次元の組み合わせが、その後の感情・期待・行動を大きく左右します。</p>
+    <div class="dimension-grid">
+      <div class="dimension-card d1">
+        <svg width="36" height="36" viewBox="0 0 36 36" fill="none" style="margin-bottom:16px;">
+          <circle cx="18" cy="18" r="10" stroke="#c0392b" stroke-width="1.5"/>
+          <line x1="18" y1="4" x2="18" y2="32" stroke="#c0392b" stroke-width="1.5" stroke-dasharray="3 2"/>
+          <circle cx="18" cy="18" r="3" fill="#c0392b"/>
+        </svg>
+        <div class="dim-label d1">第1次元</div>
+        <div class="dim-name">内的 ↔ 外的</div>
+        <p class="dim-desc">原因は自分の内側（能力・努力）にあるのか、外側（課題の難しさ・運・他者）にあるのか。</p>
+        <div class="dim-poles"><span class="pole">内：「自分の問題」</span><span class="pole">外：「状況の問題」</span></div>
+      </div>
+      <div class="dimension-card d2">
+        <svg width="36" height="36" viewBox="0 0 36 36" fill="none" style="margin-bottom:16px;">
+          <path d="M6 28 Q18 8 30 28" stroke="#2980b9" stroke-width="1.5" fill="none"/>
+          <line x1="6" y1="28" x2="30" y2="28" stroke="#2980b9" stroke-width="1" stroke-dasharray="3 2"/>
+          <circle cx="18" cy="16" r="2.5" fill="#2980b9"/>
+        </svg>
+        <div class="dim-label d2">第2次元</div>
+        <div class="dim-name">安定 ↔ 不安定</div>
+        <p class="dim-desc">その原因は今後も変わらないもの（安定）か、変わりうるもの（不安定）か。将来への期待を左右する最重要次元。</p>
+        <div class="dim-poles"><span class="pole">安定：「ずっとそう」</span><span class="pole">不安定：「変わりうる」</span></div>
+      </div>
+      <div class="dimension-card d3">
+        <svg width="36" height="36" viewBox="0 0 36 36" fill="none" style="margin-bottom:16px;">
+          <rect x="8" y="14" width="20" height="14" rx="2" stroke="#e67e22" stroke-width="1.5"/>
+          <path d="M13 14 V10 C13 7.2 23 7.2 23 10 V14" stroke="#e67e22" stroke-width="1.5" fill="none"/>
+          <line x1="18" y1="19" x2="18" y2="23" stroke="#e67e22" stroke-width="1.5"/>
+          <circle cx="18" cy="23" r="2" fill="#e67e22"/>
+        </svg>
+        <div class="dim-label d3">第3次元</div>
+        <div class="dim-name">統制可能 ↔ 不可能</div>
+        <p class="dim-desc">自分の意志や行動でコントロールできるものか否か。就労支援の観点では最も実践的な次元。羞恥・怒り・感謝などの感情とも連動。</p>
+        <div class="dim-poles"><span class="pole">可：「努力次第」</span><span class="pole">不可：「どうにもならない」</span></div>
+      </div>
+    </div>
+    <div style="background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1); border-radius:4px; padding:24px; margin-top:8px;">
+      <p style="color: rgba(255,255,255,0.5); font-size:13px; margin:0; line-height:1.8;">
+        <span style="color:rgba(255,255,255,0.8); font-family: var(--mono); font-size:11px; letter-spacing:0.1em;">Weiner（1985）によるモデルの核心</span><br>
+        3次元の組み合わせが8パターンの帰属スタイルを生む。最も動機づけを低下させるのは<strong style="color:var(--accent-primary);">「内的・安定・統制不可能」</strong>な帰属（例：「自分には生まれつき能力がない」）。逆に動機づけを保ちやすいのは<strong style="color:#5dade2;">「内的・不安定・統制可能」</strong>な帰属（例：「今回は準備不足だった」）。
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- COMBO TABLE -->
+<section class="combo-section fade-in">
+  <div class="combo-inner">
+    <div class="section-label">帰属パターンの実例</div>
+    <h2>就労移行現場でよく見られる<br>帰属の組み合わせ</h2>
+    <p>実際に利用者が口にする言葉の背後にある帰属パターンを整理します。支援者はこの「見立て」を持つことで、介入の方向性を定めやすくなります。</p>
+    <table class="combo-table">
+      <thead>
+        <tr>
+          <th>利用者の言葉</th>
+          <th>内／外</th>
+          <th>安定／不安定</th>
+          <th>統制可否</th>
+          <th>支援の方向</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>「自分には能力がない」</td>
+          <td>内的</td>
+          <td>安定</td>
+          <td>不可能</td>
+          <td><span class="outcome-badge outcome-bad">動機低下・抑うつリスク</span><br>能力観そのものへの介入が必要。小さな成功体験の積み重ねが有効。</td>
+        </tr>
+        <tr>
+          <td>「準備が足りなかった」</td>
+          <td>内的</td>
+          <td>不安定</td>
+          <td>可能</td>
+          <td><span class="outcome-badge outcome-good">動機づけに最も有利</span><br>次回への具体的な行動計画へつなぎやすい。この帰属を維持・強化する。</td>
+        </tr>
+        <tr>
+          <td>「あの面接官が意地悪だった」</td>
+          <td>外的</td>
+          <td>不安定</td>
+          <td>不可能</td>
+          <td><span class="outcome-badge outcome-neutral">防衛的帰属</span><br>自己評価は守られるが学習が進みにくい。怒りが出やすい。内省への橋渡しが必要。</td>
+        </tr>
+        <tr>
+          <td>「障害があるから無理」</td>
+          <td>内的</td>
+          <td>安定</td>
+          <td>不可能</td>
+          <td><span class="outcome-badge outcome-bad">固定化リスク高</span><br>障害帰属の固定化に注意。合理的配慮の活用と「できること」の再定義が重要。</td>
+        </tr>
+        <tr>
+          <td>「運が悪かった」</td>
+          <td>外的</td>
+          <td>不安定</td>
+          <td>不可能</td>
+          <td><span class="outcome-badge outcome-neutral">短期的には適応的</span><br>一時的な自己保護として機能。繰り返すと学習が阻害される。</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<!-- BRIDGE -->
+<section class="bridge-section fade-in">
+  <div class="bridge-inner">
+    <div class="section-label">帰属理論とマインドセットの接続</div>
+    <h2>マインドセットは帰属スタイルの<br>「上流」にある信念</h2>
+    <p>Dweckはもともと帰属研究者として出発しました。「なぜ同じ失敗でも立ち直れる子とそうでない子がいるのか」という問いを追う中で、個別の帰属パターンより深いところに<strong>「能力そのものの性質についての信念」</strong>があることに気づきました。</p>
+    <div class="bridge-diagram">
+      <div class="bridge-box upstream">
+        <div class="bridge-box-label">上流 / 特性的・比較的安定</div>
+        <div class="bridge-box-title">マインドセット<br>（暗黙の知能観）</div>
+        <p class="bridge-box-desc">「自分の能力はそもそも変えられるものか、変えられないものか」という根本的な信念</p>
+      </div>
+      <div class="bridge-arrow">
+        <div class="bridge-arrow-line"></div>
+        <div class="bridge-arrow-label">関連し<br>予測する</div>
+      </div>
+      <div class="bridge-box downstream">
+        <div class="bridge-box-label">下流 / 状態的・状況依存的</div>
+        <div class="bridge-box-title">帰属スタイル<br>（個別出来事の解釈）</div>
+        <p class="bridge-box-desc">「この失敗は能力の問題か、努力の問題か、状況の問題か」という個別の判断</p>
+      </div>
+    </div>
+    <p style="font-size:14px; color:var(--ink-light);">Blackwell et al.（2007, <em>Child Development</em>）はこの関係を実証。Growth Mindset（能力は伸ばせる）を持つ生徒は失敗を<strong>「努力不足（不安定・統制可能）」に帰属しやすい</strong>ことが示されています。Fixed Mindset（能力は固定）では「生まれつきの能力のなさ（安定・統制不可能）」帰属が優勢になります。</p>
+  </div>
+</section>
+
+<!-- MINDSET COMPARE -->
+<section style="background: var(--paper); padding: 80px 24px;">
+  <div class="section fade-in" style="padding:0; max-width:860px; margin:0 auto;">
+    <div class="section-label">Dweckのマインドセット理論</div>
+    <h2>Fixed vs. Growth<br>2つのマインドセットの比較</h2>
+    <p>どちらのマインドセットも連続体の上にあり、固定したカテゴリではありません。また、領域によって異なるマインドセットを持つこともあります。</p>
+    <div class="mindset-compare">
+      <div class="mindset-col fixed">
+        <div class="mindset-col-label">Fixed Mindset</div>
+        <h3>「能力は生まれつき決まっている」</h3>
+        <ul class="mindset-list">
+          <li><svg class="list-icon" width="16" height="16" viewBox="0 0 16 16" fill="none"><circle cx="8" cy="8" r="7" stroke="#c0392b" stroke-width="1.2"/><line x1="5" y1="5" x2="11" y2="11" stroke="#c0392b" stroke-width="1.2"/><line x1="11" y1="5" x2="5" y2="11" stroke="#c0392b" stroke-width="1.2"/></svg>失敗を「能力の証明」として受け取る</li>
+          <li><svg class="list-icon" width="16" height="16" viewBox="0 0 16 16" fill="none"><circle cx="8" cy="8" r="7" stroke="#c0392b" stroke-width="1.2"/><line x1="5" y1="5" x2="11" y2="11" stroke="#c0392b" stroke-width="1.2"/><line x1="11" y1="5" x2="5" y2="11" stroke="#c0392b" stroke-width="1.2"/></svg>挑戦を避ける（失敗すれば無能さが露呈するため）</li>
+          <li><svg class="list-icon" width="16" height="16" viewBox="0 0 16 16" fill="none"><circle cx="8" cy="8" r="7" stroke="#c0392b" stroke-width="1.2"/><line x1="5" y1="5" x2="11" y2="11" stroke="#c0392b" stroke-width="1.2"/><line x1="11" y1="5" x2="5" y2="11" stroke="#c0392b" stroke-width="1.2"/></svg>努力は「能力がない人がすること」と捉えがち</li>
+          <li><svg class="list-icon" width="16" height="16" viewBox="0 0 16 16" fill="none"><circle cx="8" cy="8" r="7" stroke="#c0392b" stroke-width="1.2"/><line x1="5" y1="5" x2="11" y2="11" stroke="#c0392b" stroke-width="1.2"/><line x1="11" y1="5" x2="5" y2="11" stroke="#c0392b" stroke-width="1.2"/></svg>フィードバックを批判として受け取りやすい</li>
+        </ul>
+      </div>
+      <div class="mindset-col growth">
+        <div class="mindset-col-label">Growth Mindset</div>
+        <h3>「能力は努力と経験で伸びる」</h3>
+        <ul class="mindset-list">
+          <li><svg class="list-icon" width="16" height="16" viewBox="0 0 16 16" fill="none"><circle cx="8" cy="8" r="7" stroke="#27ae60" stroke-width="1.2"/><polyline points="4.5,8 7,10.5 11.5,5.5" stroke="#27ae60" stroke-width="1.2" fill="none"/></svg>失敗を「学習の機会」として活用できる</li>
+          <li><svg class="list-icon" width="16" height="16" viewBox="0 0 16 16" fill="none"><circle cx="8" cy="8" r="7" stroke="#27ae60" stroke-width="1.2"/><polyline points="4.5,8 7,10.5 11.5,5.5" stroke="#27ae60" stroke-width="1.2" fill="none"/></svg>困難な課題に向かう動機づけが維持されやすい</li>
+          <li><svg class="list-icon" width="16" height="16" viewBox="0 0 16 16" fill="none"><circle cx="8" cy="8" r="7" stroke="#27ae60" stroke-width="1.2"/><polyline points="4.5,8 7,10.5 11.5,5.5" stroke="#27ae60" stroke-width="1.2" fill="none"/></svg>努力を「成長の手段」として肯定的に捉える</li>
+          <li><svg class="list-icon" width="16" height="16" viewBox="0 0 16 16" fill="none"><circle cx="8" cy="8" r="7" stroke="#27ae60" stroke-width="1.2"/><polyline points="4.5,8 7,10.5 11.5,5.5" stroke="#27ae60" stroke-width="1.2" fill="none"/></svg>建設的なフィードバックを受け取りやすい</li>
+        </ul>
+      </div>
+    </div>
+    <div class="caution-box">
+      <div class="caution-title">
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M8 2L14 13H2L8 2Z" stroke="#e67e22" stroke-width="1.2" fill="none"/><line x1="8" y1="7" x2="8" y2="10" stroke="#e67e22" stroke-width="1.2"/><circle cx="8" cy="12" r="0.8" fill="#e67e22"/></svg>
+        Fixed / Growth の二分法は過単純化に注意
+      </div>
+      <p>「あなたはFixed Mindsetだ」と診断・ラベリングすることは、それ自体がFixed的な発想です。また「Growth Mindsetを持ちなさい」という指導は、努力できない人への責任転嫁になりかねません。<strong>Mindsetは文脈によって変動し、支援者との関係性や環境設計によっても変わりうる</strong>ものです。</p>
+    </div>
+  </div>
+</section>
+
+<!-- EVIDENCE -->
+<section class="evidence-section fade-in">
+  <div class="evidence-inner">
+    <div class="section-label">批判的エビデンスレビュー</div>
+    <h2>研究の「強み」と「限界」を<br>正直に見る</h2>
+    <p>普及している理論であっても、エビデンスの質を批判的に評価することは支援者の責任です。</p>
+    <div class="evidence-grid">
+      <div class="evidence-card support">
+        <div class="evidence-tag support">支持する知見</div>
+        <div class="evidence-ref">Weiner（1985）/ Blackwell et al.（2007）</div>
+        <p class="evidence-finding">「不安定・統制可能」帰属が動機づけと関連することは比較的堅固な知見。Growth Mindsetが有利な帰属スタイルを促すという関連性も複数研究で示されている。</p>
+      </div>
+      <div class="evidence-card caution">
+        <div class="evidence-tag caution">要注意：再現性問題</div>
+        <div class="evidence-ref">Bahník & Vranka（2017）他</div>
+        <p class="evidence-finding">Dweckのマインドセット介入研究は複数の追試で効果量が大幅に縮小。「信念を変えれば行動が変わる」という単純な因果関係は過大評価されている可能性がある。</p>
+      </div>
+      <div class="evidence-card critique">
+        <div class="evidence-tag critique">文化差の問題</div>
+        <div class="evidence-ref">Mezulis et al.（2004）メタ分析</div>
+        <p class="evidence-finding">Self-serving bias（成功は内的帰属、失敗は外的帰属）は西洋文化で顕著だが、東アジア・日本人サンプルでは効果量が著しく縮小または消失することが示されている。「逆転」（Modesty bias）は一部研究で報告されるが、メタ分析全体の結論ではない。文化文脈を踏まえた解釈が必要。</p>
+      </div>
+      <div class="evidence-card context">
+        <div class="evidence-tag context">条件付きの有効性</div>
+        <div class="evidence-ref">Yeager et al.（2019, Nature）</div>
+        <p class="evidence-finding">大規模RCTでGrowth Mindset介入の効果は統計的に有意だったが、効果量は小さく、特定の文脈・対象に限定されることが示唆された。「万能介入」ではない。</p>
+      </div>
+    </div>
+    <div style="background: var(--white); border-radius: 4px; padding: 28px 24px; margin-top: 24px; border-left: 4px solid var(--ink);">
+      <p style="font-size: 14px; color: var(--ink); margin:0; line-height:1.9;"><strong>支援者への示唆：</strong>帰属理論とマインドセット研究は、利用者の言動を「読む枠組み」として有用です。しかし「Growth Mindsetを教えれば就労できる」という単純化は、エビデンスを大きく逸脱します。<strong>理論は仮説であり、個別の利用者観察と組み合わせて使う道具</strong>として扱うことが重要です。</p>
+    </div>
+  </div>
+</section>
+
+<!-- PRACTICE -->
+<section class="practice-section fade-in">
+  <div class="practice-inner">
+    <div class="section-label">就労移行支援への実践的応用</div>
+    <h2>この理論を使って<br>何ができるか</h2>
+    <p>帰属理論とマインドセット研究は、2つのレイヤーの介入設計に活用できます。</p>
+    <div class="two-layer">
+      <div class="layer-card">
+        <div class="layer-tag">レイヤー1 / 上流介入</div>
+        <div class="layer-title">能力観そのものへのアプローチ（マインドセット）</div>
+        <p class="layer-desc">「自分には無理」という固定的な能力観に対し、小さな成功体験の積み重ねや「成長の証拠」を言語化する機会を意図的に作る。※単純な「Mindset教育」より体験ベースが有効（Bandura, 1977, 1997）。</p>
+      </div>
+      <div class="layer-card">
+        <div class="layer-tag">レイヤー2 / 下流介入</div>
+        <div class="layer-title">個別場面での帰属の柔軟化（帰属理論）</div>
+        <p class="layer-desc">具体的な失敗・困難場面において、「不安定・統制可能」な帰属への再解釈を支援する。「次はどうすれば」という問いかけで、帰属を行動につなげる。</p>
+      </div>
+    </div>
+
+    <div style="margin-top:48px;">
+      <div class="practice-step">
+        <div class="step-num">1</div>
+        <div class="step-content">
+          <div class="step-title">帰属の「見立て」をする</div>
+          <p class="step-desc">利用者の言葉から、どの次元の帰属をしているかを観察します。「能力の問題」と言っているのか、「努力の問題」と言っているのかで、介入の方向が変わります。診断ではなく、<strong>作業仮説として持つ</strong>ことが重要です。</p>
+          <div class="step-example">「どうせ自分には無理」→ 内的・安定・統制不可能の帰属が疑われる。能力観への介入、または成功体験の積み重ねが優先課題かもしれない。</div>
+        </div>
+      </div>
+      <div class="practice-step">
+        <div class="step-num">2</div>
+        <div class="step-content">
+          <div class="step-title">「努力→結果」の因果連鎖を可視化する</div>
+          <p class="step-desc">小さな行動変化とその結果を丁寧に言語化することで、「自分の行動が結果を変えた」という体験を蓄積します。Banduraの自己効力感理論では「遂行体験（mastery experience）」が自己効力感への最も強い影響源とされています。</p>
+          <div class="step-example">「先週と比べて面接練習の回数が増えたよね。今日の返答、具体的になっていたと思う」→ 行動（不安定・統制可能）と結果を結びつける言語化。</div>
+        </div>
+      </div>
+      <div class="practice-step">
+        <div class="step-num">3</div>
+        <div class="step-content">
+          <div class="step-title">「障害帰属」の固定化を丁寧に扱う</div>
+          <p class="step-desc">「障害があるから無理」という帰属は、現実の制約を正確に認識している面もある一方で、変えられる部分まで「固定・統制不可能」と捉えてしまうリスクがあります。合理的配慮の活用という「環境側への介入」と「できる部分の発見」を組み合わせることが有効です。</p>
+          <div class="step-example">「確かに聴覚情報の処理に時間がかかる。だから書面確認を求める配慮を使う。その上で、正確さという強みをどう活かすかを一緒に考えよう」</div>
+        </div>
+      </div>
+      <div class="practice-step">
+        <div class="step-num">4</div>
+        <div class="step-content">
+          <div class="step-title">ACTとの組み合わせ：帰属の「内容」より「関わり方」へ</div>
+          <p class="step-desc">ACT（アクセプタンス＆コミットメント・セラピー）の枠組みでは、「正しい帰属に変える」よりも「その帰属にどう関わるか（認知的脱フュージョン）」に焦点を当てます。「自分には無理という考えが浮かんでいる」と距離を置くことで、帰属に引きずられずに行動できる余地が生まれます。</p>
+          <div class="step-example">「『どうせ無理だ』という声が頭に浮かぶのはわかる。それを信じ込むのではなく、その声を抱えたまま、まず書類を1枚書くことはできそう？」</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SUMMARY -->
+<section class="summary-section fade-in">
+  <div class="summary-inner">
+    <div class="section-label">まとめ</div>
+    <h2>支援者が持ち帰るべき<br>3つの視点</h2>
+    <div class="takeaway-grid">
+      <div class="takeaway-card">
+        <div class="takeaway-num">01</div>
+        <p class="takeaway-text"><strong>「原因の解釈」が行動を変える</strong>失敗後の行動を規定するのは失敗そのものではなく「なぜ失敗したか」の解釈。特に「安定性」と「統制可能性」の次元が動機づけに直結する。</p>
+      </div>
+      <div class="takeaway-card">
+        <div class="takeaway-num">02</div>
+        <p class="takeaway-text"><strong>マインドセットは帰属の「上流」</strong>「能力は変えられない」という信念が固定化していると、失敗への帰属も固定的になりやすい。レイヤーを意識して介入の優先順位を判断する。</p>
+      </div>
+      <div class="takeaway-card">
+        <div class="takeaway-num">03</div>
+        <p class="takeaway-text"><strong>理論は仮説・道具として使う</strong>再現性問題・文化差・過単純化リスクを踏まえ、「この利用者の見立て」として暫定的に活用する。理論に利用者を当てはめるのではなく、利用者を観察するレンズとして使う。</p>
+      </div>
+    </div>
+    <div style="border-top: 1px solid rgba(255,255,255,0.1); padding-top: 40px; margin-top: 8px;">
+      <p style="color:rgba(255,255,255,0.45); font-size:13px; line-height:2; max-width:640px;">これらの理論は「利用者を正しく分類する」ためではなく、<strong style="color:rgba(255,255,255,0.8);">支援者が「なぜこの人は今ここで止まっているのか」を考える手がかり</strong>を与えてくれます。理論の知識は、支援の質を問い続けるための道具です。</p>
+    </div>
+  </div>
+</section>
+
+<!-- REFERENCES -->
+<section class="ref-section">
+  <div class="ref-inner">
+    <div class="ref-label">参照文献・情報ソース</div>
+    <ul class="ref-list">
+      <li>Heider, F. (1958). <em>The psychology of interpersonal relations.</em> Wiley.<br><a href="https://psycnet.apa.org/record/1958-15066-000" target="_blank">→ APA PsycNet</a></li>
+      <li>Weiner, B. (1985). An attributional theory of achievement motivation and emotion. <em>Psychological Review, 92</em>(4), 548–573.<br><a href="https://psycnet.apa.org/doi/10.1037/0033-295X.92.4.548" target="_blank">→ APA PsycNet</a></li>
+      <li>Abramson, L. Y., Seligman, M. E. P., & Teasdale, J. D. (1978). Learned helplessness in humans. <em>Journal of Abnormal Psychology, 87</em>(1), 49–74.<br><a href="https://psycnet.apa.org/doi/10.1037/0021-843X.87.1.49" target="_blank">→ APA PsycNet</a></li>
+      <li>Dweck, C. S. (2006). <em>Mindset: The new psychology of success.</em> Random House.<br><a href="https://www.randomhousebooks.com/books/44330/" target="_blank">→ Publisher page</a></li>
+      <li>Blackwell, L. S., Trzesniewski, K. H., & Dweck, C. S. (2007). Implicit theories of intelligence predict achievement across an adolescent transition. <em>Child Development, 78</em>(1), 246–263.<br><a href="https://doi.org/10.1111/j.1467-8624.2007.00995.x" target="_blank">→ DOI</a></li>
+      <li>Mezulis, A. H., et al. (2004). Is there a universal positivity bias in attributions? <em>Psychological Bulletin, 130</em>(5), 711–747.<br><a href="https://psycnet.apa.org/doi/10.1037/0033-2909.130.5.711" target="_blank">→ APA PsycNet</a></li>
+      <li>Bahník, Š., & Vranka, M. A. (2017). Growth mindset is not associated with scholastic aptitude in a large sample of university applicants. <em>Personality and Individual Differences, 117,</em> 139–143.<br><a href="https://doi.org/10.1016/j.paid.2017.05.046" target="_blank">→ DOI</a></li>
+      <li>Yeager, D. S., et al. (2019). A national experiment reveals where a growth mindset improves achievement. <em>Nature, 573,</em> 364–369.<br><a href="https://doi.org/10.1038/s41586-019-1466-y" target="_blank">→ DOI (Nature)</a></li>
+    </ul>
+  </div>
+</section>
+
+<footer class="footer">
+  <p>本資料は支援実践の参考資料であり、個別の利用者への機械的適用を推奨するものではありません。</p>
+</footer>
+
+<script>
+  window.addEventListener('scroll', () => {
+    const total = document.documentElement.scrollHeight - window.innerHeight;
+    const pct = (window.scrollY / total) * 100;
+    document.getElementById('progress-bar').style.width = pct + '%';
+  });
+  const faders = document.querySelectorAll('.fade-in');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); observer.unobserve(e.target); } });
+  }, { threshold: 0.06, rootMargin: '0px 0px -40px 0px' });
+  faders.forEach(f => observer.observe(f));
+</script>
+<p style="margin:0;padding:20px 24px;background:#eff1f1;color:#2c3235;font:15px/1.9 'Hiragino Sans','Noto Sans JP',sans-serif;text-align:center;position:relative;z-index:1"><a href="/zukai/" style="color:#2f5d73;text-decoration:underline;text-underline-offset:4px">図解の一覧へ戻る</a></p></body>
+</html>

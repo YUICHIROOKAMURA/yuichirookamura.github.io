@@ -1,0 +1,1311 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>依存症を理解する ― 支援の現場のための実践リファレンス</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@400;500;600;700&family=Noto+Sans+JP:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --navy:#16324A;
+    --navy-deep:#0B1E2C;
+    --teal:#1F7A72;
+    --teal-deep:#155852;
+    --teal-light:#7FB6AE;
+    --amber:#D69A46;
+    --amber-deep:#B87B2E;
+    --amber-light:#EFCB94;
+    --brick:#A6503E;
+    --brick-light:#E8C9BF;
+    --cream:#F7F2E7;
+    --cream-dark:#EFE5D0;
+    --paper:#FFFDF8;
+    --ink:#1E2B34;
+    --ink-soft:#4A5A63;
+    --line:#DCD2BC;
+    --shadow: 0 18px 40px -20px rgba(11,30,44,0.35);
+    --radius: 4px;
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  @media (prefers-reduced-motion: reduce){
+    html{scroll-behavior:auto;}
+    *{animation-duration:0.001ms !important; animation-iteration-count:1 !important; transition-duration:0.001ms !important;}
+  }
+  body{
+    margin:0;
+    background:var(--cream);
+    color:var(--ink);
+    font-family:'Noto Sans JP', sans-serif;
+    font-weight:400;
+    line-height:1.9;
+    -webkit-font-smoothing:antialiased;
+    overflow-x:hidden;
+  }
+  h1,h2,h3,h4{
+    font-family:'Noto Serif JP', serif;
+    color:var(--navy);
+    line-height:1.5;
+    margin:0;
+  }
+  a{color:var(--teal-deep);}
+  img,svg{display:block; max-width:100%;}
+  .visually-hidden{position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap;}
+
+  /* ---------- layout helpers ---------- */
+  .wrap{max-width:760px; margin:0 auto; padding:0 24px;}
+  .wrap--wide{max-width:880px;}
+  section{position:relative; padding:88px 0;}
+  .section-head{margin-bottom:44px;}
+  .eyebrow{
+    display:flex; align-items:center; gap:10px;
+    font-size:12.5px; letter-spacing:0.16em; font-weight:600;
+    color:var(--teal-deep); text-transform:uppercase; margin-bottom:14px;
+  }
+  .eyebrow .num{
+    font-family:'Noto Serif JP',serif; font-size:13px;
+    border:1px solid var(--teal-deep); border-radius:50%;
+    width:24px; height:24px; display:flex; align-items:center; justify-content:center;
+    color:var(--teal-deep);
+  }
+  .section-title{font-size:clamp(24px,4.2vw,34px); font-weight:700; margin-bottom:14px;}
+  .section-lead{font-size:16px; color:var(--ink-soft); max-width:58ch;}
+
+  /* ---------- reveal on scroll ---------- */
+  .reveal{opacity:0; transform:translateY(22px); transition:opacity .8s ease, transform .8s ease;}
+  .reveal.is-visible{opacity:1; transform:translateY(0);}
+  .reveal-delay-1.is-visible{transition-delay:.08s;}
+  .reveal-delay-2.is-visible{transition-delay:.16s;}
+  .reveal-delay-3.is-visible{transition-delay:.24s;}
+
+  /* ---------- evidence badges ---------- */
+  .badge{
+    display:inline-flex; align-items:center; gap:6px;
+    font-size:12px; font-weight:600; letter-spacing:.02em;
+    padding:5px 11px 5px 9px; border-radius:100px;
+    white-space:nowrap;
+  }
+  .badge::before{content:''; width:7px; height:7px; border-radius:50%; flex:none;}
+  .badge--established{background:#E4EFEC; color:var(--teal-deep);}
+  .badge--established::before{background:var(--teal);}
+  .badge--emerging{background:#FBF0DE; color:var(--amber-deep);}
+  .badge--emerging::before{background:var(--amber);}
+  .badge--debated{background:var(--brick-light); color:var(--brick);}
+  .badge--debated::before{background:var(--brick);}
+  .badge-note{font-size:13px; color:var(--ink-soft); margin-top:10px;}
+
+  /* ---------- top nav ---------- */
+  .topnav{
+    position:fixed; top:0; left:0; right:0; z-index:60;
+    background:rgba(247,242,231,0.92); backdrop-filter:blur(6px);
+    border-bottom:1px solid var(--line);
+    transition:transform .4s ease;
+  }
+  .topnav.nav-hidden{transform:translateY(-100%);}
+  .topnav-inner{max-width:880px; margin:0 auto; padding:0 20px; display:flex; align-items:center; gap:18px; height:56px;}
+  .topnav-title{font-family:'Noto Serif JP',serif; font-weight:600; font-size:14px; color:var(--navy); flex:none; white-space:nowrap;}
+  .topnav-scroll{display:flex; gap:4px; overflow-x:auto; scrollbar-width:none; -ms-overflow-style:none;}
+  .topnav-scroll::-webkit-scrollbar{display:none;}
+  .topnav-link{
+    flex:none; font-size:12.5px; font-weight:500; color:var(--ink-soft);
+    padding:7px 12px; border-radius:100px; white-space:nowrap; cursor:pointer;
+    border:1px solid transparent; background:none; font-family:'Noto Sans JP',sans-serif;
+  }
+  .topnav-link.active{background:var(--navy); color:var(--cream); border-color:var(--navy);}
+  .progress-track{position:absolute; bottom:0; left:0; height:2px; background:var(--line); width:100%;}
+  .progress-bar{height:100%; width:0%; background:var(--amber);}
+
+  /* ---------- hero ---------- */
+  .hero{
+    min-height:100svh; display:flex; flex-direction:column; justify-content:center;
+    background:radial-gradient(120% 90% at 50% -10%, #1c3f59 0%, var(--navy-deep) 62%);
+    color:var(--cream); position:relative; overflow:hidden; padding:120px 0 80px;
+  }
+  .hero-orbit-wrap{position:absolute; top:50%; left:50%; transform:translate(-50%,-50%); width:min(620px,140vw); opacity:0.55; pointer-events:none;}
+  .hero .wrap{position:relative; z-index:2;}
+  .hero-eyebrow{
+    font-size:12.5px; letter-spacing:.2em; text-transform:uppercase; color:var(--amber-light);
+    font-weight:600; margin-bottom:22px; display:flex; align-items:center; gap:10px;
+  }
+  .hero-eyebrow .dot{width:6px; height:6px; border-radius:50%; background:var(--amber);}
+  .hero h1{
+    font-size:clamp(30px,6.4vw,52px); color:#fff; font-weight:700; letter-spacing:.01em;
+    margin-bottom:24px; max-width:15ch;
+  }
+  .hero h1 em{font-style:normal; color:var(--amber-light);}
+  .hero-sub{font-size:clamp(15px,2.4vw,18px); color:#C9D6DD; max-width:44ch; margin-bottom:36px; line-height:1.95;}
+  .hero-tags{display:flex; flex-wrap:wrap; gap:10px; margin-bottom:56px;}
+  .hero-tag{
+    font-size:12.5px; color:#D9E2E6; border:1px solid rgba(255,255,255,0.25);
+    padding:7px 14px; border-radius:100px;
+  }
+  .hero-scrollcue{display:flex; align-items:center; gap:10px; font-size:12px; color:#9FB0B8; letter-spacing:.08em;}
+  .hero-scrollcue .line{width:1px; height:36px; background:linear-gradient(#9FB0B8,transparent); animation:cue 2.2s ease-in-out infinite;}
+  @keyframes cue{0%{opacity:.2;}50%{opacity:1;}100%{opacity:.2;}}
+
+  /* ---------- cards / grids ---------- */
+  .card{
+    background:var(--paper); border:1px solid var(--line); border-radius:var(--radius);
+    padding:26px 24px; box-shadow:var(--shadow);
+  }
+  .card h3{font-size:17px; margin-bottom:10px;}
+  .card p{font-size:14.5px; color:var(--ink-soft); margin:0;}
+  .grid-2{display:grid; grid-template-columns:1fr 1fr; gap:18px;}
+  .grid-3{display:grid; grid-template-columns:repeat(3,1fr); gap:16px;}
+  @media (max-width:640px){.grid-2,.grid-3{grid-template-columns:1fr;}}
+
+  .icon{width:26px; height:26px; color:var(--teal-deep); flex:none;}
+  .icon-circle{
+    width:46px; height:46px; border-radius:50%; background:#E4EFEC;
+    display:flex; align-items:center; justify-content:center; margin-bottom:14px; flex:none;
+  }
+  .icon-circle.amber{background:#FBF0DE;}
+  .icon-circle.brick{background:var(--brick-light);}
+  .icon-circle .icon{width:22px; height:22px;}
+  .icon-circle.amber .icon{color:var(--amber-deep);}
+  .icon-circle.brick .icon{color:var(--brick);}
+
+  /* alt background sections */
+  .band{background:var(--navy); color:var(--cream);}
+  .band h2,.band h3,.band h4{color:#fff;}
+  .band .section-lead{color:#B8C6CD;}
+  .band .eyebrow{color:var(--amber-light);}
+  .band .eyebrow .num{border-color:var(--amber-light); color:var(--amber-light);}
+  .band-card{background:rgba(255,255,255,0.06); border:1px solid rgba(255,255,255,0.14); border-radius:var(--radius); padding:24px;}
+
+  .band-cream{background:var(--cream-dark);}
+  /* 濃い背景の上での文字色の補正 */
+  .band .treat-item p{color:#D3DDE2;}
+  .band .treat-item{border-top-color:rgba(255,255,255,0.16);}
+  .band .treat-item:last-child{border-bottom-color:rgba(255,255,255,0.16);}
+  .band .subtype{background:var(--paper); color:var(--ink-soft);}
+  .band .subtype b{color:var(--navy);}
+  .band .contact-grid{background:rgba(255,255,255,0.16);}
+  .band .contact-item{background:var(--navy);}
+  .band .cycle-step p{color:#D3DDE2;}
+  .band .cycle-step{border-bottom-color:rgba(255,255,255,0.2);}
+  .band .cycle-step .idx{background:var(--amber); color:var(--navy-deep);}
+  .band .cycle-loopback{color:#F2B8A8;}
+  .critical-section .eyebrow{color:var(--amber-light);}
+  .critical-section .eyebrow .num{border-color:var(--amber-light); color:var(--amber-light);}
+  .critical-section .section-lead{color:#C4CFD3;}
+  .badge--emerging{color:#8A5A1C;}
+  .severity-row .sev-2{color:#7A4E15;}
+  .severity-row .sev-3{color:#86392A;}
+  .badge.badge--debated{color:#86392A;}
+
+  /* ---------- definition compare ---------- */
+  .compare{display:grid; grid-template-columns:1fr 1fr; gap:2px; background:var(--line); border-radius:var(--radius); overflow:hidden; margin-top:8px;}
+  .compare > div{background:var(--paper); padding:24px 22px;}
+  .compare .tag{font-size:11.5px; letter-spacing:.08em; font-weight:700; text-transform:uppercase; color:var(--teal-deep);}
+  .compare .tag.b{color:var(--brick);}
+  .compare h4{font-size:16.5px; margin:8px 0 10px;}
+  .compare p{font-size:14px; color:var(--ink-soft); margin:0;}
+  @media (max-width:640px){.compare{grid-template-columns:1fr;}}
+
+  /* ---------- tabs ---------- */
+  .tabs-nav{display:flex; gap:8px; margin-bottom:22px; flex-wrap:wrap;}
+  .tab-btn{
+    font-family:'Noto Sans JP',sans-serif; font-size:14px; font-weight:600; color:var(--ink-soft);
+    background:var(--paper); border:1px solid var(--line); padding:11px 20px; border-radius:100px; cursor:pointer;
+  }
+  .tab-btn.active{background:var(--navy); border-color:var(--navy); color:#fff;}
+  .tab-panel{display:block; padding-top:8px;}
+  .tab-panel + .tab-panel{margin-top:40px; padding-top:34px; border-top:1px solid var(--line);}
+  .panel-h{font-size:18px; margin-bottom:10px; display:flex; align-items:center; gap:10px;}
+  .panel-h::before{content:''; width:4px; height:20px; background:var(--teal); border-radius:2px;}
+  .subtype-grid{display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-top:18px;}
+  @media (max-width:520px){.subtype-grid{grid-template-columns:1fr;}}
+  .subtype{background:var(--paper); border:1px solid var(--line); border-radius:var(--radius); padding:14px 16px; font-size:14px;}
+  .subtype b{display:block; color:var(--navy); font-size:14.5px; margin-bottom:2px;}
+
+  /* ---------- brain flow diagram ---------- */
+  .flow{display:flex; align-items:stretch; gap:0; margin:34px 0; flex-wrap:wrap;}
+  .flow-node{
+    flex:1 1 160px; background:var(--paper); border:1.5px solid var(--teal); border-radius:var(--radius);
+    padding:20px 16px; text-align:center; position:relative;
+  }
+  .flow-node .n{font-family:'Noto Serif JP',serif; font-size:12px; color:var(--teal-deep); letter-spacing:.06em;}
+  .flow-node h4{font-size:15.5px; margin:6px 0 6px;}
+  .flow-node p{font-size:12.8px; color:var(--ink-soft); margin:0;}
+  .flow-arrow{flex:0 0 40px; display:flex; align-items:center; justify-content:center; color:var(--amber-deep);}
+  @media (max-width:640px){.flow{flex-direction:column;} .flow-arrow{transform:rotate(90deg); flex:0 0 30px;}}
+
+  .receptor-row{display:flex; gap:6px; margin-top:6px; flex-wrap:wrap;}
+  .receptor-row span{width:11px; height:11px; border-radius:50%; background:var(--teal); display:inline-block;}
+  .receptor-row.faded span:nth-child(4),.receptor-row.faded span:nth-child(5),.receptor-row.faded span:nth-child(6){background:#CBD8D5;}
+
+  /* ---------- cycle loop ---------- */
+  .cycle-wrap{display:flex; gap:28px; align-items:center; margin-top:30px;}
+  .cycle-steps{flex:1; display:flex; flex-direction:column; gap:0;}
+  .cycle-step{display:flex; gap:16px; align-items:flex-start; padding:16px 0; border-bottom:1px dashed var(--line);}
+  .cycle-step:last-child{border-bottom:none;}
+  .cycle-step .idx{
+    flex:none; width:34px; height:34px; border-radius:50%; background:var(--navy); color:#fff;
+    display:flex; align-items:center; justify-content:center; font-family:'Noto Serif JP',serif; font-size:14px;
+  }
+  .cycle-step h4{font-size:15px; margin-bottom:4px;}
+  .cycle-step p{font-size:13.5px; color:var(--ink-soft); margin:0;}
+  .cycle-loopback{display:flex; align-items:center; gap:8px; font-size:12.5px; color:var(--brick); margin-top:14px; padding-left:50px;}
+  .cycle-loopback svg{width:20px; height:20px; flex:none;}
+
+  /* ---------- risk factor grid ---------- */
+  .risk-item{display:flex; gap:16px; padding:20px 0; border-top:1px solid var(--line);}
+  .risk-item:last-child{border-bottom:1px solid var(--line);}
+  .risk-item .icon-circle{margin-bottom:0;}
+  .risk-item h4{font-size:16px; margin-bottom:6px; display:flex; align-items:center; gap:10px; flex-wrap:wrap;}
+  .risk-item p{font-size:14px; color:var(--ink-soft); margin:0;}
+
+  /* ---------- stats ---------- */
+  .stat-grid{display:grid; grid-template-columns:repeat(3,1fr); gap:16px; margin-top:10px;}
+  @media (max-width:700px){.stat-grid{grid-template-columns:1fr;}}
+  .stat-card{background:var(--paper); border:1px solid var(--line); border-radius:var(--radius); padding:26px 22px;}
+  .stat-num{font-family:'Noto Serif JP',serif; font-size:clamp(30px,5vw,40px); color:var(--navy); font-weight:700; line-height:1.1;}
+  .stat-num small{font-size:15px; font-weight:500;}
+  .stat-label{font-size:13px; color:var(--ink-soft); margin-top:8px; line-height:1.7;}
+  .stat-source{font-size:11.5px; color:#66604F; margin-top:10px;}
+  .gap-bar-wrap{margin-top:36px;}
+  .gap-bar{display:flex; align-items:center; gap:14px; margin-bottom:16px;}
+  .gap-bar .label{width:150px; flex:none; font-size:13px; color:var(--ink-soft);}
+  .gap-bar .track{flex:1; height:26px; background:var(--cream-dark); border-radius:3px; overflow:hidden; position:relative;}
+  .gap-bar .fill{height:100%; background:var(--teal); width:0%; transition:width 1.4s cubic-bezier(.2,.8,.2,1);}
+  .gap-bar .fill.amber{background:var(--amber);}
+  .gap-bar .val{width:96px; flex:none; font-size:13px; font-weight:600; color:var(--navy);}
+
+  /* ---------- accordion (DSM criteria) ---------- */
+  .accordion{border-top:1px solid var(--line);}
+  .acc-item{border-bottom:1px solid var(--line);}
+  .acc-trigger{
+    width:100%; text-align:left; background:none; border:none; cursor:pointer;
+    display:flex; align-items:center; justify-content:space-between; gap:16px;
+    padding:18px 2px; font-family:'Noto Sans JP',sans-serif;
+  }
+  .acc-trigger .t-left{display:flex; align-items:center; gap:14px;}
+  .acc-trigger .cat{
+    flex:none; width:30px; height:30px; border-radius:50%; background:var(--teal); color:#fff;
+    display:flex; align-items:center; justify-content:center; font-size:12px; font-family:'Noto Serif JP',serif;
+  }
+  .acc-trigger .acc-h{font-size:15px; color:var(--navy); font-weight:600; margin:0; font-family:'Noto Sans JP',sans-serif;}
+  .acc-trigger .plus{flex:none; width:20px; height:20px; position:relative;}
+  .acc-trigger .plus::before,.acc-trigger .plus::after{content:''; position:absolute; background:var(--navy); transition:transform .3s ease;}
+  .acc-trigger .plus::before{left:0; top:9px; width:20px; height:2px;}
+  .acc-trigger .plus::after{left:9px; top:0; width:2px; height:20px;}
+  .acc-item.open .plus::after{transform:rotate(90deg); opacity:0;}
+  .acc-panel{max-height:0; overflow:hidden; transition:max-height .4s ease;}
+  .acc-panel-inner{padding:0 2px 20px 44px; font-size:14px; color:var(--ink-soft);}
+  .acc-panel-inner ul{margin:0; padding-left:18px;}
+  .acc-panel-inner li{margin-bottom:4px;}
+  .severity-row{display:flex; gap:10px; margin-top:26px; flex-wrap:wrap;}
+  .severity-chip{flex:1 1 140px; text-align:center; padding:16px 10px; border-radius:var(--radius); font-size:13px;}
+  .severity-chip b{display:block; font-family:'Noto Serif JP',serif; font-size:18px; margin-bottom:4px;}
+  .sev-1{background:#E4EFEC; color:var(--teal-deep);}
+  .sev-2{background:#FBF0DE; color:var(--amber-deep);}
+  .sev-3{background:var(--brick-light); color:var(--brick);}
+
+  /* ---------- treatment cards ---------- */
+  .treat-list{display:flex; flex-direction:column; gap:2px; margin-top:10px;}
+  .treat-item{display:grid; grid-template-columns:64px 1fr; gap:18px; padding:26px 0; border-top:1px solid var(--line);}
+  .treat-item:last-child{border-bottom:1px solid var(--line);}
+  .treat-item .num{font-family:'Noto Serif JP',serif; font-size:26px; color:var(--teal-light);}
+  .treat-item h4{font-size:16.5px; margin-bottom:8px;}
+  .treat-item p{font-size:14px; color:var(--ink-soft); margin:0 0 8px;}
+  .treat-item .quote{font-size:13px; color:var(--teal-deep); background:#E4EFEC; padding:10px 14px; border-radius:var(--radius); display:inline-block; margin-top:6px;}
+
+  /* ---------- spiral recovery diagram ---------- */
+  .spiral-wrap{display:flex; gap:30px; align-items:center; margin-top:30px; flex-wrap:wrap;}
+  .spiral-svg{flex:1 1 240px; max-width:280px; margin:0 auto;}
+  .spiral-path{stroke-dasharray:1400; stroke-dashoffset:1400; transition:stroke-dashoffset 2.4s ease;}
+  .spiral-wrap.is-visible .spiral-path{stroke-dashoffset:0;}
+  .spiral-legend{flex:1 1 260px; display:flex; flex-direction:column; gap:14px;}
+  .spiral-legend .lg-item{display:flex; gap:12px; align-items:flex-start; font-size:13.5px;}
+  .spiral-legend .dot{flex:none; width:12px; height:12px; border-radius:50%; margin-top:5px;}
+  .spiral-legend p{margin:0; color:var(--ink-soft);}
+  .spiral-legend b{color:var(--navy);}
+
+  /* ---------- goals debate ---------- */
+  .stance{display:grid; grid-template-columns:1fr 1fr; gap:2px; background:var(--line); border-radius:var(--radius); overflow:hidden; margin-top:26px;}
+  .stance > div{padding:24px 22px; background:var(--paper);}
+  .stance .tag{font-size:12px; font-weight:700; letter-spacing:.04em;}
+  @media (max-width:640px){.stance{grid-template-columns:1fr;}}
+
+  /* ---------- critical perspective ---------- */
+  .critical-section{background:var(--navy-deep); color:var(--cream);}
+  .critical-section h2,.critical-section h3,.critical-section h4{color:#fff;}
+  .crit-item{border-top:1px solid rgba(255,255,255,0.16); padding:28px 0; display:grid; grid-template-columns:34px 1fr; gap:18px;}
+  .crit-item:last-child{border-bottom:1px solid rgba(255,255,255,0.16);}
+  .crit-item .mark{width:34px; height:34px; border-radius:50%; border:1.5px solid var(--amber-light); color:var(--amber-light); display:flex; align-items:center; justify-content:center; font-family:'Noto Serif JP',serif; font-size:15px;}
+  .crit-item h4{font-size:16.5px; margin-bottom:8px; color:#fff;}
+  .crit-item p{font-size:14px; color:#C4CFD3; margin:0;}
+  .crit-item .cite{font-size:12px; color:#8FA3AB; margin-top:8px;}
+
+  /* ---------- practice section ---------- */
+  .signs-row{display:flex; flex-wrap:wrap; gap:10px; margin:22px 0 8px;}
+  .sign-chip{font-size:13px; background:var(--paper); border:1px solid var(--line); padding:9px 15px; border-radius:100px; color:var(--ink-soft);}
+  .practice-note{font-size:12.5px; color:var(--ink-soft); border-left:3px solid var(--amber); padding:10px 14px; background:var(--cream-dark); border-radius:0 var(--radius) var(--radius) 0; margin-top:16px;}
+  .principle-list{display:flex; flex-direction:column; gap:16px; margin-top:26px;}
+  .principle{display:grid; grid-template-columns:48px 1fr; gap:16px; align-items:flex-start;}
+  .principle .letter{width:48px; height:48px; border-radius:50%; background:var(--teal); color:#fff; display:flex; align-items:center; justify-content:center; font-family:'Noto Serif JP',serif; font-size:17px; flex:none;}
+  .principle h4{font-size:15.5px; margin-bottom:5px;}
+  .principle p{font-size:14px; color:var(--ink-soft); margin:0;}
+
+  .stage-row{display:grid; grid-template-columns:repeat(5,1fr); gap:6px;}
+  .stage{background:var(--paper); border:1px solid var(--line); border-top:3px solid var(--amber); border-radius:var(--radius); padding:12px 10px; font-size:12.5px; color:var(--ink-soft); line-height:1.6;}
+  .stage.s-act{border-top-color:var(--teal);}
+  .stage b{display:block; color:var(--navy); font-size:14px; margin-bottom:4px; font-family:'Noto Serif JP',serif;}
+  @media (max-width:640px){.stage-row{grid-template-columns:1fr;}}
+  /* ---------- support contacts ---------- */
+  .contact-grid{display:grid; grid-template-columns:1fr; gap:2px; background:var(--line); border-radius:var(--radius); overflow:hidden; margin-top:10px;}
+  .contact-item{background:var(--paper); padding:22px 24px; display:flex; gap:18px; align-items:flex-start;}
+  .contact-item h4{font-size:15.5px; margin-bottom:5px;}
+  .contact-item p{font-size:13.5px; color:var(--ink-soft); margin:0;}
+
+  /* ---------- sources ---------- */
+  .source-list{list-style:none; margin:0; padding:0; border-top:1px solid var(--line);}
+  .source-list li{border-bottom:1px solid var(--line); padding:18px 2px;}
+  .source-list a{display:flex; justify-content:space-between; align-items:center; gap:16px; text-decoration:none; color:var(--navy);}
+  .source-list .s-title{font-size:14.5px; font-weight:600; line-height:1.6;}
+  .source-list .s-org{font-size:12.5px; color:var(--ink-soft); font-weight:400; margin-top:3px;}
+  .source-list .go{flex:none; width:18px; height:18px; color:var(--teal-deep);}
+  .source-cat{font-size:12px; letter-spacing:.1em; text-transform:uppercase; color:var(--teal-deep); font-weight:700; margin:30px 0 4px;}
+  .source-cat:first-of-type{margin-top:8px;}
+
+  footer{background:var(--navy-deep); color:#8FA3AB; text-align:center; padding:54px 24px 44px; font-size:13px;}
+  footer .fname{font-family:'Noto Serif JP',serif; color:#E7E0CC; font-size:15px; margin-bottom:8px; letter-spacing:.04em;}
+
+  .disclaimer{font-size:12.5px; color:var(--ink-soft); background:var(--cream-dark); border-radius:var(--radius); padding:16px 18px; margin-top:20px; line-height:1.8;}
+</style>
+</head>
+<body>
+
+<nav class="topnav" id="topnav">
+  <div class="topnav-inner">
+    <span class="topnav-title">依存症リファレンス</span>
+    <div class="topnav-scroll" id="topnavScroll">
+      <button class="topnav-link" data-target="sec-basic">基本理解</button>
+      <button class="topnav-link" data-target="sec-types">種類</button>
+      <button class="topnav-link" data-target="sec-comorbid">併存する特性</button>
+      <button class="topnav-link" data-target="sec-brain">脳のしくみ</button>
+      <button class="topnav-link" data-target="sec-cycle">悪循環</button>
+      <button class="topnav-link" data-target="sec-risk">リスク要因</button>
+      <button class="topnav-link" data-target="sec-stats">データ</button>
+      <button class="topnav-link" data-target="sec-diagnosis">診断の物差し</button>
+      <button class="topnav-link" data-target="sec-treatment">回復への道</button>
+      <button class="topnav-link" data-target="sec-relapse">再発について</button>
+      <button class="topnav-link" data-target="sec-goals">治療目標</button>
+      <button class="topnav-link" data-target="sec-critical">批判的視点</button>
+      <button class="topnav-link" data-target="sec-employment">就労と回復</button>
+      <button class="topnav-link" data-target="sec-practice">現場での関わり</button>
+      <button class="topnav-link" data-target="sec-contacts">相談窓口</button>
+      <button class="topnav-link" data-target="sec-sources">情報源</button>
+    </div>
+  </div>
+  <div class="progress-track"><div class="progress-bar" id="progressBar"></div></div>
+</nav>
+
+<!-- ============ HERO ============ -->
+<header class="hero" id="hero">
+  <div class="hero-orbit-wrap">
+    <svg viewBox="0 0 600 600" width="100%">
+      <circle cx="300" cy="300" r="230" fill="none" stroke="#2C4C63" stroke-width="1"/>
+      <circle cx="300" cy="300" r="170" fill="none" stroke="#2C4C63" stroke-width="1"/>
+      <circle cx="300" cy="300" r="110" fill="none" stroke="#2C4C63" stroke-width="1"/>
+      <circle cx="300" cy="300" r="6" fill="#D69A46"/>
+      <circle r="7" fill="#D69A46">
+        <animateMotion dur="9s" repeatCount="indefinite" path="M 530,300 A 230,230 0 1,1 529.9,300"/>
+      </circle>
+      <circle r="5" fill="#7FB6AE">
+        <animateMotion dur="6s" repeatCount="indefinite" path="M 470,300 A 170,170 0 1,0 469.9,300"/>
+      </circle>
+    </svg>
+  </div>
+  <div class="wrap">
+    <div class="hero-eyebrow"><span class="dot"></span>依存症理解</div>
+    <h1>「意志が弱いから」<br>ではない、<em>脳の回路</em>の話。</h1>
+    <p class="hero-sub">やめたいのに、やめられない。その背景には、意志の強さとは別の、脳のしくみと生活の積み重ねがあります。仕組みを知ることが、目の前の人への関わり方を変えます。</p>
+    <div class="hero-tags">
+      <span class="hero-tag">脳科学のしくみ</span>
+      <span class="hero-tag">日本の統計データ</span>
+      <span class="hero-tag">エビデンスに基づく回復支援</span>
+      <span class="hero-tag">現場で使える視点</span>
+    </div>
+    <div class="hero-scrollcue"><span class="line"></span>SCROLL</div>
+  </div>
+</header>
+
+<main>
+
+<!-- ============ 1. 基本理解 ============ -->
+<section id="sec-basic">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div class="eyebrow"><span class="num">01</span>基本理解</div>
+      <h2 class="section-title">「依存」と「依存症」は、同じ言葉のようで違う</h2>
+      <p class="section-lead">まず、混同されやすいこの2つの言葉を整理するところから始めます。</p>
+    </div>
+
+    <div class="compare reveal">
+      <div>
+        <span class="tag">everyday</span>
+        <h4>依存 (dependence)</h4>
+        <p>脳や身体が、ある物質や行動に慣れて適応した状態。程度の差こそあれ、多くの人に起こりうる生理的な反応です。たとえば毎朝コーヒーを飲む人が、飲まないと頭が重く感じるのも広い意味での依存の一種です。</p>
+      </div>
+      <div>
+        <span class="tag b">disorder</span>
+        <h4>依存症 (addiction)</h4>
+        <p>その物質や行動が原因で、仕事・お金・人間関係・健康など生活のさまざまな場面に支障が出ているにもかかわらず、自分の意思の力だけではコントロールを取り戻せなくなっている状態を指します。</p>
+      </div>
+    </div>
+
+    <div class="reveal" style="margin-top:36px;">
+      <span class="badge badge--established">確立された理解</span>
+      <p style="font-size:15px; color:var(--ink-soft); margin-top:14px; max-width:60ch;">
+      「本人の意志が弱いからやめられない」という理解は、現在の医学的な知見とは一致しません。依存症は、繰り返しの使用や行動によって脳の報酬に関わる回路そのものが変化してしまう、慢性の経過をたどる疾患のひとつとして位置づけられています。次のセクションでは、その脳のしくみを具体的に見ていきます。
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 2. 種類 ============ -->
+<section class="band-cream" id="sec-types">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div class="eyebrow"><span class="num">02</span>依存症の種類</div>
+      <h2 class="section-title">「物質」への依存と、「行動」への依存</h2>
+      <p class="section-lead">依存の対象は、大きく2つのグループに分けて理解すると整理しやすくなります。</p>
+    </div>
+
+    <div class="reveal">
+
+      <div class="tab-panel" id="tab-substance">
+        <h3 class="panel-h">物質への依存</h3>
+        <p style="font-size:14.5px; color:var(--ink-soft); max-width:62ch;">アルコールや薬物などの物質そのものが脳内に入り、神経伝達物質のやり取りに直接作用します。摂取をやめると、身体的な離脱症状（手のふるえ、発汗、不眠など）がはっきり現れることが多いのが特徴です。</p>
+        <div class="subtype-grid">
+          <div class="subtype"><b>アルコール</b>もっとも患者数が多い依存症のひとつ</div>
+          <div class="subtype"><b>薬物</b>覚醒剤・大麻・危険ドラッグなど</div>
+          <div class="subtype"><b>処方薬</b>睡眠薬・抗不安薬・鎮痛薬の乱用</div>
+          <div class="subtype"><b>市販薬（OTC医薬品）</b>咳止め・風邪薬などの過剰摂取</div>
+          <div class="subtype"><b>ニコチン・カフェイン</b>身近だが依存性を持つ物質</div>
+        </div>
+
+        <div class="card" style="margin-top:20px; border-color:var(--brick-light);">
+          <h3 style="font-size:15px;">身近になった「市販薬」の乱用 <span class="badge badge--established" style="margin-left:4px;">確立された統計</span></h3>
+          <p>ドラッグストアで購入できる咳止め薬や風邪薬などを、本来の目的と異なり大量に摂取する「オーバードーズ（OD）」が近年急増しています。厚生労働省研究班は市販薬の乱用が疑われる人を全国で推計65万人とし、特に10代で目立つと報告しています。高校生の約70人に1人が乱用目的での使用経験があるという厚労省の調査結果もあります。全国の精神科医療機関を対象にした2024年度調査（29施設294症例）では、平均年齢29.1歳、7割超を女性が占めました。違法薬物と異なり入手のハードルが低いことが背景にあり、2026年5月からは対象成分を含む製品の販売規制が強化されています。</p>
+        </div>
+      </div>
+
+      <div class="tab-panel" id="tab-behavior">
+        <h3 class="panel-h">行動・プロセスへの依存</h3>
+        <p style="font-size:14.5px; color:var(--ink-soft); max-width:62ch;">ギャンブルやゲームなど、特定の行動を繰り返すこと自体が報酬系を活性化させます。物質のように脳内に化学物質が直接入るわけではないため、幻覚やけいれんのような重い身体的離脱症状は典型的ではありません。ただし、やめたときにイライラや落ち着きのなさ、気分の落ち込みなど、離脱症状に似た状態が起こると言われています。</p>
+        <div class="subtype-grid">
+          <div class="subtype"><b>ギャンブル障害</b>DSM-5-TR / ICD-11で正式な診断名</div>
+          <div class="subtype"><b>ゲーム障害</b>ICD-11で2019年に正式採択。DSM-5では「今後の研究のための病態」（インターネットゲーム障害）の扱いにとどまる</div>
+          <div class="subtype"><b>買い物・インターネット など</b>研究が進行中の領域。依存症対策全国センターが医学的に認められた依存症として挙げるのは、アルコール・薬物・ギャンブル・ゲームの4つ</div>
+        </div>
+
+        <div class="card" style="margin-top:20px;">
+          <h3 style="font-size:15px;">ギャンブル障害に特有の「考え方の偏り」と借金の連鎖</h3>
+          <p>ギャンブル障害が進むと、「負けた分はギャンブルで取り返そう」「負けが続いたから、次こそ勝てるはず」といった、論理的でない考え方が強まるのが特徴です。たとえば当たる確率が50%の賭けなら、それまで何回負けが続いていても、次に当たる確率は50%のまま変わりません。こうした考え方に後押しされて、貯金の使い込みや借金が増え、その返済のためにまたギャンブルをするという連鎖が起こります。家族が督促状で初めて気づくことも珍しくなく、家族自身が経済的に困窮している場合には、家族も支援機関につなぐ必要があります。</p>
+        </div>
+        <p class="badge-note">※ 「行動嗜癖」全般を独立した疾患カテゴリーとして扱うべきかについては、対象によって研究の蓄積に差があり、現在も議論が続いています（詳しくは「まだ意見が分かれていること」で扱います）。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 2.5 併存する特性・疾患 ============ -->
+<section id="sec-comorbid">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div class="eyebrow"><span class="num">03</span>併存する特性・疾患</div>
+      <h2 class="section-title">依存症は、単独で現れないことが多い</h2>
+      <p class="section-lead">支援の現場では特に重要な視点です。依存症は、発達特性や他の精神疾患と重なって現れることが少なくありません。</p>
+    </div>
+
+    <div class="reveal">
+      <div class="risk-item">
+        <div class="icon-circle"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M9 10h.01M15 10h.01M8 15c1.5 1 2.5 1 4 1s2.5 0 4-1"/></svg></div>
+        <div>
+          <h4>ADHD（注意欠如多動症） <span class="badge badge--established">確立された知見</span></h4>
+          <p>ADHDには「目の前の小さな報酬を、将来の大きな報酬よりも優先しやすい」という報酬系の特性があるとされています。この衝動性が、物質使用やギャンブル・ゲームへののめり込みと結びつきやすいことが指摘されています。依存症対策全国センターは、発達障害と依存症が併存する場合、どちらかを先に治療するのではなく、両者に同時に介入する方が経過が良いとしています。</p>
+        </div>
+      </div>
+      <div class="risk-item">
+        <div class="icon-circle amber"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21c-4-3-8-6-8-11a5 5 0 019-3 5 5 0 019 3c0 5-4 8-8 11z"/></svg></div>
+        <div>
+          <h4>ASD（自閉スペクトラム症） <span class="badge badge--emerging">研究が進行中</span></h4>
+          <p>かつては「ASDのある人は依存症になりにくい」という見方もありましたが、こだわりの強さや感情調整の難しさ、社会的ストレスへの弱さなどを背景に依存のリスクが見過ごされてきた可能性が、近年の疫学研究によって指摘されるようになっています。</p>
+        </div>
+      </div>
+      <div class="risk-item">
+        <div class="icon-circle brick"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a9 9 0 100 18 9 9 0 000-18z"/><path d="M12 8v5M12 16h.01"/></svg></div>
+        <div>
+          <h4>うつ病・不安症・トラウマの影響 <span class="badge badge--established">確立された知見</span></h4>
+          <p>抑うつや不安、トラウマの影響を抱える人が、そのつらさを一時的に和らげる手段として依存対象に頼ってしまうケースは多く見られます。久里浜医療センターの追跡調査では、アルコール依存症の退院患者の断酒率は、うつ病や不安障害を合併している場合に有意に低いことが報告されています。どちらが先かを問うよりも、両方に目を向けた支援が必要とされる理由です。</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="disclaimer reveal" style="margin-top:8px;">発達障害のある方の支援を行う現場では、この併存の視点は特に重要です。「発達特性ゆえの生きづらさ」と「依存の悪循環」が絡み合っているケースでは、依存症の専門医療機関と、発達障害の主治医・支援者との連携が回復の鍵になります。</div>
+  </div>
+</section>
+
+<!-- ============ 3. 脳のしくみ ============ -->
+<section id="sec-brain">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div class="eyebrow"><span class="num">04</span>脳のしくみ</div>
+      <h2 class="section-title">脳の「報酬系」で、何が起きているのか</h2>
+      <p class="section-lead">依存症の中核にあるのは、快感や意欲に関わる脳の回路「報酬系」の変化です。3つのステップで見ていきます。</p>
+      <p class="section-lead" style="margin-top:12px;">報酬系そのものは、病的な回路ではありません。おいしい食事など、生きていくために繰り返す必要がある行動を「クセ」にするための、誰にでも備わったしくみです。アルコールや薬物、ギャンブルやゲームはこの同じ回路を強く刺激するため、脳がその行動を素早く学習し、本人の意志とは別に繰り返すクセがついてしまうのです。</p>
+    </div>
+
+    <div class="reveal">
+      <div class="flow">
+        <div class="flow-node">
+          <div class="n">STEP 1</div>
+          <h4>腹側被蓋野<br><span style="font-size:11.5px; color:var(--ink-soft); font-weight:400;">(スイッチ役)</span></h4>
+          <p>お酒・薬物・ギャンブルなどの刺激がこの部位を刺激し、快感物質「ドーパミン」の放出が始まります。</p>
+        </div>
+        <div class="flow-arrow"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 12h15M13 6l6 6-6 6"/></svg></div>
+        <div class="flow-node">
+          <div class="n">STEP 2</div>
+          <h4>側坐核<br><span style="font-size:11.5px; color:var(--ink-soft); font-weight:400;">(欲求の中心)</span></h4>
+          <p>放出されたドーパミンを受け取り、「もっとこれが欲しい」という強い欲求（動機づけ）を生み出します。</p>
+        </div>
+        <div class="flow-arrow"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 12h15M13 6l6 6-6 6"/></svg></div>
+        <div class="flow-node">
+          <div class="n">STEP 3</div>
+          <h4>前頭前野<br><span style="font-size:11.5px; color:var(--ink-soft); font-weight:400;">(理性のブレーキ)</span></h4>
+          <p>本来は衝動を抑える働きを持つ部位ですが、ここにも信号が伝わり「また欲しい」という記憶として刻まれます。</p>
+        </div>
+      </div>
+
+      <div class="grid-2" style="margin-top:8px;">
+        <div class="card">
+          <div class="icon-circle"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a5 5 0 015 5c0 2-1 3-1 5v2a2 2 0 01-2 2h-4a2 2 0 01-2-2v-2c0-2-1-3-1-5a5 5 0 015-5z"/><path d="M9 21h6"/></svg></div>
+          <h3>耐性ができる</h3>
+          <p>強い刺激が繰り返されると、受容体がドーパミンを受け取りにくくなっていきます。同じ快感を得るために、より多くの量・より高い頻度が必要になっていきます。</p>
+          <div class="receptor-row faded"><span></span><span></span><span></span><span></span><span></span><span></span></div>
+          <p style="font-size:11.5px; color:#66604F; margin-top:6px;">受容体の感受性が下がるイメージ</p>
+        </div>
+        <div class="card">
+          <div class="icon-circle amber"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 8v4l3 2"/></svg></div>
+          <h3>ブレーキが利きにくくなる</h3>
+          <p>理性的な判断を担う前頭前野の働きが弱まりやすくなります。「よくないとわかっているのに、やめられない」という感覚は、この神経科学的な変化として説明されます。</p>
+        </div>
+      </div>
+      <p class="badge-note" style="margin-top:22px;">出典：中脳辺縁系ドーパミン経路（腹側被蓋野→側坐核→前頭前野）に関する神経科学の知見に基づく一般的な解説です。個々の物質・行動によって作用の強さや経路の詳細は異なります。<span class="badge badge--established" style="margin-left:8px;">確立された知見</span></p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 4. 悪循環 ============ -->
+<section class="band" id="sec-cycle">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div class="eyebrow"><span class="num">05</span>悪循環のメカニズム</div>
+      <h2 class="section-title">「快楽を求めて」というよりも、「つらさをしのぐため」に</h2>
+      <p class="section-lead">依存の行動は、一度きりでは終わりません。多くの場合、次のようならせん状の循環に入り込んでいきます。</p>
+    </div>
+
+    <div class="reveal">
+      <div class="cycle-steps">
+        <div class="cycle-step">
+          <div class="idx">1</div>
+          <div><h4>渇望（クレイビング）</h4><p>ストレス、孤独感、不安など、つらい感情や状況をきっかけに「あれが欲しい」という強い欲求が生まれる。</p></div>
+        </div>
+        <div class="cycle-step">
+          <div class="idx">2</div>
+          <div><h4>使用・行動</h4><p>その欲求に従って、物質を使用する、あるいはその行動（ギャンブル・ゲームなど）を行う。</p></div>
+        </div>
+        <div class="cycle-step">
+          <div class="idx">3</div>
+          <div><h4>一時的な緩和</h4><p>つらさが一瞬やわらぐ、あるいは高揚感を得る。しかしこの効果は長続きしない。</p></div>
+        </div>
+        <div class="cycle-step">
+          <div class="idx">4</div>
+          <div><h4>罪悪感・ストレスの増加</h4><p>後悔や自己嫌悪、周囲との軋轢、金銭や健康面の問題が積み重なり、ストレスがむしろ増えていく。</p></div>
+        </div>
+      </div>
+      <div class="cycle-loopback">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 4v4h4"/></svg>
+        <span>そのストレスが、次の渇望を呼び起こす ― 振り出しに戻る</span>
+      </div>
+    </div>
+
+    <div class="band-card reveal" style="margin-top:32px;">
+      <p style="font-size:14px; margin:0 0 12px; color:#C9D6DD;">依存症の問題を抱える人の多くは、もともと「苦手な人付き合いを円滑にするため」「ストレス発散」「眠るため」といった目的で依存対象を使い始めています。脳は「お酒を飲んだら眠れた」「ギャンブルをしたら嫌なことを忘れられた」といった効果を学習するため、似たような困りごとに出会うたびに、依存対象を思い出して強く求めるようになります。この渇望は、長年やめている人にも起こることがあります。</p>
+      <p style="font-size:14px; margin:0; color:#C9D6DD;">だからこそ回復には、脳や身体の回復だけでなく、依存対象が肩代わりしていた役割（眠る、緊張をほぐす、つらさを切り替えるなど）を、別の方法で満たせるようになることが重要な課題になります。依存対象なしでは「普通」に過ごせなくなっている人から、急に依存対象だけを取り上げても、うまくいかない理由もここにあります。</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 5. リスク要因 ============ -->
+<section id="sec-risk">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div class="eyebrow"><span class="num">06</span>なぜ人によって差があるのか</div>
+      <h2 class="section-title">依存症になりやすさを左右する要因</h2>
+      <p class="section-lead">同じように物質や行動に触れても、依存症になる人とならない人がいます。その差には複数の要因が関わっています。</p>
+    </div>
+
+    <div class="reveal">
+      <div class="risk-item">
+        <div class="icon-circle"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2C9 2 7 5 7 8c0 2 1 3 1 5-2 0-4 1-4 3s2 3 4 3c1 3 2 3 4 3s3 0 4-3c2 0 4-1 4-3s-2-3-4-3c0-2 1-3 1-5 0-3-2-6-5-6z"/></svg></div>
+        <div>
+          <h4>遺伝的な要因 <span class="badge badge--established">確立された知見</span></h4>
+          <p>双生児研究・養子研究から、アルコール依存症の発症に遺伝要因が占める割合はおよそ50〜70%程度と推定されています。日本人を含む東アジア系の人には、アルコール代謝に関わる酵素（ALDH2）の働きに個人差があり、これも依存リスクに影響することが知られています。</p>
+        </div>
+      </div>
+      <div class="risk-item">
+        <div class="icon-circle amber"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21l6-6M13 11l8-8M13 11l-2-2M21 3l-2 6-6 2 8-8z"/><path d="M3 21l4-1 1-4"/></svg></div>
+        <div>
+          <h4>環境的な要因 <span class="badge badge--established">確立された知見</span></h4>
+          <p>逆境的な生育環境、慢性的なストレス、身近に物質や行動へのアクセスがあること、周囲の使用・使用行動の規範なども、発症のリスクを高める要因として報告されています。</p>
+          <p style="margin-top:12px; padding-top:12px; border-top:1px dashed var(--line); font-size:13.5px;">日本特有の例として、職場の飲み会（いわゆる「飲みニケーション」）があります。緊張をほぐし本音を話しやすくする効果がある一方、理性的な判断力が下がることでハラスメントや飲みすぎを招きやすい側面もあり、依存症対策全国センターが公開する早期介入マニュアルでも注意が呼びかけられています。</p>
+        </div>
+      </div>
+      <div class="risk-item">
+        <div class="icon-circle brick"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21c-4-3-8-6-8-11a5 5 0 019-3 5 5 0 019 3c0 5-4 8-8 11z"/></svg></div>
+        <div>
+          <h4>自己治療仮説 <span class="badge badge--emerging">仮説・研究段階</span></h4>
+          <p>不安、孤独感、トラウマの影響などのつらい感情を一時的に和らげる手段として、依存の対象が機能してしまっているという臨床的な見方です。多くの臨床現場で支持される視点ですが、依存症の成り立ちを単独で説明しきる仮説として実証が確立しているわけではなく、あくまで複数の要因のひとつとして理解する必要があります。</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 6. データ ============ -->
+<section class="band-cream" id="sec-stats">
+  <div class="wrap wrap--wide">
+    <div class="section-head reveal">
+      <div class="eyebrow"><span class="num">07</span>数字で見る依存症</div>
+      <h2 class="section-title">日本国内の推計データ</h2>
+      <p class="section-lead">全国調査に基づく推計値です。調査方法や年度によって数値は変動するため、最新の一次資料での確認をおすすめします。</p>
+    </div>
+
+    <div class="stat-grid reveal">
+      <div class="stat-card">
+        <div class="stat-num">64.4<small>万人</small></div>
+        <div class="stat-label">生涯に一度でもアルコール依存症の診断基準を満たすと推計される人（全国）</div>
+        <div class="stat-source">出典：久里浜医療センター「令和6年度 飲酒と生活習慣に関する調査」(2025)</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-num">304.1<small>万人</small></div>
+        <div class="stat-label">過去1年間にアルコール使用障害が疑われると推計される人（全国）</div>
+        <div class="stat-source">出典：同上</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-num">1.7<small>%</small></div>
+        <div class="stat-label">過去1年間にギャンブル等依存の疑いがあるとされた人の割合（PGSI 8点以上、成人）</div>
+        <div class="stat-source">出典：厚生労働省「令和5年度 ギャンブル障害及びギャンブル関連問題実態調査」</div>
+      </div>
+    </div>
+
+    <div class="reveal" style="margin-top:44px;">
+      <h3 style="font-size:17px; margin-bottom:6px;">性別・年代によって異なる傾向</h3>
+      <p style="font-size:14px; color:var(--ink-soft); max-width:62ch;">依存症の現れ方は一様ではありません。ギャンブル依存の疑いがある人の割合は40代で最も高くなる一方（40代2.4%、20代0.9%など、年代によって幅があります）、市販薬の乱用は10代・20代と若年層に、そして女性に偏って多いことが分かっています。アルコール依存症についても、近年は女性や高齢者の増加が指摘されており、「依存症＝中高年男性の問題」という一面的な理解では見えなくなるケースがあることに注意が必要です。</p>
+    </div>
+
+    <div class="reveal" style="margin-top:36px;">
+      <h3 style="font-size:17px; margin-bottom:6px;">「治療につながっている人」はごく一部</h3>
+      <p style="font-size:14px; color:var(--ink-soft); max-width:62ch;">厚生労働省は、依存症は適切な治療と支援によって回復が十分に可能な疾患である一方、専門医療機関・専門医の不足や、本人・家族が「依存症である」という認識を持ちにくいことなどから、必要な支援に届いていない人が多いと指摘しています。</p>
+      <div class="disclaimer">具体的な受診率の数値は出典によって幅があり、調査年度や算出方法によっても異なります。資料やスタッフ研修で数値を引用する際は、必ず一次資料（厚生労働省・久里浜医療センター等の最新の公表資料）で確認してください。</div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 7. 診断の物差し ============ -->
+<section id="sec-diagnosis">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div class="eyebrow"><span class="num">08</span>診断の物差し</div>
+      <h2 class="section-title">DSM-5-TRの診断基準を、噛み砕くと</h2>
+      <p class="section-lead">アメリカ精神医学会の診断基準「DSM-5-TR」では、「物質使用障害」を11の項目で捉えます。直近12か月でいくつ当てはまるかによって重症度を分けます。</p>
+    </div>
+
+    <div class="reveal">
+      <div class="accordion" id="dsmAccordion">
+        <div class="acc-item">
+          <button class="acc-trigger"><span class="t-left"><span class="cat">A</span><span class="acc-h">コントロールが利かない</span></span><span class="plus"></span></button>
+          <div class="acc-panel"><div class="acc-panel-inner"><ul>
+            <li>思っていたよりも多い量・長い時間、使い続けてしまう</li>
+            <li>減らしたい・やめたいと思っても、うまくいかない</li>
+            <li>手に入れる・使う・回復するために多くの時間を費やす</li>
+            <li>強い渇望（欲求）がある</li>
+          </ul></div></div>
+        </div>
+        <div class="acc-item">
+          <button class="acc-trigger"><span class="t-left"><span class="cat">B</span><span class="acc-h">生活への支障が出ている</span></span><span class="plus"></span></button>
+          <div class="acc-panel"><div class="acc-panel-inner"><ul>
+            <li>仕事・学校・家庭での役割を果たせなくなる</li>
+            <li>人間関係の問題が起きても使い続ける</li>
+            <li>そのために大切にしていた活動をやめてしまう</li>
+          </ul></div></div>
+        </div>
+        <div class="acc-item">
+          <button class="acc-trigger"><span class="t-left"><span class="cat">C</span><span class="acc-h">リスクを顧みず使い続ける</span></span><span class="plus"></span></button>
+          <div class="acc-panel"><div class="acc-panel-inner"><ul>
+            <li>身体的に危険な状況でも使用する</li>
+            <li>心や身体の不調を悪化させると分かっていても続ける</li>
+          </ul></div></div>
+        </div>
+        <div class="acc-item">
+          <button class="acc-trigger"><span class="t-left"><span class="cat">D</span><span class="acc-h">身体がその物質に慣れている</span></span><span class="plus"></span></button>
+          <div class="acc-panel"><div class="acc-panel-inner"><ul>
+            <li>耐性（同じ効果を得るのにより多くの量が必要になる）</li>
+            <li>離脱症状（使用をやめると不快な身体症状が出る）</li>
+          </ul></div></div>
+        </div>
+      </div>
+
+      <div class="severity-row">
+        <div class="severity-chip sev-1"><b>2〜3項目</b>軽度</div>
+        <div class="severity-chip sev-2"><b>4〜5項目</b>中等度</div>
+        <div class="severity-chip sev-3"><b>6項目以上</b>重度</div>
+      </div>
+      <p class="badge-note">出典：DSM-5-TR「物質使用障害」の診断基準（11項目中2項目以上で診断。幻覚薬・吸入剤は離脱症状の項目がないため10項目中2項目）<span class="badge badge--established" style="margin-left:8px;">確立された基準</span></p>
+      <div class="disclaimer">この基準は医師による医学的診断のためのものです。就労移行支援の現場でスタッフが「診断」を下すためのものではなく、あくまで「どのような視点で状態を見立てるか」を理解するための参考として紹介しています。気になる様子があれば、専門機関につなぐことが支援者の役割です。</div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 8. 回復への道 ============ -->
+<section class="band" id="sec-treatment">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div class="eyebrow"><span class="num">09</span>回復への道のり</div>
+      <h2 class="section-title">エビデンスに基づく、主な支援・治療のアプローチ</h2>
+      <p class="section-lead">依存症は「気合でやめるもの」ではなく、体系立った支援によって回復を目指す疾患です。代表的なアプローチを紹介します。</p>
+    </div>
+
+    <div class="treat-list reveal">
+      <div class="treat-item">
+        <div class="num">01</div>
+        <div>
+          <h4>動機づけ面接（Motivational Interviewing）</h4>
+          <p>「やめたい」気持ちと「やめられない（やめたくない）」気持ちの間で揺れる状態（両価性）を自然なものとして受け止め、本人のペースで変化への動機を引き出していく面接法です。ミラーとロルニックによって開発されました。支援者が日常の関わりに取り入れやすい中核技法は、後半の「現場での関わり」で紹介します。</p>
+        </div>
+      </div>
+      <div class="treat-item">
+        <div class="num">02</div>
+        <div>
+          <h4>ブリーフ・インターベンション（短時間介入）</h4>
+          <p>数分〜数十分の短い面接を1回から数回行い、飲酒量などを本人が自分で決めた目標に向けて減らしていく介入です。飲酒の問題を責めて認めさせること（直面化）は避け、「健康」をテーマに、共感し、励まし、できたことを認める関わりを重視します。米国予防医療専門委員会（USPSTF, 2004）は、依存症の診断基準には至らないものの健康を害する危険がある飲み方の人に対して、フォローアップを伴うブリーフ・インターベンションが6〜12か月以上続く飲酒量の減少につながるとして、実施を推奨しています。</p>
+          <span class="quote">注意：主な対象は「依存症の手前」の段階です。すでに依存症に至っている人には、専門医療機関につなぐことが基本です。</span>
+        </div>
+      </div>
+      <div class="treat-item">
+        <div class="num">03</div>
+        <div>
+          <h4>認知行動療法（CBT）に基づく治療プログラム</h4>
+          <p>「どんな場面で使いたくなるのか」という引き金（トリガー）を整理し、その場面に備えた対処のスキルを練習していく治療法です。後述するリラプス・プリベンション（再発防止）も、この考え方を土台にしています。</p>
+        </div>
+      </div>
+      <div class="treat-item">
+        <div class="num">04</div>
+        <div>
+          <h4>マトリックス・モデルとSMARPP</h4>
+          <p>マトリックス・モデルは、覚醒剤の乱用が急拡大した米国で、認知行動療法を軸に開発された外来治療プログラムです。日本ではこれを参考に、松本俊彦氏らが「SMARPP（せりがや覚せい剤依存再発防止プログラム）」を開発しました。ワークブックを使った再発防止の学習、動機づけ面接の姿勢、尿検査によるモニタリングなどを組み合わせた構成で、2016年度からは「依存症集団療法」として診療報酬の対象にもなっています。アルコール依存症にも対応できるよう加筆したワークブックも刊行され、専門医療機関や精神保健福祉センターなどで個人・集団の形で提供されています。</p>
+          <span class="quote">基本姿勢：「安心・安全の保証」「性急な変化を求めない」</span>
+        </div>
+      </div>
+      <div class="treat-item">
+        <div class="num">05</div>
+        <div>
+          <h4>薬物療法（補助的な位置づけ）</h4>
+          <p>依存症の治療は心理療法が主体で、薬物療法は補助的な役割を担います。薬物療法だけでの治療は推奨されていません。アルコール依存症では、離脱症状をやわらげる薬、飲酒すると不快な反応を起こす抗酒薬、断酒を助ける薬、飲酒量を減らす薬などが使われます。一方、「薬物をやめられない」という薬物依存症の中核部分に効く薬は、少なくとも日本ではほとんど使われておらず、ギャンブル障害やゲーム障害に有効な薬もまだ研究段階です。</p>
+        </div>
+      </div>
+      <div class="treat-item">
+        <div class="num">06</div>
+        <div>
+          <h4>自助グループと回復支援施設</h4>
+          <p>AA（アルコホーリクス・アノニマス）、NA（ナルコティクス・アノニマス）、GA（ギャンブラーズ・アノニマス）、断酒会など、同じ経験を持つ人同士のつながりが、回復を支える重要な資源として位置づけられています。依存症は世間の誤解が多く、回復を公の場で語る人が少ないために孤立しやすい病気でもあり、だからこそ仲間の存在が支えになります。また、ダルクなどの回復支援施設では、多くの場合回復者自身が職員となり、依存対象なしで満足できる生活を身につけるためのプログラム（グループミーティング、レクリエーション、自立訓練など）を通所・入所の形で提供しています。</p>
+        </div>
+      </div>
+      <div class="treat-item">
+        <div class="num">07</div>
+        <div>
+          <h4>家族への支援：家族療法・家族の会・CRAFT</h4>
+          <p>依存症の相談は、本人ではなく家族だけで始まることも少なくありません。精神保健福祉センターや保健所では家族のみの個別相談を受けており、家族向けの勉強会や家族の会、家族療法を提供する機関もあります。家族への支援を入り口に、やがて本人が医療機関や自助グループにつながる場合もあります。代表的な家族向けプログラムがCRAFTです。</p>
+          <p>Community Reinforcement And Family Training の略。本人ではなく、家族や周囲の人が「関わり方」を学ぶことで、結果的に本人が治療につながりやすくなることを目指す、認知行動療法に基づくプログラムです。全7回程度の構成で、次のような技法を段階的に学びます。</p>
+          <div class="subtype-grid" style="margin-top:14px;">
+            <div class="subtype"><b>イネイブリングを止める</b>本人の問題行動の後始末をし続けることが、かえって行動を維持させてしまう仕組みを理解する</div>
+            <div class="subtype"><b>望ましい行動を増やす</b>使用していない時間や落ち着いている様子に、ポジティブな注目を向ける</div>
+            <div class="subtype"><b>コミュニケーションスキルの改善</b>責めるのではなく、自分の気持ちや望みを具体的に、短く伝える練習をする</div>
+            <div class="subtype"><b>治療を勧めるタイミング</b>関係が崩れていない、比較的良い状態の時に、押しつけずに提案する</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 9. 再発について ============ -->
+<section id="sec-relapse">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div class="eyebrow"><span class="num">10</span>再発について</div>
+      <h2 class="section-title">再発は、「失敗」ではなく「回復の一部」</h2>
+      <p class="section-lead">依存症からの回復は、直線的には進みません。ここは支援者にとって特に重要な視点です。</p>
+    </div>
+
+    <div class="reveal">
+      <p style="font-size:14.5px; color:var(--ink-soft); max-width:62ch;">心理学者G・アラン・マーラットが提唱した「リラプス・プリベンション（再発防止）モデル」では、ストレスの強い状況や特定の人間関係など、再発が起きやすい「ハイリスク状況」をあらかじめ把握し、対処スキルを準備しておくことを重視します。また、「一度使ってしまった＝すべて台無し」という捉え方（アブスティナンス・バイオレーション効果）が、かえって深刻な再使用を招くことがある、という知見も知られています。</p>
+
+      <div class="compare" style="margin-top:26px;">
+        <div>
+          <span class="tag">slip / lapse</span>
+          <h4>スリップ</h4>
+          <p>やめていた人が、ごく一時的に依存対象を使ってしまうこと。</p>
+        </div>
+        <div>
+          <span class="tag b">relapse</span>
+          <h4>再発</h4>
+          <p>治療を始める前のような使い方の状態に戻ってしまうこと。</p>
+        </div>
+      </div>
+      <p style="font-size:14.5px; color:var(--ink-soft); max-width:62ch; margin-top:18px;">依存症対策全国センターは、がんやうつ病に再発があるのと同じく、依存症にも再発がありうること、そしてどれほど強い意志で努力していても多くの人に起こることを強調しています。一度「依存対象を欲すること」を学習した脳が、それなしで暮らす術を学び直すには時間がかかり、日常には依存対象を思い出させる刺激があふれているからです。スリップや再発が起きたときに大切なのは、本人を責めず、できるだけ早く回復の道に戻ること、そしてその経験から学べるよう信頼できる人や専門機関に相談することです。</p>
+    </div>
+
+    <div class="spiral-wrap reveal" id="spiralWrap">
+      <svg class="spiral-svg" viewBox="0 0 300 420">
+        <path class="spiral-path" d="M50,400 C140,370 20,320 90,290 C170,260 30,210 100,180 C180,150 40,110 110,85 C185,60 90,35 165,25" fill="none" stroke="#1F7A72" stroke-width="3" stroke-linecap="round"/>
+        <circle cx="50" cy="400" r="6" fill="#A6503E"/>
+        <circle cx="90" cy="290" r="6" fill="#D69A46"/>
+        <circle cx="100" cy="180" r="6" fill="#D69A46"/>
+        <circle cx="110" cy="85" r="6" fill="#D69A46"/>
+        <circle cx="165" cy="25" r="7" fill="#1F7A72"/>
+      </svg>
+      <div class="spiral-legend">
+        <div class="lg-item"><span class="dot" style="background:#A6503E;"></span><p><b>出発点</b><br>治療・支援につながる</p></div>
+        <div class="lg-item"><span class="dot" style="background:#D69A46;"></span><p><b>山と谷</b><br>再使用や停滞があっても、そこで得た気づきは次に活きる</p></div>
+        <div class="lg-item"><span class="dot" style="background:#1F7A72;"></span><p><b>進んでいく方向</b><br>同じ場所に戻るように見えても、経験を重ねるたびに少しずつ前に進む</p></div>
+      </div>
+    </div>
+    <p class="badge-note" style="margin-top:10px;">出典：G・アラン・マーラット「リラプス・プリベンション」の考え方に基づく一般的な解説<span class="badge badge--established" style="margin-left:8px;">確立された知見</span></p>
+  </div>
+</section>
+
+<!-- ============ 10. 治療目標 ============ -->
+<section class="band-cream" id="sec-goals">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div class="eyebrow"><span class="num">11</span>治療目標</div>
+      <h2 class="section-title">目標は「原則」と「本人との合意」の両方で決まる</h2>
+      <p class="section-lead">治療目標には依存対象ごとの原則がありますが、実際の目標は本人と担当医療者が話し合い、双方が納得したものとして設定されます。</p>
+    </div>
+
+    <div class="reveal">
+      <div class="subtype-grid" style="margin-top:0;">
+        <div class="subtype"><b>アルコール</b>原則は断酒。治療からの脱落を防ぎ断酒に近づくための選択肢として、飲酒量を減らすこと（減酒）から始める場合もある</div>
+        <div class="subtype"><b>薬物</b>違法薬物は断薬が目標。処方薬への依存では、減薬や依存性の低い薬への切り替えが目標になりうる</div>
+        <div class="subtype"><b>ギャンブル</b>原則は、ギャンブルをしない状態を続けること</div>
+        <div class="subtype"><b>ゲーム</b>目標はケースによってさまざま。低年齢で始まりやすく、同居家族への支援が必要になることが多い</div>
+      </div>
+      <p style="font-size:14.5px; color:var(--ink-soft); max-width:62ch; margin-top:20px;">いずれの場合も、目標は使用をやめる・減らすことにとどまらず、それによって得られる心身の健康や人間関係など、生活の質（QOL）の改善まで含まれます。</p>
+      <p style="font-size:14.5px; color:var(--ink-soft); max-width:62ch;">減酒という選択肢の背景にあるのが「ハームリダクション」という考え方です。日本の臨床ガイドライン（「新アルコール・薬物使用障害の診断治療ガイドライン」2018年版）でも、合併症のない軽症のケースなどで、まず飲酒量を減らすことを目標にする選択肢が示されています。ただし、断酒が原則であるという位置づけ自体が変わったわけではない点に注意が必要です。</p>
+
+      <div class="stance">
+        <div>
+          <span class="tag" style="color:var(--teal-deep);">支持する立場</span>
+          <p style="font-size:14px; color:var(--ink-soft); margin-top:8px;">今すぐ完全にやめられなくても、まず治療・支援との「つながり」を保つことを優先することで、健康面・社会面の害を段階的に減らせるという考え方。1980年代、欧州で注射薬物使用によるHIV感染拡大を背景に公衆衛生対策として発展しました。</p>
+        </div>
+        <div>
+          <span class="tag" style="color:var(--brick);">慎重な立場</span>
+          <p style="font-size:14px; color:var(--ink-soft); margin-top:8px;">使用の継続を事実上容認することへの懸念や、断酒・断薬を目標とすべきケースまで対象が広がることへの慎重論もあり、どの範囲に適用すべきかは今も議論が続いています。</p>
+        </div>
+      </div>
+      <p class="badge-note" style="margin-top:18px;"><span class="badge badge--debated">議論あり</span> どちらが「正しい」かではなく、状態や本人の意向に応じて選択肢が検討されるべきテーマとして理解することが大切です。</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 11. 批判的視点 ============ -->
+<section class="critical-section" id="sec-critical">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div class="eyebrow"><span class="num">12</span>批判的視点</div>
+      <h2 class="section-title">まだ意見が分かれていること</h2>
+      <p class="section-lead">依存症の理解は日々更新されています。「分かっていること」だけでなく、専門家の間でも見解が分かれている論点を正直に共有します。</p>
+    </div>
+
+    <div class="reveal">
+      <div class="crit-item">
+        <div class="mark">1</div>
+        <div>
+          <h4>「脳の病気」という説明そのものへの異論</h4>
+          <p>脳科学に基づく疾病モデルは有力な説明枠組みですが、研究者の中には依存症を「選択」や「学習」の観点から捉え直す立場もあります。たとえばジーン・ハイマンは著書『Addiction: A Disorder of Choice』で、マーク・ルイスは著書『The Biology of Desire』で、疾病モデル一辺倒の理解には限界があると論じています。</p>
+          <p class="cite">参照：Heyman (2009), Lewis (2015) ほか、依存症の哲学・神経倫理学領域の議論</p>
+        </div>
+      </div>
+      <div class="crit-item">
+        <div class="mark">2</div>
+        <div>
+          <h4>行動嗜癖の診断的な妥当性</h4>
+          <p>ICD-11に2019年、正式に加わった「ゲーム障害」ですが、有病率の推定値は研究によって0.7%〜27.5%と大きくばらついています。測定方法や診断基準自体の妥当性は、現在も研究・議論が続いている段階です。</p>
+          <p class="cite">参照：Mihara (2017) のレビュー研究ほか</p>
+        </div>
+      </div>
+      <div class="crit-item">
+        <div class="mark">3</div>
+        <div>
+          <h4>治療を受けずに回復する人の存在</h4>
+          <p>依存症からの回復は、必ずしも専門的な治療を経て起こるとは限りません。就労や結婚、生活環境の変化などをきっかけに、正式な治療につながらないまま使用行動が落ち着いていく人々の存在も報告されています。ただし、これがどの程度一般化できるかについては研究者の間でも見解が分かれます。</p>
+        </div>
+      </div>
+      <div class="crit-item">
+        <div class="mark">4</div>
+        <div>
+          <h4>根強く残るスティグマ（偏見）</h4>
+          <p>「疾患である」という理解が専門家の間で広がる一方、社会には今なお「自己責任」という見方が根強く残っています。2016年の内閣府の世論調査では、約44%の人がアルコール依存症になる原因として「意志の弱さ」を挙げていました。この偏見が、本人の受診控えや孤立を深める一因になっていると指摘されています。</p>
+        </div>
+      </div>
+      <div class="crit-item">
+        <div class="mark">5</div>
+        <div>
+          <h4>診断基準が広がったことへの賛否</h4>
+          <p>DSM-5では、旧基準（物質依存7項目中3つ以上）と比べて、11項目中2つ以上という現在の基準は診断の閾値が下がっています。軽度なケースも早期に医療的支援へつなげやすくなる利点がある一方、精神医学全体への批判として、この間口の広がりが「過剰診断」につながりかねないという懸念も指摘されています。</p>
+          <p class="cite">参照：精神神経学雑誌（2014）ほかDSM-5改訂をめぐる議論</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 12.5 就労と回復 ============ -->
+<section class="band-cream" id="sec-employment">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div class="eyebrow"><span class="num">13</span>就労と回復</div>
+      <h2 class="section-title">「働くこと」は、回復を支える資源になりうる</h2>
+      <p class="section-lead">ここからは、就労移行支援という現場に直接関わる内容です。就労は依存症からの回復にどう関わるのでしょうか。</p>
+    </div>
+
+    <div class="reveal">
+      <h3 style="font-size:16px; margin-bottom:8px;">就労が回復の保護因子になる仕組み</h3>
+      <p style="font-size:14.5px; color:var(--ink-soft); max-width:62ch;">アルコール依存症からの回復と就労の両立について調べた国内の質的研究では、職場・家族・自助グループという複数のつながりの中で、「自分から再飲酒をとどめる力」や「自分らしい働き方」が育っていくプロセスが報告されています。その支援においては、お酒が「つらさをしのぐための薬」のように機能していた背景を理解したうえで、断酒が安定した後も再飲酒への不安に寄り添い続けることの大切さが示されています。</p>
+      <p class="badge-note" style="margin-top:14px;">出典：日本地域看護学会誌（2019）アルコール依存症者の断酒と就業の両立に関する質的研究 <span class="badge badge--established" style="margin-left:6px;">研究知見</span></p>
+
+      <h3 style="font-size:16px; margin:34px 0 8px;">開示（オープン就労／クローズ就労）をどう考えるか</h3>
+      <p style="font-size:14.5px; color:var(--ink-soft); max-width:62ch;">依存症であることを企業に伝えるかどうかに、一律の正解はありません。精神障害者保健福祉手帳を活用したオープン就労では、通院や自助グループ参加への配慮を得やすくなる一方、伝えないクローズ就労を選ぶ人もいます。支援者の役割は「開示すべき」と誘導することではなく、それぞれの選択肢の利点と留意点を本人が理解した上で、自己決定できるよう情報を整理する手伝いをすることです。</p>
+
+      <h3 style="font-size:16px; margin:34px 0 8px;">通院・自助グループ参加と勤務の両立</h3>
+      <p style="font-size:14.5px; color:var(--ink-soft); max-width:62ch;">定期通院や自助グループへの参加は、回復を継続するうえで重要な生活の一部です。就労移行支援の段階から、通院日を前提にしたスケジュールの組み方や、企業実習・就職後の通院配慮についての相談先（主治医・医療機関の相談員など）を、本人と一緒に整理しておくことが、後の定着支援にもつながります。</p>
+      <div class="disclaimer">依存症を主な対象とする就労継続支援B型事業所など、依存症からの回復と就労を段階的に組み合わせる社会資源も国内に存在します。地域や状況によって利用できる資源は異なるため、精神保健福祉センターや依存症の相談拠点機関に確認することをおすすめします。</div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 12. 現場での関わり ============ -->
+<section id="sec-practice">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div class="eyebrow"><span class="num">14</span>現場での関わり</div>
+      <h2 class="section-title">就労移行支援の現場でできること</h2>
+      <p class="section-lead">診断や治療は専門機関の役割です。支援スタッフにできるのは、気づき、つながりを保ち、必要な場所につなぐことです。</p>
+    </div>
+
+    <div class="reveal">
+      <h3 style="font-size:16px; margin-bottom:6px;">気づきのきっかけになりうる様子（例）</h3>
+      <p style="font-size:13px; color:var(--ink-soft); margin:0 0 8px;">断定や診断のためのものではなく、あくまで「気にかけるきっかけ」の一例です。</p>
+      <div class="signs-row">
+        <span class="sign-chip">遅刻・欠席の増加</span>
+        <span class="sign-chip">体調不良の訴えが続く</span>
+        <span class="sign-chip">金銭面の悩みをうかがわせる言動</span>
+        <span class="sign-chip">言動や身なりの変化</span>
+        <span class="sign-chip">人間関係のトラブルの増加</span>
+        <span class="sign-chip">朝からお酒のにおいがする</span>
+        <span class="sign-chip">健康診断での指摘が続く</span>
+        <span class="sign-chip">生活リズム（食事・睡眠）の乱れ</span>
+        <span class="sign-chip">気分の不安定さ（イライラ・無気力）</span>
+      </div>
+      <div class="practice-note">これらのサインは他の要因（体調・発達特性・生活環境など）でも起こりえます。「依存症だ」と決めつけず、まずは本人の話を聴くことが出発点です。</div>
+
+      <h3 style="font-size:16px; margin:38px 0 6px;">「底つき」を待たない</h3>
+      <p style="font-size:14px; color:var(--ink-soft); max-width:62ch;">かつては「本人がどん底を経験しないと変わらない（底つき）」として、本人の心境の変化を待つ傾向がありました。しかし近年は、治療や支援を始める時点で本人の「変わりたい」という気持ちが十分にそろっている必要はないとされています。変わろうとする動機を高める責任は本人だけにあるのではなく、支援者の側にもある、という考え方です。<span class="badge badge--established" style="margin-left:6px;">依存症対策全国センターの方針</span></p>
+
+      <h3 style="font-size:16px; margin:34px 0 6px;">「変わりたい」の度合いを見立てる：変化のステージ</h3>
+      <p style="font-size:14px; color:var(--ink-soft); max-width:62ch; margin-bottom:14px;">プロチャスカらの「多理論統合モデル」では、人が新しい行動を起こすまでに次のような段階を経ると考えます。人は「変わりたい」と「変わりたくない」の間を行き来するため、段階を一方向に進むとは限りません。</p>
+      <div class="stage-row">
+        <div class="stage"><b>無関心期</b>変える必要を感じていない</div>
+        <div class="stage"><b>関心期</b>気にはなるが迷っている</div>
+        <div class="stage"><b>準備期</b>近いうちに変えようと考えている</div>
+        <div class="stage s-act"><b>実行期</b>行動を変え始めている</div>
+        <div class="stage s-act"><b>維持期</b>変えた行動を続けている</div>
+      </div>
+      <p style="font-size:14px; color:var(--ink-soft); max-width:62ch; margin-top:14px;">無関心期・関心期・準備期の人に、無理やり依存対象から離れるよう勧めても、反発を招いて逆効果になりやすいとされます。この段階では「変えてみようかな」という気持ちを引き出す関わりが、実行期・維持期の人には治療や支援を続けられるよう協力する関わりが役立ちます。</p>
+      <p class="badge-note"><span class="badge badge--debated">議論あり</span> この段階分けは臨床で広く使われる一方、段階の区切りが恣意的であること、段階に合わせた介入が他の介入よりも効果的だという根拠は乏しいことが批判されています（West, 2005）。本人を段階に「当てはめる」ためではなく、関わり方を考える目安として使うのが妥当です。</p>
+
+      <h3 style="font-size:16px; margin:34px 0 6px;">動機づけ面接の精神と中核技法</h3>
+      <p style="font-size:14px; color:var(--ink-soft); max-width:62ch; margin-bottom:14px;">動機づけ面接を本格的に使うには専門的なトレーニングとスーパービジョンが推奨されますが、その「精神」と中核技法は、日々の面談にも取り入れられます。</p>
+      <div class="grid-2">
+        <div class="card">
+          <h3>精神：PACE</h3>
+          <p><b>P｜パートナーシップ</b>　目標を押しつけず、本人と協力して進める<br><b>A｜受容</b>　本人の自律性と内にある力を信じ、考えを尊重する<br><b>C｜思いやり</b>　悩みや両価性に寄り添い、本人の福祉を最優先する<br><b>E｜引き出す</b>　足りないものを与えるのではなく、本人が持つ動機や知恵を引き出す</p>
+        </div>
+        <div class="card">
+          <h3>中核技法：OARS</h3>
+          <p><b>O｜開かれた質問</b>　「はい／いいえ」で終わらない問いで、自由に話してもらう<br><b>A｜是認</b>　強みや努力を率直に認める<br><b>R｜聞き返し</b>　言葉の奥にある本当に言いたいことを推測して返す<br><b>S｜要約</b>　話を整理してまとめ、理解を確かめ合う</p>
+        </div>
+      </div>
+      <p class="badge-note">出典：依存症対策全国センター e-Learning「依存症の支援」第3章（Miller & Rollnick『動機づけ面接』に基づく）</p>
+
+      <h3 style="font-size:16px; margin:38px 0 6px;">関わりの基本姿勢</h3>
+      <div class="principle-list">
+        <div class="principle">
+          <div class="letter">1</div>
+          <div><h4>否定・説教をしない</h4><p>「なぜやめられないのか」ではなく、「何がつらいのか」に耳を傾けます。</p></div>
+        </div>
+        <div class="principle">
+          <div class="letter">2</div>
+          <div><h4>つながりを切らない</h4><p>無断欠席があっても関係を断たず、「待っている」ことを伝え続けます（SMARPPの支援姿勢にも通じる考え方です）。</p></div>
+        </div>
+        <div class="principle">
+          <div class="letter">3</div>
+          <div><h4>揺れる気持ちを自然なものとして受け止める</h4><p>「やめたい」と「やめられない（やめたくない）」の間で揺れるのは、依存症においてごく自然な状態です。</p></div>
+        </div>
+        <div class="principle">
+          <div class="letter">4</div>
+          <div><h4>一人で抱え込まず、専門機関につなぐ</h4><p>診断・治療は専門機関の役割です。つなぎ先を把握しておくことが、支援者にできる大きな貢献です。</p></div>
+        </div>
+      </div>
+
+      <h3 style="font-size:16px; margin:38px 0 6px;">もしもの時の初期対応</h3>
+      <p style="font-size:13px; color:var(--ink-soft); margin:0 0 8px;">頻度は高くありませんが、事業所内で急性の酩酊やオーバードーズに遭遇する可能性はゼロではありません。命に関わる状況では、専門的な判断よりも先に、安全の確保が最優先です。</p>
+      <div class="principle-list">
+        <div class="principle">
+          <div class="letter" style="background:var(--brick);">!</div>
+          <div><h4>意識がもうろうとしている・反応が乏しい・けいれんがある場合</h4><p>ためらわず119番へ。呼吸や意識の状態は、時間の経過とともに急変することがあります。</p></div>
+        </div>
+        <div class="principle">
+          <div class="letter" style="background:var(--brick);">!</div>
+          <div><h4>嘔吐がある場合</h4><p>あお向けのままにせず、顔を横向きにするなどして、吐いたものが喉に詰まらないようにし、一人にしません。</p></div>
+        </div>
+        <div class="principle">
+          <div class="letter" style="background:var(--brick);">!</div>
+          <div><h4>「今日から急にやめる」を勧めない</h4><p>アルコールや一部の薬物では、急にやめたときの離脱症状（けいれん、幻覚、発熱など）が命に関わることがあります。毎日多量に使っている人が断酒・断薬を始めるときは、専門医療機関の受診を勧めます。</p></div>
+        </div>
+        <div class="principle">
+          <div class="letter" style="background:var(--brick);">!</div>
+          <div><h4>救急隊にすぐ伝えられるように</h4><p>何を、いつ、どのくらい使用・摂取したかが分かれば伝えます。薬のパッケージ等があれば保管しておきます。「なぜ」を問い詰めるのは、安全が確保されてからです。</p></div>
+        </div>
+      </div>
+
+      <h3 style="font-size:16px; margin:38px 0 10px;">制度の基礎知識</h3>
+      <p style="font-size:14px; color:var(--ink-soft); max-width:62ch;">精神障害者保健福祉手帳は、知的障害を除く精神疾患によって長期にわたり生活に制約がある方を対象としており、依存症に関連する精神疾患もこの対象に含まれえます（原則、初診から6か月以上経過していることが要件です）。自立支援医療（精神通院医療）も同様に対象となりえます。いずれも個別の可否は主治医・自治体窓口での確認が必要です。</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 13. 相談窓口 ============ -->
+<section class="band" id="sec-contacts">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div class="eyebrow"><span class="num">15</span>相談・支援の窓口</div>
+      <h2 class="section-title">つなぎ先の例</h2>
+    </div>
+    <div class="contact-grid reveal">
+      <div class="contact-item">
+        <div class="icon-circle" style="background:rgba(255,255,255,0.1); margin-bottom:0;"><svg class="icon" style="color:var(--amber-light);" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1018 0 9 9 0 00-18 0z"/><path d="M12 7v5l3 2"/></svg></div>
+        <div><h4 style="color:#fff;">依存症対策全国センター</h4><p style="color:#B8C6CD;">厚生労働省の委託を受けて久里浜医療センターが運営。ポータルサイトの検索マップで、最寄りの相談窓口や依存症専門医療機関（専門プログラムの実施や国指定の研修修了スタッフなどの基準を満たす機関）を探せます。</p></div>
+      </div>
+      <div class="contact-item">
+        <div class="icon-circle" style="background:rgba(255,255,255,0.1); margin-bottom:0;"><svg class="icon" style="color:var(--amber-light);" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-4.5-9.5-9A5.5 5.5 0 0112 6a5.5 5.5 0 019.5 6c-2.5 4.5-9.5 9-9.5 9z"/></svg></div>
+        <div><h4 style="color:#fff;">精神保健福祉センター</h4><p style="color:#B8C6CD;">各都道府県・政令指定都市に設置。依存症を含む精神保健全般の相談窓口で、保健所とともに家族だけでの相談も受けています。</p></div>
+      </div>
+      <div class="contact-item">
+        <div class="icon-circle" style="background:rgba(255,255,255,0.1); margin-bottom:0;"><svg class="icon" style="color:var(--amber-light);" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3"/><circle cx="17" cy="9" r="2.4"/><path d="M3 20c0-3 3-5 6-5s6 2 6 5"/><path d="M15 15.3c2.3.4 4 2 4 4.7"/></svg></div>
+        <div><h4 style="color:#fff;">自助グループ・家族の会・回復支援施設</h4><p style="color:#B8C6CD;">AA・NA・GA・断酒会など本人のグループ、ギャマノンなど家族のためのグループ、ダルクなどの回復支援施設があります。依存症の種類によってグループが異なるため、依存症対策全国センターの一覧で確認できます。</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 14. 情報源 ============ -->
+<section id="sec-sources">
+  <div class="wrap wrap--wide">
+    <div class="section-head reveal">
+      <div class="eyebrow"><span class="num">16</span>情報源</div>
+      <h2 class="section-title">この資料の主な参照元</h2>
+      <p class="section-lead">一次資料・公的機関の情報を優先しています。詳細はリンク先でご確認ください。</p>
+    </div>
+
+    <div class="reveal">
+      <div class="source-cat">公的機関・統計</div>
+      <ul class="source-list">
+        <li><a href="https://www.ncasa-japan.jp/e-learning/basic/menu.html" target="_blank" rel="noopener"><span><span class="s-title">e-Learningで学ぼう「依存症の基本」（全4章）</span><span class="s-org">依存症対策全国センター</span></span><svg class="go" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M7 17L17 7M9 7h8v8"/></svg></a></li>
+        <li><a href="https://www.ncasa-japan.jp/e-learning/support/menu.html" target="_blank" rel="noopener"><span><span class="s-title">e-Learningで学ぼう「依存症の支援」（全5章）</span><span class="s-org">依存症対策全国センター</span></span><svg class="go" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M7 17L17 7M9 7h8v8"/></svg></a></li>
+        <li><a href="https://www.ncasa-japan.jp/e-learning/support/02-2.html" target="_blank" rel="noopener"><span><span class="s-title">依存症治療に用いられる心理療法</span><span class="s-org">依存症対策全国センター e-Learning</span></span><svg class="go" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M7 17L17 7M9 7h8v8"/></svg></a></li>
+        <li><a href="https://www.ncasa-japan.jp/you-do/treatment/treatment-map/" target="_blank" rel="noopener"><span><span class="s-title">全国の相談窓口・専門医療機関 検索マップ</span><span class="s-org">依存症対策全国センター</span></span><svg class="go" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M7 17L17 7M9 7h8v8"/></svg></a></li>
+        <li><a href="https://www.mhlw.go.jp/topics/tobacco/houkoku/dl/100222h_0004.pdf" target="_blank" rel="noopener"><span><span class="s-title">ブリーフインターベンションの有効性を示すエビデンス（USPSTF 2004の紹介）</span><span class="s-org">厚生労働省 資料</span></span><svg class="go" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M7 17L17 7M9 7h8v8"/></svg></a></li>
+        <li><a href="https://www.mhlw.go.jp/topics/bukyoku/kenkou/alcohol/sympo/dl/siryou-03-3.pdf" target="_blank" rel="noopener"><span><span class="s-title">アルコール問題の早期介入（ブリーフ・インターベンションの概要）</span><span class="s-org">厚生労働省 アルコールシンポジウム資料（肥前精神医療センター）</span></span><svg class="go" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M7 17L17 7M9 7h8v8"/></svg></a></li>
+        <li><a href="https://prtimes.jp/main/html/rd/p/000000004.000162976.html" target="_blank" rel="noopener"><span><span class="s-title">令和6年度 飲酒と生活習慣に関する調査（結果速報）</span><span class="s-org">独立行政法人国立病院機構 久里浜医療センター</span></span><svg class="go" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M7 17L17 7M9 7h8v8"/></svg></a></li>
+        <li><a href="https://www.kantei.go.jp/jp/singi/gambletou_izonsho/kaigi/dai13/siryou2-3.pdf" target="_blank" rel="noopener"><span><span class="s-title">令和5年度 ギャンブル障害及びギャンブル関連問題実態調査</span><span class="s-org">厚生労働省補助事業（久里浜医療センター実施）</span></span><svg class="go" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M7 17L17 7M9 7h8v8"/></svg></a></li>
+        <li><a href="https://www.mhlw.go.jp/content/12205250/000759309.pdf" target="_blank" rel="noopener"><span><span class="s-title">ゲーム障害について（ICD-11の定義と分類）</span><span class="s-org">厚生労働省 依存症対策全国センター</span></span><svg class="go" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M7 17L17 7M9 7h8v8"/></svg></a></li>
+        <li><a href="https://kennet.mhlw.go.jp/information/information/alcohol.html" target="_blank" rel="noopener"><span><span class="s-title">飲酒・アルコールと依存</span><span class="s-org">厚生労働省 e-ヘルスネット</span></span><svg class="go" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M7 17L17 7M9 7h8v8"/></svg></a></li>
+        <li><a href="https://www.j-arukanren.com/pdf/20190104_shin_al_yakubutsu_guide_tebiki.pdf" target="_blank" rel="noopener"><span><span class="s-title">新アルコール・薬物使用障害の診断治療ガイドラインに基づく手引き（2018）</span><span class="s-org">日本アルコール関連問題学会</span></span><svg class="go" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M7 17L17 7M9 7h8v8"/></svg></a></li>
+        <li><a href="https://www.jiji.com/jc/article?k=2026042600293&g=soc" target="_blank" rel="noopener"><span><span class="s-title">市販薬乱用、若年女性で多く ― 厚労省調査</span><span class="s-org">時事ドットコム（厚生労働省研究班調査に基づく報道）</span></span><svg class="go" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M7 17L17 7M9 7h8v8"/></svg></a></li>
+      </ul>
+
+      <div class="source-cat">学術・専門情報</div>
+      <ul class="source-list">
+        <li><a href="https://pubmed.ncbi.nlm.nih.gov/18646643" target="_blank" rel="noopener"><span><span class="s-title">マトリックス・モデルに基づくSMARPPの開発（せりがや病院での試み）</span><span class="s-org">PubMed（日本アルコール・薬物医学会雑誌）</span></span><svg class="go" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M7 17L17 7M9 7h8v8"/></svg></a></li>
+        <li><a href="https://doi.org/10.1111/j.1360-0443.2005.01139.x" target="_blank" rel="noopener"><span><span class="s-title">West R. (2005) Time for a change: putting the Transtheoretical (Stages of Change) Model to rest</span><span class="s-org">Addiction 100: 1036–1039</span></span><svg class="go" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M7 17L17 7M9 7h8v8"/></svg></a></li>
+        <li><a href="https://journal.jspn.or.jp/Disp?style=ofull&vol=116&year=2014&mag=0&number=11&start=950" target="_blank" rel="noopener"><span><span class="s-title">DSM-5の変更点 ― DSM-Ⅳ-TRと比較して</span><span class="s-org">精神神経学雑誌</span></span><svg class="go" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M7 17L17 7M9 7h8v8"/></svg></a></li>
+        <li><a href="https://journal.jspn.or.jp/Disp?style=ofull&vol=119&year=2017&mag=0&number=4&start=252" target="_blank" rel="noopener"><span><span class="s-title">アルコール依存症の遺伝的基盤（家族研究・双生児研究）</span><span class="s-org">精神神経学雑誌</span></span><svg class="go" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M7 17L17 7M9 7h8v8"/></svg></a></li>
+        <li><a href="https://bsd.neuroinf.jp/wiki/%E4%BE%9D%E5%AD%98%E7%97%87" target="_blank" rel="noopener"><span><span class="s-title">依存症／行動嗜癖（脳内報酬系の解説）</span><span class="s-org">脳科学辞典</span></span><svg class="go" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M7 17L17 7M9 7h8v8"/></svg></a></li>
+        <li><a href="https://www.jstage.jst.go.jp/article/jsnt/33/5/33_S183/_pdf" target="_blank" rel="noopener"><span><span class="s-title">依存症集団療法「SMARPP」</span><span class="s-org">国立精神・神経医療研究センター（松本俊彦ほか）</span></span><svg class="go" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M7 17L17 7M9 7h8v8"/></svg></a></li>
+        <li><a href="https://link.springer.com/article/10.1007/s12152-016-9289-0" target="_blank" rel="noopener"><span><span class="s-title">Is Addiction a Brain Disease or a Moral Failing? A: Neither</span><span class="s-org">Neuroethics誌（疾病モデルをめぐる批判的議論）</span></span><svg class="go" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M7 17L17 7M9 7h8v8"/></svg></a></li>
+      </ul>
+
+      <div class="source-cat">併存疾患・就労支援</div>
+      <ul class="source-list">
+        <li><a href="https://www.ncasa-japan.jp/notice/duplicate-obstacles/developmental-disorder" target="_blank" rel="noopener"><span><span class="s-title">依存症と重複しやすい発達障害</span><span class="s-org">依存症対策全国センター</span></span><svg class="go" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M7 17L17 7M9 7h8v8"/></svg></a></li>
+        <li><a href="https://www.ncasa-japan.jp/pdf/document88.pdf" target="_blank" rel="noopener"><span><span class="s-title">職場のアルコール問題 早期介入マニュアル</span><span class="s-org">日本医療研究開発機構委託研究（依存症対策全国センター）</span></span><svg class="go" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M7 17L17 7M9 7h8v8"/></svg></a></li>
+        <li><a href="https://www.ncnp.go.jp/nimh/yakubutsu/reference/pdf/employment%20support-2022.pdf" target="_blank" rel="noopener"><span><span class="s-title">薬物関連問題をもつ人の就労支援ガイドブック</span><span class="s-org">国立精神・神経医療研究センター 薬物依存研究部</span></span><svg class="go" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M7 17L17 7M9 7h8v8"/></svg></a></li>
+        <li><a href="https://www.jstage.jst.go.jp/article/jachn/22/2/22_15/_pdf/-char/ja" target="_blank" rel="noopener"><span><span class="s-title">アルコール依存症者における断酒と就業の両立プロセス</span><span class="s-org">日本地域看護学会誌（2019）</span></span><svg class="go" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M7 17L17 7M9 7h8v8"/></svg></a></li>
+        <li><a href="https://addiction-aichi.jp/alcohol/hint/" target="_blank" rel="noopener"><span><span class="s-title">関わり方のヒント（CRAFT・イネイブリングの解説）</span><span class="s-org">愛知県依存症治療拠点機関</span></span><svg class="go" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M7 17L17 7M9 7h8v8"/></svg></a></li>
+      </ul>
+
+      <div class="disclaimer" style="margin-top:30px;">本資料は教育・研修目的の一般的な解説であり、個別の診断・治療方針を示すものではありません。統計データは調査時点のものであり、最新の数値は各出典元でご確認ください。</div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="fname">岡村雄一郎</div>
+  <div>依存症を理解する ― 支援の現場のための実践リファレンス</div>
+</footer>
+
+<script>
+(function(){
+  // ---- scroll reveal ----
+  var revealEls = document.querySelectorAll('.reveal');
+  var revealObserver = new IntersectionObserver(function(entries){
+    entries.forEach(function(entry){
+      if(entry.isIntersecting){
+        entry.target.classList.add('is-visible');
+        revealObserver.unobserve(entry.target);
+      }
+    });
+  },{threshold:0.14, rootMargin:'0px 0px -6% 0px'});
+  revealEls.forEach(function(el){ revealObserver.observe(el); });
+
+  // ---- spiral reveal (separate, adds is-visible to wrapper) ----
+  var spiralWrap = document.getElementById('spiralWrap');
+  if(spiralWrap){
+    var spiralObserver = new IntersectionObserver(function(entries){
+      entries.forEach(function(entry){
+        if(entry.isIntersecting){
+          spiralWrap.classList.add('is-visible');
+          spiralObserver.unobserve(spiralWrap);
+        }
+      });
+    },{threshold:0.3});
+    spiralObserver.observe(spiralWrap);
+  }
+
+  // ---- gap bars: animate width when stats section visible ----
+  var statsSection = document.getElementById('sec-stats');
+  var gapBars = document.querySelectorAll('.gap-bar .fill');
+  if(statsSection && gapBars.length){
+    var statsObserver = new IntersectionObserver(function(entries){
+      entries.forEach(function(entry){
+        if(entry.isIntersecting){
+          gapBars.forEach(function(bar){
+            bar.style.width = bar.getAttribute('data-width') || '0%';
+          });
+          statsObserver.unobserve(statsSection);
+        }
+      });
+    },{threshold:0.3});
+    statsObserver.observe(statsSection);
+  }
+
+  // ---- top nav: smooth scroll + active state ----
+  var navLinks = document.querySelectorAll('.topnav-link');
+  function scrollToSection(id){
+    var target = document.getElementById(id);
+    if(!target) return;
+    var offset = 70;
+    var top = target.getBoundingClientRect().top + window.pageYOffset - offset;
+    window.scrollTo({top:top, behavior:'smooth'});
+  }
+  navLinks.forEach(function(link){
+    link.addEventListener('click', function(){
+      scrollToSection(link.getAttribute('data-target'));
+    });
+  });
+
+  var sections = Array.prototype.slice.call(document.querySelectorAll('main section[id]'));
+  var navMap = {};
+  navLinks.forEach(function(link){ navMap[link.getAttribute('data-target')] = link; });
+
+  var navObserver = new IntersectionObserver(function(entries){
+    entries.forEach(function(entry){
+      var link = navMap[entry.target.id];
+      if(!link) return;
+      if(entry.isIntersecting){
+        navLinks.forEach(function(l){ l.classList.remove('active'); });
+        link.classList.add('active');
+        var scrollWrap = document.getElementById('topnavScroll');
+        var linkLeft = link.offsetLeft;
+        scrollWrap.scrollTo({left: linkLeft - 40, behavior:'smooth'});
+      }
+    });
+  },{rootMargin:'-40% 0px -50% 0px', threshold:0});
+  sections.forEach(function(sec){ navObserver.observe(sec); });
+
+  // ---- hide/show top nav on scroll direction, hidden during hero ----
+  var topnav = document.getElementById('topnav');
+  var heroEl = document.getElementById('hero');
+  var lastY = window.pageYOffset;
+  var heroObserver = new IntersectionObserver(function(entries){
+    entries.forEach(function(entry){
+      if(entry.isIntersecting){
+        topnav.classList.add('nav-hidden');
+      } else {
+        topnav.classList.remove('nav-hidden');
+      }
+    });
+  },{threshold:0.05});
+  heroObserver.observe(heroEl);
+
+  // ---- progress bar ----
+  var progressBar = document.getElementById('progressBar');
+  function updateProgress(){
+    var docHeight = document.documentElement.scrollHeight - window.innerHeight;
+    var scrolled = docHeight > 0 ? (window.pageYOffset / docHeight) * 100 : 0;
+    progressBar.style.width = scrolled + '%';
+  }
+  window.addEventListener('scroll', updateProgress, {passive:true});
+  updateProgress();
+
+  // ---- accordion ----
+  var accItems = document.querySelectorAll('.acc-item');
+  accItems.forEach(function(item){
+    var trigger = item.querySelector('.acc-trigger');
+    var panel = item.querySelector('.acc-panel');
+    trigger.addEventListener('click', function(){
+      var isOpen = item.classList.contains('open');
+      accItems.forEach(function(other){
+        other.classList.remove('open');
+        other.querySelector('.acc-panel').style.maxHeight = null;
+      });
+      if(!isOpen){
+        item.classList.add('open');
+        panel.style.maxHeight = panel.scrollHeight + 'px';
+      }
+    });
+  });
+})();
+</script>
+<p style="margin:0;padding:20px 24px;background:#eff1f1;color:#2c3235;font:15px/1.9 'Hiragino Sans','Noto Sans JP',sans-serif;text-align:center;position:relative;z-index:1"><a href="/zukai/" style="color:#2f5d73;text-decoration:underline;text-underline-offset:4px">図解の一覧へ戻る</a></p></body>
+</html>

@@ -1,0 +1,1150 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>動機づけ面接（MI）とは - 実践ガイド</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Hiragino Kaku Gothic ProN', 'Hiragino Sans', Meiryo, sans-serif;
+            line-height: 1.8;
+            color: #2d3748;
+            background: linear-gradient(180deg, #ffffff 0%, #e6f3f5 100%);
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        /* ヘッダー */
+        .header {
+            text-align: center;
+            padding: 60px 20px;
+            background: linear-gradient(135deg, #2C5F7D 0%, #4A9B9F 100%);
+            color: white;
+            border-radius: 0 0 50% 50% / 0 0 30px 30px;
+            margin-bottom: 60px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .header::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(255,255,255,0.1) 0%, transparent 70%);
+            animation: ripple 15s infinite;
+        }
+
+        @keyframes ripple {
+            0%, 100% { transform: scale(1) translate(0, 0); }
+            50% { transform: scale(1.1) translate(10px, 10px); }
+        }
+
+        .header h1 {
+            font-size: 2.5em;
+            margin-bottom: 20px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .header .subtitle {
+            font-size: 1.2em;
+            opacity: 0.95;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* セクション共通 */
+        .section {
+            background: white;
+            padding: 50px 40px;
+            margin-bottom: 40px;
+            border-radius: 20px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+            position: relative;
+        }
+
+        .section-title {
+            font-size: 2em;
+            color: #2C5F7D;
+            margin-bottom: 30px;
+            padding-bottom: 15px;
+            border-bottom: 3px solid #4A9B9F;
+            position: relative;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -3px;
+            left: 0;
+            width: 80px;
+            height: 3px;
+            background: #E8975D;
+        }
+
+        /* イントロ */
+        .intro-box {
+            background: linear-gradient(135deg, #fff5f0 0%, #ffe8dc 100%);
+            padding: 30px;
+            border-radius: 15px;
+            border-left: 5px solid #E8975D;
+            margin-bottom: 30px;
+        }
+
+        .problem-scenario {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            margin-top: 30px;
+        }
+
+        .scenario-card {
+            background: #f7fafc;
+            padding: 25px;
+            border-radius: 12px;
+            border: 2px solid #e2e8f0;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        .scenario-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            border-color: #4A9B9F;
+        }
+
+        .scenario-icon {
+            font-size: 3em;
+            text-align: center;
+            margin-bottom: 15px;
+        }
+
+        /* メカニズム説明 */
+        .mechanism-flow {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin: 40px 0;
+            flex-wrap: wrap;
+        }
+
+        .flow-step {
+            flex: 1;
+            min-width: 200px;
+            text-align: center;
+            padding: 20px;
+            background: linear-gradient(135deg, #f0f9ff 0%, #e0f2fe 100%);
+            border-radius: 15px;
+            margin: 10px;
+            position: relative;
+            transition: all 0.3s ease;
+        }
+
+        .flow-step:hover {
+            transform: scale(1.05);
+            box-shadow: 0 8px 25px rgba(74, 155, 159, 0.2);
+        }
+
+        .flow-step::after {
+            content: '→';
+            position: absolute;
+            right: -25px;
+            top: 50%;
+            transform: translateY(-50%);
+            font-size: 2em;
+            color: #4A9B9F;
+        }
+
+        .flow-step:last-child::after {
+            content: '';
+        }
+
+        /* 両価性の視覚化 */
+        .ambivalence-visual {
+            display: flex;
+            justify-content: space-around;
+            align-items: center;
+            margin: 40px 0;
+            position: relative;
+        }
+
+        .ambivalence-side {
+            flex: 1;
+            padding: 30px;
+            border-radius: 15px;
+            text-align: center;
+            position: relative;
+        }
+
+        .ambivalence-left {
+            background: linear-gradient(135deg, #e8f8e8 0%, #d4f4dd 100%);
+            border: 3px solid #48bb78;
+        }
+
+        .ambivalence-right {
+            background: linear-gradient(135deg, #fff5f5 0%, #fed7d7 100%);
+            border: 3px solid #f56565;
+        }
+
+        .ambivalence-center {
+            position: absolute;
+            left: 50%;
+            top: 50%;
+            transform: translate(-50%, -50%);
+            background: white;
+            padding: 20px;
+            border-radius: 50%;
+            width: 120px;
+            height: 120px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            box-shadow: 0 8px 30px rgba(0,0,0,0.15);
+            border: 4px solid #E8975D;
+            z-index: 10;
+        }
+
+        /* MIスピリット */
+        .spirit-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 25px;
+            margin-top: 30px;
+        }
+
+        .spirit-card {
+            background: linear-gradient(135deg, #ffffff 0%, #f8fcff 100%);
+            padding: 30px;
+            border-radius: 15px;
+            border: 2px solid #e2e8f0;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .spirit-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 5px;
+            height: 100%;
+            background: #4A9B9F;
+            transform: scaleY(0);
+            transition: transform 0.3s ease;
+        }
+
+        .spirit-card:hover::before {
+            transform: scaleY(1);
+        }
+
+        .spirit-card:hover {
+            transform: translateX(10px);
+            border-color: #4A9B9F;
+            box-shadow: 0 10px 30px rgba(74, 155, 159, 0.15);
+        }
+
+        .spirit-letter {
+            display: inline-block;
+            width: 50px;
+            height: 50px;
+            background: linear-gradient(135deg, #2C5F7D 0%, #4A9B9F 100%);
+            color: white;
+            border-radius: 12px;
+            text-align: center;
+            line-height: 50px;
+            font-size: 1.5em;
+            font-weight: bold;
+            margin-bottom: 15px;
+        }
+
+        /* プロセス */
+        .process-timeline {
+            position: relative;
+            margin: 50px 0;
+        }
+
+        .process-item {
+            display: flex;
+            align-items: flex-start;
+            margin-bottom: 40px;
+            position: relative;
+            padding-left: 80px;
+        }
+
+        .process-number {
+            position: absolute;
+            left: 0;
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(135deg, #4A9B9F 0%, #2C5F7D 100%);
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5em;
+            font-weight: bold;
+            box-shadow: 0 4px 15px rgba(74, 155, 159, 0.3);
+        }
+
+        .process-content {
+            flex: 1;
+            background: #f8fafc;
+            padding: 25px;
+            border-radius: 12px;
+            border-left: 4px solid #4A9B9F;
+        }
+
+        /* OARS技法 */
+        .oars-container {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 25px;
+            margin-top: 30px;
+        }
+
+        .oars-card {
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            border: 3px solid #e2e8f0;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .oars-card:hover {
+            border-color: #E8975D;
+            transform: translateY(-5px);
+            box-shadow: 0 12px 35px rgba(232, 151, 93, 0.2);
+        }
+
+        .oars-icon {
+            width: 70px;
+            height: 70px;
+            background: linear-gradient(135deg, #E8975D 0%, #F6AD86 100%);
+            border-radius: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 2em;
+            margin-bottom: 20px;
+            font-weight: bold;
+        }
+
+        /* チェンジトーク */
+        .changetalk-types {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 20px;
+            margin-top: 30px;
+        }
+
+        .changetalk-box {
+            padding: 25px;
+            border-radius: 12px;
+            border: 3px solid #48bb78;
+            background: linear-gradient(135deg, #f0fff4 0%, #e6ffed 100%);
+        }
+
+        .changetalk-box.preparation {
+            border-color: #4299e1;
+            background: linear-gradient(135deg, #ebf8ff 0%, #d6efff 100%);
+        }
+
+        .changetalk-box.commitment {
+            border-color: #9f7aea;
+            background: linear-gradient(135deg, #faf5ff 0%, #f3e8ff 100%);
+        }
+
+        /* 実践例 */
+        .dialogue-example {
+            background: #f7fafc;
+            padding: 30px;
+            border-radius: 15px;
+            margin: 25px 0;
+            border-left: 5px solid #4A9B9F;
+        }
+
+        .dialogue-line {
+            margin: 15px 0;
+            padding: 15px 20px;
+            border-radius: 10px;
+            position: relative;
+        }
+
+        .dialogue-line.client {
+            background: linear-gradient(135deg, #fff5f0 0%, #ffe8dc 100%);
+            margin-right: 60px;
+        }
+
+        .dialogue-line.supporter {
+            background: linear-gradient(135deg, #e6f3f5 0%, #d1e7eb 100%);
+            margin-left: 60px;
+        }
+
+        .dialogue-label {
+            font-weight: bold;
+            color: #2C5F7D;
+            margin-bottom: 8px;
+            display: block;
+        }
+
+        /* 注意点・限界 */
+        .warning-box {
+            background: linear-gradient(135deg, #fffaf0 0%, #fef5e7 100%);
+            padding: 30px;
+            border-radius: 15px;
+            border: 3px solid #F6AD86;
+            margin: 30px 0;
+        }
+
+        .warning-box h3 {
+            color: #c05621;
+            margin-bottom: 20px;
+        }
+
+        /* インタラクティブ要素 */
+        .expandable {
+            cursor: pointer;
+            position: relative;
+            padding-right: 40px;
+        }
+
+        .expandable::after {
+            content: '▼';
+            position: absolute;
+            right: 10px;
+            top: 50%;
+            transform: translateY(-50%);
+            transition: transform 0.3s ease;
+            font-size: 0.8em;
+            color: #4A9B9F;
+        }
+
+        .expandable.active::after {
+            transform: translateY(-50%) rotate(180deg);
+        }
+
+        .expandable-content {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s ease;
+        }
+
+        .expandable-content.active {
+            max-height: 1000px;
+        }
+
+        /* キーポイント */
+        .key-point {
+            background: linear-gradient(135deg, #E8975D 0%, #F6AD86 100%);
+            color: white;
+            padding: 25px 30px;
+            border-radius: 15px;
+            margin: 30px 0;
+            font-size: 1.1em;
+            box-shadow: 0 8px 25px rgba(232, 151, 93, 0.3);
+        }
+
+        /* リソース */
+        .resources {
+            background: #f7fafc;
+            padding: 40px;
+            border-radius: 20px;
+            margin-top: 40px;
+        }
+
+        .resource-link {
+            display: block;
+            padding: 15px 20px;
+            background: white;
+            border-radius: 10px;
+            margin: 10px 0;
+            text-decoration: none;
+            color: #2C5F7D;
+            border: 2px solid #e2e8f0;
+            transition: all 0.3s ease;
+        }
+
+        .resource-link:hover {
+            border-color: #4A9B9F;
+            transform: translateX(10px);
+            box-shadow: 0 4px 15px rgba(74, 155, 159, 0.15);
+        }
+
+        /* フッター */
+        .footer {
+            text-align: center;
+            padding: 40px 20px;
+            color: #718096;
+            margin-top: 60px;
+        }
+
+        /* レスポンシブ */
+        @media (max-width: 768px) {
+            .header h1 {
+                font-size: 1.8em;
+            }
+
+            .problem-scenario,
+            .spirit-grid,
+            .oars-container,
+            .changetalk-types {
+                grid-template-columns: 1fr;
+            }
+
+            .mechanism-flow {
+                flex-direction: column;
+            }
+
+            .flow-step::after {
+                content: '↓';
+                right: auto;
+                bottom: -25px;
+                top: auto;
+                left: 50%;
+                transform: translateX(-50%);
+            }
+
+            .ambivalence-visual {
+                flex-direction: column;
+            }
+
+            .ambivalence-center {
+                position: static;
+                transform: none;
+                margin: 20px auto;
+            }
+
+            .dialogue-line.client,
+            .dialogue-line.supporter {
+                margin-left: 0;
+                margin-right: 0;
+            }
+        }
+
+        /* アニメーション */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .section {
+            animation: fadeInUp 0.6s ease-out;
+        }
+
+        /* スクロールアニメーション用 */
+        .scroll-reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.6s ease;
+        }
+
+        .scroll-reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- ヘッダー -->
+        <header class="header">
+            <h1>動機づけ面接（MI）</h1>
+            <p class="subtitle">説得ではなく「引き出す」対話の技術<br>実践ガイド</p>
+        </header>
+
+        <!-- イントロ：就労支援の現場で起きていること -->
+        <section class="section scroll-reveal">
+            <h2 class="section-title">支援の現場で、こんな経験はありませんか？</h2>
+            
+            <div class="intro-box">
+                <p style="font-size: 1.1em; font-weight: bold;">「働きたいけど、働けない」という矛盾を抱えた利用者。どれだけ丁寧に説明しても、動き出せない。</p>
+            </div>
+
+            <div class="problem-scenario">
+                <div class="scenario-card">
+                    <div class="scenario-icon">💬</div>
+                    <h3 style="color: #2C5F7D; margin-bottom: 15px;">説得すればするほど...</h3>
+                    <p>「就活を始めた方がいいですよ」<br>→「でも、まだ早い気がします...」</p>
+                    <p style="margin-top: 15px; font-size: 0.95em; color: #718096;">アドバイスすればするほど、利用者は抵抗する。</p>
+                </div>
+
+                <div class="scenario-card">
+                    <div class="scenario-icon">🔄</div>
+                    <h3 style="color: #2C5F7D; margin-bottom: 15px;">同じ会話の繰り返し</h3>
+                    <p>「前回も同じ話をしましたよね？」<br>→「はい...すみません」</p>
+                    <p style="margin-top: 15px; font-size: 0.95em; color: #718096;">支援者も利用者も疲弊していく。</p>
+                </div>
+            </div>
+
+            <div class="key-point">
+                <strong>実は、この問題の原因は「利用者」ではなく「支援の方法」にあるかもしれません。</strong>
+            </div>
+        </section>
+
+        <!-- Part 1: なぜ従来のアプローチは機能しないのか -->
+        <section class="section scroll-reveal">
+            <h2 class="section-title">Part 1: なぜ従来のアプローチは機能しないのか</h2>
+            
+            <h3 style="color: #4A9B9F; margin-top: 30px; margin-bottom: 20px;">❌ 説得が逆効果になる心理メカニズム</h3>
+            
+            <div class="mechanism-flow">
+                <div class="flow-step">
+                    <strong>説得・助言</strong>
+                    <p style="margin-top: 10px; font-size: 0.9em;">「〜すべきです」<br>「〜した方がいいですよ」</p>
+                </div>
+                <div class="flow-step">
+                    <strong>心理的リアクタンス</strong>
+                    <p style="margin-top: 10px; font-size: 0.9em;">自由を奪われると感じる<br>↓<br>抵抗したくなる</p>
+                </div>
+                <div class="flow-step">
+                    <strong>維持トーク増加</strong>
+                    <p style="margin-top: 10px; font-size: 0.9em;">「でも...」<br>「無理です」<br>変化しない理由を語る</p>
+                </div>
+            </div>
+
+            <div style="background: #f0f9ff; padding: 25px; border-radius: 12px; margin-top: 30px;">
+                <h4 style="color: #2C5F7D; margin-bottom: 15px;">📌 重要な原理</h4>
+                <p style="font-size: 1.05em;">人は、<strong>自分自身が語った言葉</strong>によって動機づけられる。他人から押し付けられた言葉では動かない。</p>
+            </div>
+
+            <h3 style="color: #4A9B9F; margin-top: 40px; margin-bottom: 20px;">⚖️ 両価性（アンビバレンス）の正体</h3>
+            
+            <div class="ambivalence-visual">
+                <div class="ambivalence-side ambivalence-left">
+                    <h4 style="color: #2f855a; margin-bottom: 15px;">変わりたい</h4>
+                    <ul style="text-align: left; padding-left: 20px;">
+                        <li>経済的に自立したい</li>
+                        <li>社会とつながりたい</li>
+                        <li>家族を安心させたい</li>
+                    </ul>
+                </div>
+                <div class="ambivalence-center">
+                    <span style="font-size: 1.1em;">利用者の<br>本音</span>
+                </div>
+                <div class="ambivalence-side ambivalence-right">
+                    <h4 style="color: #c53030; margin-bottom: 15px;">変わりたくない</h4>
+                    <ul style="text-align: left; padding-left: 20px;">
+                        <li>失敗が怖い</li>
+                        <li>今の生活も悪くない</li>
+                        <li>変化はストレス</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="key-point">
+                <strong>両価性は「問題」ではなく「正常」</strong><br>
+                変化を前にして揺れ動くのは、人間として自然な反応です。
+            </div>
+        </section>
+
+        <!-- Part 2: MIの発見 -->
+        <section class="section scroll-reveal">
+            <h2 class="section-title">Part 2: 動機づけ面接（MI）の発見</h2>
+            
+            <div style="background: linear-gradient(135deg, #f0f9ff 0%, #e0f2fe 100%); padding: 30px; border-radius: 15px; margin-bottom: 30px;">
+                <h3 style="color: #2C5F7D; margin-bottom: 20px;">📚 どのように生まれたか</h3>
+                <p style="line-height: 1.9;">1980年代、アルコール依存症治療の研究で、ミラーとロルニックは「<strong>同じことを言っても、成功する治療者と失敗する治療者がいる</strong>」ことに気づきました。</p>
+                <p style="margin-top: 15px; line-height: 1.9;">成功する治療者の面談を分析したところ、彼らは<strong>「何を言うか」ではなく「どう関わるか」</strong>が違っていました。</p>
+            </div>
+
+            <h3 style="color: #4A9B9F; margin-bottom: 20px;">🔑 MIの核心発見</h3>
+
+            <div style="background: white; padding: 30px; border-radius: 15px; border: 3px solid #4A9B9F;">
+                <h4 style="color: #2C5F7D; margin-bottom: 20px; font-size: 1.3em;">チェンジトーク：変化を予測する言葉</h4>
+                <p style="margin-bottom: 20px;">クライエント自身が語る「変化に向かう言葉」が多いほど、実際に行動変容が起こりやすい。</p>
+                
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-top: 25px;">
+                    <div style="background: #e6ffed; padding: 20px; border-radius: 10px; border-left: 4px solid #48bb78;">
+                        <strong style="color: #2f855a;">✓ チェンジトーク例</strong>
+                        <ul style="margin-top: 10px; padding-left: 20px;">
+                            <li>「働きたい」（願望）</li>
+                            <li>「できると思う」（能力）</li>
+                            <li>「始めないと」（必要性）</li>
+                        </ul>
+                    </div>
+                    <div style="background: #fed7d7; padding: 20px; border-radius: 10px; border-left: 4px solid #f56565;">
+                        <strong style="color: #c53030;">✗ 維持トーク例</strong>
+                        <ul style="margin-top: 10px; padding-left: 20px;">
+                            <li>「でも無理」</li>
+                            <li>「自信がない」</li>
+                            <li>「今のままでいい」</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <div class="key-point" style="margin-top: 30px;">
+                <strong>MIの目的：クライエントからチェンジトークを引き出し、強化すること</strong>
+            </div>
+        </section>
+
+        <!-- Part 3: MIスピリット -->
+        <section class="section scroll-reveal">
+            <h2 class="section-title">Part 3: MIスピリット - 技法の前に姿勢</h2>
+            
+            <div style="background: linear-gradient(135deg, #fff5f0 0%, #ffe8dc 100%); padding: 25px; border-radius: 12px; margin-bottom: 30px;">
+                <p style="font-size: 1.05em;"><strong>MIは技法の集まりではありません。</strong><br>最も重要なのは、支援者の「姿勢（スピリット）」です。</p>
+            </div>
+
+            <h3 style="color: #4A9B9F; margin-bottom: 25px;">PACE：4つの基本姿勢</h3>
+
+            <div class="spirit-grid">
+                <div class="spirit-card">
+                    <div class="spirit-letter">P</div>
+                    <h4 style="color: #2C5F7D; margin-bottom: 12px;">Partnership（協働）</h4>
+                    <p style="font-size: 0.95em; line-height: 1.7;">教える立場ではなく、<strong>対等なパートナー</strong>として。<br>利用者は「自分自身の専門家」、私たちは「技術の専門家」。</p>
+                </div>
+
+                <div class="spirit-card">
+                    <div class="spirit-letter">A</div>
+                    <h4 style="color: #2C5F7D; margin-bottom: 12px;">Acceptance（受容）</h4>
+                    <p style="font-size: 0.95em; line-height: 1.7;"><strong>無条件の尊重</strong>と<strong>自律性の支持</strong>。<br>「あなたが決めることです」という姿勢。変化するか否かの決定権はクライエントにある。</p>
+                </div>
+
+                <div class="spirit-card">
+                    <div class="spirit-letter">C</div>
+                    <h4 style="color: #2C5F7D; margin-bottom: 12px;">Compassion（思いやり）</h4>
+                    <p style="font-size: 0.95em; line-height: 1.7;">クライエントの<strong>最善の利益を優先</strong>。<br>機関や自分の都合ではなく、クライエント中心に。</p>
+                </div>
+
+                <div class="spirit-card">
+                    <div class="spirit-letter">E</div>
+                    <h4 style="color: #2C5F7D; margin-bottom: 12px;">Evocation（喚起）</h4>
+                    <p style="font-size: 0.95em; line-height: 1.7;"><strong>答えはクライエントの内側にある</strong>。<br>教えるのではなく「引き出す」ことが私たちの役割。</p>
+                </div>
+            </div>
+
+            <div class="warning-box" style="margin-top: 35px;">
+                <h3>⚠️ 「修正反射」に要注意</h3>
+                <p>支援者は「問題を直さなければ」と考えがち。しかしMIでは、この衝動（修正反射）を抑え、クライエントの言葉を<strong>引き出し、反映する</strong>ことに徹します。</p>
+            </div>
+        </section>
+
+        <!-- Part 4: プロセスと技法 -->
+        <section class="section scroll-reveal">
+            <h2 class="section-title">Part 4: MIはどう動くのか</h2>
+            
+            <h3 style="color: #4A9B9F; margin-bottom: 25px;">🔄 4つのプロセス</h3>
+
+            <div class="process-timeline">
+                <div class="process-item">
+                    <div class="process-number">1</div>
+                    <div class="process-content">
+                        <h4 style="color: #2C5F7D; margin-bottom: 10px;">Engaging（かかわる）</h4>
+                        <p style="margin-bottom: 12px;"><strong>目的：</strong>信頼関係の構築</p>
+                        <p style="font-size: 0.95em; color: #4a5568;">いきなり就活の話をするのではなく、まず利用者の現在の生活、困りごと、興味関心を丁寧に聴く。</p>
+                    </div>
+                </div>
+
+                <div class="process-item">
+                    <div class="process-number">2</div>
+                    <div class="process-content">
+                        <h4 style="color: #2C5F7D; margin-bottom: 10px;">Focusing（フォーカスする）</h4>
+                        <p style="margin-bottom: 12px;"><strong>目的：</strong>会話の方向性を定める</p>
+                        <p style="font-size: 0.95em; color: #4a5568;">「今日はどのあたりから話してみますか？」利用者と一緒に話し合うテーマを決める。</p>
+                    </div>
+                </div>
+
+                <div class="process-item">
+                    <div class="process-number">3</div>
+                    <div class="process-content">
+                        <h4 style="color: #2C5F7D; margin-bottom: 10px;">Evoking（引き出す）⭐</h4>
+                        <p style="margin-bottom: 12px;"><strong>目的：</strong>変化への動機を引き出す<span style="background: #E8975D; color: white; padding: 2px 8px; border-radius: 5px; margin-left: 8px; font-size: 0.85em;">最重要</span></p>
+                        <p style="font-size: 0.95em; color: #4a5568;">「働くことの良いところは？」「理想の働き方ができたら、どう変わりますか？」チェンジトークを引き出す質問を使う。</p>
+                    </div>
+                </div>
+
+                <div class="process-item">
+                    <div class="process-number">4</div>
+                    <div class="process-content">
+                        <h4 style="color: #2C5F7D; margin-bottom: 10px;">Planning（計画する）</h4>
+                        <p style="margin-bottom: 12px;"><strong>目的：</strong>具体的な行動計画</p>
+                        <p style="font-size: 0.95em; color: #4a5568;"><strong>⚠️注意：</strong> 急がない！利用者の準備ができる前に計画を立てようとすると、抵抗が生まれる。</p>
+                    </div>
+                </div>
+            </div>
+
+            <h3 style="color: #4A9B9F; margin-top: 50px; margin-bottom: 25px;">🛠️ OARS：4つの中核技法</h3>
+            
+            <p style="margin-bottom: 25px;">オール（OARS）を使って、チェンジトークの魚を集めるイメージです。</p>
+
+            <div class="oars-container">
+                <div class="oars-card">
+                    <div class="oars-icon">O</div>
+                    <h4 style="color: #2C5F7D; margin-bottom: 12px;">Open Questions<br>（開かれた質問）</h4>
+                    <p style="font-size: 0.95em; margin-bottom: 15px;">「はい/いいえ」で答えられない質問。利用者に話してもらい、内省を促す。</p>
+                    <div style="background: #f7fafc; padding: 15px; border-radius: 8px; font-size: 0.9em;">
+                        <strong>例：</strong><br>
+                        ❌「就職したいですか？」<br>
+                        ✅「働くことについて、どんな風に考えていますか？」
+                    </div>
+                </div>
+
+                <div class="oars-card">
+                    <div class="oars-icon">A</div>
+                    <h4 style="color: #2C5F7D; margin-bottom: 12px;">Affirmations<br>（是認・肯定）</h4>
+                    <p style="font-size: 0.95em; margin-bottom: 15px;">利用者の強み、努力、価値を認め、言葉にして伝える。小さな一歩を見逃さない。</p>
+                    <div style="background: #f7fafc; padding: 15px; border-radius: 8px; font-size: 0.9em;">
+                        <strong>例：</strong><br>
+                        「体調が優れない中でも、今日ここに来られた。それだけでも大きな一歩だと思います。」
+                    </div>
+                </div>
+
+                <div class="oars-card">
+                    <div class="oars-icon">R</div>
+                    <h4 style="color: #2C5F7D; margin-bottom: 12px;">Reflections<br>（聞き返し・反映）</h4>
+                    <p style="font-size: 0.95em; margin-bottom: 15px;"><span style="background: #E8975D; color: white; padding: 2px 8px; border-radius: 5px; font-size: 0.85em;">最重要</span> 質問の2倍以上使う！利用者の言葉を自分の言葉で返す。</p>
+                    <div style="background: #f7fafc; padding: 15px; border-radius: 8px; font-size: 0.9em;">
+                        <strong>例：</strong><br>
+                        利用者「また面接に落ちて、もう嫌になります」<br>
+                        支援者「何度もチャレンジしている中で、疲れてしまっているんですね」
+                    </div>
+                </div>
+
+                <div class="oars-card">
+                    <div class="oars-icon">S</div>
+                    <h4 style="color: #2C5F7D; margin-bottom: 12px;">Summaries<br>（要約）</h4>
+                    <p style="font-size: 0.95em; margin-bottom: 15px;">会話の内容をまとめて提示。チェンジトークを集めて強調する。</p>
+                    <div style="background: #f7fafc; padding: 15px; border-radius: 8px; font-size: 0.9em;">
+                        <strong>例：</strong><br>
+                        「今日お話しいただいたことをまとめますね。働くことで経済的に自立したい、社会とのつながりを持ちたい。一方で、失敗への不安もある。そして、まずは生活リズムを整えることから始めたいと。」
+                    </div>
+                </div>
+            </div>
+
+            <h3 style="color: #4A9B9F; margin-top: 50px; margin-bottom: 25px;">💬 チェンジトークの種類</h3>
+
+            <div class="changetalk-types">
+                <div class="changetalk-box preparation">
+                    <h4 style="color: #2b6cb0; margin-bottom: 15px;">準備的チェンジトーク（DARN）</h4>
+                    <ul style="padding-left: 25px; line-height: 2;">
+                        <li><strong>D:</strong> Desire（願望）「〜したい」</li>
+                        <li><strong>A:</strong> Ability（能力）「〜できる」</li>
+                        <li><strong>R:</strong> Reasons（理由）「なぜなら〜」</li>
+                        <li><strong>N:</strong> Need（必要性）「〜する必要がある」</li>
+                    </ul>
+                </div>
+
+                <div class="changetalk-box commitment">
+                    <h4 style="color: #6b46c1; margin-bottom: 15px;">実行的チェンジトーク（CAT）</h4>
+                    <ul style="padding-left: 25px; line-height: 2;">
+                        <li><strong>C:</strong> Commitment「〜します」</li>
+                        <li><strong>A:</strong> Activation「準備できている」</li>
+                        <li><strong>T:</strong> Taking Steps「〜した」（既に行動）</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="key-point" style="margin-top: 30px;">
+                <strong>チェンジトークが出たら、必ず応答して強化する！</strong><br>
+                是認する、聞き返す、開かれた質問で探索する、要約で集める。
+            </div>
+        </section>
+
+        <!-- Part 5: 就労支援での実践 -->
+        <section class="section scroll-reveal">
+            <h2 class="section-title">Part 5: 就労支援での実践例</h2>
+            
+            <h3 style="color: #4A9B9F; margin-bottom: 20px;">📝 場面1：就職活動に消極的な利用者</h3>
+
+            <div class="dialogue-example">
+                <div class="dialogue-line client">
+                    <span class="dialogue-label">利用者：</span>
+                    就活、まだ早い気がします...
+                </div>
+
+                <div class="dialogue-line supporter">
+                    <span class="dialogue-label">❌ 悪い例（説得）：</span>
+                    もう利用開始から半年経ってますよ。そろそろ就活始めないと。
+                    <p style="margin-top: 10px; font-size: 0.9em; color: #c53030;">→ 抵抗を生む</p>
+                </div>
+
+                <div class="dialogue-line supporter">
+                    <span class="dialogue-label">✅ 良い例（MI）：</span>
+                    まだ準備ができていないと感じているんですね。（反映）<br>
+                    準備ができたと感じるには、何が必要だと思いますか？（開かれた質問）
+                </div>
+
+                <div class="dialogue-line client">
+                    <span class="dialogue-label">利用者：</span>
+                    もっと自信がついたら...
+                </div>
+
+                <div class="dialogue-line supporter">
+                    <span class="dialogue-label">支援者：</span>
+                    自信を持つことが大切なんですね。（反映）<br>
+                    どんなことができたら、自信がつきそうですか？（能力を引き出す質問）
+                </div>
+
+                <div class="dialogue-line client">
+                    <span class="dialogue-label">利用者：</span>
+                    人前で話す練習とか...（チェンジトーク！）
+                </div>
+
+                <div class="dialogue-line supporter">
+                    <span class="dialogue-label">支援者：</span>
+                    人前で話す経験を積むことが、自信につながりそうなんですね。（反映＋強化）<br>
+                    そういう機会、ここで作れないか一緒に考えてみましょうか？（協働的提案）
+                </div>
+            </div>
+
+            <h3 style="color: #4A9B9F; margin-top: 40px; margin-bottom: 20px;">📝 場面2：通所が不安定な利用者</h3>
+
+            <div class="dialogue-example">
+                <div class="dialogue-line supporter">
+                    <span class="dialogue-label">❌ 悪い例（命令）：</span>
+                    週3回は最低でも来てください。来ないと就職できませんよ。
+                    <p style="margin-top: 10px; font-size: 0.9em; color: #c53030;">→ 脅しになってしまう</p>
+                </div>
+
+                <div class="dialogue-line supporter">
+                    <span class="dialogue-label">✅ 良い例（MI）：</span>
+                    最近、通所が難しい日が続いているようですね。（反映）
+                </div>
+
+                <div class="dialogue-line client">
+                    <span class="dialogue-label">利用者：</span>
+                    朝起きられなくて...
+                </div>
+
+                <div class="dialogue-line supporter">
+                    <span class="dialogue-label">支援者：</span>
+                    朝起きることが大変なんですね。以前はどうでしたか？（反映＋過去の成功）
+                </div>
+
+                <div class="dialogue-line client">
+                    <span class="dialogue-label">利用者：</span>
+                    以前は何とか起きられたんですけど...（能力のチェンジトーク！）
+                </div>
+
+                <div class="dialogue-line supporter">
+                    <span class="dialogue-label">支援者：</span>
+                    以前は起きられていたんですね。（是認）<br>
+                    そのときと今で、何か違いますか？（差異に注目）
+                </div>
+
+                <div class="dialogue-line client">
+                    <span class="dialogue-label">利用者：</span>
+                    そういえば、以前は夜早く寝てました。
+                </div>
+
+                <div class="dialogue-line supporter">
+                    <span class="dialogue-label">支援者：</span>
+                    夜早く寝ることが、朝起きることに役立っていたんですね。（反映）<br>
+                    もし生活リズムを整えたいと思ったら、何から始められそうですか？（自律性尊重＋能力を引き出す）
+                </div>
+            </div>
+
+            <div style="background: #e6f3f5; padding: 25px; border-radius: 12px; margin-top: 30px;">
+                <h4 style="color: #2C5F7D; margin-bottom: 15px;">💡 ポイント</h4>
+                <ul style="padding-left: 25px; line-height: 2;">
+                    <li>説得・命令ではなく、<strong>反映と質問</strong></li>
+                    <li>過去の成功体験を<strong>是認</strong>する</li>
+                    <li><strong>「どうすればいいか」は利用者に考えてもらう</strong></li>
+                    <li>チェンジトークが出たら必ず<strong>応答して強化</strong></li>
+                </ul>
+            </div>
+        </section>
+
+        <!-- Part 6: よくある間違いと限界 -->
+        <section class="section scroll-reveal">
+            <h2 class="section-title">Part 6: よくある間違いと、MIの限界</h2>
+            
+            <h3 style="color: #c05621; margin-bottom: 20px;">⚠️ よくある間違い</h3>
+
+            <div style="display: grid; grid-template-columns: 1fr; gap: 20px; margin-bottom: 40px;">
+                <div style="background: #fffaf0; padding: 25px; border-radius: 12px; border-left: 5px solid #F6AD86;">
+                    <h4 style="color: #c05621; margin-bottom: 12px;">❌ 間違い1：「修正反射」に陥る</h4>
+                    <p style="margin-bottom: 10px;"><strong>例：</strong> 「就活、面倒くさいです」→「でも就職しないと、将来困りますよ！」</p>
+                    <p style="font-size: 0.95em; color: #744210;"><strong>改善：</strong> まず反映「就職活動が重荷に感じているんですね」</p>
+                </div>
+
+                <div style="background: #fffaf0; padding: 25px; border-radius: 12px; border-left: 5px solid #F6AD86;">
+                    <h4 style="color: #c05621; margin-bottom: 12px;">❌ 間違い2：質問しすぎる</h4>
+                    <p style="margin-bottom: 10px;">開かれた質問の連続で、尋問のようになる。</p>
+                    <p style="font-size: 0.95em; color: #744210;"><strong>改善：</strong> 質問と反映のバランス = 1:2 が理想</p>
+                </div>
+
+                <div style="background: #fffaf0; padding: 25px; border-radius: 12px; border-left: 5px solid #F6AD86;">
+                    <h4 style="color: #c05621; margin-bottom: 12px;">❌ 間違い3：急ぎすぎる（Planningに早く進みすぎる）</h4>
+                    <p style="margin-bottom: 10px;">利用者の準備ができる前に、行動計画を立てようとする。</p>
+                    <p style="font-size: 0.95em; color: #744210;"><strong>改善：</strong> チェンジトークを十分に引き出してから。準備のサイン（質問が増える、より強いチェンジトーク）を待つ。</p>
+                </div>
+
+                <div style="background: #fffaf0; padding: 25px; border-radius: 12px; border-left: 5px solid #F6AD86;">
+                    <h4 style="color: #c05621; margin-bottom: 12px;">❌ 間違い4：是認が形式的</h4>
+                    <p style="margin-bottom: 10px;">「すごいですね！」「頑張りましたね！」（具体性がない）</p>
+                    <p style="font-size: 0.95em; color: #744210;"><strong>改善：</strong> 「先週話したことを、実際にやってみたんですね。言葉だけでなく、行動に移せる力をお持ちなんだと感じます」</p>
+                </div>
+            </div>
+
+            <h3 style="color: #c05621; margin-bottom: 20px;">⚡ MIの限界 - 批判的視点</h3>
+
+            <div class="warning-box">
+                <h3>🔍 MIは万能ではない</h3>
+                <p style="margin-bottom: 15px; line-height: 1.8;">MIの創始者ミラーとロルニックは「MIというブランドネーム化を警戒している」と明言。<strong>技術を集めてもMIにはならない。スピリットが重要。</strong></p>
+                
+                <h4 style="color: #c05621; margin-top: 25px; margin-bottom: 12px;">MIだけでは不十分な場合：</h4>
+                <ul style="padding-left: 25px; line-height: 2; margin-bottom: 20px;">
+                    <li><strong>行動変容の具体的方法論がない</strong><br>→ 行動分析とセットで学ぶ必要がある</li>
+                    <li><strong>即座に行動する方法を教えていない</strong><br>→ 他の支援技法との統合が必要</li>
+                    <li><strong>「動機づけ」だけで全てが解決するわけではない</strong><br>→ 環境調整、スキルトレーニング、制度利用なども重要</li>
+                </ul>
+
+                <div style="background: white; padding: 20px; border-radius: 10px; margin-top: 20px;">
+                    <p style="font-size: 1.05em;"><strong>💡 重要な認識：</strong></p>
+                    <p style="margin-top: 10px; line-height: 1.8;">MIは「<strong>支援者の姿勢と対話の方法</strong>」を教えてくれる。しかし就労支援には、MIに加えて、職業訓練、環境整備、制度利用、企業開拓など、<strong>多様な要素</strong>が必要です。</p>
+                </div>
+            </div>
+
+            <div class="key-point" style="margin-top: 30px;">
+                <strong>MIは「魔法」ではなく「対話の技術」</strong><br>
+                謙虚に学び、他の手法と組み合わせ、スピリットを忘れずに実践することが大切です。
+            </div>
+        </section>
+
+        <!-- まとめ -->
+        <section class="section scroll-reveal">
+            <h2 class="section-title">まとめ：MIの核心</h2>
+            
+            <div style="background: linear-gradient(135deg, #2C5F7D 0%, #4A9B9F 100%); color: white; padding: 40px; border-radius: 20px; text-align: center;">
+                <h3 style="font-size: 1.8em; margin-bottom: 30px; line-height: 1.6;">変化への動機は、クライエントの内側にある。<br>私たちの役割は、それを引き出すこと。</h3>
+                
+                <div style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 25px; margin-top: 35px; text-align: left;">
+                    <div style="background: rgba(255,255,255,0.15); padding: 25px; border-radius: 12px;">
+                        <h4 style="margin-bottom: 15px; font-size: 1.2em;">🎯 MIの目的</h4>
+                        <p>クライエントからチェンジトークを引き出し、強化すること</p>
+                    </div>
+                    <div style="background: rgba(255,255,255,0.15); padding: 25px; border-radius: 12px;">
+                        <h4 style="margin-bottom: 15px; font-size: 1.2em;">💫 MIの本質</h4>
+                        <p>技法よりスピリット（PACE）が大切</p>
+                    </div>
+                    <div style="background: rgba(255,255,255,0.15); padding: 25px; border-radius: 12px;">
+                        <h4 style="margin-bottom: 15px; font-size: 1.2em;">🔑 実践のカギ</h4>
+                        <p>「教える」から「引き出す」へのシフト</p>
+                    </div>
+                    <div style="background: rgba(255,255,255,0.15); padding: 25px; border-radius: 12px;">
+                        <h4 style="margin-bottom: 15px; font-size: 1.2em;">⚖️ バランス</h4>
+                        <p>受容的でありながら方向性を持つ</p>
+                    </div>
+                </div>
+            </div>
+
+            <div style="background: #f7fafc; padding: 35px; border-radius: 15px; margin-top: 35px;">
+                <h3 style="color: #2C5F7D; margin-bottom: 20px; text-align: center;">今日から始められること</h3>
+                <ol style="padding-left: 25px; line-height: 2.2; font-size: 1.05em;">
+                    <li><strong>1日1回、開かれた質問を使う</strong></li>
+                    <li><strong>「でも」と言いたくなったら、反映に変える</strong></li>
+                    <li><strong>小さな前進を見つけて、是認する</strong></li>
+                    <li><strong>利用者の「変化への言葉」に耳を澄ます</strong></li>
+                </ol>
+            </div>
+        </section>
+
+        <!-- リソース -->
+        <section class="section scroll-reveal resources">
+            <h2 style="color: #2C5F7D; margin-bottom: 30px; font-size: 1.8em;">📚 さらに学ぶためのリソース</h2>
+            
+            <h3 style="color: #4A9B9F; margin-bottom: 20px;">推奨書籍</h3>
+            <a href="https://www.seiwa-pb.co.jp/search.html?search_menu=keyword&search_word=%E5%8B%95%E6%A9%9F%E3%81%A5%E3%81%91%E9%9D%A2%E6%8E%A5&x=0&y=0" target="_blank" class="resource-link">
+                📖 『動機づけ面接 第3版（上・下）』ミラー＆ロルニック著、原井宏明訳（星和書店）
+            </a>
+            <a href="https://www.seiwa-pb.co.jp/search/bo05/bn891.html" target="_blank" class="resource-link">
+                📖 『動機づけ面接 実践入門』磯村毅・原井宏明（星和書店）
+            </a>
+
+            <h3 style="color: #4A9B9F; margin-top: 35px; margin-bottom: 20px;">オンラインリソース</h3>
+            <a href="https://www.motivationalinterview.jp/" target="_blank" class="resource-link">
+                🌐 日本動機づけ面接協会（JAMI）
+            </a>
+            <a href="https://www.motivationalinterviewing.org/" target="_blank" class="resource-link">
+                🌐 MINT（Motivational Interviewing Network of Trainers）
+            </a>
+            <a href="https://kazetotaiyo.com/mi/introduction/" target="_blank" class="resource-link">
+                🌐 動機づけ面接を学ぶ（藤本豊氏のサイト）
+            </a>
+
+            <div style="background: linear-gradient(135deg, #fff5f0 0%, #ffe8dc 100%); padding: 25px; border-radius: 12px; margin-top: 30px;">
+                <p style="font-size: 1.05em; line-height: 1.8;"><strong>💡 学び方の推奨：</strong></p>
+                <p style="margin-top: 12px; line-height: 1.8;">ロールプレイ練習、録音での振り返り、ピアスーパービジョンを通じて、継続的にスキルを磨いていきましょう。MIは一生をかけて磨いていくスキルです。</p>
+            </div>
+        </section>
+
+        <!-- フッター -->
+        <footer class="footer">
+            <p style="font-size: 0.95em; line-height: 1.8;">このインフォグラフィックは、学習のために作成されました。<br>動機づけ面接の実践を通じて、利用者の自己決定と持続的な変化を支援していきましょう。</p>
+            <p style="margin-top: 20px; font-size: 0.9em;">© 2026 就労支援教育資料</p>
+        </footer>
+    </div>
+
+    <script>
+        // スクロールアニメーション
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('active');
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.scroll-reveal').forEach(el => {
+            observer.observe(el);
+        });
+
+        // 展開可能要素
+        document.querySelectorAll('.expandable').forEach(item => {
+            item.addEventListener('click', function() {
+                this.classList.toggle('active');
+                const content = this.nextElementSibling;
+                if (content && content.classList.contains('expandable-content')) {
+                    content.classList.toggle('active');
+                }
+            });
+        });
+
+        // スムーススクロール
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+    </script>
+<p style="margin:0;padding:20px 24px;background:#eff1f1;color:#2c3235;font:15px/1.9 'Hiragino Sans','Noto Sans JP',sans-serif;text-align:center;position:relative;z-index:1"><a href="/zukai/" style="color:#2f5d73;text-decoration:underline;text-underline-offset:4px">図解の一覧へ戻る</a></p></body>
+</html>

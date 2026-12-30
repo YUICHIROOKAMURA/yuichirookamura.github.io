@@ -1,0 +1,1008 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LD（限局性学習症）実践リファレンス｜見えない学びの困難を理解する</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@500;700;900&family=Noto+Sans+JP:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --navy:#1b2b4b;
+  --navy-deep:#101b32;
+  --teal:#2f7d78;
+  --teal-light:#5fa7a1;
+  --amber:#d99a3d;
+  --amber-light:#f0c477;
+  --cream:#f8f3e7;
+  --cream-deep:#efe6d3;
+  --paper:#fffdf8;
+  --ink:#22293a;
+  --ink-soft:#4a5468;
+  --line:#dcd3bd;
+  --danger:#b8543f;
+  --shadow: 0 10px 30px rgba(16,27,50,0.08);
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{
+  font-family:"Noto Sans JP",sans-serif;
+  color:var(--ink);
+  background:var(--cream);
+  line-height:1.85;
+  overflow-x:hidden;
+}
+h1,h2,h3,h4{font-family:"Noto Serif JP",serif;color:var(--navy);}
+img,svg{display:block;}
+.icon{width:1em;height:1em;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;vertical-align:-0.15em;}
+
+/* ===== NAV ===== */
+#navbar{
+  position:fixed;top:0;left:0;right:0;z-index:999;
+  background:rgba(27,43,75,0.97);
+  backdrop-filter:blur(6px);
+  color:#fff;
+  transform:translateY(-100%);
+  transition:transform .35s ease;
+  box-shadow:0 4px 20px rgba(0,0,0,0.2);
+}
+#navbar.show{transform:translateY(0);}
+.nav-inner{
+  max-width:900px;margin:0 auto;padding:10px 16px;
+  display:flex;align-items:center;justify-content:space-between;gap:10px;
+}
+.nav-title{font-family:"Noto Serif JP",serif;font-weight:700;font-size:0.95rem;letter-spacing:.03em;white-space:nowrap;}
+.nav-progress-wrap{flex:1;height:4px;background:rgba(255,255,255,0.15);border-radius:2px;overflow:hidden;margin-left:14px;}
+.nav-progress{height:100%;width:0%;background:var(--amber-light);transition:width .1s linear;}
+.nav-toggle{
+  background:rgba(255,255,255,0.12);border:none;color:#fff;border-radius:8px;
+  width:34px;height:34px;display:flex;align-items:center;justify-content:center;flex-shrink:0;
+}
+#navmenu{
+  max-width:900px;margin:0 auto;overflow:hidden;max-height:0;transition:max-height .3s ease;
+}
+#navmenu.open{max-height:70vh;overflow-y:auto;}
+#navmenu ul{list-style:none;padding:6px 16px 14px;display:flex;flex-direction:column;gap:2px;}
+#navmenu a{
+  display:block;color:#dfe3ee;text-decoration:none;font-size:0.88rem;padding:8px 10px;border-radius:8px;
+}
+#navmenu a:active,#navmenu a.active{background:rgba(255,255,255,0.1);color:#fff;}
+#navmenu .navnum{color:var(--amber-light);font-weight:700;margin-right:8px;}
+
+/* ===== LAYOUT ===== */
+.wrap{max-width:900px;margin:0 auto;padding:0 20px;}
+section{padding:64px 0 40px;position:relative;}
+.fade-el{opacity:0;transform:translateY(22px);transition:opacity .7s ease, transform .7s ease;}
+.fade-el.in{opacity:1;transform:translateY(0);}
+
+.section-tag{
+  display:inline-flex;align-items:center;gap:6px;
+  font-size:0.72rem;letter-spacing:.12em;font-weight:700;color:var(--teal);
+  background:rgba(47,125,120,0.1);border:1px solid rgba(47,125,120,0.25);
+  padding:5px 12px;border-radius:20px;margin-bottom:14px;
+}
+.section-num{
+  font-family:"Noto Serif JP",serif;font-weight:900;color:rgba(27,43,75,0.13);
+  font-size:3.4rem;line-height:1;position:absolute;top:8px;right:14px;letter-spacing:0;
+}
+h2.title{font-size:1.55rem;font-weight:700;line-height:1.5;margin-bottom:6px;position:relative;z-index:2;}
+h2.title small{display:block;font-family:"Noto Sans JP",sans-serif;font-weight:500;font-size:0.92rem;color:var(--ink-soft);margin-top:6px;}
+h3.sub{font-size:1.08rem;font-weight:700;color:var(--navy);margin:26px 0 12px;padding-left:12px;border-left:4px solid var(--amber);}
+p{margin-bottom:14px;font-size:0.97rem;color:var(--ink);}
+strong{color:var(--navy);font-weight:700;}
+.lead{font-size:1.03rem;color:var(--ink-soft);}
+
+/* ===== CARDS / BOXES ===== */
+.card{
+  background:var(--paper);border:1px solid var(--line);border-radius:16px;
+  padding:20px;box-shadow:var(--shadow);margin:18px 0;
+}
+.card-teal{border-color:rgba(47,125,120,0.3);background:linear-gradient(180deg,#fff,rgba(47,125,120,0.05));}
+.card-amber{border-color:rgba(217,154,61,0.35);background:linear-gradient(180deg,#fff,rgba(217,154,61,0.07));}
+.card-navy{background:var(--navy);color:#e9edf6;border:none;}
+.card-navy h3,.card-navy h4{color:#fff;}
+.card-navy p{color:#c7cee3;}
+
+.callout{
+  display:flex;gap:12px;padding:16px 18px;border-radius:14px;margin:18px 0;
+  background:#fff;border:1px solid var(--line);
+}
+.callout .ic{
+  width:34px;height:34px;border-radius:50%;flex-shrink:0;display:flex;align-items:center;justify-content:center;
+}
+.callout.warn .ic{background:rgba(184,84,63,0.12);color:var(--danger);}
+.callout.warn{border-color:rgba(184,84,63,0.3);}
+.callout.info .ic{background:rgba(47,125,120,0.12);color:var(--teal);}
+.callout.tip .ic{background:rgba(217,154,61,0.15);color:#a8721f;}
+.callout h4{font-size:0.92rem;margin-bottom:4px;color:var(--navy);}
+.callout p{font-size:0.9rem;margin-bottom:0;color:var(--ink-soft);}
+
+.evidence{
+  font-size:0.78rem;color:var(--ink-soft);background:var(--cream-deep);
+  border-radius:10px;padding:10px 14px;margin:10px 0 18px;border-left:3px solid var(--teal);
+}
+.evidence b{color:var(--teal);}
+
+/* misconception vs fact table */
+.vs-table{display:grid;grid-template-columns:1fr;gap:10px;margin:18px 0;}
+.vs-row{display:grid;grid-template-columns:1fr;gap:8px;}
+.vs-cell{border-radius:12px;padding:14px 16px;font-size:0.9rem;}
+.vs-x{background:rgba(184,84,63,0.07);border:1px solid rgba(184,84,63,0.25);}
+.vs-x .lbl{color:var(--danger);}
+.vs-o{background:rgba(47,125,120,0.07);border:1px solid rgba(47,125,120,0.25);}
+.vs-o .lbl{color:var(--teal);}
+.vs-cell .lbl{font-weight:700;font-size:0.78rem;display:flex;align-items:center;gap:6px;margin-bottom:4px;}
+
+/* domain cards (読字・書字・算数) */
+.domain-grid{display:flex;flex-direction:column;gap:14px;margin:20px 0;}
+.domain-card{
+  background:#fff;border:1px solid var(--line);border-radius:16px;overflow:hidden;box-shadow:var(--shadow);
+}
+.domain-head{
+  display:flex;align-items:center;gap:10px;padding:14px 16px;color:#fff;
+}
+.domain-head .icwrap{width:38px;height:38px;border-radius:10px;background:rgba(255,255,255,0.2);display:flex;align-items:center;justify-content:center;flex-shrink:0;}
+.domain-head h4{color:#fff;font-size:1.02rem;}
+.domain-head span{font-size:0.75rem;opacity:.85;font-family:"Noto Sans JP";font-weight:500;}
+.domain-body{padding:14px 16px;}
+.domain-body ul{list-style:none;padding:0;}
+.domain-body li{position:relative;padding-left:18px;margin-bottom:8px;font-size:0.9rem;color:var(--ink-soft);}
+.domain-body li::before{content:"";position:absolute;left:0;top:9px;width:6px;height:6px;border-radius:50%;background:var(--amber);}
+.d-read .domain-head{background:linear-gradient(135deg,var(--teal),#245f5b);}
+.d-write .domain-head{background:linear-gradient(135deg,#8b6ba8,#6a4f85);}
+.d-math .domain-head{background:linear-gradient(135deg,var(--amber),#b97b28);}
+
+/* brain flow diagram */
+.flow{display:flex;flex-direction:column;gap:0;margin:22px 0;}
+.flow-step{
+  background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px 16px;
+  display:flex;gap:12px;align-items:flex-start;box-shadow:var(--shadow);position:relative;
+}
+.flow-step .num{
+  width:30px;height:30px;border-radius:50%;background:var(--navy);color:#fff;flex-shrink:0;
+  display:flex;align-items:center;justify-content:center;font-weight:700;font-size:0.85rem;font-family:"Noto Serif JP";
+}
+.flow-step h4{font-size:0.94rem;margin-bottom:3px;}
+.flow-step p{font-size:0.86rem;margin-bottom:0;color:var(--ink-soft);}
+.flow-arrow{display:flex;justify-content:center;padding:2px 0;color:var(--teal);opacity:.7;}
+.flow-step.dim{background:var(--cream-deep);border-style:dashed;}
+
+/* stat bars */
+.stat-block{margin:20px 0;}
+.stat-row{margin-bottom:16px;}
+.stat-label{display:flex;justify-content:space-between;font-size:0.87rem;margin-bottom:6px;color:var(--ink-soft);}
+.stat-label b{color:var(--navy);}
+.bar-track{height:14px;background:var(--cream-deep);border-radius:8px;overflow:hidden;}
+.bar-fill{height:100%;border-radius:8px;width:0;transition:width 1.1s cubic-bezier(.2,.8,.2,1);background:linear-gradient(90deg,var(--teal),var(--teal-light));}
+.bar-fill.amber{background:linear-gradient(90deg,#b97b28,var(--amber-light));}
+
+/* timeline for adult recognition */
+.tl{position:relative;padding-left:26px;margin:22px 0;}
+.tl::before{content:"";position:absolute;left:8px;top:6px;bottom:6px;width:2px;background:var(--line);}
+.tl-item{position:relative;margin-bottom:22px;}
+.tl-item::before{content:"";position:absolute;left:-26px;top:3px;width:14px;height:14px;border-radius:50%;background:var(--amber);border:3px solid var(--paper);box-shadow:0 0 0 2px var(--amber);}
+.tl-item h4{font-size:0.92rem;margin-bottom:4px;}
+.tl-item p{font-size:0.87rem;color:var(--ink-soft);margin-bottom:0;}
+
+/* accommodation grid */
+.acc-grid{display:flex;flex-direction:column;gap:12px;margin:18px 0;}
+.acc-item{
+  display:flex;gap:12px;background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px 16px;box-shadow:var(--shadow);
+}
+.acc-item .icwrap{
+  width:36px;height:36px;border-radius:10px;background:rgba(47,125,120,0.12);color:var(--teal);
+  display:flex;align-items:center;justify-content:center;flex-shrink:0;
+}
+.acc-item h4{font-size:0.92rem;margin-bottom:3px;}
+.acc-item p{font-size:0.86rem;color:var(--ink-soft);margin-bottom:0;}
+
+/* checklist for staff */
+.checklist{list-style:none;padding:0;margin:18px 0;}
+.checklist li{
+  display:flex;gap:10px;align-items:flex-start;background:#fff;border:1px solid var(--line);
+  border-radius:12px;padding:12px 14px;margin-bottom:10px;font-size:0.9rem;box-shadow:var(--shadow);
+}
+.checklist .chk{
+  width:22px;height:22px;border-radius:6px;background:var(--teal);color:#fff;flex-shrink:0;
+  display:flex;align-items:center;justify-content:center;margin-top:1px;
+}
+
+/* limitation section */
+.limit-card{border-left:4px solid var(--danger);}
+
+/* hero */
+.hero{
+  min-height:92vh;display:flex;flex-direction:column;justify-content:center;
+  background:radial-gradient(circle at 20% 15%, rgba(47,125,120,0.35), transparent 55%),
+             radial-gradient(circle at 85% 80%, rgba(217,154,61,0.28), transparent 50%),
+             linear-gradient(160deg,var(--navy-deep),var(--navy) 60%,#233457);
+  color:#fff;position:relative;overflow:hidden;padding:100px 0 60px;
+}
+.hero::after{
+  content:"";position:absolute;inset:0;opacity:.06;
+  background-image:radial-gradient(circle,#fff 1px,transparent 1px);background-size:26px 26px;
+}
+.hero .wrap{position:relative;z-index:2;}
+.hero .kicker{font-size:0.8rem;letter-spacing:.2em;color:var(--amber-light);font-weight:700;margin-bottom:18px;}
+.hero h1{font-size:2.05rem;line-height:1.5;color:#fff;font-weight:700;margin-bottom:20px;}
+.hero h1 em{color:var(--amber-light);font-style:normal;}
+.hero p.lead{color:#c7cee3;font-size:1.0rem;max-width:640px;}
+.hero-badges{display:flex;flex-wrap:wrap;gap:8px;margin-top:26px;}
+.hero-badge{
+  font-size:0.76rem;background:rgba(255,255,255,0.08);border:1px solid rgba(255,255,255,0.18);
+  padding:6px 12px;border-radius:20px;color:#dfe3ee;
+}
+.scroll-hint{
+  position:absolute;bottom:26px;left:0;right:0;text-align:center;color:#aeb6cc;font-size:0.78rem;
+  animation:bob 2s ease-in-out infinite;
+}
+@keyframes bob{0%,100%{transform:translateY(0);}50%{transform:translateY(6px);}}
+
+/* section divider bg alternation */
+.bg-navy{background:var(--navy);color:#e6e9f2;}
+.bg-navy h2.title,.bg-navy h3.sub,.bg-navy .section-tag{color:#fff;}
+.bg-navy h3.sub{border-left-color:var(--amber-light);}
+.bg-navy .section-num{color:rgba(255,255,255,0.06);}
+.bg-navy p{color:#c7cee3;}
+.bg-navy strong{color:#fff;}
+.bg-navy .section-tag{background:rgba(255,255,255,0.1);border-color:rgba(255,255,255,0.25);color:var(--amber-light);}
+.bg-navy h2.title small{color:#a8b4cc;}
+.bg-navy .stat-label{color:#c7cee3;}
+.bg-navy .stat-label b{color:#fff;}
+.bg-navy .lead{color:#c7cee3;}
+.bg-navy .evidence{color:#b0bbd4;}
+.bg-navy .evidence b{color:var(--teal-light);}
+.bg-navy h3.sub{color:#fff;}
+
+/* footer */
+footer{
+  background:var(--navy-deep);color:#9aa4bd;text-align:center;padding:50px 20px 40px;font-size:0.85rem;
+}
+footer .sign{font-family:"Noto Serif JP",serif;color:#e6e9f2;font-size:1.05rem;margin-top:8px;letter-spacing:.05em;}
+
+/* refs */
+.refs{list-style:none;padding:0;font-size:0.82rem;}
+.refs li{padding:10px 0;border-bottom:1px solid var(--line);}
+.refs a{color:var(--teal);text-decoration:none;word-break:break-all;}
+.refs a:hover{text-decoration:underline;}
+.refs .rn{color:var(--amber);font-weight:700;margin-right:6px;}
+
+/* summary end card */
+.summary-grid{display:flex;flex-direction:column;gap:10px;margin:20px 0;}
+.summary-grid .item{
+  display:flex;gap:10px;background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.15);
+  border-radius:12px;padding:12px 14px;font-size:0.88rem;
+}
+.summary-grid .item b{color:var(--amber-light);}
+
+@media(min-width:640px){
+  .domain-grid{flex-direction:row;}
+  .domain-card{flex:1;}
+  .vs-row{grid-template-columns:1fr 1fr;}
+  h2.title{font-size:1.8rem;}
+  .hero h1{font-size:2.5rem;}
+}
+</style>
+</head>
+<body>
+<div id="navbar">
+  <div class="nav-inner">
+    <div class="nav-title">LD実践リファレンス</div>
+    <div class="nav-progress-wrap"><div class="nav-progress" id="navProgress"></div></div>
+    <button class="nav-toggle" id="navToggle" aria-label="目次">
+      <svg class="icon" viewBox="0 0 24 24" style="width:18px;height:18px;"><line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17" x2="20" y2="17"/></svg>
+    </button>
+  </div>
+  <div id="navmenu"><ul id="navList"></ul></div>
+</div>
+
+<!-- ================= HERO ================= -->
+<header class="hero">
+  <div class="wrap">
+    <div class="kicker">実践リファレンス</div>
+    <h1>「努力不足」に<em>見えてしまう</em><br>学びの困難の話。</h1>
+    <p class="lead">LD（教育の現場では「学習障害」、医療では「限局性学習症」）は、知的な遅れがないまま「読む」「書く」「計算する」の一部だけがうまく働かない状態です。本人にも周りにも見えにくいまま、職場での評価や自尊心に影響を与えます。5分で、その仕組みと支援の根拠を辿ります。</p>
+    <div class="hero-badges">
+      <span class="hero-badge">DSM-5-TR準拠</span>
+      <span class="hero-badge">文部科学省定義との対比</span>
+      <span class="hero-badge">職場での合理的配慮</span>
+      <span class="hero-badge">エビデンスと限界</span>
+    </div>
+  </div>
+  <div class="scroll-hint">↓ スクロールして読み進める</div>
+</header>
+
+<main id="main">
+<!-- ============ SECTION 01 ============ -->
+<section id="s1" class="fade-el">
+  <div class="wrap">
+    <span class="section-num">01</span>
+    <span class="section-tag">なぜ誤解されるのか</span>
+    <h2 class="title">頭は良いのに、なぜ「そこだけ」できないのか<small>LDは「見えない障害」と呼ばれる理由</small></h2>
+    <p class="lead">会話は流暢で、状況判断も的確。なのに、書類の文字を目で追うだけで疲れてしまう。数字を並べるとすぐに桁を間違える。LD（Learning Disabilities／学習障害・限局性学習症）を持つ人に接すると、支援者はまずこの「アンバランスさ」に戸惑います。</p>
+    <div class="callout warn">
+      <div class="ic"><svg class="icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><line x1="12" y1="8" x2="12" y2="13"/><line x1="12" y1="16" x2="12" y2="16.01"/></svg></div>
+      <div><h4>起こりやすい誤解</h4><p>「やる気があれば読めるはず」「練習不足」「確認が甘い」と評価されやすく、本人も「自分はダメな人間だ」と思い込みやすい状態です。</p></div>
+    </div>
+    <p>この図解では、LDが単なる「不器用さ」ではなく、脳の特定の情報処理プロセスに根ざした構造的な特性であることを、仕組みから理解していきます。</p>
+  </div>
+</section>
+
+<!-- ============ SECTION 02 ============ -->
+<section id="s2" class="fade-el bg-navy">
+  <div class="wrap">
+    <span class="section-num">02</span>
+    <span class="section-tag">2つの定義が併存</span>
+    <h2 class="title">「LD」という言葉には、実は2つの定義がある<small>教育の現場と、医療の現場で指すものが違う</small></h2>
+    <p>日本で「LD」と言うとき、背景にある定義は2種類あります。この違いを知らないまま話すと、スタッフ間や本人との対話でズレが生まれます。</p>
+    <div class="card card-teal" style="background:rgba(255,255,255,0.06);border-color:rgba(255,255,255,0.2);">
+      <h3 class="sub" style="color:#fff;border-left-color:var(--amber-light);">教育的定義：文部科学省（1999年）</h3>
+      <p style="margin-bottom:0;">「聞く」「話す」「読む」「書く」「計算する」「推論する」のうち特定の能力の習得と使用に、著しい困難を示す状態。知的発達の遅れはない。学校の通級指導教室で支援対象になる、生活・学習面の広い困難を含む概念です。</p>
+    </div>
+    <div class="card card-amber" style="background:rgba(255,255,255,0.06);border-color:rgba(255,255,255,0.2);">
+      <h3 class="sub" style="color:#fff;">医学的定義：DSM-5-TR「限局性学習症」（SLD）</h3>
+      <p style="margin-bottom:0;">対象は「読字」「書字表出」「算数」の3領域のみ。「聞く・話す」の困難はコミュニケーション症群という別の診断に分類されます。神経発達症群というカテゴリーに含まれ、国際的にはICD-11で「発達性学習症」と呼ばれます。</p>
+    </div>
+    <div class="evidence">
+      <b>根拠</b>：文部科学省初等中等教育局特別支援教育課「基礎資料集」（令和5年）、日本LD学会「LD等の用語解説」、DSM-5-TR（高橋三郎・大野裕監訳、医学書院）。教育的LDは医学的SLDより広い概念のため、「教育現場のLD＝医学的診断のSLD」とは限らない点に注意。
+    </div>
+    <p style="margin-bottom:0;">就労移行支援の現場で出会う利用者は、学校時代に教育的LDとして把握されていても医学的診断を受けていない場合も多く、この「用語のズレ」を知っておくと支援計画が立てやすくなります。</p>
+  </div>
+</section>
+
+<!-- ============ SECTION 03 ============ -->
+<section id="s3" class="fade-el">
+  <div class="wrap">
+    <span class="section-num">03</span>
+    <span class="section-tag">診断のものさし</span>
+    <h2 class="title">「頑張ったのにできない」が診断の出発点<small>DSM-5-TRの4つの基準</small></h2>
+    <p>かつての診断は「知能検査の結果」と「学力」の差（ディスクレパンシー）を基準にしていました。しかしこの方法は、知能が高い人の困難を見逃しやすく、逆に社会経済的に不利な環境の影響を障害と誤認しやすいという批判がありました。DSM-5-TRではこのモデルは廃止され、以下の基準に変わっています。</p>
+    <div class="flow">
+      <div class="flow-step">
+        <div class="num">A</div>
+        <div><h4>介入をしても6ヶ月以上、学習の困難が続く</h4><p>読字・書字表出・算数のうち、少なくとも1つの困難が、適切な指導を受けても改善しない状態が半年以上続く。</p></div>
+      </div>
+      <div class="flow-arrow"><svg class="icon" viewBox="0 0 24 24" style="width:20px;height:20px;"><line x1="12" y1="5" x2="12" y2="19"/><polyline points="19 12 12 19 5 12"/></svg></div>
+      <div class="flow-step">
+        <div class="num">B</div>
+        <div><h4>その困難が年齢に見合う学力より明らかに低い</h4><p>標準化された学力検査と臨床評価で、学業や仕事・日常生活に支障が出るレベルであることを確認する。</p></div>
+      </div>
+      <div class="flow-arrow"><svg class="icon" viewBox="0 0 24 24" style="width:20px;height:20px;"><line x1="12" y1="5" x2="12" y2="19"/><polyline points="19 12 12 19 5 12"/></svg></div>
+      <div class="flow-step">
+        <div class="num">C</div>
+        <div><h4>学齢期に始まっている</h4><p>大人になって初めて診断されることもあるが、困難の根は学齢期からある（要求が増える大人になって顕在化するケースが多い）。</p></div>
+      </div>
+      <div class="flow-arrow"><svg class="icon" viewBox="0 0 24 24" style="width:20px;height:20px;"><line x1="12" y1="5" x2="12" y2="19"/><polyline points="19 12 12 19 5 12"/></svg></div>
+      <div class="flow-step">
+        <div class="num">D</div>
+        <div><h4>他の要因では説明できない</h4><p>知的発達症、視覚・聴覚の障害、他の精神疾患、心理社会的な逆境、教育の質の問題、言語習得の途中であることなどが主な原因ではない。</p></div>
+      </div>
+    </div>
+    <div class="evidence"><b>根拠</b>：American Psychiatric Association「DSM-5 Specific Learning Disorder」診断基準要約、Tannock R.「DSM-5 Changes in Diagnostic Criteria for SLD」。IQ-学力ディスクレパンシーモデルの限界についての解説を含む。</div>
+  </div>
+</section>
+
+<!-- ============ SECTION 04 ============ -->
+<section id="s4" class="fade-el bg-navy">
+  <div class="wrap">
+    <span class="section-num">04</span>
+    <span class="section-tag">脳の中の仕組み</span>
+    <h2 class="title">文字を読むとき、脳の中で何が起きているか<small>「音」と「文字」をつなぐ回路のつまずき</small></h2>
+    <p>最も研究が進んでいるのは「読み」の困難（ディスレクシア／発達性読み書き障害）です。文字を読むという行為は、実は複数の脳部位の連携作業です。</p>
+    <div class="flow">
+      <div class="flow-step" style="background:rgba(255,255,255,0.06);border-color:rgba(255,255,255,0.2);">
+        <div class="num" style="background:var(--amber-light);color:var(--navy-deep);">1</div>
+        <div><h4 style="color:#fff;">文字の形を視覚的に捉える</h4><p style="color:#c7cee3;">後頭側頭部（左脳の視覚性単語形状領域）が文字列を「1つの単語の形」として素早く認識する。</p></div>
+      </div>
+      <div class="flow-arrow" style="color:var(--amber-light);"><svg class="icon" viewBox="0 0 24 24" style="width:20px;height:20px;"><line x1="12" y1="5" x2="12" y2="19"/><polyline points="19 12 12 19 5 12"/></svg></div>
+      <div class="flow-step" style="background:rgba(255,255,255,0.06);border-color:rgba(255,255,255,0.2);">
+        <div class="num" style="background:var(--amber-light);color:var(--navy-deep);">2</div>
+        <div><h4 style="color:#fff;">文字を「音」に変換する（音韻処理）</h4><p style="color:#c7cee3;">左脳の側頭-頭頂部が、文字と音の対応規則を使って音に変換する。ここがLD（特に読字障害）で最も一貫して機能低下が報告される部位。</p></div>
+      </div>
+      <div class="flow-arrow" style="color:var(--amber-light);"><svg class="icon" viewBox="0 0 24 24" style="width:20px;height:20px;"><line x1="12" y1="5" x2="12" y2="19"/><polyline points="19 12 12 19 5 12"/></svg></div>
+      <div class="flow-step" style="background:rgba(255,255,255,0.06);border-color:rgba(255,255,255,0.2);">
+        <div class="num" style="background:var(--amber-light);color:var(--navy-deep);">3</div>
+        <div><h4 style="color:#fff;">音と意味を結びつけ、理解する</h4><p style="color:#c7cee3;">前頭葉（下前頭回）が、変換された音の情報を保持・処理し、意味の理解につなげる。</p></div>
+      </div>
+    </div>
+    <p>脳の画像研究では、ディスレクシアのある人はこの<strong>2番目の「音に変換する」段階</strong>を担う領域の活動が弱く、代わりに他の領域を使って代償的に処理していることが分かっています。つまり「読めない」のではなく、「読むために脳が普通より多くの負荷をかけて処理している」状態です。</p>
+    <div class="callout tip" style="background:rgba(255,255,255,0.06);border-color:rgba(255,255,255,0.2);">
+      <div class="ic"><svg class="icon" viewBox="0 0 24 24"><path d="M9 18h6M10 22h4M12 2a7 7 0 0 0-4 12.7V17h8v-2.3A7 7 0 0 0 12 2z"/></svg></div>
+      <div><h4 style="color:#fff;">支援スタッフへの示唆</h4><p style="color:#c7cee3;">「読む・書く」に時間がかかる＝「脳のエネルギー消費が大きい」作業をしていると捉えると、業務中の疲労のたまりやすさにも納得がいきます。</p></div>
+    </div>
+    <div class="evidence" style="background:rgba(255,255,255,0.08);"><b>根拠</b>：Shaywitz et al.（PNAS, 2003）、Paulesu et al.（機能的神経画像メタ分析）、Richlan et al.（2009）による、ディスレクシアにおける左側頭-頭頂部・下前頭回の機能的活動低下の報告。訓練により活動が定型発達に近づく可塑性も報告されている。</div>
+  </div>
+</section>
+
+<!-- ============ SECTION 05 ============ -->
+<section id="s5" class="fade-el">
+  <div class="wrap">
+    <span class="section-num">05</span>
+    <span class="section-tag">知能とスキルの解離</span>
+    <h2 class="title">「知的な遅れがない」は、どういう意味か<small>知能というエンジンと、スキルという道具の違い</small></h2>
+    <p>LDの定義に共通して出てくる「知的な遅れがない」という表現は、支援スタッフが最も誤解しやすいポイントです。これは「知能」と「読み書き計算という特定のスキル」が、脳の中で別々の処理システムに支えられているために起こる解離です。</p>
+    <div class="card">
+      <h3 class="sub">比喩：エンジンとタイヤ</h3>
+      <p style="margin-bottom:0;">知能を車の「エンジン性能」、読字・書字・計算を「特定の道路を走るためのタイヤの一種」だと考えてみてください。エンジンが高性能でも、片方のタイヤだけ空気が抜けていれば、その道だけスムーズに走れません。他の道（会話・対人理解・作業手順の理解など）は問題なく走れることが多いのです。</p>
+    </div>
+    <p>そのため、知的能力を測る検査（WAIS等）では平均以上の結果が出ることも多く、面接や口頭でのやり取りだけでは特性に気づかれないまま就労に至るケースが少なくありません。</p>
+    <div class="callout info">
+      <div class="ic"><svg class="icon" viewBox="0 0 24 24"><path d="M9 18h6M10 22h4M12 2a7 7 0 0 0-4 12.7V17h8v-2.3A7 7 0 0 0 12 2z"/></svg></div>
+      <div><h4>現場での気づき方</h4><p>「話すと的確なのに、報告書だけ内容が薄い／時間がかかる」「口頭指示は理解が早いのに、マニュアルを読むと止まる」というギャップがあれば、LDの可能性を視野に入れる価値があります。</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ SECTION 06 ============ -->
+<section id="s6" class="fade-el">
+  <div class="wrap">
+    <span class="section-num">06</span>
+    <span class="section-tag">3つの領域</span>
+    <h2 class="title">読字・書字・算数、それぞれで起きていること<small>医学的SLDが対象とする3領域の具体像</small></h2>
+    <p>DSM-5-TRの限局性学習症は、この3つの領域のうち1つ以上に困難があることで診断されます。複数が重なる人も、1つだけの人もいます。</p>
+    <div class="domain-grid">
+      <div class="domain-card d-read">
+        <div class="domain-head">
+          <div class="icwrap"><svg class="icon" viewBox="0 0 24 24" style="color:#fff;"><path d="M4 5h16M4 5v14M20 5v14M4 19h16"/><path d="M8 9h8M8 13h5"/></svg></div>
+          <div><h4>読字の障害</h4><span>ディスレクシア／読み書き障害</span></div>
+        </div>
+        <div class="domain-body">
+          <ul>
+            <li>文字を音に変換するのに時間がかかり、逐次読み（一文字ずつ）になる</li>
+            <li>似た形の文字（「わ」「れ」等）や似た音を混同しやすい</li>
+            <li>読めても内容の理解に労力を使い切ってしまい、読解力が伸びにくい</li>
+            <li>音読は苦手でも、聞いて理解する力は保たれていることが多い</li>
+          </ul>
+        </div>
+      </div>
+      <div class="domain-card d-write">
+        <div class="domain-head">
+          <div class="icwrap"><svg class="icon" viewBox="0 0 24 24" style="color:#fff;"><path d="M12 20h9M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg></div>
+          <div><h4>書字表出の障害</h4><span>ディスグラフィア</span></div>
+        </div>
+        <div class="domain-body">
+          <ul>
+            <li>字の正確さ（誤字・脱字・鏡文字）や、文法・句読点のミスが多い</li>
+            <li>考えは頭にあるのに、それを文章として構成・表出するのに時間がかかる</li>
+            <li>手書きの負荷が高く、内容よりも「書く動作」に注意を取られる</li>
+            <li>タイピングやフリック入力では改善する人も多い</li>
+          </ul>
+        </div>
+      </div>
+      <div class="domain-card d-math">
+        <div class="domain-head">
+          <div class="icwrap"><svg class="icon" viewBox="0 0 24 24" style="color:#fff;"><rect x="4" y="4" width="16" height="16" rx="2"/><line x1="8" y1="9" x2="16" y2="9"/><line x1="8" y1="13" x2="12" y2="13"/><line x1="8" y1="17" x2="14" y2="17"/></svg></div>
+          <div><h4>算数の障害</h4><span>ディスカリキュリア</span></div>
+        </div>
+        <div class="domain-body">
+          <ul>
+            <li>数の大小・順序といった「数感覚」の直感的な理解が弱い</li>
+            <li>暗算のための数的事実（九九など）の記憶・定着が難しい</li>
+            <li>計算手順自体は理解できても、実行時にケアレスミスが増える</li>
+            <li>グラフや図表からの数値の読み取り、単位の換算でつまずきやすい</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+    <div class="evidence"><b>根拠</b>：DSM-5-TR診断基準（PsychDB、Carepatron要約版）、日本LD学会「LD等の用語解説」、一般社団法人小児心身医学会「限局性学習症」ページ。読字の困難にはほとんどの場合書字の困難も伴うため、臨床では「読み書き障害」と一括りに呼ばれることが多い。</div>
+  </div>
+</section>
+
+<!-- ============ SECTION 07 ============ -->
+<section id="s7" class="fade-el bg-navy">
+  <div class="wrap">
+    <span class="section-num">07</span>
+    <span class="section-tag">数字で見る</span>
+    <h2 class="title">実は珍しくない。そして単独では終わらない<small>有病率と、他の発達特性との重なり</small></h2>
+    <div class="stat-block">
+      <div class="stat-row">
+        <div class="stat-label"><span>学齢期の子どものうちSLD（限局性学習症）と推定される割合</span><b>5〜15%</b></div>
+        <div class="bar-track"><div class="bar-fill" data-w="20"></div></div>
+      </div>
+      <div class="stat-row">
+        <div class="stat-label"><span>成人のSLD有病率</span><b>約4%</b></div>
+        <div class="bar-track"><div class="bar-fill" data-w="10"></div></div>
+      </div>
+      <div class="stat-row">
+        <div class="stat-label"><span>ADHD（注意欠如・多動症）にLDが併存する割合</span><b>約30〜40%</b></div>
+        <div class="bar-track"><div class="bar-fill amber" data-w="35"></div></div>
+      </div>
+    </div>
+    <p>クラスに数人はいる規模感でありながら、大人になるまで気づかれない、あるいは「診断名」ではなく「勉強が苦手な人」として処理されてきた人が多いのが実情です。</p>
+    <div class="callout warn" style="background:rgba(255,255,255,0.06);border-color:rgba(255,255,255,0.2);">
+      <div class="ic"><svg class="icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><line x1="12" y1="8" x2="12" y2="13"/><line x1="12" y1="16" x2="12" y2="16.01"/></svg></div>
+      <div><h4 style="color:#fff;">ADHDとの見分けにくさ</h4><p style="color:#c7cee3;">ADHDは「注意の持続」に困難があるため学習に影響しますが、LDは「スキルそのもの」に困難があります。両者は原因が異なるため、ADHDの薬物治療で書字の困難が改善することもある一方、LDそのものへの対応（配慮・訓練）は別に必要です。見分けようとせず、両方の可能性を評価する姿勢が大切です。</p></div>
+    </div>
+    <div class="evidence" style="background:rgba(255,255,255,0.08);"><b>根拠</b>：DSM-5-TR基準（ハートクリニック「こころのはなし」、筑西いけだクリニックによる紹介：学齢期5〜15%・成人約4%）、筑西いけだクリニック／一般社団法人小児心身医学会（ADHDにおけるLD併存率30〜40%）、加賀佳美「ADHDの併存症―限局性学習症―」脳と発達 54(3):176-179, 2022。なお日本語話者に限定したディスレクシアの推定有病率は2〜3%とする研究もあり（発達障害情報・支援センター）、言語圏や測定方法により数値には幅がある。</div>
+  </div>
+</section>
+
+<!-- ============ SECTION 08 ============ -->
+<section id="s8" class="fade-el">
+  <div class="wrap">
+    <span class="section-num">08</span>
+    <span class="section-tag">誤解と実際</span>
+    <h2 class="title">「甘え」に見える行動の、本当の理由<small>よくある誤解と、その裏にある構造</small></h2>
+    <div class="vs-table">
+      <div class="vs-row">
+        <div class="vs-cell vs-x"><div class="lbl"><svg class="icon" viewBox="0 0 24 24" style="width:14px;height:14px;"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>誤解</div>マニュアルを読んでも覚えないのは、確認不足・やる気がないから</div>
+        <div class="vs-cell vs-o"><div class="lbl"><svg class="icon" viewBox="0 0 24 24" style="width:14px;height:14px;"><polyline points="20 6 9 17 4 12"/></svg>実際</div>文字を音に変換する処理に労力を使い切り、内容理解まで余力が残らないことがある。音声やチェックリスト形式にすると定着率が変わる場合がある。</div>
+      </div>
+      <div class="vs-row">
+        <div class="vs-cell vs-x"><div class="lbl"><svg class="icon" viewBox="0 0 24 24" style="width:14px;height:14px;"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>誤解</div>計算ミスが多いのは、注意力が足りない・雑だから</div>
+        <div class="vs-cell vs-o"><div class="lbl"><svg class="icon" viewBox="0 0 24 24" style="width:14px;height:14px;"><polyline points="20 6 9 17 4 12"/></svg>実際</div>数的事実（暗算の元になる記憶）の定着自体に困難があり、手順は理解していても毎回ゼロから計算し直すような負荷がかかっている。</div>
+      </div>
+      <div class="vs-row">
+        <div class="vs-cell vs-x"><div class="lbl"><svg class="icon" viewBox="0 0 24 24" style="width:14px;height:14px;"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>誤解</div>会話は普通にできるから、そこまで大変な障害ではないはず</div>
+        <div class="vs-cell vs-o"><div class="lbl"><svg class="icon" viewBox="0 0 24 24" style="width:14px;height:14px;"><polyline points="20 6 9 17 4 12"/></svg>実際</div>会話（聞く・話す）と、文字の読み書きは別の脳内システム。会話力の高さは読み書きの困難を否定する根拠にならない。</div>
+      </div>
+    </div>
+    <p style="margin-bottom:0;">こうした誤解が積み重なると、本人は「自分は努力が足りない」と学習性の無力感を抱きやすくなります。次のセクションで、その先に起きやすい問題を見ていきます。</p>
+  </div>
+</section>
+
+<!-- ============ SECTION 09 ============ -->
+<section id="s9" class="fade-el bg-navy">
+  <div class="wrap">
+    <span class="section-num">09</span>
+    <span class="section-tag">大人になって気づく</span>
+    <h2 class="title">「怠けている」と言われ続けた結果<small>見過ごされてきたLDと、二次的な困難</small></h2>
+    <div class="tl">
+      <div class="tl-item">
+        <h4 style="color:#fff;">学齢期：努力不足と評価される</h4>
+        <p>反復練習をしても成果が出にくく、「もっと頑張れば」という指導が繰り返される。本人はやり方ではなく自分の能力を疑い始める。</p>
+      </div>
+      <div class="tl-item">
+        <h4 style="color:#fff;">思春期以降：自尊心の低下</h4>
+        <p>「できない自分」への評価が積み重なり、不登校や対人関係の回避につながることがある。診断がつかないまま特性だけが残る。</p>
+      </div>
+      <div class="tl-item">
+        <h4 style="color:#fff;">就労後：職務内容の変化で表面化</h4>
+        <p>口頭中心の仕事から書類・報告・数値処理が増える職務に変わったタイミングで、これまで隠れていた困難が急に目立つようになる。</p>
+      </div>
+      <div class="tl-item">
+        <h4 style="color:#fff;">支援機関へ：適応障害やうつとして相談</h4>
+        <p>本人も支援者も「LD」という切り口を持たないまま、二次的な適応障害・抑うつ・不安として相談が始まることが多い。</p>
+      </div>
+    </div>
+    <div class="evidence" style="background:rgba(255,255,255,0.08);"><b>根拠</b>：一般社団法人小児心身医学会「限局性学習症」（反復練習をしても結果に結びつかず自尊心低下、不登校・適応障害に至る例の報告）、栃木県とちぎっ子「限局性学習症」ページ（成人後の社会適応を見据えた目標設定の必要性）。</div>
+    <p style="margin-bottom:0; color:#c7cee3;">就労移行支援の場面でLDに気づくということは、「本人の努力の問題」という物語を、「特性への対応の問題」という物語に書き換える作業でもあります。</p>
+  </div>
+</section>
+
+<!-- ============ SECTION 10 ============ -->
+<section id="s10" class="fade-el">
+  <div class="wrap">
+    <span class="section-num">10</span>
+    <span class="section-tag">支援法のエビデンス</span>
+    <h2 class="title">「訓練すれば治る」わけではないが、効果はある<small>構造化された指導法と、その限界</small></h2>
+    <p>読字の困難に対しては「構造化リテラシー（Structured Literacy）」と呼ばれる、文字と音の対応関係を明示的・系統的に教える指導法が、国際ディスレクシア協会などで推奨されています。多感覚（見る・聞く・書く動作を組み合わせる）指導法もその代表例です。</p>
+    <div class="card card-teal">
+      <h3 class="sub">エビデンスが示すこと</h3>
+      <p>40年分の読字指導研究を統合したメタ分析では、文字と音の対応を明示的かつ体系的に教える指導（グラフェニム-音素の対応訓練）に、リスクのある子どもへの効果が確認されています。多感覚指導についても、綴字などの成果に一定の効果を示すメタ分析があります。</p>
+    </div>
+    <div class="callout warn">
+      <div class="ic"><svg class="icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><line x1="12" y1="8" x2="12" y2="13"/><line x1="12" y1="16" x2="12" y2="16.01"/></svg></div>
+      <div><h4>批判的に見るべき点</h4><p>代表的な多感覚指導法「オートン・ギリンガム法」について行われたメタ分析では、「有望だが、確信を持って効果があるとは言えない」という評価が出ています。単一の指導法を「唯一の正解」として扱うことには根拠がなく、個人差に応じた調整が前提になります。</p></div>
+    </div>
+    <p>つまり支援は「訓練で完全に困難を消す」ものではなく、<strong>負荷を減らす工夫（配慮）と、スキルの一部を伸ばす指導を組み合わせる</strong>という現実的なアプローチが妥当です。就労移行支援の現場では、読み書き自体の訓練よりも、次のセクションで扱う「環境・道具の調整」が中心的な役割を持ちます。</p>
+    <div class="evidence"><b>根拠</b>：Hall et al.（2022, 2023）読字指導40年分のメタ分析、Stevens et al.（2021, Exceptional Children）Orton-Gillingham法のメタ分析（効果は「有望だが確信度は低い」との結論）。</div>
+  </div>
+</section>
+
+<!-- ============ SECTION 11 ============ -->
+<section id="s11" class="fade-el bg-navy">
+  <div class="wrap">
+    <span class="section-num">11</span>
+    <span class="section-tag">職場でできる工夫</span>
+    <h2 class="title">道具と環境を変えれば、できることが増える<small>合理的配慮とICT活用の具体例</small></h2>
+    <p>2021年の障害者差別解消法改正により、事業者による合理的配慮の提供は2024年4月1日から努力義務から法的義務に変わりました。特別扱いではなく、「その人が持つ力を発揮するための環境調整」という位置づけです。</p>
+    <div class="acc-grid">
+      <div class="acc-item" style="background:rgba(255,255,255,0.06);border-color:rgba(255,255,255,0.2);">
+        <div class="icwrap"><svg class="icon" viewBox="0 0 24 24"><path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2M12 19v4M8 23h8"/></svg></div>
+        <div><h4 style="color:#fff;">音声入力・読み上げソフト</h4><p style="color:#c7cee3;">書字が困難な場合は音声入力で文章を作成し、読字が困難な場合は文章を読み上げてもらうことで、内容理解や作業速度への負荷を減らせる。</p></div>
+      </div>
+      <div class="acc-item" style="background:rgba(255,255,255,0.06);border-color:rgba(255,255,255,0.2);">
+        <div class="icwrap"><svg class="icon" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><line x1="8" y1="9" x2="16" y2="9"/><line x1="8" y1="13" x2="16" y2="13"/><line x1="8" y1="17" x2="12" y2="17"/></svg></div>
+        <div><h4 style="color:#fff;">表計算ソフトの関数活用</h4><p style="color:#c7cee3;">計算が苦手な場合、Excel等の関数を使って自動計算する仕組みを作ることで、暗算・筆算のプロセスそのものを減らせる。一度作れば繰り返し使える。</p></div>
+      </div>
+      <div class="acc-item" style="background:rgba(255,255,255,0.06);border-color:rgba(255,255,255,0.2);">
+        <div class="icwrap"><svg class="icon" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg></div>
+        <div><h4 style="color:#fff;">タスク管理アプリ・視覚的スケジュール</h4><p style="color:#c7cee3;">文字量の多い指示書ではなく、アイコンや短い言葉で示すタスク管理ツールを使うことで、スケジュール調整の困難を軽減できる。</p></div>
+      </div>
+      <div class="acc-item" style="background:rgba(255,255,255,0.06);border-color:rgba(255,255,255,0.2);">
+        <div class="icwrap"><svg class="icon" viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg></div>
+        <div><h4 style="color:#fff;">自分専用のマニュアル化</h4><p style="color:#c7cee3;">一度やり方を教わった作業手順を、本人が理解しやすい形（写真・記号・簡潔な言葉）で記録し、毎回ゼロから考えずに再現できるようにする。</p></div>
+      </div>
+    </div>
+    <div class="evidence" style="background:rgba(255,255,255,0.08);"><b>根拠</b>：内閣府「合理的配慮の提供が義務化されます！」、日本心理検査センター「学習障害（LD）とは？その特徴とサポート方法」、国立障害者リハビリテーションセンター「リハマニュアル37 ICT機器活用」。ただし職場向けICT活用の効果は事例報告が中心で、学齢期の指導ほど厳密な効果検証（RCT等）は確立されていない点に留意。</div>
+  </div>
+</section>
+
+<!-- ============ SECTION 12 ============ -->
+<section id="s12" class="fade-el">
+  <div class="wrap">
+    <span class="section-num">12</span>
+    <span class="section-tag">現場での実践</span>
+    <h2 class="title">支援スタッフが、今日からできること<small>特性を前提にした対話と観察のポイント</small></h2>
+    <ul class="checklist">
+      <li><span class="chk"><svg class="icon" viewBox="0 0 24 24" style="width:13px;height:13px;color:#fff;"><polyline points="20 6 9 17 4 12"/></svg></span>
+        <span>「読める／書ける」を前提にした指示を、口頭・図・実演など複数の伝え方に分けて提示する</span></li>
+      <li><span class="chk"><svg class="icon" viewBox="0 0 24 24" style="width:13px;height:13px;color:#fff;"><polyline points="20 6 9 17 4 12"/></svg></span>
+        <span>「間違いの内容」を観察する（読み間違いのパターン、計算ミスの種類）。ミスの多さより、種類に手がかりがある</span></li>
+      <li><span class="chk"><svg class="icon" viewBox="0 0 24 24" style="width:13px;height:13px;color:#fff;"><polyline points="20 6 9 17 4 12"/></svg></span>
+        <span>本人に「どこで詰まる感覚があるか」を言語化してもらう時間を持つ（自己理解は配慮申請の土台になる）</span></li>
+      <li><span class="chk"><svg class="icon" viewBox="0 0 24 24" style="width:13px;height:13px;color:#fff;"><polyline points="20 6 9 17 4 12"/></svg></span>
+        <span>ADHDやASDなど他の特性との重なりを念頭に置き、単一の枠に決めつけずに評価する</span></li>
+      <li><span class="chk"><svg class="icon" viewBox="0 0 24 24" style="width:13px;height:13px;color:#fff;"><polyline points="20 6 9 17 4 12"/></svg></span>
+        <span>過去の「努力不足」という評価の積み重ねを前提に、まず「特性であって能力不足ではない」ことを言葉にして伝える</span></li>
+      <li><span class="chk"><svg class="icon" viewBox="0 0 24 24" style="width:13px;height:13px;color:#fff;"><polyline points="20 6 9 17 4 12"/></svg></span>
+        <span>職場実習・定着支援の場面では、配慮の「申請」だけでなく「使い続けられているか」の確認まで支援範囲に含める</span></li>
+    </ul>
+    <div class="callout tip">
+      <div class="ic"><svg class="icon" viewBox="0 0 24 24"><path d="M9 18h6M10 22h4M12 2a7 7 0 0 0-4 12.7V17h8v-2.3A7 7 0 0 0 12 2z"/></svg></div>
+      <div><h4>診断名がなくても、対応方針は立てられる</h4><p>医療機関での確定診断がない利用者も多くいます。診断名の有無にかかわらず、「どの場面で・どういう種類の困難が出るか」という行動レベルの観察に基づいて配慮を組み立てる姿勢が現実的です。</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ SECTION 13 ============ -->
+<section id="s13" class="fade-el bg-navy">
+  <div class="wrap">
+    <span class="section-num">13</span>
+    <span class="section-tag">批判的視点</span>
+    <h2 class="title">この概念の、押さえておきたい限界<small>グレーゾーン、過剰／過小診断、ラベリングの功罪</small></h2>
+    <div class="card limit-card" style="background:rgba(255,255,255,0.06);border-color:rgba(184,84,63,0.4);">
+      <h4 style="color:#fff;">① 診断基準はグレーゾーンを許容している</h4>
+      <p style="color:#c7cee3;">旧来のIQ-学力ディスクレパンシーモデルが廃止された背景には、境界線の引き方に絶対的な基準がないという議論があります。「どの程度困難があれば診断に至るか」は臨床的な総合判断に依存し、検査者や評価方法によって結果が変わり得ます。</p>
+    </div>
+    <div class="card limit-card" style="background:rgba(255,255,255,0.06);border-color:rgba(184,84,63,0.4);">
+      <h4 style="color:#fff;">② 見過ごされるケースと、過剰に診断されるケースの両方がある</h4>
+      <p style="color:#c7cee3;">知的能力が高い人は「困難を別の方法で補ってしまう」ため見逃されやすく、逆に環境要因（不十分な指導、言語習得の途中段階など）による学習の遅れがLDと誤診される可能性もDSM-5-TR自体が注意点として明記しています。</p>
+    </div>
+    <div class="card limit-card" style="background:rgba(255,255,255,0.06);border-color:rgba(184,84,63,0.4);">
+      <h4 style="color:#fff;">③ 支援法の効果は「有望」であって「確実」ではない</h4>
+      <p style="color:#c7cee3;">セクション10で見た通り、代表的な指導法のエビデンスにも一貫性の欠如があります。「この方法をやれば必ず改善する」という期待を支援者が持ちすぎると、本人にも過度な負担を強いることになります。</p>
+    </div>
+    <div class="card limit-card" style="background:rgba(255,255,255,0.06);border-color:rgba(184,84,63,0.4);">
+      <h4 style="color:#fff;">④ ラベリングは諸刃の剣</h4>
+      <p style="color:#c7cee3;">「LD」という枠組みは、努力不足という誤解から本人を守る一方で、「LDだから無理」という新たな決めつけを生むリスクもあります。診断や特性の把握は、可能性を狭めるためではなく、対応の選択肢を増やすために使うという原則を、支援者側が意識的に保つ必要があります。</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ SECTION 14：日本語固有の困難 ============ -->
+<section id="s_jp" class="fade-el">
+  <div class="wrap">
+    <span class="section-num">14</span>
+    <span class="section-tag">日本語という文字体系</span>
+    <h2 class="title">日本語のLDは「漢字の段階で」表れやすい<small>かな・漢字という2層構造が生む独自のパターン</small></h2>
+    <p class="lead">欧米の読字研究の多くはアルファベット言語を対象にしています。日本語は「ひらがな・カタカナ（表音文字）」と「漢字（表意文字）」が混在する世界でも特殊な文字体系を持っており、LDの現れ方も異なる特徴があります。</p>
+    <div class="card card-teal">
+      <h3 class="sub">日本語ディスレクシアの有病率</h3>
+      <p>Uno et al.（2009）の研究では、<strong>日本語話者の約8%</strong>にディスレクシアが存在すると報告されています。文字種別の困難の割合を見ると、読字の障害はひらがな0.2%・カタカナ1.4%・漢字6.9%、書字の障害はひらがな1.6%・カタカナ3.8%・漢字6.0%と、<strong>漢字の段階で急増</strong>する傾向があります（発達性ディスレクシア研究会ファクトシートより）。</p>
+    </div>
+    <h3 class="sub">「読めているように見える」ことが隠れみのになる</h3>
+    <p>ひらがな・カタカナは1文字1音の表音文字であるため、LD児・者も訓練や経験によって「ゆっくりなら読める」レベルまで達する場合があります。そのため<strong>ひらがなが読める段階では困難が見えにくく、漢字・英語の学習が本格化する段階で初めて顕在化</strong>するというパターンが多い、と日本のディスレクシア臨床では指摘されています。</p>
+    <div class="vs-table">
+      <div class="vs-row">
+        <div class="vs-cell vs-x">
+          <div class="lbl"><svg class="icon" viewBox="0 0 24 24" style="width:14px;height:14px;"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>漢字で困難が出やすいこと</div>
+          漢字の音読み・訓読みを記憶に定着させることが難しい。学年ごとの漢字テストは直前に覚えても数ヶ月後には抜け落ちる。書き順が体に入らず毎回迷う。
+        </div>
+        <div class="vs-cell vs-o">
+          <div class="lbl"><svg class="icon" viewBox="0 0 24 24" style="width:14px;height:14px;"><polyline points="20 6 9 17 4 12"/></svg>就労場面での具体的な影響</div>
+          書類・メール・報告書の作成で変換候補から選ぶのに時間がかかる。ひらがなで書くと「子どもっぽい」と受け取られる。宛名・正式な名称などの固有名詞で詰まる。
+        </div>
+      </div>
+    </div>
+    <div class="callout info">
+      <div class="ic"><svg class="icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg></div>
+      <div><h4>支援スタッフへの示唆</h4><p>「ひらがなは読める」という事実は、LDがないことを意味しません。漢字の読み書き・英語対応・長文の読解に絞って観察すると、困難のパターンが見えやすくなります。</p></div>
+    </div>
+    <div class="evidence"><b>根拠</b>：発達性ディスレクシア研究会ファクトシート第2版（宇野彰ら、Uno et al. 2009の有病率データおよび文字種別困難割合）。触るグリフ「日本語圏の発達性ディスレクシア研究の動向（過去20年）」（音韻処理・正字法的処理の両面の弱さについて）。なお日本語ディスレクシアの研究は欧米比で蓄積が少なく、数値の解釈には慎重さが必要。</div>
+  </div>
+</section>
+
+<!-- ============ SECTION 15：アセスメントと連携先 ============ -->
+<section id="s_assess" class="fade-el bg-navy">
+  <div class="wrap">
+    <span class="section-num">15</span>
+    <span class="section-tag">どうやって確かめるか</span>
+    <h2 class="title">気になったとき、次の一手は何か<small>アセスメントツールと外部連携先の基本</small></h2>
+    <p>就労移行支援スタッフが「LDかもしれない」と感じたとき、その先にどんな評価方法や連携先があるかを知っておくことは、適切な支援計画の土台になります。</p>
+    <h3 class="sub" style="color:#fff;">代表的なアセスメントツール</h3>
+    <div class="acc-grid">
+      <div class="acc-item" style="background:rgba(255,255,255,0.06);border-color:rgba(255,255,255,0.2);">
+        <div class="icwrap"><svg class="icon" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg></div>
+        <div>
+          <h4 style="color:#fff;">STRAW-R（改訂版 標準読み書きスクリーニング検査）</h4>
+          <p style="color:#c7cee3;">ひらがな・カタカナ・漢字の3表記別に読みの正確性・流暢性を評価できる日本語標準化検査。成人にも適用可能。公認心理師・言語聴覚士等の有資格者による実施が必要。合理的配慮申請の客観的資料としても使用される。</p>
+        </div>
+      </div>
+      <div class="acc-item" style="background:rgba(255,255,255,0.06);border-color:rgba(255,255,255,0.2);">
+        <div class="icwrap"><svg class="icon" viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg></div>
+        <div>
+          <h4 style="color:#fff;">K-ABC-II</h4>
+          <p style="color:#c7cee3;">認知能力（情報処理の仕方）と学習習得度（読み・書き・計算等）を同時に評価できる検査。「認知と習得のギャップ」を把握することで、LDのプロフィールを詳細に描くことができる。</p>
+        </div>
+      </div>
+      <div class="acc-item" style="background:rgba(255,255,255,0.06);border-color:rgba(255,255,255,0.2);">
+        <div class="icwrap"><svg class="icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg></div>
+        <div>
+          <h4 style="color:#fff;">WAIS-IV（成人知能検査）との関係</h4>
+          <p style="color:#c7cee3;">就労移行支援でよく使われるWAISは知的能力を測るもので、LDそのものは判定できない。「WISCだけではLDはわからない」という原則を支援スタッフが共有しておくことが重要。読み書きの困難が疑われる場合はSTRAW-Rなど専門検査への紹介が必要。</p>
+        </div>
+      </div>
+    </div>
+    <h3 class="sub" style="color:#fff;">外部連携先</h3>
+    <div class="tl">
+      <div class="tl-item">
+        <h4 style="color:#fff;">発達障害者支援センター（各都道府県）</h4>
+        <p>LDを含む発達障害のある人・家族・関係機関への相談・支援を行う専門機関。就労支援と日常生活支援の両方を担う。必要に応じてスタッフが就労先を訪問し、職場環境の調整を行う。</p>
+      </div>
+      <div class="tl-item">
+        <h4 style="color:#fff;">医療機関（小児神経科・精神科・児童精神科）</h4>
+        <p>確定診断・検査の実施・診断書・意見書の発行はここ。合理的配慮申請には医師の意見書が有効なケースが多い。大人のLDを扱う医療機関は限られるため、発達障害者支援センターに相談窓口を確認するのが現実的。</p>
+      </div>
+      <div class="tl-item">
+        <h4 style="color:#fff;">地域障害者職業センター</h4>
+        <p>ハローワークと連携しながら、就職・職場復帰・職場定着支援を行う。LDを含む障害のある方への職業評価・就労準備支援・ジョブコーチ支援（職場への同行）も提供。</p>
+      </div>
+    </div>
+    <div class="evidence" style="background:rgba(255,255,255,0.08);"><b>根拠</b>：千葉テストセンター・LD-Dyslexiaセンター（STRAW-R詳細）、東京大学先端科学技術研究センター近藤武夫「読み書きのアセスメント」（STRAW-R・K-ABC-IIの解説）、発達障害者支援センター公式ページ、地域障害者職業センター（独立行政法人高齢・障害・求職者雇用支援機構）。「WISCだけでLDはわからない」の根拠：SLD-Colorfulbird「STRAW-R」ページ。</div>
+  </div>
+</section>
+
+<!-- ============ SECTION 16：DCDとの関係 ============ -->
+<section id="s_dcd" class="fade-el">
+  <div class="wrap">
+    <span class="section-num">16</span>
+    <span class="section-tag">書字困難の2つの出所</span>
+    <h2 class="title">「字が下手・書くのが遅い」は、LDとは限らない<small>発達性協調運動症（DCD）という別の要因</small></h2>
+    <p>書字の困難は、①<strong>文字という記号を処理・記憶する問題（LD/書字表出の障害）</strong>と、②<strong>手や指を動かして「書く動作」を協調させる問題（DCD）</strong>という、起源の異なる2つの経路から生じます。支援の方向性が変わるため、区別して考えることが重要です。</p>
+    <div class="domain-grid">
+      <div class="domain-card" style="flex:1;">
+        <div class="domain-head" style="background:linear-gradient(135deg,#8b6ba8,#6a4f85);">
+          <div class="icwrap"><svg class="icon" viewBox="0 0 24 24" style="color:#fff;"><path d="M12 20h9M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg></div>
+          <div><h4>LD（書字表出の障害）</h4><span>文字処理の問題</span></div>
+        </div>
+        <div class="domain-body">
+          <ul>
+            <li>字の形・意味・音の結びつきが定着しにくい</li>
+            <li>誤字・脱字・文法ミスが多い</li>
+            <li>「考えを文章にする」段階でつまずく</li>
+            <li>タイピングでもミスが多い場合がある</li>
+          </ul>
+        </div>
+      </div>
+      <div class="domain-card" style="flex:1;">
+        <div class="domain-head" style="background:linear-gradient(135deg,#3a7ca5,#2c5f7a);">
+          <div class="icwrap"><svg class="icon" viewBox="0 0 24 24" style="color:#fff;"><path d="M18 8h1a4 4 0 0 1 0 8h-1M2 8h16v9a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4V8zM6 1v3M10 1v3M14 1v3"/></svg></div>
+          <div><h4>DCD（発達性協調運動症）</h4><span>運動協調の問題</span></div>
+        </div>
+        <div class="domain-body">
+          <ul>
+            <li>字の形は知っているが、手が思い通りに動かない</li>
+            <li>力の入れ方・速度・バランスの調整が難しい</li>
+            <li>タイピングに切り替えると改善するケースが多い</li>
+            <li>書くこと以外にも不器用さが目立つ</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+    <div class="callout warn">
+      <div class="ic"><svg class="icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><line x1="12" y1="8" x2="12" y2="13"/><line x1="12" y1="16" x2="12" y2="16.01"/></svg></div>
+      <div><h4>「タイピングで解決するかどうか」が一つの手がかり</h4><p>手書きは苦手でもタイピングでは明らかに改善する場合→DCDの関与が疑われる。タイピングでもミス・遅さが変わらない場合→LDの書字処理の問題が主な要因かもしれない。ただし両方が重なることもあるため、あくまで仮説形成の手がかりとして使う。</p></div>
+    </div>
+    <p>DCDの有病率は5〜8%（APA, 2022）とされ、LDよりも高い推定値が出ています。また、ADHDとの併存が55%超、ASDとの軽度の協調問題が89%という報告もあります。つまり就労移行支援の現場で「書くのが苦手」という困難に出会ったとき、LDだけを念頭に置くのではなく、DCDという視点も合わせて持つことで支援の幅が広がります。</p>
+    <div class="evidence"><b>根拠</b>：発達障害情報・支援センター「発達性協調運動症」（DCDの定義・有病率5〜8%・ADHD/ASD併存率）、厚生労働省「DCD支援マニュアル」（令和4年度）、J-STAGE「発達性協調運動症のある子どもの書字困難の特徴と感覚統合」（LD研究30巻1号）。DCDとLDの書字困難の鑑別については確立されたプロトコルがなく、OT（作業療法士）等の専門職との協働が推奨される。</div>
+  </div>
+</section>
+
+<!-- ============ SECTION 17：本人への伝え方 ============ -->
+<section id="s_disclose" class="fade-el bg-navy">
+  <div class="wrap">
+    <span class="section-num">17</span>
+    <span class="section-tag">自己理解と開示</span>
+    <h2 class="title">「これはあなたのせいではない」と伝えること<small>自己理解支援と職場への開示プロセス</small></h2>
+    <p>LDの可能性に気づいた後、支援スタッフが最初にやるべきことは、本人が「努力不足」という自己評価を「特性への対応」という枠組みに書き換える手助けをすることです。この段階を丁寧に行わないと、配慮申請の手続きだけが進んでも本人が動けないという状況が起きやすくなります。</p>
+    <div class="flow">
+      <div class="flow-step" style="background:rgba(255,255,255,0.06);border-color:rgba(255,255,255,0.2);">
+        <div class="num" style="background:var(--amber-light);color:var(--navy-deep);">1</div>
+        <div>
+          <h4 style="color:#fff;">困難の場面を具体的に言葉にする</h4>
+          <p style="color:#c7cee3;">「読み書きが苦手」という大雑把な理解ではなく、「漢字の入力に時間がかかる」「長文マニュアルを読むと内容が頭に入らない」という場面レベルの言語化を一緒に行う。</p>
+        </div>
+      </div>
+      <div class="flow-arrow" style="color:var(--amber-light);"><svg class="icon" viewBox="0 0 24 24" style="width:20px;height:20px;"><line x1="12" y1="5" x2="12" y2="19"/><polyline points="19 12 12 19 5 12"/></svg></div>
+      <div class="flow-step" style="background:rgba(255,255,255,0.06);border-color:rgba(255,255,255,0.2);">
+        <div class="num" style="background:var(--amber-light);color:var(--navy-deep);">2</div>
+        <div>
+          <h4 style="color:#fff;">「できないのか・時間をかければできるのか」を整理する</h4>
+          <p style="color:#c7cee3;">就職後の配慮申請では、困難の種類と程度を具体的に説明することが求められる。「まったくできない」と「時間をかければできる」では必要な配慮が変わるため、ここを整理することが支援の核心になる（産業医科大学・江口尚先生による就労支援上のポイント）。</p>
+        </div>
+      </div>
+      <div class="flow-arrow" style="color:var(--amber-light);"><svg class="icon" viewBox="0 0 24 24" style="width:20px;height:20px;"><line x1="12" y1="5" x2="12" y2="19"/><polyline points="19 12 12 19 5 12"/></svg></div>
+      <div class="flow-step" style="background:rgba(255,255,255,0.06);border-color:rgba(255,255,255,0.2);">
+        <div class="num" style="background:var(--amber-light);color:var(--navy-deep);">3</div>
+        <div>
+          <h4 style="color:#fff;">職場への伝え方を練る</h4>
+          <p style="color:#c7cee3;">「障害名を開示するかどうか」より先に、「どんな配慮があれば何ができるか」を本人の言葉で説明できるようにする。上司が異動した後も配慮が継続されるよう、できれば文書化・引継ぎを視野に入れる。</p>
+        </div>
+      </div>
+    </div>
+    <div class="callout tip" style="background:rgba(255,255,255,0.06);border-color:rgba(255,255,255,0.2);">
+      <div class="ic"><svg class="icon" viewBox="0 0 24 24"><path d="M9 18h6M10 22h4M12 2a7 7 0 0 0-4 12.7V17h8v-2.3A7 7 0 0 0 12 2z"/></svg></div>
+      <div><h4 style="color:#fff;">診断名がなくても開示は可能</h4><p style="color:#c7cee3;">「診断はないが、長文の読み取りに時間がかかる特性があり、〇〇という配慮があると業務がスムーズになります」という説明は診断名なしでも成立する。自己理解の深さが、開示の質を決める。</p></div>
+    </div>
+    <div class="evidence" style="background:rgba(255,255,255,0.08);"><b>根拠</b>：ミラトレノート「LD（学習障害）の人の仕事選びのポイント」（江口尚・産業医科大学教授による解説）、厚生労働省「就労移行支援事業所のための発達障害のある人の就労支援マニュアル」（自己理解・障害受容の段階的整理の重要性）。ディスクロージャーのプロセス論については確立した定式はなく、ここで示したのは実践的な枠組みである。</div>
+  </div>
+</section>
+
+<!-- ============ SECTION 18：強みの視点 ============ -->
+<section id="s_strength" class="fade-el">
+  <div class="wrap">
+    <span class="section-num">18</span>
+    <span class="section-tag">強みの視点（慎重に）</span>
+    <h2 class="title">「弱点の裏に強みがある」という単純化を超えて<small>困難と並存する能力について</small></h2>
+    <div class="callout warn">
+      <div class="ic"><svg class="icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><line x1="12" y1="8" x2="12" y2="13"/><line x1="12" y1="16" x2="12" y2="16.01"/></svg></div>
+      <div><h4>「LDがあるから〇〇が得意」は根拠が薄い</h4><p>「ディスレクシアの人は空間認識が優れている」「右脳が発達している」という言説は広く流布していますが、集団レベルの厳密な科学的根拠は乏しく、個人に適用することには慎重であるべきです。「弱点の裏返しとして強みがある」という単純な補償モデルは、現状では仮説の域を出ません。</p></div>
+    </div>
+    <h3 class="sub">それでも支援に活かせる視点</h3>
+    <p>強みの概念を完全に排除する必要はありません。重要なのは<strong>「LDだから〇〇が得意なはず」という先入観ではなく、その人が実際に困難と格闘する中で獲得した具体的な能力や習慣を見つける</strong>というアプローチです。</p>
+    <div class="acc-grid">
+      <div class="acc-item">
+        <div class="icwrap"><svg class="icon" viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></div>
+        <div><h4>代償的に発達した対話・口頭説明の力</h4><p>書字への依存を減らすために口頭でのやり取りを多用してきた結果、説明・交渉・関係構築が得意になっているケースがある。</p></div>
+      </div>
+      <div class="acc-item">
+        <div class="icwrap"><svg class="icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg></div>
+        <div><h4>「うまくいかないこと」への耐性と工夫の習慣</h4><p>繰り返し失敗してきた経験から、「どこで詰まるか」を自分でモニタリングする習慣が身についている人が少なくない。これは問題発見・改善提案に活かせる場面がある。</p></div>
+      </div>
+      <div class="acc-item">
+        <div class="icwrap"><svg class="icon" viewBox="0 0 24 24"><path d="M14.5 10c-.83 0-1.5-.67-1.5-1.5v-5c0-.83.67-1.5 1.5-1.5s1.5.67 1.5 1.5v5c0 .83-.67 1.5-1.5 1.5z"/><path d="M20.5 10H19V8.5c0-.83.67-1.5 1.5-1.5s1.5.67 1.5 1.5-.67 1.5-1.5 1.5z"/><path d="M9.5 14c.83 0 1.5.67 1.5 1.5v5c0 .83-.67 1.5-1.5 1.5S8 21.33 8 20.5v-5c0-.83.67-1.5 1.5-1.5z"/></svg></div>
+        <div><h4>得意な処理モードの把握</h4><p>視覚的・空間的に考えることが得意な人、口頭で考えると整理しやすい人など、「どういう入力・出力形式が合うか」は個人差が大きい。強みの探索は特性の把握として行い、ラベリングとして行わない。</p></div>
+      </div>
+    </div>
+    <p>支援スタッフとして最も有用なのは、「あなたにはこういう強みがあるはず」と先に枠を与えることではなく、<strong>実際の作業観察と対話の中から、その人固有の「うまくいく条件」を一緒に発見していく</strong>姿勢です。</p>
+    <div class="evidence"><b>根拠</b>：Kaien「LDとは？種類ごとの特徴と仕事選びのポイント」（得意・不得意の把握を基点とした仕事選びの重要性）、知能発達検査室「STRAW-Rとは？」（強みを活かしつつ弱みを補うアプローチの紹介）。「LDがあると空間認識が優れる」という言説の根拠の乏しさについては、査読論文レベルの系統的レビューが未確立であることを踏まえて記述。</div>
+  </div>
+</section>
+
+<!-- ============ SECTION 14→19（まとめ） ============ -->
+<section id="s14" class="fade-el">
+  <div class="wrap">
+    <span class="section-num">19</span>
+    <span class="section-tag">まとめ</span>
+    <h2 class="title">まとめ：構造を知ることが、最初の配慮になる<small>5分間の要点整理</small></h2>
+    <div class="card card-navy">
+      <div class="summary-grid">
+        <div class="item"><b>①</b><span>LDには「教育的定義（文科省）」と「医学的定義（DSM-5-TR）」の2つがあり、指す範囲が異なる。</span></div>
+        <div class="item"><b>②</b><span>診断は「知能と学力の差」ではなく、「介入をしても6ヶ月以上続く困難」を基準にする方式に変わった。</span></div>
+        <div class="item"><b>③</b><span>読字の困難は、文字を音に変換する脳内処理（音韻処理）の機能的な違いと関連している。</span></div>
+        <div class="item"><b>④</b><span>知能と読み書き計算のスキルは別のシステム。「知的な遅れがない」は「他の力で困難を隠せてしまう」ことでもある。</span></div>
+        <div class="item"><b>⑤</b><span>ADHDとの併存が3〜4割と高く、単独の枠で見ないことが重要。</span></div>
+        <div class="item"><b>⑥</b><span>構造化指導のエビデンスは「有望だが確実ではない」。職場では訓練よりも環境調整（ICT・合理的配慮）が中心になる。</span></div>
+        <div class="item"><b>⑦</b><span>診断名の有無より、「どの場面でどんな種類の困難が出るか」という行動観察が実践的な支援の出発点になる。</span></div>
+      </div>
+    </div>
+    <p>次回の朝礼やケース検討の場で、担当している利用者の中に「読み書き・計算」と「会話・対人理解」の間にギャップがある方がいないか、一緒に振り返ってみませんか。</p>
+  </div>
+</section>
+
+<!-- ============ REFERENCES ============ -->
+<section id="s15" class="fade-el">
+  <div class="wrap">
+    <h3 class="sub">参考文献・情報源</h3>
+    <ul class="refs">
+      <li><span class="rn">01</span>American Psychiatric Association, <em>DSM-5 Specific Learning Disorder</em> 診断基準要約 — <a href="https://www.psychiatry.org/File%20Library/Psychiatrists/Practice/DSM/APA_DSM-5-Specific-Learning-Disorder.pdf" target="_blank" rel="noopener">psychiatry.org</a></li>
+      <li><span class="rn">02</span>Tannock R., <em>DSM-5 Changes in Diagnostic Criteria for Specific Learning Disabilities</em> — <a href="https://dyslexiaida.org/dsm-5-changes-in-diagnostic-criteria-for-specific-learning-disabilities-sld1-what-are-the-implications/" target="_blank" rel="noopener">dyslexiaida.org</a></li>
+      <li><span class="rn">03</span>文部科学省初等中等教育局特別支援教育課「基礎資料集」（令和5年3月9日）— 出典紹介：<a href="https://www.hugmate.net/index/v/495/" target="_blank" rel="noopener">はぐめいと（レデックス）</a></li>
+      <li><span class="rn">04</span>発達障害情報・支援センター「限局性学習症」— <a href="https://hattatsu.go.jp/supporter/healthcare_health/about-sld/" target="_blank" rel="noopener">hattatsu.go.jp</a></li>
+      <li><span class="rn">05</span>日本LD学会「LD等の用語解説」— <a href="https://www.jald.or.jp/info/glossary/" target="_blank" rel="noopener">jald.or.jp</a></li>
+      <li><span class="rn">06</span>Shaywitz B.A. et al., <em>Neural deficits in children with dyslexia ameliorated by behavioral remediation</em>, PNAS, 2003 — <a href="https://www.pnas.org/doi/10.1073/pnas.0030098100" target="_blank" rel="noopener">pnas.org</a></li>
+      <li><span class="rn">07</span><em>Deficient orthographic and phonological representations in children with dyslexia</em>, PMC — <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC2617739/" target="_blank" rel="noopener">pmc.ncbi.nlm.nih.gov</a></li>
+      <li><span class="rn">08</span>一般社団法人小児心身医学会「限局性学習症」— <a href="https://www.jisinsin.jp/general/typical_diseases/%E9%99%90%E5%B1%80%E6%80%A7%E5%AD%A6%E7%BF%92%E7%97%87/" target="_blank" rel="noopener">jisinsin.jp</a></li>
+      <li><span class="rn">09</span>筑西いけだクリニック「限局性学習症（SLD）」— <a href="https://ikeda-iin.net/%E9%99%90%E5%B1%80%E6%80%A7%E5%AD%A6%E7%BF%92%E7%97%87%EF%BC%88sld%EF%BC%89" target="_blank" rel="noopener">ikeda-iin.net</a></li>
+      <li><span class="rn">10</span>ハートクリニック「こころのはなし」限局性学習症（有病率：学齢期5〜15%、成人約4%の出典紹介）— <a href="https://www.e-heartclinic.com/kokoro-info/special/speech_5.html" target="_blank" rel="noopener">e-heartclinic.com</a></li>
+      <li><span class="rn">10b</span>Uno A, Wydell TN, Haruhara N, Kaneko M, Shinya N. "Relationship between Reading/Writing Skills and Cognitive Abilities among Japanese Primary-School Children: Normal Readers versus Poor Readers (dyslexics)." <em>Reading and Writing</em> 22(7):755-789, 2009（日本語話者の有病率約8%・文字種別困難割合の根拠）— <a href="https://doi.org/10.1007/s11145-008-9108-7" target="_blank" rel="noopener">doi.org</a></li>
+      <li><span class="rn">11</span>加賀佳美「ADHDの併存症―限局性学習症―」脳と発達 54(3):176-179, 2022 — <a href="https://www.jstage.jst.go.jp/article/ojjscn/54/3/54_176/_article/-char/ja" target="_blank" rel="noopener">J-STAGE</a></li>
+      <li><span class="rn">12</span>Hall C. et al., 読字指導メタ分析（Frontiers in Education, 2026 掲載論文内で引用）— <a href="https://www.frontiersin.org/journals/education/articles/10.3389/feduc.2026.1703169/full" target="_blank" rel="noopener">frontiersin.org</a></li>
+      <li><span class="rn">13</span>Stevens E.A. et al., <em>Current State of the Evidence: Orton-Gillingham Reading Interventions</em>, PMC — <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC8497161/" target="_blank" rel="noopener">pmc.ncbi.nlm.nih.gov</a></li>
+      <li><span class="rn">14</span>政府広報オンライン「事業者による障害のある人への『合理的配慮の提供』が義務化」（改正障害者差別解消法・令和6年4月1日施行）— <a href="https://www.gov-online.go.jp/article/202402/entry-5611.html" target="_blank" rel="noopener">gov-online.go.jp</a></li>
+      <li><span class="rn">15</span>この番号は使っていません</li>
+      <li><span class="rn">16</span>Kaien「大人の限局性学習症（SLD）とは？特徴や診断基準、対策と支援方法を解説」（Excel関数活用等の対処法の紹介元）— <a href="https://www.kaien-lab.com/aboutdd/ld/" target="_blank" rel="noopener">kaien-lab.com</a></li>
+      <li><span class="rn">17</span>国立障害者リハビリテーションセンター「リハマニュアル37 ICT機器活用 第4巻 発達障害児者編」— <a href="https://www.rehab.go.jp/application/files/6216/4860/6055/37_ICT_4__.pdf" target="_blank" rel="noopener">rehab.go.jp</a></li>
+      <li><span class="rn">18</span>MSDマニュアル プロフェッショナル版「学習症の概要」— <a href="https://www.msdmanuals.com/ja-jp/professional/19-%E5%B0%8F%E5%85%90%E7%A7%91/%E5%AD%A6%E7%BF%92%E7%97%87%E3%81%8A%E3%82%88%E3%81%B3%E7%99%BA%E9%81%94%E7%97%87/%E5%AD%A6%E7%BF%92%E7%97%87%E3%81%AE%E6%A6%82%E8%A6%81" target="_blank" rel="noopener">msdmanuals.com</a></li>
+    </ul>
+    <p style="font-size:0.78rem;color:var(--ink-soft);margin-top:16px;">※本リファレンスは臨床診断や個別アセスメントに代わるものではありません。個別の対応は必ず本人の状態・希望と、必要に応じて医療・専門機関の評価を踏まえてご検討ください。</p>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div>実践リファレンス</div>
+  <div class="sign">岡村雄一郎</div>
+</footer>
+
+<script>
+(function(){
+  // ---- build nav list from sections ----
+  var sections = Array.prototype.slice.call(document.querySelectorAll('main > section[id]'));
+  var navList = document.getElementById('navList');
+  sections.forEach(function(sec){
+    var tagEl = sec.querySelector('.section-tag');
+    var titleEl = sec.querySelector('h2.title, h3.sub');
+    var numEl = sec.querySelector('.section-num');
+    var label = titleEl ? titleEl.childNodes[0].textContent.trim() : (tagEl ? tagEl.textContent.trim() : sec.id);
+    var li = document.createElement('li');
+    var a = document.createElement('a');
+    a.href = 'javascript:void(0)';
+    a.dataset.target = sec.id;
+    var numText = numEl ? numEl.textContent.trim() : '';
+    a.innerHTML = (numText ? '<span class="navnum">'+numText+'</span>' : '') + label;
+    a.onclick = function(){
+      document.getElementById(sec.id).scrollIntoView({behavior:'smooth', block:'start'});
+      closeMenu();
+    };
+    li.appendChild(a);
+    navList.appendChild(li);
+  });
+
+  var navbar = document.getElementById('navbar');
+  var navProgress = document.getElementById('navProgress');
+  var navToggle = document.getElementById('navToggle');
+  var navMenu = document.getElementById('navmenu');
+  var hero = document.querySelector('.hero');
+
+  function closeMenu(){ navMenu.classList.remove('open'); }
+  navToggle.addEventListener('click', function(){ navMenu.classList.toggle('open'); });
+
+  // ---- scroll handling: show navbar after hero, update progress, active link ----
+  var navLinks = Array.prototype.slice.call(navList.querySelectorAll('a'));
+  function onScroll(){
+    var scrollY = window.scrollY || window.pageYOffset;
+    var heroH = hero.offsetHeight;
+    if(scrollY > heroH * 0.6){ navbar.classList.add('show'); } else { navbar.classList.remove('show'); }
+
+    var docH = document.documentElement.scrollHeight - window.innerHeight;
+    var pct = docH > 0 ? Math.min(100, (scrollY / docH) * 100) : 0;
+    navProgress.style.width = pct + '%';
+
+    var current = null;
+    sections.forEach(function(sec){
+      var rect = sec.getBoundingClientRect();
+      if(rect.top <= 140 && rect.bottom > 140){ current = sec.id; }
+    });
+    navLinks.forEach(function(a){
+      a.classList.toggle('active', a.dataset.target === current);
+    });
+  }
+  window.addEventListener('scroll', onScroll, {passive:true});
+  onScroll();
+
+  // ---- fade-in on scroll ----
+  var fadeEls = document.querySelectorAll('.fade-el');
+  var io = new IntersectionObserver(function(entries){
+    entries.forEach(function(entry){
+      if(entry.isIntersecting){
+        entry.target.classList.add('in');
+        // trigger bar fills inside this section
+        var bars = entry.target.querySelectorAll('.bar-fill');
+        bars.forEach(function(b){
+          var w = b.getAttribute('data-w');
+          if(w){ setTimeout(function(){ b.style.width = w + '%'; }, 150); }
+        });
+        io.unobserve(entry.target);
+      }
+    });
+  }, {threshold:0.12, rootMargin:'0px 0px -40px 0px'});
+  fadeEls.forEach(function(el){ io.observe(el); });
+})();
+</script>
+<p style="margin:0;padding:20px 24px;background:#eff1f1;color:#2c3235;font:15px/1.9 'Hiragino Sans','Noto Sans JP',sans-serif;text-align:center;position:relative;z-index:1"><a href="/zukai/" style="color:#2f5d73;text-decoration:underline;text-underline-offset:4px">図解の一覧へ戻る</a></p></body>
+</html>

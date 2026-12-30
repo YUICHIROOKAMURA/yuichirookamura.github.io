@@ -1,0 +1,1047 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>全般性不安症（GAD）実践リファレンス｜心配が止まらない仕組みを理解する</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@500;700;900&family=Noto+Sans+JP:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --navy:#0f2438;
+  --navy-2:#1b3a56;
+  --teal:#2f7a72;
+  --teal-light:#5ea89d;
+  --amber:#c98a2c;
+  --amber-light:#e3ac5c;
+  --cream:#f6f2e9;
+  --cream-2:#efe8d8;
+  --ink:#1c2a33;
+  --line:#d8cfb8;
+  --white:#ffffff;
+  --danger:#a5473b;
+}
+*{box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{
+  margin:0;
+  background:var(--cream);
+  color:var(--ink);
+  font-family:"Noto Sans JP",sans-serif;
+  line-height:1.85;
+  -webkit-font-smoothing:antialiased;
+}
+h1,h2,h3,h4{
+  font-family:"Noto Serif JP",serif;
+  color:var(--navy);
+  margin:0 0 0.6em 0;
+  line-height:1.5;
+}
+p{margin:0 0 1em 0;}
+.wrap{max-width:760px;margin:0 auto;padding:0 24px;}
+img,svg{display:block;}
+
+/* ---------- Sticky Nav ---------- */
+#nav{
+  position:sticky;top:0;z-index:50;
+  background:rgba(15,36,56,0.96);
+  backdrop-filter:blur(6px);
+  border-bottom:1px solid rgba(255,255,255,0.08);
+}
+#nav .navwrap{
+  max-width:760px;margin:0 auto;padding:10px 20px;
+  display:flex;align-items:center;gap:14px;
+  overflow-x:auto;scrollbar-width:none;
+}
+#nav .navwrap::-webkit-scrollbar{display:none;}
+#nav .navlabel{
+  color:var(--amber-light);font-size:12px;font-weight:700;letter-spacing:.06em;
+  white-space:nowrap;flex:0 0 auto;font-family:"Noto Serif JP",serif;
+}
+#nav button.navlink{
+  background:none;border:none;color:#cfd9e2;font-family:"Noto Sans JP",sans-serif;
+  font-size:12.5px;font-weight:500;white-space:nowrap;cursor:pointer;
+  padding:6px 10px;border-radius:20px;transition:background .2s,color .2s;flex:0 0 auto;
+}
+#nav button.navlink:hover,#nav button.navlink:focus-visible{background:rgba(94,168,157,0.25);color:#fff;}
+#nav button.navlink.active{background:var(--teal);color:#fff;}
+
+/* ---------- Progress bar ---------- */
+#progress{position:fixed;top:0;left:0;height:3px;background:linear-gradient(90deg,var(--teal),var(--amber));z-index:60;width:0%;transition:width .1s;}
+
+/* ---------- Reveal on scroll ---------- */
+.reveal{opacity:0;transform:translateY(18px);transition:opacity .7s ease,transform .7s ease;}
+.reveal.in{opacity:1;transform:translateY(0);}
+
+/* ---------- Hero ---------- */
+#hero{
+  background:radial-gradient(ellipse at top, var(--navy-2) 0%, var(--navy) 60%);
+  color:#eef2f4;padding:76px 0 64px;position:relative;overflow:hidden;
+}
+#hero::after{
+  content:"";position:absolute;inset:0;
+  background-image:radial-gradient(rgba(255,255,255,0.05) 1px, transparent 1px);
+  background-size:22px 22px;opacity:.5;pointer-events:none;
+}
+#hero .wrap{position:relative;z-index:1;}
+.eyebrow{
+  display:inline-flex;align-items:center;gap:8px;
+  color:var(--amber-light);font-size:13px;font-weight:700;letter-spacing:.08em;
+  border:1px solid rgba(227,172,92,0.4);border-radius:20px;padding:5px 14px;margin-bottom:22px;
+}
+#hero h1{color:#fff;font-size:clamp(28px,6vw,40px);font-weight:900;letter-spacing:.01em;}
+#hero .lede{color:#c7d2da;font-size:16.5px;max-width:60ch;}
+.hero-stats{display:flex;gap:14px;flex-wrap:wrap;margin-top:32px;}
+.hstat{
+  background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.12);
+  border-radius:12px;padding:14px 16px;flex:1 1 140px;
+}
+.hstat .num{font-family:"Noto Serif JP",serif;font-size:24px;font-weight:900;color:var(--amber-light);}
+.hstat .cap{font-size:12px;color:#b7c3cc;margin-top:2px;}
+.scrollcue{
+  margin-top:40px;color:#8fa2ac;font-size:12px;display:flex;align-items:center;gap:8px;
+}
+.scrollcue svg{animation:bob 1.6s ease-in-out infinite;}
+@keyframes bob{0%,100%{transform:translateY(0);}50%{transform:translateY(6px);}}
+
+/* ---------- Sections ---------- */
+section{padding:56px 0;position:relative;}
+section.alt{background:var(--cream-2);}
+.sec-eyebrow{
+  font-size:12.5px;font-weight:700;color:var(--teal);letter-spacing:.08em;
+  display:flex;align-items:center;gap:8px;margin-bottom:10px;
+}
+.sec-eyebrow .ico{color:var(--amber);}
+h2.sec-title{font-size:clamp(21px,4vw,26px);}
+.sub{color:#5a6c76;font-size:15px;max-width:56ch;margin-bottom:28px;}
+
+/* ---------- Icon circle ---------- */
+.icon-circle{
+  width:44px;height:44px;border-radius:50%;
+  background:var(--navy);display:flex;align-items:center;justify-content:center;flex:0 0 auto;
+}
+.icon-circle.teal{background:var(--teal);}
+.icon-circle.amber{background:var(--amber);}
+.icon-circle svg{width:22px;height:22px;stroke:#fff;fill:none;stroke-width:1.8;}
+
+/* ---------- Cards ---------- */
+.card{
+  background:#fff;border:1px solid var(--line);border-radius:14px;padding:22px;
+  box-shadow:0 1px 2px rgba(15,36,56,0.04);
+}
+.card + .card{margin-top:14px;}
+
+/* ---------- Evidence badge ---------- */
+.badge{
+  display:inline-flex;align-items:center;gap:6px;font-size:11.5px;font-weight:700;
+  padding:4px 11px;border-radius:20px;letter-spacing:.03em;white-space:nowrap;
+}
+.badge.high{background:#e3efe9;color:#1f6b52;}
+.badge.mid{background:#fbeed9;color:#8a5a12;}
+.badge.low{background:#f3e6e2;color:#94402f;}
+.badge::before{content:"";width:7px;height:7px;border-radius:50%;background:currentColor;}
+
+/* ---------- Compare table (normal vs pathological) ---------- */
+.compare{display:grid;grid-template-columns:1fr 1fr;gap:12px;}
+@media(max-width:520px){.compare{grid-template-columns:1fr;}}
+.compare .col{border-radius:14px;padding:20px;}
+.compare .col.ok{background:#e9f3f0;border:1px solid #bcdad2;}
+.compare .col.bad{background:#f7ece7;border:1px solid #e6c7ba;}
+.compare h4{font-size:15px;margin-bottom:10px;}
+.compare ul{margin:0;padding-left:1.1em;font-size:14px;color:#3d4a52;}
+.compare li{margin-bottom:6px;}
+
+/* ---------- Criteria list ---------- */
+.crit-block{border-left:3px solid var(--teal);padding-left:16px;margin-bottom:18px;}
+.crit-block .tag{font-size:11.5px;font-weight:700;color:var(--teal);letter-spacing:.05em;}
+.symptom-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:12px;}
+@media(max-width:560px){.symptom-grid{grid-template-columns:repeat(2,1fr);}}
+.symptom-chip{
+  background:var(--cream-2);border:1px solid var(--line);border-radius:10px;
+  padding:12px 10px;text-align:center;font-size:13px;font-weight:500;color:var(--navy);
+}
+.symptom-chip .n{display:block;font-family:"Noto Serif JP",serif;font-weight:900;color:var(--amber);font-size:15px;margin-bottom:2px;}
+
+/* ---------- Worry loop diagram (signature element) ---------- */
+.loop-wrap{position:relative;padding:20px 0 10px;}
+.loop-svg-holder{width:100%;max-width:420px;margin:0 auto;position:relative;}
+.loop-node{
+  position:absolute;width:118px;background:#fff;border:1.5px solid var(--navy);
+  border-radius:10px;padding:9px 10px;font-size:12px;font-weight:500;color:var(--navy);
+  text-align:center;line-height:1.35;box-shadow:0 2px 4px rgba(15,36,56,0.08);
+}
+.loop-node .lbl{display:block;font-size:10px;color:var(--teal);font-weight:700;letter-spacing:.04em;margin-bottom:2px;}
+.loop-center{
+  position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);
+  width:110px;height:110px;border-radius:50%;background:var(--navy);color:#fff;
+  display:flex;align-items:center;justify-content:center;text-align:center;font-size:12px;
+  font-weight:700;padding:10px;box-shadow:0 4px 14px rgba(15,36,56,0.25);
+}
+
+/* ---------- Timeline (epidemiology) ---------- */
+.stat-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;}
+@media(max-width:520px){.stat-grid{grid-template-columns:1fr;}}
+.stat-card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:18px;}
+.stat-card .big{font-family:"Noto Serif JP",serif;font-size:28px;font-weight:900;color:var(--navy);}
+.stat-card .lbl{font-size:13px;color:#5a6c76;margin-top:2px;}
+.stat-card .note{font-size:11.5px;color:#8a97a0;margin-top:6px;}
+
+/* ---------- Tabs (treatment) ---------- */
+.tabs{display:flex;gap:8px;margin-bottom:16px;flex-wrap:wrap;}
+.tab-btn{
+  background:#fff;border:1.5px solid var(--line);border-radius:20px;padding:8px 16px;
+  font-size:13.5px;font-weight:700;color:var(--navy);cursor:pointer;transition:.2s;
+}
+.tab-btn.active{background:var(--navy);color:#fff;border-color:var(--navy);}
+.tab-panel{display:none;}
+.tab-panel.active{display:block;}
+
+/* ---------- Accordion ---------- */
+.accordion-item{border:1px solid var(--line);border-radius:12px;margin-bottom:10px;overflow:hidden;background:#fff;}
+.accordion-head{
+  width:100%;text-align:left;background:none;border:none;padding:16px 18px;
+  display:flex;justify-content:space-between;align-items:center;cursor:pointer;
+  font-family:"Noto Serif JP",serif;font-weight:700;font-size:15px;color:var(--navy);gap:12px;
+}
+.accordion-head .plus{transition:transform .25s;flex:0 0 auto;color:var(--teal);}
+.accordion-item.open .accordion-head .plus{transform:rotate(45deg);}
+.accordion-body{max-height:0;overflow:hidden;transition:max-height .3s ease;}
+.accordion-body-in{padding:0 18px 18px;font-size:14.5px;color:#3d4a52;}
+.accordion-item.open .accordion-body{max-height:600px;}
+
+/* ---------- Flow steps ---------- */
+.flow-step{display:flex;gap:14px;margin-bottom:20px;}
+.flow-step .num-col{display:flex;flex-direction:column;align-items:center;flex:0 0 auto;}
+.flow-step .num{
+  width:34px;height:34px;border-radius:50%;background:var(--teal);color:#fff;
+  display:flex;align-items:center;justify-content:center;font-weight:900;font-family:"Noto Serif JP",serif;font-size:14px;
+}
+.flow-step .line{width:2px;flex:1;background:var(--line);margin-top:4px;}
+.flow-step:last-child .line{display:none;}
+.flow-step .content h4{font-size:15px;margin-bottom:4px;}
+.flow-step .content p{font-size:14px;color:#4a5860;margin-bottom:0;}
+
+/* ---------- GAD-7 mini widget ---------- */
+.gad7-box{background:#fff;border:1px solid var(--line);border-radius:14px;padding:20px;}
+.gad7-row{display:flex;justify-content:space-between;align-items:center;padding:8px 0;border-bottom:1px dashed var(--line);font-size:13.5px;}
+.gad7-row:last-child{border-bottom:none;}
+.gad7-scale{display:flex;gap:14px;color:#8a97a0;font-size:12px;}
+.severity-bar{display:flex;height:12px;border-radius:8px;overflow:hidden;margin:14px 0 6px;}
+.severity-bar span{height:100%;}
+.severity-labels{display:flex;font-size:11px;color:#5a6c76;justify-content:space-between;}
+
+/* ---------- Signs cards (workplace) ---------- */
+.sign-grid{display:grid;grid-template-columns:1fr;gap:12px;}
+.sign-card{
+  display:flex;gap:14px;background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px 18px;
+}
+.sign-card .txt h4{font-size:14.5px;margin-bottom:4px;color:var(--navy);}
+.sign-card .txt p{font-size:13.5px;color:#4a5860;margin:0;}
+
+/* ---------- Quote / callout ---------- */
+.callout{
+  background:var(--navy);color:#eef2f4;border-radius:14px;padding:22px 24px;
+  display:flex;gap:14px;align-items:flex-start;
+}
+.callout svg{stroke:var(--amber-light);flex:0 0 auto;margin-top:2px;}
+.callout p{margin:0;font-size:14.5px;color:#d6dee3;}
+.callout strong{color:#fff;}
+
+.callout.warn{background:#3a2a24;}
+.callout.warn svg{stroke:#e3ac5c;}
+
+/* ---------- Legal note box ---------- */
+.legal-box{
+  background:#fdf7ea;border:1px solid #e9d9ab;border-radius:14px;padding:18px 20px;font-size:14px;color:#5c4c22;
+}
+.legal-box strong{color:#8a5a12;}
+
+/* ---------- Footer ---------- */
+footer{background:var(--navy);color:#9fb0ba;padding:44px 0 36px;font-size:13px;}
+footer .wrap{display:flex;flex-direction:column;gap:6px;}
+footer .name{color:#fff;font-family:"Noto Serif JP",serif;font-size:15px;font-weight:700;}
+
+/* ---------- Sources ---------- */
+.source-list{list-style:none;margin:0;padding:0;}
+.source-list li{
+  padding:12px 0;border-bottom:1px solid var(--line);font-size:13.5px;
+}
+.source-list a{color:var(--teal);text-decoration:none;font-weight:700;}
+.source-list a:hover{text-decoration:underline;}
+.source-list .src-name{display:block;color:#5a6c76;font-size:12.5px;margin-top:2px;}
+
+/* ---------- Differential diagnosis table ---------- */
+.diff-table{width:100%;border-collapse:collapse;font-size:13.5px;}
+.diff-table th,.diff-table td{text-align:left;padding:11px 10px;border-bottom:1px solid var(--line);vertical-align:top;}
+.diff-table th{font-family:"Noto Serif JP",serif;color:var(--navy);font-size:13px;background:var(--cream-2);}
+.diff-table td.name{font-weight:700;color:var(--navy);white-space:nowrap;}
+.diff-scroll{overflow-x:auto;border:1px solid var(--line);border-radius:12px;}
+.diff-scroll .diff-table{margin:0;}
+.diff-scroll .diff-table th:first-child,.diff-scroll .diff-table td:first-child{position:sticky;left:0;background:#fff;}
+.diff-scroll .diff-table th:first-child{background:var(--cream-2);}
+
+/* ---------- Safety / risk section ---------- */
+#sec-risk{background:#241c1a;color:#e9ded7;}
+#sec-risk h2.sec-title{color:#fff;}
+#sec-risk .sub{color:#c9bcb2;}
+#sec-risk .sec-eyebrow{color:#e8a37e;}
+#sec-risk .sec-eyebrow .ico{color:#e8a37e;}
+.risk-card{background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.14);border-radius:14px;padding:20px;margin-bottom:14px;}
+.risk-card h4{color:#fff;font-size:15px;}
+.risk-card p{color:#d8cdc5;font-size:14px;margin-bottom:0;}
+.risk-action{
+  background:rgba(232,163,126,0.12);border:1px solid rgba(232,163,126,0.35);
+  border-radius:14px;padding:20px;display:flex;gap:14px;align-items:flex-start;
+}
+.risk-action svg{stroke:#e8a37e;flex:0 0 auto;margin-top:2px;}
+.risk-action p{color:#f0e6df;font-size:14px;margin:0;}
+.risk-action strong{color:#fff;}
+
+/* ---------- Divider label ---------- */
+.divider{display:flex;align-items:center;gap:12px;color:var(--amber);font-size:12px;font-weight:700;letter-spacing:.1em;margin:0 0 20px;}
+.divider::after{content:"";flex:1;height:1px;background:var(--line);}
+
+@media(max-width:480px){
+  .wrap{padding:0 18px;}
+  section{padding:44px 0;}
+}
+</style>
+</head>
+<body>
+
+<div id="progress"></div>
+
+<nav id="nav">
+  <div class="navwrap">
+    <span class="navlabel">GADリファレンス</span>
+    <button class="navlink" data-target="sec-what">不安とは</button>
+    <button class="navlink" data-target="sec-criteria">診断基準</button>
+    <button class="navlink" data-target="sec-differential">鑑別診断</button>
+    <button class="navlink" data-target="sec-epi">疫学</button>
+    <button class="navlink" data-target="sec-risk">安全に関する注意</button>
+    <button class="navlink" data-target="sec-mechanism">メカニズム</button>
+    <button class="navlink" data-target="sec-comorbid">併存症</button>
+    <button class="navlink" data-target="sec-treatment">治療</button>
+    <button class="navlink" data-target="sec-minimalcbt">小精神療法</button>
+    <button class="navlink" data-target="sec-reluctance">受診をためらう時</button>
+    <button class="navlink" data-target="sec-screening">GAD-7</button>
+    <button class="navlink" data-target="sec-selfcare">セルフケア</button>
+    <button class="navlink" data-target="sec-workplace">現場のサイン</button>
+    <button class="navlink" data-target="sec-support">支援のポイント</button>
+    <button class="navlink" data-target="sec-limit">限界と注意</button>
+    <button class="navlink" data-target="sec-staffcare">支援者のケア</button>
+    <button class="navlink" data-target="sec-sources">出典</button>
+  </div>
+</nav>
+
+<!-- ============ HERO ============ -->
+<header id="hero">
+  <div class="wrap">
+    <span class="eyebrow">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg>
+      実践リファレンス
+    </span>
+    <h1>「心配」のブレーキが<br>効かなくなる仕組み——全般性不安症（GAD）</h1>
+    <p class="lede">
+      利用者さんの「なんとなく落ち着かない」「小さなミスが頭から離れない」——それは性格の問題ではなく、脳の警報システムの誤作動かもしれません。この図解では、全般性不安症（Generalized Anxiety Disorder：GAD）が実際にどう起こり、なぜ心配が止まらなくなるのか、その仕組みを一次資料に基づいて丁寧に解きほぐします。
+    </p>
+    <div class="hero-stats">
+      <div class="hstat"><div class="num">約3%</div><div class="cap">1年間の罹患率（海外データ）</div></div>
+      <div class="hstat"><div class="num">2倍</div><div class="cap">女性は男性よりかかりやすい</div></div>
+      <div class="hstat"><div class="num">6ヶ月+</div><div class="cap">診断に必要な持続期間</div></div>
+    </div>
+    <div class="scrollcue">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12l7 7 7-7"/></svg>
+      スクロールして読み進めてください
+    </div>
+  </div>
+</header>
+
+<!-- ============ 1. 不安とは何か ============ -->
+<section id="sec-what">
+  <div class="wrap reveal">
+    <div class="sec-eyebrow">
+      <span class="ico">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2a7 7 0 00-4 12.7V17a2 2 0 002 2h4a2 2 0 002-2v-2.3A7 7 0 0012 2z"/><path d="M10 22h4"/></svg>
+      </span>
+      STEP 1｜そもそも「不安」とは何か
+    </div>
+    <h2 class="sec-title">不安は本来、私たちを守る警報センサー</h2>
+    <p class="sub">不安とは「まだ起きていない危険」を先取りして知らせる、脳に備わった正常な機能です。問題は不安そのものではなく、このセンサーの感度が「過剰」になり、日常生活に支障をきたすほど鳴りやまなくなる状態です。</p>
+
+    <div class="compare">
+      <div class="col ok">
+        <h4>🟢 正常な不安（センサーが適切に働く）</h4>
+        <ul>
+          <li>危険や締め切りなど、具体的な理由がある</li>
+          <li>状況が解決すれば自然とおさまる</li>
+          <li>行動を促す（準備する、確認するなど）</li>
+          <li>生活や仕事への支障は一時的</li>
+        </ul>
+      </div>
+      <div class="col bad">
+        <h4>🔴 病的な不安（GADで見られる状態）</h4>
+        <ul>
+          <li>複数の物事について、理由が漠然としたまま心配が続く</li>
+          <li>心配をやめようとしてもコントロールできない</li>
+          <li>心配の内容が次々と移り変わる</li>
+          <li>6ヶ月以上、ほぼ毎日のように続き生活に支障が出る</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 2. 診断基準 ============ -->
+<section class="alt" id="sec-criteria">
+  <div class="wrap reveal">
+    <div class="sec-eyebrow">
+      <span class="ico">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 3v2h6V3M9 12h6M9 16h4"/></svg>
+      </span>
+      STEP 2｜医学的にはどう定義されているか
+    </div>
+    <h2 class="sec-title">GADの診断基準を、専門用語を使わずに噛み砕く</h2>
+    <p class="sub">DSM-5-TR（米国精神医学会の診断基準）に基づく定義を、実務で扱いやすい言葉に置き換えます。</p>
+
+    <div class="crit-block">
+      <span class="tag">条件①｜期間と範囲</span>
+      <p>仕事、学業、家庭など<strong>複数の物事について</strong>、心配している日の方が心配していない日より多い状態が<strong>6ヶ月以上</strong>続いている。単一の心配事（例：人前で恥をかくこと、汚染されること）だけに限定されないのがGADの特徴で、この点がパニック症や社交不安症など他の不安症と区別する手がかりになります。</p>
+    </div>
+    <div class="crit-block">
+      <span class="tag">条件②｜コントロール困難</span>
+      <p>本人が「心配するのをやめよう」と思っても、うまく止められない。心配していることを自覚していても、意思の力だけでは制御できない状態です。</p>
+    </div>
+    <div class="crit-block">
+      <span class="tag">条件③｜身体・認知症状（3つ以上）</span>
+      <p>以下の症状のうち3つ以上を伴う必要があります（子どもは1つで可）。</p>
+      <div class="symptom-grid">
+        <div class="symptom-chip"><span class="n">1</span>落ち着きのなさ・緊張感</div>
+        <div class="symptom-chip"><span class="n">2</span>疲れやすさ</div>
+        <div class="symptom-chip"><span class="n">3</span>集中力の低下</div>
+        <div class="symptom-chip"><span class="n">4</span>怒りっぽさ</div>
+        <div class="symptom-chip"><span class="n">5</span>筋肉の緊張</div>
+        <div class="symptom-chip"><span class="n">6</span>睡眠障害</div>
+      </div>
+    </div>
+    <div class="crit-block">
+      <span class="tag">条件④｜生活への支障・除外診断</span>
+      <p>これらにより仕事や対人関係など社会的機能に明らかな支障が出ていること。また、その不安が甲状腺機能亢進症などの身体疾患や、物質の使用（カフェイン・薬物など）だけで説明できるものではないことも条件です。</p>
+    </div>
+
+    <div class="callout" style="margin-top:22px;">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M12 9v4M12 17h.01M10.3 3.9L2.7 17a2 2 0 001.7 3h15.2a2 2 0 001.7-3L13.7 3.9a2 2 0 00-3.4 0z"/></svg>
+      <p><strong>「ただの心配性」と混同されやすい点に注意。</strong>GADは「性格」ではなく診断基準を満たす医学的状態です。一方で、基準を満たさない一時的な心配まで安易に病理化しないことも同じくらい重要です。</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 3. 疫学 ============ -->
+<section id="sec-differential">
+  <div class="wrap reveal">
+    <div class="sec-eyebrow">
+      <span class="ico">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 3H5a2 2 0 00-2 2v4m6-6h10a2 2 0 012 2v4M3 9v10a2 2 0 002 2h4m10-12v10a2 2 0 01-2 2H9"/></svg>
+      </span>
+      補足｜「不安」を訴える他の状態とどう見分けるか
+    </div>
+    <h2 class="sec-title">鑑別診断：似ているようで違う状態</h2>
+    <p class="sub">「不安」を主訴とする状態はGAD以外にも複数あります。診断そのものは医療機関の役割ですが、支援者が特徴の違いを知っておくことは、利用者さんの状態を早合点せずに捉えるうえで役立ちます。</p>
+
+    <div class="diff-scroll">
+      <table class="diff-table">
+        <thead>
+          <tr><th>状態</th><th>不安の中心的な特徴</th><th>GADとの違い</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="name">全般性不安症（GAD）</td>
+            <td>複数の物事への漠然とした心配。対象が特定されない</td>
+            <td>（基準）6ヶ月以上、日常的に持続</td>
+          </tr>
+          <tr>
+            <td class="name">適応障害</td>
+            <td>特定できるストレス因（異動・失恋など）への反応としての不安</td>
+            <td>明確なきっかけがあり、通常はストレス因の解消とともに軽快する。持続期間もGADより短い傾向</td>
+          </tr>
+          <tr>
+            <td class="name">うつ病</td>
+            <td>気分の落ち込み・意欲低下が中心症状</td>
+            <td>心配より「億劫さ」「興味の喪失」が主体。ただしGADとの併存は非常に多い</td>
+          </tr>
+          <tr>
+            <td class="name">パニック症</td>
+            <td>突然の動悸・呼吸困難などの発作（パニック発作）を繰り返す</td>
+            <td>不安は発作的・突発的。GADのような持続的な心配とは質が異なる</td>
+          </tr>
+          <tr>
+            <td class="name">社交不安症</td>
+            <td>対人場面・人前での注目を極度に恐れる</td>
+            <td>心配の対象が対人場面に限定される点がGADと異なる</td>
+          </tr>
+          <tr>
+            <td class="name">甲状腺機能亢進症など身体疾患</td>
+            <td>動悸・発汗・落ち着きのなさなど、不安症と似た身体症状が出現</td>
+            <td>身体疾患が原因の場合はGADの診断から除外される。背景にある身体疾患の除外が診断上必須</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <p style="font-size:12.5px;color:#8a97a0;margin-top:10px;">※ 上記は概要であり、実際の鑑別には医師による問診・検査が必要です。支援現場での「見分け」を目的とした簡略表である点にご留意ください。</p>
+  </div>
+</section>
+
+<section class="alt" id="sec-epi">
+  <div class="wrap reveal">
+    <div class="sec-eyebrow">
+      <span class="ico">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 3v18h18M7 15l4-6 3 4 5-8"/></svg>
+      </span>
+      STEP 3｜どれくらいの頻度で、誰に起こるのか
+    </div>
+    <h2 class="sec-title">疫学データで見るGAD</h2>
+    <div class="stat-grid">
+      <div class="stat-card">
+        <div class="big">約3%</div>
+        <div class="lbl">1年間の有病率<span class="badge mid" style="margin-left:8px;">確度：中</span></div>
+        <div class="note">米国の大規模疫学調査（NCS-R, Kessler 2005）による数値。日本人の有病率は世界的に見て低いグループに属すると報告されていますが、受診・報告バイアスの影響も指摘されています。</div>
+      </div>
+      <div class="stat-card">
+        <div class="big">2倍</div>
+        <div class="lbl">女性の罹患率（対男性）<span class="badge high" style="margin-left:8px;">確度：高い</span></div>
+        <div class="note">複数の疫学調査で一貫して報告されている性差です。</div>
+      </div>
+      <div class="stat-card">
+        <div class="big">中央値30歳</div>
+        <div class="lbl">発症年齢</div>
+        <div class="note">発症年齢の幅は非常に広く、青年期以前の発症は稀とされます。年齢によって心配の対象も変化し、若年層では学業・成績、成人期では健康や家族、高齢期では転倒などが典型的です。</div>
+      </div>
+      <div class="stat-card">
+        <div class="big">慢性・変動</div>
+        <div class="lbl">典型的な経過</div>
+        <div class="note">完全寛解に至ることは少なく、良くなったり悪くなったりを繰り返しながら長期間続く経過をたどりやすい疾患です。</div>
+      </div>
+    </div>
+    <div class="callout warn" style="margin-top:18px;">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M12 9v4M12 17h.01"/><circle cx="12" cy="12" r="9"/></svg>
+      <p>プライマリケア（一般内科など）では、GAD患者は不安そのものよりも<strong>漠然とした身体症状</strong>（頭痛・胃腸症状・動悸など）を訴えて受診することが多く、背景にあるGADが見過ごされやすいと報告されています。就労移行の場面でも「体調不良の訴えが多い」利用者の背景にGADが隠れている可能性を念頭に置くことは有用です。</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 4. メカニズム（悪循環図） ============ -->
+<section id="sec-risk">
+  <div class="wrap reveal">
+    <div class="sec-eyebrow">
+      <span class="ico">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 9v4M12 17h.01M10.3 3.9L2.7 17a2 2 0 001.7 3h15.2a2 2 0 001.7-3L13.7 3.9a2 2 0 00-3.4 0z"/></svg>
+      </span>
+      安全に関する注意｜見落としてはいけない情報
+    </div>
+    <h2 class="sec-title" style="color:#fff;">GADと自殺リスクの関連</h2>
+    <p class="sub">DSM-5-TRの不安症群の章では、この点が新たに強調されました。支援に携わる者として正確に知っておくべき情報です。</p>
+
+    <div class="risk-card">
+      <h4>DSM-5-TRが明記した内容</h4>
+      <p>不安症をもつ人は、もたない人に比べて自殺念慮を抱き、自殺を試み、自殺によって死亡する可能性が高い場合があるとされています。中でもパニック症・GAD・社交不安症は、自殺念慮から自殺企図への移行に最も強く関連する不安症群であると同定されています。</p>
+    </div>
+    <div class="risk-card">
+      <h4>過小診断とセットで理解する</h4>
+      <p>不安症は精神疾患の中でも特に頻度が高いにもかかわらず、過小診断される傾向があるとも報告されています。「よくある心配性」として見過ごされている背景に、支援が届いていないリスクが潜んでいる可能性があります。</p>
+    </div>
+    <div class="risk-action">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M22 11.08V12a10 10 0 11-5.93-9.14M22 4L12 14.01l-3-3"/></svg>
+      <p><strong>支援現場での対応の原則。</strong>この情報は利用者さんを危険視するためのものではなく、支援者が一人で抱え込まず、気づいた変化を速やかにチーム・医療機関と共有するための知識です。表情や言動にいつもと違う変化を感じたときは、判断を急がず、相談体制の中で対応してください。</p>
+    </div>
+  </div>
+</section>
+
+<section class="alt" id="sec-mechanism">
+  <div class="wrap reveal">
+    <div class="sec-eyebrow">
+      <span class="ico">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12a9 9 0 11-9-9M21 3v6h-6"/></svg>
+      </span>
+      STEP 4｜なぜ心配が止まらなくなるのか
+    </div>
+    <h2 class="sec-title">「心配の悪循環」という仕組み</h2>
+    <p class="sub">GADの中核にあるのは、単なる「気の持ちよう」ではなく、心配そのものが心配を呼び込む自己強化的な循環です。中心にあるのは「不確実性への耐性の低さ」——「わからない状態」そのものに強い苦痛を感じやすい認知的な特徴です。</p>
+
+    <div class="loop-wrap">
+      <div class="loop-svg-holder" style="height:340px;">
+        <svg width="100%" height="100%" viewBox="0 0 420 340" style="position:absolute;top:0;left:0;">
+          <defs>
+            <marker id="arrow" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
+              <path d="M0,0 L6,3 L0,6 Z" fill="#2f7a72"/>
+            </marker>
+          </defs>
+          <path d="M 145 55 C 90 90, 90 140, 130 175" fill="none" stroke="#2f7a72" stroke-width="2" marker-end="url(#arrow)"/>
+          <path d="M 155 200 C 110 235, 130 275, 175 290" fill="none" stroke="#2f7a72" stroke-width="2" marker-end="url(#arrow)"/>
+          <path d="M 245 290 C 300 275, 320 235, 275 200" fill="none" stroke="#2f7a72" stroke-width="2" marker-end="url(#arrow)"/>
+          <path d="M 285 175 C 320 140, 320 90, 265 55" fill="none" stroke="#2f7a72" stroke-width="2" marker-end="url(#arrow)"/>
+        </svg>
+        <div class="loop-node" style="left:8px; top:20px;"><span class="lbl">きっかけ</span>あいまいな出来事（未読メール・体調変化 等）</div>
+        <div class="loop-node" style="left:8px; top:190px;"><span class="lbl">評価</span>「悪いことが起きるに違いない」と解釈</div>
+        <div class="loop-node" style="right:8px; top:190px; left:auto;"><span class="lbl">対処（一時的）</span>確認・回避・安心を求める行動</div>
+        <div class="loop-node" style="right:8px; top:20px; left:auto;"><span class="lbl">結果</span>一瞬安心するが、センサーの感度はさらに上がる</div>
+        <div class="loop-center">わからない<br>状態への<br>強い苦痛</div>
+      </div>
+    </div>
+
+    <div class="flow-step" style="margin-top:10px;">
+      <div class="num-col"><div class="num">1</div><div class="line"></div></div>
+      <div class="content"><h4>あいまいな刺激を「危険」と解釈しやすい</h4><p>GADのある人は、はっきりしない状況を実際以上に危険なものとして受け取りやすい認知的な偏りを持つとされます。</p></div>
+    </div>
+    <div class="flow-step">
+      <div class="num-col"><div class="num">2</div><div class="line"></div></div>
+      <div class="content"><h4>「心配すること」自体が対処法になってしまう</h4><p>心配を続けることで「最悪の事態に備えている」という感覚が得られ、一時的に不安が和らぐため、心配という行動そのものが習慣化・強化されます。</p></div>
+    </div>
+    <div class="flow-step">
+      <div class="num-col"><div class="num">3</div><div class="line"></div></div>
+      <div class="content"><h4>確認・回避行動が「わからない状態への耐性」をさらに下げる</h4><p>安心を求める確認行動（何度も見直す、繰り返し尋ねる等）は短期的には楽になりますが、長期的には「確認しないと不安」という依存を強め、センサーの感度をむしろ高めてしまいます。</p></div>
+    </div>
+
+    <div class="callout" style="margin-top:6px;">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 015 0c0 1.5-2.5 2-2.5 3.5M12 17h.01"/></svg>
+      <p><strong>確度：中〜低。</strong>この「不確実性への非耐性」モデルは臨床・研究の両方で広く支持されていますが、GADの発症メカニズムを説明する理論は他にも複数（メタ認知モデル、回避理論など）存在し、単一のモデルで全てが説明できるわけではありません。生物学的には扁桃体（危険を検知する部位）と前頭前野（それを制御する部位）の働きのバランスが関与していると考えられていますが、この点は依然として研究が進行中の領域です。</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 5. 併存症 ============ -->
+<section id="sec-comorbid">
+  <div class="wrap reveal">
+    <div class="sec-eyebrow">
+      <span class="ico">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="9" r="5"/><circle cx="15" cy="15" r="5"/></svg>
+      </span>
+      STEP 5｜一人で抱えていることは少ない
+    </div>
+    <h2 class="sec-title">高頻度で他の疾患と併存する</h2>
+    <p class="sub">GADの多くの患者では、うつ病、限局性恐怖症、社交不安症、パニック症など、他の精神疾患が1つ以上併存すると報告されています。また身体疾患との併存も多く、偏頭痛・胃腸障害・心疾患・呼吸器疾患の頻度が特に高いとされます。</p>
+    <div class="card">
+      <p style="margin:0;font-size:14.5px;">支援の現場で重要なのは、「不安」という主訴の背景に、抑うつ気分や身体愁訴が併存している可能性を常に念頭に置くことです。単独の疾患モデルだけで利用者さんを理解しようとせず、複数の側面から状態を捉える視点が必要になります。</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 6. 治療のエビデンス ============ -->
+<section class="alt" id="sec-treatment">
+  <div class="wrap reveal">
+    <div class="sec-eyebrow">
+      <span class="ico">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2v4M12 18v4M4.9 4.9l2.8 2.8M16.3 16.3l2.8 2.8M2 12h4M18 12h4M4.9 19.1l2.8-2.8M16.3 7.7l2.8-2.8"/></svg>
+      </span>
+      STEP 6｜何が効くと分かっているのか
+    </div>
+    <h2 class="sec-title">治療のエビデンス：CBTと薬物療法</h2>
+    <p class="sub">治療ガイドラインでは、心理療法（主に認知行動療法／CBT）と薬物療法、またはその併用が推奨されています。</p>
+
+    <div class="tabs" role="tablist">
+      <button class="tab-btn active" data-tab="cbt">認知行動療法（CBT）</button>
+      <button class="tab-btn" data-tab="med">薬物療法</button>
+      <button class="tab-btn" data-tab="combo">併用療法</button>
+    </div>
+
+    <div class="tab-panel active" id="tab-cbt">
+      <div class="card">
+        <span class="badge high">確度：高い</span>
+        <p style="margin-top:12px;">GADに対するCBTの有効性はメタ解析で繰り返し示されています。CBTには通常、以下の要素が含まれます。</p>
+        <ul style="font-size:14.5px;color:#3d4a52;padding-left:1.2em;">
+          <li>心理教育（不安のメカニズムを理解する）</li>
+          <li>症状の管理法・リラクゼーション</li>
+          <li>認知再構成法（極端な解釈のクセに気づき、見直す）</li>
+          <li>心配事への段階的な暴露</li>
+          <li>セルフモニタリング・対処技能の獲得</li>
+        </ul>
+        <p style="margin-bottom:0;font-size:13.5px;color:#5a6c76;">筋トレのように、練習を重ねることでスキルとして定着していく性質のものであり、即効性のある対症療法ではない点が特徴です。</p>
+      </div>
+    </div>
+    <div class="tab-panel" id="tab-med">
+      <div class="card">
+        <span class="badge high">確度：高い</span>
+        <p style="margin-top:12px;">SSRI（選択的セロトニン再取り込み阻害薬）またはSNRI（セロトニン・ノルアドレナリン再取り込み阻害薬）が第一選択薬として広く推奨されています。あるメタ分析では、薬物療法単独の効果量は心理療法単独より大きい傾向が報告されていますが、これは研究デザインや対象患者の違いにも影響される点に留意が必要です。</p>
+      </div>
+    </div>
+    <div class="tab-panel" id="tab-combo">
+      <div class="card">
+        <span class="badge mid">確度：中</span>
+        <p style="margin-top:12px;">同メタ分析では、CBTと薬物療法の併用が最大の効果を示したと報告されています。ただし、どちらの治療法を希望するかという<strong>患者本人の意向</strong>が、治療選択において重要な要素であることも同時に指摘されています。</p>
+        <p style="margin-bottom:0;">それでもなお、GAD患者の約3分の1は病状が適切に管理されていないと報告されており、治療がすべての人に十分行き届いているわけではないという現実も押さえておく必要があります。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 7. GAD-7 ============ -->
+<section id="sec-minimalcbt">
+  <div class="wrap reveal">
+    <div class="sec-eyebrow">
+      <span class="ico">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.8 4.6a5.5 5.5 0 00-7.8 0L12 5.6l-1-1a5.5 5.5 0 10-7.8 7.8l1 1L12 21l7.8-7.6 1-1a5.5 5.5 0 000-7.8z"/></svg>
+      </span>
+      補足｜専門的治療の前段階でできること
+    </div>
+    <h2 class="sec-title">小精神療法的アプローチ：非専門職にもできる関わり</h2>
+    <p class="sub">CBTのような専門的技法は医療機関の役割ですが、支援者が日常的にできる関わり方も治療と同じくらい重要だと報告されています。</p>
+    <div class="card">
+      <p style="margin-bottom:10px;">専門家の解説によれば、まず<strong>症状を抱えながら耐えてきたことに共感的に接する</strong>こと、そのうえで<strong>「不安への注意の集中」と「偏った認知」が、不安や身体症状の悪循環を作っている</strong>という理解を、本人と共有していくアプローチが重要だとされています。</p>
+      <p style="margin-bottom:0;">これは診断や治療そのものではなく、本人が「わかってもらえている」という感覚を持てるようにする関わりです。支援現場での日々の面談は、この土台づくりの役割を担うことができます。</p>
+    </div>
+  </div>
+</section>
+
+<section class="alt" id="sec-reluctance">
+  <div class="wrap reveal">
+    <div class="sec-eyebrow">
+      <span class="ico">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 8v4l3 3M12 2a10 10 0 100 20 10 10 0 000-20z"/></svg>
+      </span>
+      補足｜受診や治療に気が進まない利用者さんへ
+    </div>
+    <h2 class="sec-title">受診をためらう人にどう関わるか</h2>
+    <p class="sub">「病院に行くほどではない」「薬に頼りたくない」と感じる利用者さんは少なくありません。無理に説得しようとすることは、かえって不安や不信感を強める可能性があります。</p>
+    <div class="card">
+      <ul style="font-size:14.5px;color:#3d4a52;padding-left:1.2em;margin-bottom:0;">
+        <li>「治療＝重症」という誤解を解き、CBTや服薬が生活の質を保つための選択肢の一つであることを、押しつけずに伝える</li>
+        <li>本人の困りごと（眠れない、集中できない等）を起点に、専門家に相談する意味を一緒に整理する</li>
+        <li>一度の提案で結論を急がず、本人のペースを尊重しながら繰り返し機会を作る</li>
+        <li>最終的な決定権は本人にあることを前提に関わる</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section id="sec-screening">
+  <div class="wrap reveal">
+    <div class="sec-eyebrow">
+      <span class="ico">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 11l3 3L22 4M2 12a10 10 0 1020 0 10 10 0 00-20 0z"/></svg>
+      </span>
+      STEP 7｜現場で使われるスクリーニングツール
+    </div>
+    <h2 class="sec-title">GAD-7：7つの質問で不安の重症度を測る</h2>
+    <p class="sub">GAD-7は2006年にSpitzerらが開発した自己記入式の尺度で、DSM-5の診断基準に準拠しています。あくまで<strong>スクリーニング・重症度の目安</strong>であり、診断そのものを確定するものではありません。</p>
+
+    <div class="gad7-box">
+      <div class="gad7-row"><span>質問数</span><span>7項目（過去2週間の状態について）</span></div>
+      <div class="gad7-row"><span>各項目の得点</span><span>0〜3点の4段階</span></div>
+      <div class="gad7-row"><span>合計点の範囲</span><span>0〜21点</span></div>
+      <div class="gad7-row"><span>臨床的カットオフ</span><span>10点以上で追加の評価を検討</span></div>
+      <div class="gad7-row"><span>精度（カットオフ10点時）</span><span>感度89％・特異度82％</span></div>
+
+      <div class="severity-bar">
+        <span style="width:24%;background:#bcdad2;"></span>
+        <span style="width:24%;background:#e3ac5c;"></span>
+        <span style="width:24%;background:#d99a6c;"></span>
+        <span style="width:28%;background:#a5473b;"></span>
+      </div>
+      <div class="severity-labels">
+        <span>0-4 最小限</span><span>5-9 軽度</span><span>10-14 中等度</span><span>15-21 重度</span>
+      </div>
+    </div>
+    <p style="font-size:13px;color:#8a97a0;margin-top:10px;">出典：Spitzer et al. (2006) Arch Intern Med／村松公美子ら 日本語版。日本の実務では10点以上で中等度、15点以上で重度と評価する運用が紹介されています。</p>
+  </div>
+</section>
+
+<!-- ============ 8. 現場のサイン ============ -->
+<section class="alt" id="sec-selfcare">
+  <div class="wrap reveal">
+    <div class="sec-eyebrow">
+      <span class="ico">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2a7 7 0 017 7c0 5-3 7-3 10H8c0-3-3-5-3-10a7 7 0 017-7z"/><path d="M9 21h6"/></svg>
+      </span>
+      補足｜治療を補う生活習慣
+    </div>
+    <h2 class="sec-title">セルフケアでできること</h2>
+    <p class="sub">生活習慣の調整は治療の代わりにはなりませんが、症状の波を穏やかにする補助的な役割が期待できます。利用者さんへの助言材料として押さえておきたいポイントです。</p>
+    <div class="sign-grid">
+      <div class="sign-card">
+        <div class="icon-circle amber"><svg viewBox="0 0 24 24"><path d="M8 2v4M16 2v4M3 10h18M5 6h14a2 2 0 012 2v11a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2z"/></svg></div>
+        <div class="txt"><h4>睡眠リズムを整える</h4><p>就寝・起床時刻を一定にすることが、不安の強さに影響することが知られています。睡眠障害はGADの診断基準の症状の一つでもあり、悪循環を起こしやすい部分です。</p></div>
+      </div>
+      <div class="sign-card">
+        <div class="icon-circle amber"><svg viewBox="0 0 24 24"><path d="M8 21h8M12 17v4M7 4h10l-1 8a4 4 0 01-8 0L7 4z"/></svg></div>
+        <div class="txt"><h4>カフェイン・アルコールを控える</h4><p>カフェインは脳の覚醒作用により不安や緊張を強めやすく、アルコールも睡眠の質を下げ、翌日の不安感を強める場合があります。</p></div>
+      </div>
+      <div class="sign-card">
+        <div class="icon-circle amber"><svg viewBox="0 0 24 24"><path d="M13 3L4 14h6l-1 7 9-11h-6l1-7z"/></svg></div>
+        <div class="txt"><h4>適度な運動</h4><p>ウォーキングなど軽い運動習慣は不安症状の緩和にある程度の効果が期待できるとされています。ただし、これ単体でGADを治療するものではありません。</p></div>
+      </div>
+      <div class="sign-card">
+        <div class="icon-circle amber"><svg viewBox="0 0 24 24"><path d="M12 2a7 7 0 00-4 12.7V17a2 2 0 002 2h4a2 2 0 002-2v-2.3A7 7 0 0012 2z"/><path d="M10 22h4"/></svg></div>
+        <div class="txt"><h4>リラクゼーション</h4><p>呼吸法・ヨガ・瞑想・バイオフィードバックなどは、一定の効果が期待できる補助的な手段として紹介されています。</p></div>
+      </div>
+    </div>
+    <p style="font-size:12.5px;color:#8a97a0;margin-top:14px;"><strong>確度：低〜中。</strong>これらは生活習慣一般の推奨であり、GADに特化した大規模な効果検証が十分にあるわけではありません。専門的な治療（CBT・薬物療法）の代替ではなく補助として位置づけてください。</p>
+  </div>
+</section>
+
+<section id="sec-workplace">
+  <div class="wrap reveal">
+    <div class="sec-eyebrow">
+      <span class="ico">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2M12 11a4 4 0 100-8 4 4 0 000 8z"/></svg>
+      </span>
+      STEP 8｜就労移行支援の現場でどう見えるか
+    </div>
+    <h2 class="sec-title">支援の現場で気づきやすいサイン</h2>
+    <p class="sub">診断の有無にかかわらず、以下のような様子が続く場合、背景にGAD的な特性がある可能性を考慮する価値があります（診断は医療機関の役割であり、支援者が断定するものではありません）。</p>
+
+    <div class="sign-grid">
+      <div class="sign-card">
+        <div class="icon-circle teal"><svg viewBox="0 0 24 24"><path d="M12 6v6l4 2"/><circle cx="12" cy="12" r="9"/></svg></div>
+        <div class="txt"><h4>予定変更への強い動揺</h4><p>スケジュールや業務内容がわずかに変わっただけで、必要以上に不安を訴える。</p></div>
+      </div>
+      <div class="sign-card">
+        <div class="icon-circle teal"><svg viewBox="0 0 24 24"><path d="M9 11l3 3L22 4M2 12a10 10 0 1020 0 10 10 0 00-20 0z"/></svg></div>
+        <div class="txt"><h4>繰り返しの確認行動</h4><p>「これで合っていますか」を何度も確認する、提出物を過剰に見直し続けるなど、安心を求める行動が目立つ。</p></div>
+      </div>
+      <div class="sign-card">
+        <div class="icon-circle teal"><svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h10"/></svg></div>
+        <div class="txt"><h4>漠然とした身体愁訴が多い</h4><p>頭痛・胃腸の不調・疲労感などを頻繁に訴えるが、背景に明確な身体疾患が見つからない。</p></div>
+      </div>
+      <div class="sign-card">
+        <div class="icon-circle teal"><svg viewBox="0 0 24 24"><path d="M12 20l9-9-9-9-9 9 9 9z"/></svg></div>
+        <div class="txt"><h4>「最悪のシナリオ」を先取りする発言</h4><p>「うまくいくわけがない」「また失敗するに違いない」といった悲観的な予測が習慣的に語られる。</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 9. 支援のポイント（アコーディオン） ============ -->
+<section class="alt" id="sec-support">
+  <div class="wrap reveal">
+    <div class="sec-eyebrow">
+      <span class="ico">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 11.08V12a10 10 0 11-5.93-9.14M22 4L12 14.01l-3-3"/></svg>
+      </span>
+      STEP 9｜支援でできる工夫
+    </div>
+    <h2 class="sec-title">合理的配慮・支援のポイント</h2>
+    <p class="sub">2024年の改正障害者差別解消法により、事業者による合理的配慮の提供が義務化されています。以下はGAD（および不安症全般）に対して報告されている配慮の例です。タップして詳細を確認してください。</p>
+
+    <div id="accordion">
+      <div class="accordion-item open">
+        <button class="accordion-head"><span>① 予告と見通しを与える</span><span class="plus">＋</span></button>
+        <div class="accordion-body"><div class="accordion-body-in">
+          新しい業務や変更事項は、できるだけ事前に予告する。作業時間・工程をあらかじめ確定して伝え、残業や納期変更は早めに共有する。「わからない状態」への苦痛が中核症状であるGADにとって、見通しの提示そのものが有効な支援になります。
+        </div></div>
+      </div>
+      <div class="accordion-item">
+        <button class="accordion-head"><span>② 指示を明確・具体的にする</span><span class="plus">＋</span></button>
+        <div class="accordion-body"><div class="accordion-body-in">
+          口頭だけでなく書面やマニュアルでも指示を残す。優先順位を具体的に伝える。あいまいな指示は「解釈の余地」を生み、不安を増幅させやすいため、明確さそのものが配慮になります。
+        </div></div>
+      </div>
+      <div class="accordion-item">
+        <button class="accordion-head"><span>③ 休憩・相談できる場を確保する</span><span class="plus">＋</span></button>
+        <div class="accordion-body"><div class="accordion-body-in">
+          不安が強くなった際に使える休憩スペースを用意する。相談窓口や担当者を固定し、「困ったときに誰に何を言えばよいか」を明確にしておく。
+        </div></div>
+      </div>
+      <div class="accordion-item">
+        <button class="accordion-head"><span>④ 確認行動には「安心の質」を意識する</span><span class="plus">＋</span></button>
+        <div class="accordion-body"><div class="accordion-body-in">
+          過剰な確認に対して毎回丁寧に答え続けることは、短期的には親切に見えても、確認行動そのものを強化してしまう可能性があります。医療機関でのCBTと連携しながら、「確認しなくても大丈夫だった」という経験を少しずつ積めるよう、支援チーム内で対応方針をすり合わせておくことが望まれます。
+        </div></div>
+      </div>
+      <div class="accordion-item">
+        <button class="accordion-head"><span>⑤ 通勤・勤務条件の調整</span><span class="plus">＋</span></button>
+        <div class="accordion-body"><div class="accordion-body-in">
+          満員電車を避けるための時差通勤、在宅勤務の選択肢など、不安を誘発しやすい状況そのものを調整する方法も報告されています。
+        </div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 10. 制度上の注意点 ============ -->
+<section id="sec-institution">
+  <div class="wrap reveal">
+    <div class="sec-eyebrow">
+      <span class="ico">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg>
+      </span>
+      制度上の事実
+    </div>
+    <h2 class="sec-title">押さえておきたい制度の実務</h2>
+    <div class="legal-box">
+      <p style="margin-bottom:10px;"><strong>障害者雇用枠</strong>で働くには原則として精神障害者保健福祉手帳の所持が条件です。不安症（GADを含む）は同手帳の対象となりますが、取得には医師の診断書と自治体への申請手続きが必要です。</p>
+      <p style="margin-bottom:0;">一般雇用枠でも合理的配慮を求めることは可能ですが、障害者雇用枠の方がより具体的な配慮を得やすい傾向がある、という違いも押さえておくと利用者さんへの説明に役立ちます。</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 11. 批判的視点・限界 ============ -->
+<section class="alt" id="sec-limit">
+  <div class="wrap reveal">
+    <div class="sec-eyebrow">
+      <span class="ico">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 9v4M12 17h.01M10.3 3.9L2.7 17a2 2 0 001.7 3h15.2a2 2 0 001.7-3L13.7 3.9a2 2 0 00-3.4 0z"/></svg>
+      </span>
+      批判的視点｜押さえておくべき限界
+    </div>
+    <h2 class="sec-title">この図解が伝えきれていないこと</h2>
+    <div class="card">
+      <h4 style="font-size:15px;">「心配性」との境界はあいまいである</h4>
+      <p style="font-size:14px;margin-bottom:0;">GADの診断基準は明確に定められていますが、実際の臨床現場では「どこからが病的か」の線引きは容易ではありません。支援者が安易に「あの人はGADっぽい」とラベリングすることは、誤った決めつけにつながるリスクがあります。診断はあくまで医療機関の役割です。</p>
+    </div>
+    <div class="card">
+      <h4 style="font-size:15px;">日本人データの不足</h4>
+      <p style="font-size:14px;margin-bottom:0;">紹介した有病率や効果量の多くは欧米の疫学調査・メタ分析に基づくものです。日本人におけるGADの有病率は世界的に見て低いグループに属すると報告されていますが、これが真の発症率の低さなのか、受診行動や診断基準の適用の違いによるものなのかは十分に解明されていません。</p>
+    </div>
+    <div class="card">
+      <h4 style="font-size:15px;">治療の個人差・アクセスの限界</h4>
+      <p style="font-size:14px;margin-bottom:0;">CBTや薬物療法の有効性はメタ分析で支持されていますが、効果には個人差があり、GAD患者の約3分の1は適切に管理されていないという報告もあります。「エビデンスがある治療＝誰にでもすぐ効く治療」ではない点に注意が必要です。</p>
+    </div>
+    <div class="card">
+      <h4 style="font-size:15px;">職場配慮の効果に関する研究はまだ限定的</h4>
+      <p style="font-size:14px;margin-bottom:0;">本図解で紹介した配慮の例の多くは、事例報告や実践知に基づくものであり、大規模な効果検証（メタ分析等）が十分に行われているわけではありません。個々の利用者さんの状況に合わせた調整が前提となります。</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 12. まとめ ============ -->
+<section id="sec-staffcare">
+  <div class="wrap reveal">
+    <div class="sec-eyebrow">
+      <span class="ico">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.8 4.6a5.5 5.5 0 00-7.8 0L12 5.6l-1-1a5.5 5.5 0 10-7.8 7.8l1 1L12 21l7.8-7.6 1-1a5.5 5.5 0 000-7.8z"/></svg>
+      </span>
+      補足｜支援者自身へ
+    </div>
+    <h2 class="sec-title">支援者自身の二次的ストレスにも目を向ける</h2>
+    <p class="sub">不安の強い利用者さんに日々向き合う支援者自身にも、疲労が蓄積しやすいことが知られています。これは支援者としての力量の問題ではありません。</p>
+    <div class="card">
+      <ul style="font-size:14.5px;color:#3d4a52;padding-left:1.2em;margin-bottom:0;">
+        <li>利用者さんの不安に引き込まれ、自分自身も過度に心配しすぎていないかを振り返る</li>
+        <li>一人で抱え込まず、ケース会議やスーパービジョンで状況を共有する</li>
+        <li>「変化を焦らない」姿勢は利用者さんだけでなく、支援者自身にも必要な視点</li>
+        <li>自分自身の心身の状態にも定期的に目を向ける</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="alt" id="sec-summary">
+  <div class="wrap reveal">
+    <div class="divider">SUMMARY</div>
+    <h2 class="sec-title">支援に関わる皆さんへ</h2>
+    <p style="font-size:15.5px;">
+      全般性不安症は、「わからない状態」に強い苦痛を感じる脳の特性が、心配という行動を通じて自己強化されてしまう疾患です。利用者さんの「心配しすぎ」に見える言動の背景には、意思の弱さではなく、こうした仕組みが働いている可能性があります。予告・明確な指示・相談できる場という3つの工夫は、多くの利用者さんにとって負担の少ない支援の出発点になります。一方で、診断や治療方針の判断はあくまで医療機関の役割であり、私たち支援者の役割は、日々の様子から気づき、必要な専門機関につなぎ、本人が安心して働き続けられる環境を職場と共に整えていくことにあります。
+    </p>
+  </div>
+</section>
+
+<!-- ============ 13. 出典 ============ -->
+<section id="sec-sources">
+  <div class="wrap reveal">
+    <div class="sec-eyebrow">
+      <span class="ico">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 016.5 17H20M4 19.5A2.5 2.5 0 006.5 22H20V2H6.5A2.5 2.5 0 004 4.5v15z"/></svg>
+      </span>
+      出典・参考資料
+    </div>
+    <h2 class="sec-title">情報源</h2>
+    <ul class="source-list">
+      <li><a href="https://www.msdmanuals.com/ja-jp/professional/08-%E7%B2%BE%E7%A5%9E%E7%96%BE%E6%82%A3/%E4%B8%8D%E5%AE%89%E7%97%87%E7%BE%A4%E3%81%A8%E3%82%B9%E3%83%88%E3%83%AC%E3%82%B9%E5%9B%A0%E9%96%A2%E9%80%A3%E7%97%87%E7%BE%A4/%E5%85%A8%E8%88%AC%E4%B8%8D%E5%AE%89%E7%97%87" target="_blank" rel="noopener">MSDマニュアル プロフェッショナル版「全般不安症」</a><span class="src-name">DSM-5-TR診断基準、疫学、経過に関する記述</span></li>
+      <li><a href="https://clinicalsup.jp/jpoc/contentpage.aspx?diseaseid=565" target="_blank" rel="noopener">Clinical Sup「全般性不安障害/全般不安症」</a><span class="src-name">日本人の有病率、GAD-7カットオフ、治療の効果量に関する記述</span></li>
+      <li><a href="https://www.jspn.or.jp/modules/forpublic/index.php?content_id=53" target="_blank" rel="noopener">日本精神神経学会「大坪天平先生に『全般不安症（GAD）』を訊く」</a><span class="src-name">CBTの構成要素、治療エビデンスに関する記述</span></li>
+      <li><a href="https://japan.progress.im/ja/content/%E5%85%A8%E8%88%AC%E6%80%A7%E4%B8%8D%E5%AE%89%E9%9A%9C%E5%AE%B3%E3%81%AB%E3%81%8A%E3%81%91%E3%82%8B%E8%87%A8%E5%BA%8A%E7%AE%A1%E7%90%86%E3%81%AE%E6%9C%80%E9%81%A9%E5%8C%96" target="_blank" rel="noopener">Progress In Mind Japan「全般性不安障害における臨床管理の最適化」</a><span class="src-name">CBT・薬物療法・併用療法の効果量の比較に関するメタ分析の紹介</span></li>
+      <li><a href="https://ja.wikipedia.org/wiki/GAD-7" target="_blank" rel="noopener">Wikipedia「GAD-7」</a><span class="src-name">GAD-7の開発経緯、感度・特異度に関する記述</span></li>
+      <li><a href="https://hidamarikokoro.jp/blog/%E5%85%A8%E8%88%AC%E4%B8%8D%E5%AE%89%E7%97%87%EF%BD%9E%E7%99%BA%E5%B1%95%E3%81%A8%E7%B5%8C%E9%81%8E%E3%83%BB%E4%BD%B5%E5%AD%98%E7%97%87%E3%81%A8%E9%91%91%E5%88%A5%E8%A8%BA%E6%96%AD%E3%81%AA%E3%81%A9/" target="_blank" rel="noopener">ひだまりこころクリニック「全般不安症～発展と経過・併存症と鑑別診断など」</a><span class="src-name">発症年齢中央値、併存症に関する記述</span></li>
+      <li><a href="https://www.ref.jeed.go.jp/30/30206.html" target="_blank" rel="noopener">高齢・障害・求職者雇用支援機構「障害者雇用事例リファレンスサービス」</a><span class="src-name">合理的配慮の実践事例</span></li>
+      <li><a href="https://webview.isho.jp/journal/detail/abs/10.11477/mf.1405207095" target="_blank" rel="noopener">塩入俊樹「不安症群—DSM-5からDSM-5-TRへの変更点」精神医学65巻10号</a><span class="src-name">自殺念慮・自殺企図との関連（DSM-5-TRでの新規強調点）に関する記述</span></li>
+      <li><a href="https://www.msdmanuals.com/ja-jp/professional/08-%E7%B2%BE%E7%A5%9E%E7%96%BE%E6%82%A3/%E4%B8%8D%E5%AE%89%E7%97%87%E7%BE%A4%E3%81%A8%E3%82%B9%E3%83%88%E3%83%AC%E3%82%B9%E5%9B%A0%E9%96%A2%E9%80%A3%E7%97%87%E7%BE%A4/%E4%B8%8D%E5%AE%89%E7%97%87%E3%81%AE%E6%A6%82%E8%A6%81" target="_blank" rel="noopener">MSDマニュアル プロフェッショナル版「不安症の概要」</a><span class="src-name">不安症の過小診断傾向、自殺念慮・自殺企図との関連に関する記述</span></li>
+      <li><a href="https://igaku-hyouka.com/gad-7/" target="_blank" rel="noopener">みんなの評価.com「GAD-7」</a><span class="src-name">GAD-7の重症度分類（0-4／5-9／10-14／15-21）に関する記述</span></li>
+    </ul>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <span class="name">岡村雄一郎</span>
+    <span>全般性不安症（GAD）実践リファレンス</span>
+  </div>
+</footer>
+
+<script>
+(function(){
+  // Progress bar
+  function updateProgress(){
+    var h = document.documentElement;
+    var scrolled = (h.scrollTop) / (h.scrollHeight - h.clientHeight) * 100;
+    document.getElementById('progress').style.width = scrolled + '%';
+  }
+  window.addEventListener('scroll', updateProgress);
+  updateProgress();
+
+  // Reveal on scroll
+  var reveals = document.querySelectorAll('.reveal');
+  var observer = new IntersectionObserver(function(entries){
+    entries.forEach(function(entry){
+      if(entry.isIntersecting){
+        entry.target.classList.add('in');
+      }
+    });
+  }, {threshold:0.12});
+  reveals.forEach(function(el){observer.observe(el);});
+
+  // Nav scroll-to
+  var navButtons = document.querySelectorAll('.navlink');
+  function scrollToSection(id){
+    var el = document.getElementById(id);
+    if(el){
+      var y = el.getBoundingClientRect().top + window.pageYOffset - 58;
+      window.scrollTo({top:y, behavior:'smooth'});
+    }
+  }
+  navButtons.forEach(function(btn){
+    btn.addEventListener('click', function(){
+      scrollToSection(btn.getAttribute('data-target'));
+    });
+  });
+
+  // Active nav highlight
+  var sectionIds = Array.from(navButtons).map(function(b){return b.getAttribute('data-target');});
+  var navObserver = new IntersectionObserver(function(entries){
+    entries.forEach(function(entry){
+      var btn = document.querySelector('.navlink[data-target="'+entry.target.id+'"]');
+      if(!btn) return;
+      if(entry.isIntersecting){
+        navButtons.forEach(function(b){b.classList.remove('active');});
+        btn.classList.add('active');
+      }
+    });
+  }, {rootMargin:'-45% 0px -45% 0px'});
+  sectionIds.forEach(function(id){
+    var el = document.getElementById(id);
+    if(el) navObserver.observe(el);
+  });
+
+  // Tabs
+  var tabBtns = document.querySelectorAll('.tab-btn');
+  tabBtns.forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var target = btn.getAttribute('data-tab');
+      tabBtns.forEach(function(b){b.classList.remove('active');});
+      btn.classList.add('active');
+      document.querySelectorAll('.tab-panel').forEach(function(p){p.classList.remove('active');});
+      document.getElementById('tab-'+target).classList.add('active');
+    });
+  });
+
+  // Accordion
+  var accItems = document.querySelectorAll('.accordion-item');
+  accItems.forEach(function(item){
+    var head = item.querySelector('.accordion-head');
+    head.addEventListener('click', function(){
+      item.classList.toggle('open');
+    });
+  });
+})();
+</script>
+
+<p style="margin:0;padding:20px 24px;background:#eff1f1;color:#2c3235;font:15px/1.9 'Hiragino Sans','Noto Sans JP',sans-serif;text-align:center;position:relative;z-index:1"><a href="/zukai/" style="color:#2f5d73;text-decoration:underline;text-underline-offset:4px">図解の一覧へ戻る</a></p></body>
+</html>

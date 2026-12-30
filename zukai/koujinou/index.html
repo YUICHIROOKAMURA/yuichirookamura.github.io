@@ -1,0 +1,1838 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>高次脳機能障害｜図解</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@400;700;900&family=Noto+Sans+JP:wght@300;400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<style>
+:root {
+  --navy: #1a3356;
+  --navy-mid: #2a4a72;
+  --navy-light: #3d6494;
+  --amber: #c8722a;
+  --amber-light: #e8983d;
+  --amber-pale: #fdf0e0;
+  --cream: #f7f5f1;
+  --warm-white: #fefcf9;
+  --gray-text: #4a4a4a;
+  --gray-light: #8a8a8a;
+  --gray-bg: #efefec;
+  --teal: #2a7a7a;
+  --teal-light: #3a9a9a;
+  --red-soft: #c0392b;
+  --green-soft: #2e7d5a;
+  --shadow-soft: 0 4px 24px rgba(26,51,86,0.08);
+  --shadow-card: 0 8px 40px rgba(26,51,86,0.12);
+  --radius: 12px;
+  --radius-lg: 20px;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: 'Noto Sans JP', sans-serif;
+  background: var(--cream);
+  color: var(--gray-text);
+  line-height: 1.8;
+  overflow-x: hidden;
+}
+
+/* ===== NAVIGATION ===== */
+nav {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  z-index: 100;
+  background: rgba(26,51,86,0.95);
+  backdrop-filter: blur(12px);
+  padding: 12px 24px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  overflow-x: auto;
+  border-bottom: 1px solid rgba(255,255,255,0.1);
+}
+nav a {
+  color: rgba(255,255,255,0.75);
+  text-decoration: none;
+  font-size: 11px;
+  font-weight: 500;
+  white-space: nowrap;
+  padding: 5px 10px;
+  border-radius: 20px;
+  transition: all 0.2s;
+  letter-spacing: 0.03em;
+}
+nav a:hover { background: rgba(255,255,255,0.15); color: #fff; }
+nav a.active { background: var(--amber); color: #fff; }
+
+/* ===== HERO ===== */
+.hero {
+  min-height: 100vh;
+  background: linear-gradient(160deg, var(--navy) 0%, var(--navy-mid) 50%, #1a4a5a 100%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 100px 24px 60px;
+  position: relative;
+  overflow: hidden;
+}
+
+.hero::before {
+  content: '';
+  position: absolute;
+  width: 600px; height: 600px;
+  border-radius: 50%;
+  border: 1px solid rgba(255,255,255,0.05);
+  top: -200px; right: -200px;
+}
+.hero::after {
+  content: '';
+  position: absolute;
+  width: 400px; height: 400px;
+  border-radius: 50%;
+  border: 1px solid rgba(200,114,42,0.2);
+  bottom: -100px; left: -100px;
+}
+
+.hero-badge {
+  display: inline-block;
+  background: rgba(200,114,42,0.2);
+  border: 1px solid rgba(200,114,42,0.5);
+  color: var(--amber-light);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.15em;
+  padding: 6px 16px;
+  border-radius: 20px;
+  margin-bottom: 28px;
+}
+
+.hero h1 {
+  font-family: 'Noto Serif JP', serif;
+  font-size: clamp(32px, 6vw, 56px);
+  font-weight: 900;
+  color: #fff;
+  line-height: 1.3;
+  margin-bottom: 20px;
+  letter-spacing: -0.01em;
+}
+
+.hero h1 span {
+  color: var(--amber-light);
+  display: block;
+}
+
+.hero-sub {
+  font-size: clamp(15px, 2.5vw, 18px);
+  color: rgba(255,255,255,0.7);
+  max-width: 600px;
+  margin: 0 auto 48px;
+  line-height: 1.9;
+}
+
+.hero-stats {
+  display: flex;
+  gap: 32px;
+  justify-content: center;
+  flex-wrap: wrap;
+  margin-bottom: 48px;
+}
+.stat-card {
+  background: rgba(255,255,255,0.07);
+  border: 1px solid rgba(255,255,255,0.12);
+  border-radius: var(--radius);
+  padding: 20px 28px;
+  text-align: center;
+  backdrop-filter: blur(8px);
+}
+.stat-num {
+  font-family: 'Noto Serif JP', serif;
+  font-size: 36px;
+  font-weight: 900;
+  color: var(--amber-light);
+  display: block;
+  line-height: 1;
+}
+.stat-label {
+  font-size: 11px;
+  color: rgba(255,255,255,0.6);
+  margin-top: 6px;
+  letter-spacing: 0.05em;
+}
+
+.new-law-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: linear-gradient(135deg, rgba(200,114,42,0.3), rgba(200,114,42,0.1));
+  border: 1px solid var(--amber);
+  color: #fff;
+  padding: 12px 24px;
+  border-radius: var(--radius);
+  font-size: 14px;
+  font-weight: 700;
+}
+.new-law-badge i { color: var(--amber-light); }
+
+.scroll-hint {
+  position: absolute;
+  bottom: 32px;
+  left: 50%;
+  transform: translateX(-50%);
+  color: rgba(255,255,255,0.4);
+  font-size: 12px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  animation: bounce 2s ease-in-out infinite;
+}
+@keyframes bounce {
+  0%, 100% { transform: translateX(-50%) translateY(0); }
+  50% { transform: translateX(-50%) translateY(8px); }
+}
+
+/* ===== SECTION BASE ===== */
+section {
+  padding: 80px 24px;
+  max-width: 900px;
+  margin: 0 auto;
+}
+
+.section-tag {
+  display: inline-block;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--amber);
+  background: var(--amber-pale);
+  padding: 4px 12px;
+  border-radius: 20px;
+  margin-bottom: 16px;
+  border: 1px solid rgba(200,114,42,0.2);
+}
+
+.section-title {
+  font-family: 'Noto Serif JP', serif;
+  font-size: clamp(24px, 4vw, 36px);
+  font-weight: 700;
+  color: var(--navy);
+  line-height: 1.4;
+  margin-bottom: 12px;
+}
+
+.section-lead {
+  font-size: 16px;
+  color: var(--gray-light);
+  margin-bottom: 48px;
+  max-width: 700px;
+}
+
+/* ===== FULL-WIDTH SECTIONS ===== */
+.full-section {
+  padding: 80px 24px;
+  position: relative;
+}
+.full-section .inner {
+  max-width: 900px;
+  margin: 0 auto;
+}
+
+.bg-navy { background: var(--navy); color: #fff; }
+.bg-cream { background: var(--cream); }
+.bg-warmwhite { background: var(--warm-white); }
+.bg-amber-pale { background: var(--amber-pale); }
+
+.bg-navy .section-title { color: #fff; }
+.bg-navy .section-lead { color: rgba(255,255,255,0.65); }
+.bg-navy .section-tag { background: rgba(200,114,42,0.2); border-color: rgba(200,114,42,0.4); }
+
+/* ===== DIVIDER ===== */
+.section-divider {
+  width: 48px;
+  height: 3px;
+  background: var(--amber);
+  margin: 24px 0 40px;
+  border-radius: 2px;
+}
+
+/* ===== CARD GRID ===== */
+.card-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 20px;
+  margin-top: 40px;
+}
+
+.card {
+  background: #fff;
+  border-radius: var(--radius-lg);
+  padding: 28px;
+  box-shadow: var(--shadow-soft);
+  border: 1px solid rgba(26,51,86,0.06);
+  transition: transform 0.3s, box-shadow 0.3s;
+}
+.card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-card);
+}
+
+.card-icon {
+  width: 48px; height: 48px;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 20px;
+  margin-bottom: 16px;
+}
+
+.icon-blue { background: rgba(42,74,114,0.1); color: var(--navy-mid); }
+.icon-amber { background: rgba(200,114,42,0.1); color: var(--amber); }
+.icon-teal { background: rgba(42,122,122,0.1); color: var(--teal); }
+.icon-red { background: rgba(192,57,43,0.1); color: var(--red-soft); }
+.icon-green { background: rgba(46,125,90,0.1); color: var(--green-soft); }
+
+.card h3 {
+  font-family: 'Noto Serif JP', serif;
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--navy);
+  margin-bottom: 10px;
+}
+
+.card p { font-size: 14px; color: var(--gray-text); line-height: 1.8; }
+
+/* ===== INVISIBLE BARRIER VISUAL ===== */
+.invisible-visual {
+  margin: 48px 0;
+  position: relative;
+}
+
+.brain-diagram {
+  background: #fff;
+  border-radius: var(--radius-lg);
+  padding: 48px 32px;
+  box-shadow: var(--shadow-card);
+  text-align: center;
+  overflow: hidden;
+  position: relative;
+}
+
+.brain-svg-container {
+  margin: 0 auto 32px;
+  width: 200px;
+  height: 200px;
+  position: relative;
+}
+
+.ripple {
+  position: absolute;
+  top: 50%; left: 50%;
+  border-radius: 50%;
+  border: 2px solid rgba(200,114,42,0.3);
+  transform: translate(-50%, -50%);
+  animation: ripple-out 3s ease-out infinite;
+}
+.ripple:nth-child(2) { animation-delay: 1s; }
+.ripple:nth-child(3) { animation-delay: 2s; }
+@keyframes ripple-out {
+  0% { width: 60px; height: 60px; opacity: 1; }
+  100% { width: 200px; height: 200px; opacity: 0; }
+}
+
+.two-col {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px;
+  text-align: left;
+  margin-top: 32px;
+}
+
+.col-box {
+  padding: 20px;
+  border-radius: var(--radius);
+}
+.col-box.red { background: #fdf2f0; border-left: 3px solid var(--red-soft); }
+.col-box.green { background: #f0fdf5; border-left: 3px solid var(--green-soft); }
+.col-box h4 { font-size: 13px; font-weight: 700; margin-bottom: 10px; }
+.col-box.red h4 { color: var(--red-soft); }
+.col-box.green h4 { color: var(--green-soft); }
+.col-box ul { list-style: none; padding: 0; }
+.col-box ul li {
+  font-size: 13px;
+  padding: 4px 0;
+  padding-left: 16px;
+  position: relative;
+  color: var(--gray-text);
+}
+.col-box ul li::before { content: '—'; position: absolute; left: 0; color: var(--gray-light); }
+
+/* ===== SYMPTOM TABS ===== */
+.symptom-section {
+  margin-top: 48px;
+}
+
+.symptom-tabs {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-bottom: 0;
+}
+
+.symptom-tab {
+  padding: 10px 20px;
+  border-radius: 8px 8px 0 0;
+  border: 2px solid transparent;
+  background: var(--gray-bg);
+  color: var(--gray-light);
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.2s;
+  border-bottom: none;
+}
+.symptom-tab:hover { background: var(--navy-light); color: #fff; }
+.symptom-tab.active {
+  background: #fff;
+  color: var(--navy);
+  border-color: rgba(26,51,86,0.12);
+  border-bottom-color: #fff;
+}
+
+.symptom-panels {
+  background: #fff;
+  border-radius: 0 var(--radius) var(--radius) var(--radius);
+  border: 2px solid rgba(26,51,86,0.12);
+  overflow: hidden;
+}
+
+.symptom-panel {
+  display: none;
+  padding: 36px;
+}
+.symptom-panel.active { display: grid; grid-template-columns: 1fr 1fr; gap: 32px; }
+
+.panel-left h3 {
+  font-family: 'Noto Serif JP', serif;
+  font-size: 22px;
+  font-weight: 700;
+  color: var(--navy);
+  margin-bottom: 8px;
+}
+.panel-left .def {
+  font-size: 14px;
+  color: var(--gray-text);
+  margin-bottom: 20px;
+  line-height: 1.8;
+}
+
+.panel-left .brain-part {
+  display: inline-block;
+  font-size: 11px;
+  font-weight: 700;
+  background: var(--amber-pale);
+  color: var(--amber);
+  padding: 3px 10px;
+  border-radius: 20px;
+  margin-bottom: 16px;
+}
+
+.example-list { list-style: none; }
+.example-list li {
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+  padding: 8px 0;
+  border-bottom: 1px solid var(--gray-bg);
+  font-size: 14px;
+}
+.example-list li:last-child { border-bottom: none; }
+.example-list li .label {
+  flex-shrink: 0;
+  font-size: 11px;
+  font-weight: 700;
+  padding: 2px 8px;
+  border-radius: 4px;
+  margin-top: 2px;
+}
+.label.scene { background: #e8f4f8; color: #2980b9; }
+.label.issue { background: #fdf0e0; color: var(--amber); }
+.label.err { background: #fdf2f0; color: var(--red-soft); }
+
+.panel-right {
+  background: var(--cream);
+  border-radius: var(--radius);
+  padding: 24px;
+}
+
+.panel-right h4 {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--navy);
+  margin-bottom: 16px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.support-item {
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+  margin-bottom: 14px;
+}
+.support-item i {
+  color: var(--teal);
+  font-size: 14px;
+  margin-top: 3px;
+  flex-shrink: 0;
+}
+.support-item p { font-size: 13px; color: var(--gray-text); line-height: 1.7; }
+
+/* ===== MISUNDERSTANDING FLOW ===== */
+.misunderstanding-flow {
+  margin: 48px 0;
+}
+
+.flow-chain {
+  display: flex;
+  align-items: stretch;
+  gap: 0;
+  margin-bottom: 32px;
+  flex-wrap: wrap;
+}
+
+.flow-node {
+  flex: 1;
+  min-width: 140px;
+  background: #fff;
+  border: 2px solid rgba(26,51,86,0.1);
+  border-radius: var(--radius);
+  padding: 20px 16px;
+  text-align: center;
+  position: relative;
+}
+
+.flow-node::after {
+  content: '→';
+  position: absolute;
+  right: -18px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--gray-light);
+  font-size: 20px;
+  z-index: 2;
+}
+.flow-node:last-child::after { display: none; }
+
+.flow-node.problem { border-color: var(--red-soft); background: #fdf2f0; }
+.flow-node.result { border-color: var(--amber); background: var(--amber-pale); }
+
+.flow-node .node-icon { font-size: 24px; margin-bottom: 8px; color: var(--navy-light); }
+.flow-node.problem .node-icon { color: var(--red-soft); }
+.flow-node.result .node-icon { color: var(--amber); }
+.flow-node h4 { font-size: 13px; font-weight: 700; margin-bottom: 6px; }
+.flow-node p { font-size: 12px; color: var(--gray-light); }
+
+/* ===== TIMELINE ===== */
+.timeline {
+  position: relative;
+  margin: 40px 0;
+}
+
+.timeline::before {
+  content: '';
+  position: absolute;
+  left: 28px;
+  top: 0; bottom: 0;
+  width: 2px;
+  background: linear-gradient(to bottom, var(--navy-light), var(--amber));
+}
+
+.timeline-item {
+  display: flex;
+  gap: 24px;
+  margin-bottom: 32px;
+  position: relative;
+}
+
+.timeline-dot {
+  flex-shrink: 0;
+  width: 56px; height: 56px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 14px;
+  font-weight: 700;
+  color: #fff;
+  position: relative;
+  z-index: 2;
+}
+
+.dot-navy { background: var(--navy); }
+.dot-amber { background: var(--amber); }
+.dot-teal { background: var(--teal); }
+.dot-green { background: var(--green-soft); }
+
+.timeline-content {
+  flex: 1;
+  background: #fff;
+  border-radius: var(--radius);
+  padding: 20px 24px;
+  box-shadow: var(--shadow-soft);
+  border: 1px solid rgba(26,51,86,0.06);
+}
+
+.timeline-content .year {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--amber);
+  letter-spacing: 0.1em;
+  margin-bottom: 4px;
+}
+
+.timeline-content h3 {
+  font-family: 'Noto Serif JP', serif;
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--navy);
+  margin-bottom: 8px;
+}
+
+.timeline-content p { font-size: 13px; color: var(--gray-text); line-height: 1.8; }
+
+/* ===== LAW SECTION ===== */
+.law-header {
+  background: linear-gradient(135deg, var(--navy) 0%, #1a4a6a 100%);
+  border-radius: var(--radius-lg);
+  padding: 40px;
+  color: #fff;
+  margin-bottom: 32px;
+  position: relative;
+  overflow: hidden;
+}
+
+.law-header::before {
+  content: '';
+  position: absolute;
+  width: 300px; height: 300px;
+  border-radius: 50%;
+  border: 1px solid rgba(255,255,255,0.05);
+  right: -100px; top: -100px;
+}
+
+.law-title-en {
+  font-size: 11px;
+  letter-spacing: 0.2em;
+  color: rgba(255,255,255,0.5);
+  margin-bottom: 8px;
+}
+.law-title-ja {
+  font-family: 'Noto Serif JP', serif;
+  font-size: 28px;
+  font-weight: 900;
+  margin-bottom: 16px;
+  line-height: 1.3;
+}
+.law-meta {
+  display: flex;
+  gap: 16px;
+  flex-wrap: wrap;
+  margin-bottom: 20px;
+}
+.law-tag {
+  background: rgba(255,255,255,0.1);
+  border: 1px solid rgba(255,255,255,0.2);
+  color: rgba(255,255,255,0.85);
+  font-size: 12px;
+  font-weight: 700;
+  padding: 4px 14px;
+  border-radius: 20px;
+}
+.law-tag.highlight { background: var(--amber); border-color: var(--amber); color: #fff; }
+
+.law-principle {
+  font-size: 14px;
+  color: rgba(255,255,255,0.75);
+  line-height: 1.9;
+}
+
+.pillars-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 16px;
+  margin: 32px 0;
+}
+
+.pillar {
+  background: #fff;
+  border-radius: var(--radius);
+  padding: 24px;
+  border-top: 4px solid;
+  box-shadow: var(--shadow-soft);
+  transition: transform 0.2s;
+}
+.pillar:hover { transform: translateY(-2px); }
+
+.pillar:nth-child(1) { border-top-color: var(--navy); }
+.pillar:nth-child(2) { border-top-color: var(--amber); }
+.pillar:nth-child(3) { border-top-color: var(--teal); }
+.pillar:nth-child(4) { border-top-color: var(--green-soft); }
+
+.pillar-num {
+  font-family: 'Noto Serif JP', serif;
+  font-size: 32px;
+  font-weight: 900;
+  line-height: 1;
+  margin-bottom: 10px;
+}
+.pillar:nth-child(1) .pillar-num { color: var(--navy); }
+.pillar:nth-child(2) .pillar-num { color: var(--amber); }
+.pillar:nth-child(3) .pillar-num { color: var(--teal); }
+.pillar:nth-child(4) .pillar-num { color: var(--green-soft); }
+
+.pillar h3 {
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--navy);
+  margin-bottom: 8px;
+}
+.pillar p { font-size: 13px; color: var(--gray-text); line-height: 1.7; }
+
+/* ===== WHAT CHANGES ===== */
+.before-after {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+  margin: 32px 0;
+}
+
+.ba-col {
+  border-radius: var(--radius);
+  padding: 24px;
+}
+.ba-col.before { background: #fdf2f0; border: 2px solid rgba(192,57,43,0.2); }
+.ba-col.after { background: #f0fdf5; border: 2px solid rgba(46,125,90,0.2); }
+
+.ba-col h4 {
+  font-size: 13px;
+  font-weight: 700;
+  margin-bottom: 16px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.ba-col.before h4 { color: var(--red-soft); }
+.ba-col.after h4 { color: var(--green-soft); }
+
+.ba-col ul { list-style: none; }
+.ba-col ul li {
+  font-size: 13px;
+  padding: 6px 0 6px 20px;
+  border-bottom: 1px dashed rgba(0,0,0,0.08);
+  position: relative;
+  line-height: 1.7;
+}
+.ba-col ul li:last-child { border: none; }
+.ba-col.before ul li::before { content: '✕'; position: absolute; left: 0; color: var(--red-soft); font-weight: 700; font-size: 12px; }
+.ba-col.after ul li::before { content: '✓'; position: absolute; left: 0; color: var(--green-soft); font-weight: 700; font-size: 12px; }
+
+/* ===== SUPPORT CENTER ===== */
+.center-diagram {
+  background: #fff;
+  border-radius: var(--radius-lg);
+  padding: 40px;
+  box-shadow: var(--shadow-card);
+  margin: 32px 0;
+  text-align: center;
+}
+
+.center-hub {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  width: 140px; height: 140px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--navy) 0%, var(--navy-mid) 100%);
+  color: #fff;
+  margin: 32px auto;
+  box-shadow: 0 8px 32px rgba(26,51,86,0.3);
+}
+.center-hub i { font-size: 32px; margin-bottom: 8px; }
+.center-hub span { font-size: 11px; font-weight: 700; line-height: 1.4; }
+
+.spokes {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+  margin-top: 0;
+}
+
+.spoke {
+  background: var(--cream);
+  border-radius: var(--radius);
+  padding: 16px;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--navy);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  border: 1px solid rgba(26,51,86,0.08);
+  text-align: center;
+}
+.spoke i { font-size: 20px; color: var(--teal); }
+.spoke small { font-size: 11px; color: var(--gray-light); font-weight: 400; }
+
+/* =====  SECTION ===== */
+.genba-section {
+  background: linear-gradient(135deg, #1a3a2a 0%, #2a5a3a 100%);
+  border-radius: var(--radius-lg);
+  padding: 40px;
+  color: #fff;
+  margin: 32px 0;
+}
+
+.genba-section h3 {
+  font-family: 'Noto Serif JP', serif;
+  font-size: 22px;
+  font-weight: 700;
+  margin-bottom: 24px;
+  color: #fff;
+}
+
+.genba-list {
+  list-style: none;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.genba-list li {
+  background: rgba(255,255,255,0.08);
+  border: 1px solid rgba(255,255,255,0.12);
+  border-radius: var(--radius);
+  padding: 16px;
+  font-size: 14px;
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+}
+.genba-list li i { color: #7ecfa0; flex-shrink: 0; margin-top: 2px; }
+
+/* ===== CRITICAL NOTE ===== */
+.critical-note {
+  background: var(--amber-pale);
+  border-left: 4px solid var(--amber);
+  border-radius: 0 var(--radius) var(--radius) 0;
+  padding: 20px 24px;
+  margin: 24px 0;
+}
+.critical-note h4 {
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--amber);
+  margin-bottom: 8px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.critical-note p { font-size: 14px; color: var(--gray-text); line-height: 1.8; }
+
+/* ===== INFO BOX ===== */
+.info-box {
+  background: rgba(42,74,114,0.06);
+  border: 1px solid rgba(42,74,114,0.15);
+  border-radius: var(--radius);
+  padding: 20px 24px;
+  margin: 20px 0;
+}
+.info-box h4 {
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--navy);
+  margin-bottom: 8px;
+}
+.info-box p { font-size: 14px; color: var(--gray-text); line-height: 1.8; }
+
+/* ===== SOURCES ===== */
+.sources {
+  background: var(--navy);
+  padding: 60px 24px;
+}
+.sources .inner {
+  max-width: 900px;
+  margin: 0 auto;
+}
+.sources h2 {
+  font-family: 'Noto Serif JP', serif;
+  font-size: 22px;
+  color: #fff;
+  margin-bottom: 24px;
+}
+.source-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 12px;
+}
+.source-item {
+  background: rgba(255,255,255,0.07);
+  border: 1px solid rgba(255,255,255,0.1);
+  border-radius: var(--radius);
+  padding: 14px 18px;
+  text-decoration: none;
+  color: rgba(255,255,255,0.8);
+  font-size: 13px;
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  transition: all 0.2s;
+}
+.source-item:hover {
+  background: rgba(255,255,255,0.12);
+  color: #fff;
+}
+.source-item i { color: var(--amber-light); flex-shrink: 0; }
+
+/* ===== FOOTER ===== */
+footer {
+  background: #111;
+  padding: 24px;
+  text-align: center;
+  color: rgba(255,255,255,0.35);
+  font-size: 12px;
+}
+
+/* ===== SCROLL ANIMATIONS ===== */
+.fade-up {
+  opacity: 0;
+  transform: translateY(32px);
+  transition: opacity 0.7s ease, transform 0.7s ease;
+}
+.fade-up.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.fade-up:nth-child(1) { transition-delay: 0.05s; }
+.fade-up:nth-child(2) { transition-delay: 0.12s; }
+.fade-up:nth-child(3) { transition-delay: 0.19s; }
+.fade-up:nth-child(4) { transition-delay: 0.26s; }
+.fade-up:nth-child(5) { transition-delay: 0.33s; }
+
+/* ===== RESPONSIVE ===== */
+@media (max-width: 640px) {
+  .symptom-panel.active { grid-template-columns: 1fr; }
+  .two-col { grid-template-columns: 1fr; }
+  .before-after { grid-template-columns: 1fr; }
+  .genba-list { grid-template-columns: 1fr; }
+  .spokes { grid-template-columns: repeat(2, 1fr); }
+  .hero-stats { gap: 16px; }
+  .flow-chain { flex-direction: column; gap: 36px; }
+  .flow-chain > div[style*="font-size:20px"] { display: none; }
+  .flow-node::after { content: '↓'; right: auto; left: 50%; top: auto; bottom: -30px; transform: translateX(-50%); }
+  .flow-node { margin-bottom: 4px; }
+  nav { padding: 10px 16px; }
+}
+
+/* Large screen centering for full-width backgrounds */
+.full-bg {
+  width: 100%;
+}
+</style>
+</head>
+<body>
+
+<!-- NAVIGATION -->
+<nav id="navbar">
+  <a href="#what" class="nav-link">障害とは</a>
+  <a href="#brain" class="nav-link">脳の仕組み</a>
+  <a href="#symptoms" class="nav-link">4つの症状</a>
+  <a href="#invisible" class="nav-link">見えない問題</a>
+  <a href="#support-how" class="nav-link">支援の視点</a>
+  <a href="#history" class="nav-link">支援の歴史</a>
+  <a href="#law" class="nav-link">新しい法律</a>
+  <a href="#impact" class="nav-link">現場への影響</a>
+  <a href="#sources" class="nav-link">情報源</a>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-badge">2026年4月施行対応版</div>
+  <h1>
+    高次脳機能障害<br>
+    <span>「見えない障害」を<br>正しく知る</span>
+  </h1>
+  <p class="hero-sub">
+    事故や病気で脳が損傷した後に生じる、外見からはわかりにくい認知・行動・情緒の障害。
+    全国約23万人が抱えるこの障害と、2026年4月に施行された新法について、就労支援の現場から丁寧に解説します。
+  </p>
+  <div class="hero-stats">
+    <div class="stat-card">
+      <span class="stat-num">約23万人</span>
+      <span class="stat-label">全国の推計患者数</span>
+    </div>
+    <div class="stat-card">
+      <span class="stat-num">2004年</span>
+      <span class="stat-label">行政的診断基準が策定</span>
+    </div>
+    <div class="stat-card">
+      <span class="stat-num">2025年</span>
+      <span class="stat-label">支援法が初めて成立</span>
+    </div>
+  </div>
+  <div class="new-law-badge">
+    <i class="fa-solid fa-landmark"></i>
+    高次脳機能障害者支援法　2025年12月成立・2026年4月1日施行
+  </div>
+  <div class="scroll-hint">
+    <span>スクロールして読む</span>
+    <i class="fa-solid fa-chevron-down"></i>
+  </div>
+</div>
+
+<!-- SECTION 1: WHAT IS IT -->
+<div id="what" class="full-bg bg-warmwhite">
+  <section>
+    <span class="section-tag">Section 01</span>
+    <h2 class="section-title">高次脳機能障害とは何か</h2>
+    <div class="section-divider"></div>
+    <p class="section-lead">
+      人間の脳は、見る・聞く・動く以上の高度な処理を行っています。記憶し、注意を向け、計画を立て、感情を調整する——この「高次」な機能が損傷によって障害される状態が「高次脳機能障害」です。
+    </p>
+
+    <div class="brain-diagram fade-up">
+      <div style="display:flex; flex-direction:column; align-items:center;">
+        <div style="background:var(--cream); border-radius:var(--radius-lg); padding:32px 40px; max-width:600px; width:100%;">
+          <!-- SVG Brain simple illustration -->
+          <svg width="120" height="100" viewBox="0 0 120 100" style="margin-bottom:16px;">
+            <ellipse cx="60" cy="55" rx="42" ry="32" fill="#e8f0fa" stroke="#3d6494" stroke-width="2"/>
+            <path d="M 30 45 Q 45 30 60 40 Q 75 30 90 45" stroke="#3d6494" stroke-width="1.5" fill="none"/>
+            <path d="M 25 58 Q 40 50 55 58 Q 70 50 85 58 Q 95 65 88 72" stroke="#3d6494" stroke-width="1.5" fill="none"/>
+            <path d="M 22 55 Q 18 45 25 38 Q 32 30 40 35" stroke="#3d6494" stroke-width="1.5" fill="none"/>
+            <!-- Damage area highlighted -->
+            <ellipse cx="72" cy="42" rx="14" ry="10" fill="rgba(200,114,42,0.25)" stroke="var(--amber)" stroke-width="1.5" stroke-dasharray="4,2"/>
+            <text x="72" y="45" text-anchor="middle" font-size="7" fill="var(--amber)" font-weight="700">損傷部位</text>
+            <!-- stem -->
+            <rect x="54" y="84" width="12" height="12" rx="4" fill="#ccd9ea"/>
+          </svg>
+          <p style="font-size:15px; color:var(--navy); font-weight:700; margin-bottom:8px;">「高次」とは、脳の高度な情報処理機能のこと</p>
+          <p style="font-size:14px; color:var(--gray-text); line-height:1.8;">
+            脳卒中・交通事故・低酸素脳症など、脳に器質的な損傷が生じた後、
+            記憶・注意・遂行機能・社会的行動などに障害が残る状態を指します。
+            手足の麻痺のように外から見えないため、「怠けている」「性格が変わった」と誤解されやすい。
+          </p>
+        </div>
+      </div>
+
+      <div class="two-col" style="margin-top:28px;">
+        <div class="col-box red">
+          <h4><i class="fa-solid fa-circle-xmark" style="margin-right:6px;"></i>高次脳機能障害ではない</h4>
+          <ul>
+            <li>先天性の発達障害</li>
+            <li>認知症（進行性疾患）</li>
+            <li>周産期脳損傷</li>
+            <li>精神症状のみの状態</li>
+          </ul>
+        </div>
+        <div class="col-box green">
+          <h4><i class="fa-solid fa-circle-check" style="margin-right:6px;"></i>高次脳機能障害の原因</h4>
+          <ul>
+            <li>脳血管疾患（脳梗塞・脳出血）</li>
+            <li>頭部外傷（交通事故など）</li>
+            <li>低酸素脳症</li>
+            <li>脳腫瘍・脳炎</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="critical-note fade-up" style="margin-top:32px;">
+      <h4><i class="fa-solid fa-triangle-exclamation"></i>支援者として押さえるべき前提</h4>
+      <p>
+        高次脳機能障害は「事故以前は普通に生活・就労していた」方に生じます。本人も家族も「昨日まではできていた」という喪失感を抱えています。この「落差」の経験は、発達障害や知的障害の方とは異なる心理的文脈を生みます。支援の入り口では、この落差への丁寧な理解が不可欠です。
+      </p>
+    </div>
+  </section>
+</div>
+
+<!-- SECTION 2: BRAIN MECHANISM -->
+<div id="brain" class="full-bg" style="background:#fff;">
+  <section>
+    <span class="section-tag">Section 02</span>
+    <h2 class="section-title">脳の中で何が起きているか</h2>
+    <div class="section-divider"></div>
+    <p class="section-lead">高次脳機能障害は「脳のどこが損傷したか」によって症状が異なります。損傷部位と症状の関係を理解することが、個別支援の基本です。</p>
+
+    <div class="card-grid fade-up">
+      <div class="card">
+        <div class="card-icon icon-blue">
+          <i class="fa-solid fa-brain"></i>
+        </div>
+        <h3>前頭葉の損傷</h3>
+        <p>計画・判断・感情調整・意欲の中枢。損傷すると遂行機能障害・社会的行動障害が生じやすい。「なぜこんな行動を？」と思われる変化の多くはここに起因します。</p>
+      </div>
+      <div class="card">
+        <div class="card-icon icon-amber">
+          <i class="fa-solid fa-brain"></i>
+        </div>
+        <h3>側頭葉の損傷</h3>
+        <p>記憶・言語理解の中枢。損傷すると記憶障害・失語が生じやすい。「また忘れた」「言葉が出てこない」という困難はここに起因することが多い。</p>
+      </div>
+      <div class="card">
+        <div class="card-icon icon-teal">
+          <i class="fa-solid fa-brain"></i>
+        </div>
+        <h3>頭頂葉の損傷</h3>
+        <p>空間認識・身体図式の中枢。半側空間無視（片側が見えにくい）・失行（動きの組み合わせができない）が生じる。就労場面での事務作業や移動に影響が出やすい。</p>
+      </div>
+    </div>
+
+    <div class="info-box fade-up" style="margin-top:32px;">
+      <h4><i class="fa-solid fa-circle-info" style="margin-right:8px; color:var(--navy);"></i>損傷部位と症状の関係は複雑</h4>
+      <p>脳は各部位が独立に機能しているわけではなく、ネットワークとして動作します。同じ部位の損傷でも、個人差・年齢・損傷の程度によって症状は大きく異なります。「高次脳機能障害者はこういう人」という一般化は危険であり、個別アセスメントが不可欠です。</p>
+    </div>
+
+    <div style="margin-top:40px;" class="fade-up">
+      <h3 style="font-family:'Noto Serif JP',serif; font-size:20px; color:var(--navy); margin-bottom:24px;">症状は日常生活・就労場面で顕在化する</h3>
+      <div style="background:var(--cream); border-radius:var(--radius-lg); padding:28px;">
+        <p style="font-size:14px; color:var(--gray-text); line-height:1.9; margin-bottom:16px;">
+          重要な特徴として、高次脳機能障害の症状は<strong style="color:var(--navy);">病院の診察室や安定した環境では目立ちにくく、実際の生活・就労場面で顕在化する</strong>という点があります。構造化された環境（一対一の面談、慣れた場所）では問題なくこなせても、複数の課題が同時進行する職場環境では混乱が生じます。
+        </p>
+        <p style="font-size:14px; color:var(--gray-text); line-height:1.9;">
+          このため「面談では普通に話せた」「訓練中は問題なかった」という印象が、実際の就労場面での困難を見逃す原因になることがあります。就労移行支援の現場では、集団・複合課題・時間的プレッシャーがかかる場面での観察が重要です。
+        </p>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- SECTION 3: SYMPTOMS (INTERACTIVE TABS) -->
+<div id="symptoms" class="full-bg" style="background:var(--cream);">
+  <section>
+    <span class="section-tag">Section 03</span>
+    <h2 class="section-title">4つの主な症状と就労場面での具体例</h2>
+    <div class="section-divider"></div>
+    <p class="section-lead">タブをクリックして各症状を確認してください。症状の特徴と、支援者として何ができるかを合わせて確認しましょう。</p>
+
+    <div class="symptom-section">
+      <div class="symptom-tabs">
+        <button class="symptom-tab active" onclick="switchTab(0)">
+          <i class="fa-solid fa-clock-rotate-left" style="margin-right:6px;"></i>記憶障害
+        </button>
+        <button class="symptom-tab" onclick="switchTab(1)">
+          <i class="fa-solid fa-crosshairs" style="margin-right:6px;"></i>注意障害
+        </button>
+        <button class="symptom-tab" onclick="switchTab(2)">
+          <i class="fa-solid fa-list-check" style="margin-right:6px;"></i>遂行機能障害
+        </button>
+        <button class="symptom-tab" onclick="switchTab(3)">
+          <i class="fa-solid fa-face-angry" style="margin-right:6px;"></i>社会的行動障害
+        </button>
+      </div>
+
+      <div class="symptom-panels">
+        <!-- 記憶障害 -->
+        <div class="symptom-panel active" id="panel-0">
+          <div class="panel-left">
+            <span class="brain-part">主に：側頭葉（海馬）の損傷</span>
+            <h3>記憶障害</h3>
+            <p class="def">
+              新しい情報を保持・定着させる機能が損傷されます。過去の記憶は比較的保たれていても、<strong>「今日起きたこと」「今聞いたこと」が記憶に残りにくい</strong>状態です。「何度も同じことを聞く」のは意図的ではありません。
+            </p>
+            <ul class="example-list">
+              <li>
+                <span class="label scene">場面</span>
+                朝の業務説明を受けたが、30分後には内容を忘れている
+              </li>
+              <li>
+                <span class="label issue">困難</span>
+                同じ質問を繰り返すため「聞いていない」と思われる
+              </li>
+              <li>
+                <span class="label scene">場面</span>
+                ロッカーの場所、トイレの行き方が毎日確認が必要
+              </li>
+              <li>
+                <span class="label err">誤解</span>
+                「やる気がない」「サボっている」と受け取られる
+              </li>
+              <li>
+                <span class="label scene">場面</span>
+                「先週話した約束」を覚えていない
+              </li>
+            </ul>
+          </div>
+          <div class="panel-right">
+            <h4><i class="fa-solid fa-hand-holding-heart" style="color:var(--teal);"></i>&nbsp;支援のポイント</h4>
+            <div class="support-item">
+              <i class="fa-solid fa-check"></i>
+              <p>口頭だけでなく<strong>メモ・手順書・写真</strong>など視覚的な補完ツールを活用する。記憶を外部化する「外的補助」の技法が有効。</p>
+            </div>
+            <div class="support-item">
+              <i class="fa-solid fa-check"></i>
+              <p>同じことを繰り返し聞かれても、<strong>責めずに毎回同じ対応</strong>をする。怒りや徒労感は本人を傷つける。</p>
+            </div>
+            <div class="support-item">
+              <i class="fa-solid fa-check"></i>
+              <p>日課表・チェックリストを<strong>本人が自分で確認できる位置</strong>に置き、自律的に動ける環境を整える。</p>
+            </div>
+            <div class="support-item">
+              <i class="fa-solid fa-triangle-exclamation" style="color:var(--amber);"></i>
+              <p>「メモを取るように指示しただけで終わり」にならないよう、<strong>メモを取る習慣の定着支援</strong>まで含めて支援する。</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- 注意障害 -->
+        <div class="symptom-panel" id="panel-1">
+          <div class="panel-left">
+            <span class="brain-part">主に：前頭葉・頭頂葉の損傷</span>
+            <h3>注意障害</h3>
+            <p class="def">
+              「注意」とは、必要な情報に焦点を当て、それを維持し、必要に応じて切り替える能力です。注意障害では<strong>集中の持続・分割・切り替えのいずれか（または複数）</strong>が難しくなります。
+            </p>
+            <ul class="example-list">
+              <li>
+                <span class="label scene">場面</span>
+                入力作業中、周囲の会話が気になって手が止まる
+              </li>
+              <li>
+                <span class="label issue">困難</span>
+                電話しながら記録する「ながら作業」でミスが増える
+              </li>
+              <li>
+                <span class="label scene">場面</span>
+                一定時間が経過すると著しく疲れ、エラーが増える
+              </li>
+              <li>
+                <span class="label err">誤解</span>
+                「集中力が足りない」「だらしない」と見られる
+              </li>
+              <li>
+                <span class="label scene">場面</span>
+                急ぎで別の仕事を頼まれると、元の作業に戻れない
+              </li>
+            </ul>
+          </div>
+          <div class="panel-right">
+            <h4><i class="fa-solid fa-hand-holding-heart" style="color:var(--teal);"></i>&nbsp;支援のポイント</h4>
+            <div class="support-item">
+              <i class="fa-solid fa-check"></i>
+              <p><strong>一度に一つの作業</strong>を原則とする環境づくり。マルチタスクを前提とした業務設計の見直しを企業に求める視点も必要。</p>
+            </div>
+            <div class="support-item">
+              <i class="fa-solid fa-check"></i>
+              <p>作業場所の<strong>視覚的・聴覚的刺激を減らす</strong>。パーティション、静かな席、ノイズキャンセリングイヤーフォン等。</p>
+            </div>
+            <div class="support-item">
+              <i class="fa-solid fa-check"></i>
+              <p>疲労と注意力は連動する。<strong>適切な休憩の仕組み</strong>（タイマー使用、休憩ルーティン）を一緒に設計する。</p>
+            </div>
+            <div class="support-item">
+              <i class="fa-solid fa-triangle-exclamation" style="color:var(--amber);"></i>
+              <p>「午前中は集中できる」など<strong>時間帯による波</strong>がある。その人のパターンを把握して業務配置に活かす。</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- 遂行機能障害 -->
+        <div class="symptom-panel" id="panel-2">
+          <div class="panel-left">
+            <span class="brain-part">主に：前頭前野の損傷</span>
+            <h3>遂行機能障害</h3>
+            <p class="def">
+              「遂行機能」は、目標を設定し、計画を立て、順序立てて実行し、結果を確認・修正する一連の能力です。この障害では<strong>「何をすべきか自分で決めて動くこと」が難しくなります</strong>。能力がないのではなく、実行の仕組みが損傷されています。
+            </p>
+            <ul class="example-list">
+              <li>
+                <span class="label scene">場面</span>
+                「今日の仕事をやっておいて」と言われても何から始めるかわからない
+              </li>
+              <li>
+                <span class="label issue">困難</span>
+                複数の優先順位をつけられず、全体が止まってしまう
+              </li>
+              <li>
+                <span class="label scene">場面</span>
+                手順通り進めていたが、イレギュラーが起きると対処できない
+              </li>
+              <li>
+                <span class="label err">誤解</span>
+                「指示待ち」「主体性がない」と評価される
+              </li>
+              <li>
+                <span class="label scene">場面</span>
+                終わったかどうかを確認しないまま次へ進んでしまう
+              </li>
+            </ul>
+          </div>
+          <div class="panel-right">
+            <h4><i class="fa-solid fa-hand-holding-heart" style="color:var(--teal);"></i>&nbsp;支援のポイント</h4>
+            <div class="support-item">
+              <i class="fa-solid fa-check"></i>
+              <p><strong>手順書の作成支援</strong>。「①〜②〜③」と番号で書かれた具体的な手順書は遂行機能を外部化する最も効果的なツール。</p>
+            </div>
+            <div class="support-item">
+              <i class="fa-solid fa-check"></i>
+              <p>「何をやるか」を毎朝一緒に確認する<strong>構造化されたスタートルーティン</strong>の設計。</p>
+            </div>
+            <div class="support-item">
+              <i class="fa-solid fa-check"></i>
+              <p>「主体性がない」という評価を安易にしない。<strong>外的な構造（ルール・手順・確認の仕組み）こそが支援</strong>であると理解する。</p>
+            </div>
+            <div class="support-item">
+              <i class="fa-solid fa-triangle-exclamation" style="color:var(--amber);"></i>
+              <p>「一度できたことは次もできる」と思わない。<strong>環境の変化・疲労・ストレス</strong>によって遂行能力は変動する。</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- 社会的行動障害 -->
+        <div class="symptom-panel" id="panel-3">
+          <div class="panel-left">
+            <span class="brain-part">主に：前頭葉・辺縁系の損傷</span>
+            <h3>社会的行動障害</h3>
+            <p class="def">
+              感情・欲求・社会的なルールを調整する機能の障害です。「意地悪をしようとしている」「故意に問題を起こしている」のではなく、<strong>抑制の機能そのものが損傷されている</strong>状態です。最も誤解されやすく、人間関係に深刻な影響を与えます。
+            </p>
+            <ul class="example-list">
+              <li>
+                <span class="label scene">場面</span>
+                些細な指摘で激しく怒鳴る、感情が急激に爆発する
+              </li>
+              <li>
+                <span class="label issue">困難</span>
+                こだわりが強くなり、やり方を少し変えただけで混乱する
+              </li>
+              <li>
+                <span class="label scene">場面</span>
+                意欲が極端に低下し、何事も無関心になる
+              </li>
+              <li>
+                <span class="label err">誤解</span>
+                「人間性の問題」「わがまま」と判断される
+              </li>
+              <li>
+                <span class="label scene">場面</span>
+                相手の立場を考えた発言が難しくなる（脱抑制）
+              </li>
+            </ul>
+          </div>
+          <div class="panel-right">
+            <h4><i class="fa-solid fa-hand-holding-heart" style="color:var(--teal);"></i>&nbsp;支援のポイント</h4>
+            <div class="support-item">
+              <i class="fa-solid fa-check"></i>
+              <p>感情爆発は<strong>「脳の症状」として理解</strong>する。責めることで改善しないだけでなく、二次障害（自己否定・うつ）を引き起こすリスクがある。</p>
+            </div>
+            <div class="support-item">
+              <i class="fa-solid fa-check"></i>
+              <p><strong>刺激を減らす環境調整</strong>が第一歩。騒がしい環境・急な変更・複数の要求は感情爆発の誘因になりやすい。</p>
+            </div>
+            <div class="support-item">
+              <i class="fa-solid fa-check"></i>
+              <p>感情が落ち着いている時間帯に、<strong>クールダウンの方法を一緒に考える</strong>。怒りのピーク時は学習が困難。</p>
+            </div>
+            <div class="support-item">
+              <i class="fa-solid fa-triangle-exclamation" style="color:var(--amber);"></i>
+              <p><strong>支援スタッフ自身の感情的な疲弊</strong>にも注意が必要。チームでの情報共有・スーパービジョンの体制を整える。</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="info-box fade-up" style="margin-top:32px;">
+      <h4><i class="fa-solid fa-circle-info" style="margin-right:8px; color:var(--navy);"></i>失語・失行・失認についても</h4>
+      <p>法律上の定義には「失語（言葉の理解・表出の障害）」「失行（意図した動きができない）」「失認（感覚はあるが認識できない）」も含まれます。これらは高次脳機能障害の「広義」の範疇であり、就労場面での影響も個別に把握する必要があります。</p>
+    </div>
+  </section>
+</div>
+
+<!-- SECTION 4: INVISIBLE PROBLEM -->
+<div id="invisible" class="full-bg bg-navy">
+  <section>
+    <span class="section-tag" style="color:var(--amber-light);">Section 04</span>
+    <h2 class="section-title">「見えない」ことで生じる誤解の構造</h2>
+    <div class="section-divider"></div>
+    <p class="section-lead">外見からわからない障害は、当事者・家族・支援者・職場のすべてに特有の困難をもたらします。この構造を理解することが、適切な支援の前提です。</p>
+
+    <div class="misunderstanding-flow fade-up">
+      <div class="flow-chain" style="background:rgba(255,255,255,0.04); border-radius:var(--radius-lg); padding:24px; gap:12px;">
+        <div class="flow-node" style="background:rgba(255,255,255,0.08); border-color:rgba(255,255,255,0.15);">
+          <div class="node-icon" style="color:rgba(255,255,255,0.6);"><i class="fa-solid fa-eye-slash"></i></div>
+          <h4 style="color:#fff; font-size:13px;">外見からわからない</h4>
+          <p style="color:rgba(255,255,255,0.5);">身体障害と違い、一見「普通」に見える</p>
+        </div>
+        <div style="color:rgba(255,255,255,0.3); font-size:20px; align-self:center; flex-shrink:0;">→</div>
+        <div class="flow-node" style="background:rgba(200,114,42,0.15); border-color:rgba(200,114,42,0.3);">
+          <div class="node-icon" style="color:var(--amber-light);"><i class="fa-solid fa-person-circle-question"></i></div>
+          <h4 style="color:var(--amber-light); font-size:13px;">本人も気づきにくい</h4>
+          <p style="color:rgba(255,255,255,0.5);">病識の欠落：自分の障害を認識できない</p>
+        </div>
+        <div style="color:rgba(255,255,255,0.3); font-size:20px; align-self:center; flex-shrink:0;">→</div>
+        <div class="flow-node" style="background:rgba(192,57,43,0.15); border-color:rgba(192,57,43,0.3);">
+          <div class="node-icon" style="color:#e88a7a;"><i class="fa-solid fa-comments"></i></div>
+          <h4 style="color:#e88a7a; font-size:13px;">周囲からの誤解</h4>
+          <p style="color:rgba(255,255,255,0.5);">「怠けている」「性格が変わった」「わがまま」</p>
+        </div>
+        <div style="color:rgba(255,255,255,0.3); font-size:20px; align-self:center; flex-shrink:0;">→</div>
+        <div class="flow-node" style="background:rgba(192,57,43,0.25); border-color:rgba(192,57,43,0.5);">
+          <div class="node-icon" style="color:#e88a7a;"><i class="fa-solid fa-circle-minus"></i></div>
+          <h4 style="color:#e88a7a; font-size:13px;">孤立・二次障害</h4>
+          <p style="color:rgba(255,255,255,0.5);">うつ・引きこもり・家族の疲弊</p>
+        </div>
+      </div>
+    </div>
+
+    <div style="display:grid; grid-template-columns:1fr 1fr; gap:20px; margin-top:32px;" class="fade-up">
+      <div style="background:rgba(255,255,255,0.07); border:1px solid rgba(255,255,255,0.12); border-radius:var(--radius); padding:24px;">
+        <h4 style="color:var(--amber-light); font-size:14px; margin-bottom:12px; display:flex; align-items:center; gap:8px;"><i class="fa-solid fa-person-breastfeeding"></i> 本人の内側では</h4>
+        <ul style="list-style:none; color:rgba(255,255,255,0.75); font-size:13px; line-height:2;">
+          <li>「以前の自分」との差が苦しい</li>
+          <li>「なぜ怒られるのかわからない」</li>
+          <li>「できているはず」という感覚と現実のギャップ</li>
+          <li>自己否定・自責の悪循環</li>
+        </ul>
+      </div>
+      <div style="background:rgba(255,255,255,0.07); border:1px solid rgba(255,255,255,0.12); border-radius:var(--radius); padding:24px;">
+        <h4 style="color:var(--amber-light); font-size:14px; margin-bottom:12px; display:flex; align-items:center; gap:8px;"><i class="fa-solid fa-users"></i> 家族の内側では</h4>
+        <ul style="list-style:none; color:rgba(255,255,255,0.75); font-size:13px; line-height:2;">
+          <li>「性格が変わってしまった」喪失感</li>
+          <li>感情爆発への恐怖と疲弊</li>
+          <li>「どこに相談すれば？」という孤立</li>
+          <li>介護・ケア役割の長期化による燃え尽き</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="critical-note fade-up" style="margin-top:32px; background:rgba(200,114,42,0.1); border-left-color:var(--amber-light);">
+      <h4 style="color:var(--amber-light);"><i class="fa-solid fa-triangle-exclamation"></i>「病識の欠落」を批判的に見ない</h4>
+      <p style="color:rgba(255,255,255,0.8);">
+        本人が自分の障害を「わかっていない」ように見えることがあります。これは「受け入れを拒否している」のではなく、脳損傷の症状として「自己の状態を正確に認識できない」病識欠落（アノソグノシア）であることが多い。本人を「困った人」として対象化せず、症状として理解する視点が支援の質を変えます。
+      </p>
+    </div>
+  </section>
+</div>
+
+<!-- SECTION 5: HOW TO SUPPORT -->
+<div id="support-how" class="full-bg" style="background:var(--warm-white);">
+  <section>
+    <span class="section-tag">Section 05</span>
+    <h2 class="section-title">就労支援スタッフとして知っておくべき支援の視点</h2>
+    <div class="section-divider"></div>
+    <p class="section-lead">高次脳機能障害への支援は、障害の「固定観念」ではなく、個人の「生態」を理解することから始まります。</p>
+
+    <div class="card-grid fade-up">
+      <div class="card">
+        <div class="card-icon icon-blue">
+          <i class="fa-solid fa-person-circle-check"></i>
+        </div>
+        <h3>アセスメントの重要性</h3>
+        <p>「高次脳機能障害だからこういう支援をする」ではなく、<strong>この人にはどの症状が、どの程度、どんな場面で</strong>現れるかを丁寧に把握することが出発点。神経心理学的検査の結果を参照しつつ、実生活での観察を組み合わせる。</p>
+      </div>
+      <div class="card">
+        <div class="card-icon icon-teal">
+          <i class="fa-solid fa-arrows-left-right"></i>
+        </div>
+        <h3>「補完」と「回復」の両軸</h3>
+        <p>高次脳機能障害は一定の回復が見込まれる（特に受傷後1〜2年）。同時に残存する困難には「外的補助」「環境調整」で補完する。回復を焦らせず、補完で現在の生活の質を保つバランスが必要。</p>
+      </div>
+      <div class="card">
+        <div class="card-icon icon-amber">
+          <i class="fa-solid fa-building"></i>
+        </div>
+        <h3>職場環境へのアプローチ</h3>
+        <p>症状は「個人の問題」ではなく、環境との相互作用で生じる。就労移行支援の役割として、<strong>本人への訓練と同時に、職場環境の合理的配慮の交渉・コンサルテーション</strong>が重要。ICFの視点で「環境因子」を変えることが支援の柱。</p>
+      </div>
+      <div class="card">
+        <div class="card-icon icon-green">
+          <i class="fa-solid fa-people-group"></i>
+        </div>
+        <h3>家族支援の視点</h3>
+        <p>高次脳機能障害者を支える家族は高い負担を抱える。就労支援の場面でも、家族が適切に休め、情報を持てているかに注目する。支援センター（新法で整備）との連携も視野に。</p>
+      </div>
+      <div class="card">
+        <div class="card-icon icon-blue">
+          <i class="fa-solid fa-clock"></i>
+        </div>
+        <h3>時間軸の長さ</h3>
+        <p>受傷から社会参加まで、数年単位のプロセスをたどることが多い。「早期就職」を焦るのではなく、長期的なリカバリーの文脈で就労を位置づける視点が必要。一般就労が目標でない段階の支援も含めて検討する。</p>
+      </div>
+      <div class="card">
+        <div class="card-icon icon-red">
+          <i class="fa-solid fa-triangle-exclamation"></i>
+        </div>
+        <h3>注意すべき支援の落とし穴</h3>
+        <p>①「できていると言うから大丈夫」を信じすぎる。②症状への対応を「本人の努力不足」に帰属する。③支援スタッフ自身の感情的消耗を放置する。④障害特性の理解なく「自立」を迫る。これらは支援の質を大きく損ないます。</p>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- SECTION 6: HISTORY -->
+<div id="history" class="full-bg" style="background:var(--cream);">
+  <section>
+    <span class="section-tag">Section 06</span>
+    <h2 class="section-title">支援の歴史：なぜ法律がなかったのか</h2>
+    <div class="section-divider"></div>
+    <p class="section-lead">高次脳機能障害は長年、「制度の谷間」に置かれてきました。なぜ専用の法律が2025年まで存在しなかったのかを理解することは、新法の意義を理解するために不可欠です。</p>
+
+    <div class="timeline fade-up">
+      <div class="timeline-item">
+        <div class="timeline-dot dot-navy">
+          <span style="font-size:12px;">〜<br>2000</span>
+        </div>
+        <div class="timeline-content">
+          <p class="year">〜2000年代初頭</p>
+          <h3>「制度の谷間」の時代</h3>
+          <p>身体障害とも精神障害とも明確に分類されず、既存の障害福祉制度で十分な支援が受けられない状態が続いた。脳卒中後に会社を辞め、リハビリを終えた後に「行き場がない」当事者が多く存在した。診断できる医師も全国的に少なかった。</p>
+        </div>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-dot dot-navy">
+          <span style="font-size:11px;">2001<br>〜05</span>
+        </div>
+        <div class="timeline-content">
+          <p class="year">2001〜2005年（平成13〜17年度）</p>
+          <h3>厚労省モデル事業の開始と行政診断基準の策定</h3>
+          <p>厚生労働省が「高次脳機能障害支援モデル事業」を5か年計画で開始。国立障害者リハビリテーションセンターと各都道府県の拠点機関（前期は約12地域）がデータを収集・分析した。前期3年（2001〜2003年度）で行政的診断基準・標準的訓練プログラムを策定し、初めて「高次脳機能障害者」という概念が公的に定義された。後期2年（2004〜2005年度）で全国普及に向けた検証を行った。しかし、この時点ではあくまで「事業」であり、法的根拠はなかった。</p>
+        </div>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-dot dot-amber">
+          <span style="font-size:10px;">2006<br>〜</span>
+        </div>
+        <div class="timeline-content">
+          <p class="year">2006年〜</p>
+          <h3>障害者自立支援法での位置づけと各都道府県への支援拠点整備</h3>
+          <p>障害者自立支援法（現：障害者総合支援法）の下で、就労移行支援・生活介護等の対象に含まれるようになった。各都道府県に支援拠点機関が設置され始めたが、整備の程度は都道府県によって大きく異なり、地域格差が深刻な課題として残り続けた。</p>
+        </div>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-dot dot-teal">
+          <span style="font-size:10px;">2013<br>〜</span>
+        </div>
+        <div class="timeline-content">
+          <p class="year">2013年〜（平成25年度〜）</p>
+          <h3>支援対象の拡充と「努力義務」の壁の継続</h3>
+          <p>平成25年度に支援普及事業の対象が失語や関連障害にも拡充され、「高次脳機能障害及びその関連障害に対する支援普及事業」に改称された。支援拠点機関は各都道府県に整備が進み、新法成立時（2025年）点では全国約120カ所に達していた。しかし自治体の支援はあくまで「努力義務」に留まり、法的強制力がないため、予算・人材・取り組みの質に大きな差が生じ続けた。当事者・家族団体は長年にわたり法整備を要求し続けた。</p>
+        </div>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-dot dot-green">
+          <span style="font-size:10px;">2025年<br>12月</span>
+        </div>
+        <div class="timeline-content">
+          <p class="year">2025年12月16日</p>
+          <h3>高次脳機能障害者支援法が参院本会議で全会一致成立</h3>
+          <p>超党派の議員連盟が取りまとめた議員立法。20年以上にわたる当事者・家族団体の悲願が実現した。2026年4月1日より施行。施行から3年をめどに見直しを検討する規定も盛り込まれた。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- SECTION 7: NEW LAW -->
+<div id="law" class="full-bg" style="background:#fff;">
+  <section>
+    <span class="section-tag">Section 07</span>
+    <h2 class="section-title">高次脳機能障害者支援法：何が変わるのか</h2>
+    <div class="section-divider"></div>
+    <p class="section-lead">2025年12月16日成立・2026年4月1日施行。この法律は「理念法」としての側面が強く、具体的な予算措置や制度設計は今後の課題ですが、法的根拠が生まれたことの意義は大きい。</p>
+
+    <div class="law-header fade-up">
+      <p class="law-title-en">Higher Brain Dysfunction Support Act</p>
+      <h3 class="law-title-ja">高次脳機能障害者支援法</h3>
+      <div class="law-meta">
+        <span class="law-tag highlight">2025年12月16日 成立</span>
+        <span class="law-tag">2026年4月1日 施行</span>
+        <span class="law-tag">超党派 議員立法</span>
+        <span class="law-tag">参院本会議 全会一致</span>
+      </div>
+      <p class="law-principle">
+        目的条文（第1条）：「高次脳機能障害者の自立及び社会参加のためその生活全般にわたる支援を図り、もって高次脳機能障害者を含めた国民一人一人がその個性と能力を十分に発揮し、相互に人格と個性を尊重しつつ支え合いながら共生する活力ある社会の実現に資すること」
+      </p>
+    </div>
+
+    <h3 style="font-family:'Noto Serif JP',serif; font-size:20px; color:var(--navy); margin-bottom:20px;" class="fade-up">4つの基本理念</h3>
+    <div class="pillars-grid fade-up">
+      <div class="pillar">
+        <div class="pillar-num">01</div>
+        <h3>尊厳と自立</h3>
+        <p>高次脳機能障害者の尊厳を保持し、本人の意思決定を尊重した支援を行う</p>
+      </div>
+      <div class="pillar">
+        <div class="pillar-num">02</div>
+        <h3>切れ目のない支援</h3>
+        <p>医療→リハビリ→生活支援→社会参加へ、段階ごとに途切れない連続した支援体制</p>
+      </div>
+      <div class="pillar">
+        <div class="pillar-num">03</div>
+        <h3>地域格差の解消</h3>
+        <p>居住する地域にかかわらず等しく適切な支援を受けられるよう施策を講じる</p>
+      </div>
+      <div class="pillar">
+        <div class="pillar-num">04</div>
+        <h3>社会的障壁の除去</h3>
+        <p>障害特性の理解促進と、社会における制度・慣行・観念の改善を求める</p>
+      </div>
+    </div>
+
+    <h3 style="font-family:'Noto Serif JP',serif; font-size:20px; color:var(--navy); margin:40px 0 20px;" class="fade-up">法律で定められた主な施策</h3>
+
+    <div class="before-after fade-up">
+      <div class="ba-col before">
+        <h4><i class="fa-solid fa-circle-xmark"></i> これまでの課題</h4>
+        <ul>
+          <li>支援は自治体の「努力義務」のみで法的強制力なし</li>
+          <li>地域によって支援の質・量に大きな差</li>
+          <li>支援センターの整備状況にばらつき</li>
+          <li>家族への支援が制度的に位置づけられていない</li>
+          <li>診断できる専門医が全国的に不足</li>
+          <li>支援者養成研修の体制が不均一</li>
+        </ul>
+      </div>
+      <div class="ba-col after">
+        <h4><i class="fa-solid fa-circle-check"></i> 新法による変化</h4>
+        <ul>
+          <li>国・都道府県の支援施策が「責務」として明記</li>
+          <li>全都道府県に高次脳機能障害者支援センターの設置・指定</li>
+          <li>センターの業務・評価・改善の仕組みが法律に明記</li>
+          <li>家族への相談支援・レスパイトケアが公的に位置づけ</li>
+          <li>専門医療機関の確保を都道府県の務めとして規定</li>
+          <li>支援者養成研修の推進が明記</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="center-diagram fade-up">
+      <h3 style="font-family:'Noto Serif JP',serif; font-size:18px; color:var(--navy); margin-bottom:8px;">高次脳機能障害者支援センター（新設）</h3>
+      <p style="font-size:13px; color:var(--gray-light); margin-bottom:24px;">都道府県が指定する中核支援機関。就労移行支援事業所にとって重要な連携先となる。</p>
+
+      <div class="center-hub">
+        <i class="fa-solid fa-building-user"></i>
+        <span>支援<br>センター</span>
+      </div>
+
+      <div class="spokes">
+        <div class="spoke">
+          <i class="fa-solid fa-comments"></i>
+          <span>相談・情報提供</span>
+          <small>本人・家族・支援者への専門相談</small>
+        </div>
+        <div class="spoke">
+          <i class="fa-solid fa-link"></i>
+          <span>関係機関の調整</span>
+          <small>医療・福祉・労働の連携コーディネート</small>
+        </div>
+        <div class="spoke">
+          <i class="fa-solid fa-chalkboard-user"></i>
+          <span>支援者への助言</span>
+          <small>就労移行支援事業所等への専門助言</small>
+        </div>
+        <div class="spoke">
+          <i class="fa-solid fa-magnifying-glass-chart"></i>
+          <span>普及啓発・研修</span>
+          <small>地域の理解促進・人材育成</small>
+        </div>
+        <div class="spoke">
+          <i class="fa-solid fa-heart-pulse"></i>
+          <span>家族支援</span>
+          <small>レスパイトケアの推進</small>
+        </div>
+        <div class="spoke">
+          <i class="fa-solid fa-file-lines"></i>
+          <span>実態調査・公表</span>
+          <small>施策の実施状況をPDCAで管理</small>
+        </div>
+      </div>
+    </div>
+
+    <div class="critical-note fade-up">
+      <h4><i class="fa-solid fa-triangle-exclamation"></i>法律の限界と課題についても正直に</h4>
+      <p>
+        今回の法律は「理念・体制整備」を中心とした法律であり、具体的な予算規模・報酬体系・個別の給付内容は別途の制度設計が必要です。「法律ができたからすぐに支援が充実する」という期待は、現時点では楽観的すぎる可能性があります。施行から3年での見直し規定が設けられているのは、実効性の確保が今後の課題であることの表れでもあります。現場での変化は段階的で、地域差も当面は続くと見込まれます。
+      </p>
+    </div>
+  </section>
+</div>
+
+<!-- SECTION 8: IMPACT ON EMPLOYMENT SUPPORT -->
+<div id="impact" class="full-bg" style="background:var(--cream);">
+  <section>
+    <span class="section-tag">Section 08</span>
+    <h2 class="section-title">就労移行支援への具体的な影響</h2>
+    <div class="section-divider"></div>
+    <p class="section-lead">新法の施行は、就労移行支援の現場に何をもたらすか。スタッフとして今から備えておくべきことを整理します。</p>
+
+    <div class="genba-section fade-up">
+      <h3><i class="fa-solid fa-briefcase" style="margin-right:12px;"></i>就労移行支援事業所として何が変わるか</h3>
+      <ul class="genba-list">
+        <li>
+          <i class="fa-solid fa-arrow-right"></i>
+          <div>
+            <strong>支援センターとの連携が重要に</strong><br>
+            <span style="font-size:12px; opacity:0.8;">都道府県の支援センターが本格稼働すれば、アセスメント・医療連携・専門助言の窓口として活用できる。センターへの相談ルートを確認しておく。</span>
+          </div>
+        </li>
+        <li>
+          <i class="fa-solid fa-arrow-right"></i>
+          <div>
+            <strong>高次脳機能障害への専門性向上が求められる</strong><br>
+            <span style="font-size:12px; opacity:0.8;">支援者養成研修の普及が法律で定められた。スタッフが基礎的な障害理解・支援技術を持つことが組織の競争力にもなる。</span>
+          </div>
+        </li>
+        <li>
+          <i class="fa-solid fa-arrow-right"></i>
+          <div>
+            <strong>利用者の把握が変わる可能性</strong><br>
+            <span style="font-size:12px; opacity:0.8;">法律で定義が明確化されたことで、これまで「精神障害枠」で利用していた高次脳機能障害者が、より適切に認識・支援されるケースが増える可能性がある。</span>
+          </div>
+        </li>
+        <li>
+          <i class="fa-solid fa-arrow-right"></i>
+          <div>
+            <strong>合理的配慮の交渉がしやすくなる</strong><br>
+            <span style="font-size:12px; opacity:0.8;">「法律で定義された障害」として社会的認知が高まることで、企業への合理的配慮の申請・交渉における説明がしやすくなる。</span>
+          </div>
+        </li>
+        <li>
+          <i class="fa-solid fa-arrow-right"></i>
+          <div>
+            <strong>家族も「支援対象」という認識の共有</strong><br>
+            <span style="font-size:12px; opacity:0.8;">法律で家族支援が明記された。就労支援の場面でも、家族の疲弊や情報不足を見逃さない姿勢が求められる。</span>
+          </div>
+        </li>
+        <li>
+          <i class="fa-solid fa-arrow-right"></i>
+          <div>
+            <strong>「制度の谷間」解消に向けた期待と現実</strong><br>
+            <span style="font-size:12px; opacity:0.8;">医療→リハビリ→就労移行という流れでの「つなぎ目の断絶」が減ることが期待される。ただし整備には時間がかかる。センターとの顔の見える連携を今から構築することが重要。</span>
+          </div>
+        </li>
+      </ul>
+    </div>
+
+    <div class="info-box fade-up" style="margin-top:32px;">
+      <h4><i class="fa-solid fa-circle-info" style="margin-right:8px; color:var(--navy);"></i>事業主への規定にも注目（第6条・第13条）</h4>
+      <p>新法では、事業主が高次脳機能障害者の就労継続に配慮することを求める規定も盛り込まれました。就労移行支援の立場から企業支援・コンサルテーションを行う際の根拠の一つとして活用できます。ただし、現時点では具体的な義務規定ではなく、啓発的な位置づけであることに留意が必要です。</p>
+    </div>
+
+    <div style="background:var(--navy); border-radius:var(--radius-lg); padding:32px; margin-top:32px; color:#fff;" class="fade-up">
+      <h3 style="font-family:'Noto Serif JP',serif; font-size:20px; margin-bottom:20px; color:#fff;">スタッフとして今日から始められること</h3>
+      <div style="display:grid; grid-template-columns:1fr 1fr; gap:16px;">
+        <div style="background:rgba(255,255,255,0.07); border-radius:var(--radius); padding:16px; font-size:13px; color:rgba(255,255,255,0.85); line-height:1.8;">
+          <i class="fa-solid fa-one" style="color:var(--amber-light); margin-right:8px;"></i>
+          自都道府県の高次脳機能障害支援センター（または拠点機関）の場所・連絡先・業務内容を確認する
+        </div>
+        <div style="background:rgba(255,255,255,0.07); border-radius:var(--radius); padding:16px; font-size:13px; color:rgba(255,255,255,0.85); line-height:1.8;">
+          <i class="fa-solid fa-two" style="color:var(--amber-light); margin-right:8px;"></i>
+          現在の利用者の中に高次脳機能障害の可能性がある方がいないかをチームで振り返る
+        </div>
+        <div style="background:rgba(255,255,255,0.07); border-radius:var(--radius); padding:16px; font-size:13px; color:rgba(255,255,255,0.85); line-height:1.8;">
+          <i class="fa-solid fa-three" style="color:var(--amber-light); margin-right:8px;"></i>
+          記憶・注意・遂行機能・社会的行動の各症状に対応した支援ツール（手順書・チェックリスト等）の整備を検討する
+        </div>
+        <div style="background:rgba(255,255,255,0.07); border-radius:var(--radius); padding:16px; font-size:13px; color:rgba(255,255,255,0.85); line-height:1.8;">
+          <i class="fa-solid fa-four" style="color:var(--amber-light); margin-right:8px;"></i>
+          国立障害者リハビリテーションセンターの「高次脳機能障害情報・支援センター」のウェブサイトを定期的に参照する
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- SOURCES -->
+<div id="sources" class="sources">
+  <div class="inner">
+    <h2><i class="fa-solid fa-book-open" style="margin-right:12px; color:var(--amber-light);"></i>情報源・参考資料</h2>
+    <div class="source-list">
+      <a href="https://www.mhlw.go.jp/stf/newpage_67482.html" target="_blank" class="source-item">
+        <i class="fa-solid fa-arrow-up-right-from-square"></i>
+        厚生労働省：高次脳機能障害者支援法関係通知（法令・通知一覧）
+      </a>
+      <a href="https://www.shugiin.go.jp/Internet/itdb_gian.nsf/html/gian/honbun/houan/g21905010.htm" target="_blank" class="source-item">
+        <i class="fa-solid fa-arrow-up-right-from-square"></i>
+        衆議院：高次脳機能障害者支援法案（法律原文）
+      </a>
+      <a href="https://www.rehab.go.jp/brain_fukyu/" target="_blank" class="source-item">
+        <i class="fa-solid fa-arrow-up-right-from-square"></i>
+        国立障害者リハビリテーションセンター：高次脳機能障害情報・支援センター
+      </a>
+      <a href="https://www.rehab.go.jp/brain_fukyu/rikai/" target="_blank" class="source-item">
+        <i class="fa-solid fa-arrow-up-right-from-square"></i>
+        国立障害者リハビリテーションセンター：高次脳機能障害を理解する
+      </a>
+      <a href="https://www.rehab.go.jp/brain_fukyu/how06/" target="_blank" class="source-item">
+        <i class="fa-solid fa-arrow-up-right-from-square"></i>
+        国立障害者リハビリテーションセンター：就労支援について知りたい
+      </a>
+      <a href="https://www.saiseikai.or.jp/medical/disease/higher_brain_dysfunction/" target="_blank" class="source-item">
+        <i class="fa-solid fa-arrow-up-right-from-square"></i>
+        済生会：高次脳機能障害の症状・原因解説
+      </a>
+      <a href="https://kompas.hosp.keio.ac.jp/disease/000269/" target="_blank" class="source-item">
+        <i class="fa-solid fa-arrow-up-right-from-square"></i>
+        慶應義塾大学病院KOMPAS：高次脳機能障害のリハビリテーション
+      </a>
+      <a href="https://shigoto4you.com/koujinou-law_r8/" target="_blank" class="source-item">
+        <i class="fa-solid fa-arrow-up-right-from-square"></i>
+        障がい者としごとマガジン：高次脳機能障害者支援法とは？
+      </a>
+    </div>
+  </div>
+</div>
+
+<footer>
+  <p>作成：岡村雄一郎　／　本資料は公開情報に基づき作成されています。法令・制度の詳細は必ず一次情報をご確認ください。</p>
+</footer>
+
+<script>
+// Symptom tab switching
+function switchTab(index) {
+  document.querySelectorAll('.symptom-tab').forEach((t, i) => {
+    t.classList.toggle('active', i === index);
+  });
+  document.querySelectorAll('.symptom-panel').forEach((p, i) => {
+    p.classList.toggle('active', i === index);
+  });
+}
+
+// Scroll animations
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(e => {
+    if (e.isIntersecting) e.target.classList.add('visible');
+  });
+}, { threshold: 0.1 });
+
+document.querySelectorAll('.fade-up').forEach(el => observer.observe(el));
+
+// Active nav
+const sections = document.querySelectorAll('[id]');
+const navLinks = document.querySelectorAll('.nav-link');
+
+window.addEventListener('scroll', () => {
+  let current = '';
+  sections.forEach(s => {
+    if (window.scrollY >= s.offsetTop - 100) current = s.id;
+  });
+  navLinks.forEach(l => {
+    l.classList.toggle('active', l.getAttribute('href') === '#' + current);
+  });
+});
+</script>
+<p style="margin:0;padding:20px 24px;background:#eff1f1;color:#2c3235;font:15px/1.9 'Hiragino Sans','Noto Sans JP',sans-serif;text-align:center;position:relative;z-index:1"><a href="/zukai/" style="color:#2f5d73;text-decoration:underline;text-underline-offset:4px">図解の一覧へ戻る</a></p></body>
+</html>

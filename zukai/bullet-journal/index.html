@@ -1,0 +1,1060 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>バレットジャーナル図解｜書くことが、なぜ頭を整理するのか</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@400;500;600;700&family=Noto+Sans+JP:wght@300;400;500;700;900&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --navy:#1b2a41;
+    --navy-deep:#10192a;
+    --teal:#2f6f6c;
+    --teal-soft:#c7ddd8;
+    --amber:#c98a3e;
+    --amber-soft:#f0dcb8;
+    --cream:#faf6ec;
+    --cream-dark:#f1e9d6;
+    --ink:#25313f;
+    --ink-soft:#5c6b78;
+    --paper:#ffffff;
+    --line:#dcd3bd;
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    background:var(--cream);
+    color:var(--ink);
+    font-family:'Noto Sans JP',sans-serif;
+    font-weight:400;
+    line-height:1.9;
+    -webkit-font-smoothing:antialiased;
+  }
+  h1,h2,h3,h4{
+    font-family:'Noto Serif JP',serif;
+    color:var(--navy);
+    line-height:1.5;
+    margin:0 0 .6em;
+  }
+  p{margin:0 0 1em;}
+  .section{
+    padding:64px 24px 56px;
+    max-width:720px;
+    margin:0 auto;
+    position:relative;
+  }
+  .section-wide{max-width:860px;}
+  .fade-in{
+    opacity:0;
+    transform:translateY(18px);
+    transition:opacity .7s ease, transform .7s ease;
+  }
+  .fade-in.visible{opacity:1;transform:translateY(0);}
+
+  /* ---- nav ---- */
+  #topnav{
+    position:sticky;top:0;z-index:50;
+    background:rgba(250,246,236,.92);
+    backdrop-filter:blur(6px);
+    border-bottom:1px solid var(--line);
+    display:flex;align-items:center;justify-content:space-between;
+    padding:10px 20px;
+  }
+  #topnav .brand{
+    font-family:'Noto Serif JP',serif;font-weight:600;color:var(--navy);
+    font-size:14px;letter-spacing:.03em;
+    display:flex;align-items:center;gap:8px;
+  }
+  #navToggle{
+    background:none;border:1px solid var(--navy);color:var(--navy);
+    border-radius:20px;padding:6px 14px;font-size:12px;cursor:pointer;
+    font-family:'Noto Sans JP',sans-serif;
+  }
+  #navPanel{
+    position:fixed;top:0;right:-320px;width:280px;height:100%;
+    background:var(--navy);color:#fff;z-index:60;
+    padding:80px 24px 24px;transition:right .35s ease;
+    overflow-y:auto;
+  }
+  #navPanel.open{right:0;}
+  #navPanel a{
+    display:block;color:#e8ecef;text-decoration:none;
+    font-size:13.5px;padding:9px 0;border-bottom:1px solid rgba(255,255,255,.12);
+  }
+  #navPanel a span{color:var(--amber-soft);margin-right:8px;font-family:'Noto Serif JP',serif;}
+  #navClose{
+    position:absolute;top:20px;right:20px;background:none;border:none;
+    color:#fff;font-size:22px;cursor:pointer;
+  }
+  #navOverlay{
+    position:fixed;inset:0;background:rgba(16,25,42,.4);
+    z-index:55;opacity:0;pointer-events:none;transition:opacity .3s ease;
+  }
+  #navOverlay.open{opacity:1;pointer-events:auto;}
+
+  /* ---- hero ---- */
+  #hero{
+    background:linear-gradient(180deg,var(--navy-deep) 0%,var(--navy) 78%, var(--teal) 130%);
+    color:#f4f1e8;
+    padding:90px 24px 80px;
+    text-align:center;
+    position:relative;
+    overflow:hidden;
+  }
+  #hero::before{
+    content:"";position:absolute;inset:0;
+    background-image:radial-gradient(rgba(255,255,255,.05) 1px, transparent 1.4px);
+    background-size:26px 26px;
+    opacity:.5;
+  }
+  #hero .eyebrow{
+    font-size:12.5px;letter-spacing:.28em;color:var(--amber-soft);
+    text-transform:uppercase;margin-bottom:18px;position:relative;
+  }
+  #hero h1{
+    color:#fff;font-size:clamp(30px,7vw,46px);
+    margin-bottom:20px;position:relative;
+  }
+  #hero .lead{
+    color:#cfd8dd;font-size:15.5px;max-width:480px;margin:0 auto 32px;
+    position:relative;
+  }
+  .hero-icon{width:64px;height:64px;margin:0 auto 22px;position:relative;opacity:.92;}
+  .scrolldown{
+    display:inline-flex;flex-direction:column;align-items:center;gap:6px;
+    color:#aebac1;font-size:11px;letter-spacing:.15em;margin-top:20px;position:relative;
+  }
+  .scrolldown svg{width:16px;height:16px;animation:bob 1.8s infinite;}
+  @keyframes bob{0%,100%{transform:translateY(0);}50%{transform:translateY(6px);}}
+
+  /* ---- generic components ---- */
+  .kicker{
+    display:inline-flex;align-items:center;gap:8px;
+    font-size:12px;letter-spacing:.16em;color:var(--teal);
+    text-transform:uppercase;font-weight:700;margin-bottom:14px;
+  }
+  .kicker svg{width:16px;height:16px;}
+  .lead-q{
+    font-size:19px;font-family:'Noto Serif JP',serif;color:var(--navy);
+    border-left:3px solid var(--amber);padding-left:16px;margin:20px 0 26px;
+  }
+  .card{
+    background:var(--paper);border:1px solid var(--line);
+    border-radius:4px;padding:22px 24px;margin:18px 0;
+  }
+  .card h4{font-size:16px;margin-bottom:8px;display:flex;align-items:center;gap:10px;}
+  .card h4 svg{width:22px;height:22px;flex:none;color:var(--teal);}
+  .badge{
+    display:inline-flex;align-items:center;gap:5px;
+    font-size:11.5px;font-weight:700;letter-spacing:.03em;
+    padding:3px 10px;border-radius:20px;margin:2px 6px 10px 0;
+  }
+  .badge.high{background:#dfeee9;color:#1e6b52;}
+  .badge.mid{background:var(--amber-soft);color:#8a5a1c;}
+  .badge.low{background:#f2dede;color:#96342f;}
+  .note-box{
+    background:var(--cream-dark);border-left:3px solid var(--teal);
+    padding:16px 18px;font-size:14px;color:var(--ink-soft);margin:16px 0;border-radius:2px;
+  }
+  .caution-box{
+    background:#fbf1ea;border-left:3px solid #b5602f;
+    padding:16px 18px;font-size:14px;color:#5c3620;margin:16px 0;border-radius:2px;
+  }
+  .divider{
+    width:40px;height:2px;background:var(--amber);margin:34px 0 26px;
+  }
+  a.src-link{color:var(--teal);text-decoration:underline;text-decoration-color:var(--teal-soft);}
+
+  /* ---- section band variants ---- */
+  .band-navy{background:var(--navy);color:#e7ecef;}
+  .band-navy h2,.band-navy h3,.band-navy h4{color:#fff;}
+  .band-navy .card{background:rgba(255,255,255,.05);border-color:rgba(255,255,255,.15);}
+  .band-navy .note-box{background:rgba(255,255,255,.06);color:#c7d0d6;}
+  .band-teal{background:var(--teal);color:#eef7f4;}
+  .band-teal h2,.band-teal h3{color:#fff;}
+  .wrap-band{padding:70px 0;}
+
+  /* ---- rapid logging demo ---- */
+  .rl-grid{display:flex;flex-wrap:wrap;gap:12px;margin:22px 0;}
+  .rl-item{
+    background:var(--paper);border:1px solid var(--line);border-radius:6px;
+    padding:16px 18px;flex:1 1 140px;text-align:center;cursor:pointer;
+    transition:border-color .2s, transform .2s;
+    user-select:none;
+  }
+  .rl-item:hover{border-color:var(--teal);transform:translateY(-2px);}
+  .rl-mark{font-size:26px;color:var(--navy);display:block;margin-bottom:6px;font-family:'Noto Serif JP',serif;}
+  .rl-label{font-size:12.5px;color:var(--ink-soft);}
+  .rl-hint{font-size:11.5px;color:var(--teal);margin-top:20px;text-align:center;}
+
+  /* bullet cycle interactive */
+  #bulletDemo{
+    background:var(--paper);border:1px solid var(--line);border-radius:6px;
+    padding:26px;text-align:center;margin:24px 0;
+  }
+  #bulletDemo .stage{font-size:44px;color:var(--navy);font-family:'Noto Serif JP',serif;margin-bottom:10px;}
+  #bulletDemo .stage-label{font-size:14px;font-weight:700;color:var(--teal);margin-bottom:4px;}
+  #bulletDemo .stage-desc{font-size:13px;color:var(--ink-soft);min-height:36px;}
+  #bulletDemo button{
+    margin-top:16px;background:var(--navy);color:#fff;border:none;
+    padding:9px 20px;border-radius:20px;font-size:13px;cursor:pointer;
+    font-family:'Noto Sans JP',sans-serif;
+  }
+  #bulletDemo button:hover{background:var(--teal);}
+
+  /* collections zoom diagram */
+  .zoom-diagram{display:flex;flex-direction:column;gap:10px;margin:24px 0;}
+  .zoom-row{
+    display:flex;align-items:center;gap:14px;
+    background:var(--paper);border:1px solid var(--line);border-radius:6px;
+    padding:14px 18px;
+  }
+  .zoom-row .zicon{width:30px;height:30px;flex:none;color:var(--amber);}
+  .zoom-row .ztext strong{display:block;color:var(--navy);font-size:14.5px;}
+  .zoom-row .ztext span{font-size:12.5px;color:var(--ink-soft);}
+  .zoom-row.l1{margin-left:0;}
+  .zoom-row.l2{margin-left:18px;}
+  .zoom-row.l3{margin-left:36px;}
+  .zoom-row.l4{margin-left:54px;}
+
+  /* flow diagram */
+  .flow{
+    display:flex;flex-wrap:wrap;align-items:center;justify-content:center;
+    gap:6px;margin:26px 0;
+  }
+  .flow-box{
+    background:var(--paper);border:1px solid var(--teal);color:var(--navy);
+    border-radius:6px;padding:12px 14px;font-size:13px;text-align:center;
+    min-width:100px;flex:1 1 100px;
+  }
+  .flow-arrow{color:var(--amber);font-size:18px;flex:none;}
+
+  /* accordion */
+  .accordion-item{border-bottom:1px solid var(--line);}
+  .accordion-head{
+    display:flex;justify-content:space-between;align-items:center;
+    padding:16px 4px;cursor:pointer;font-weight:700;color:var(--navy);font-size:14.5px;
+  }
+  .accordion-head svg{width:16px;height:16px;transition:transform .25s;flex:none;}
+  .accordion-item.open .accordion-head svg{transform:rotate(45deg);}
+  .accordion-body{
+    max-height:0;overflow:hidden;transition:max-height .3s ease;
+    font-size:13.5px;color:var(--ink-soft);
+  }
+  .accordion-item.open .accordion-body{max-height:220px;}
+  .accordion-body-inner{padding:0 4px 16px;}
+
+  /* tips list */
+  .tip-list{list-style:none;margin:20px 0;padding:0;}
+  .tip-list li{
+    display:flex;gap:12px;padding:12px 0;border-bottom:1px dashed var(--line);
+    font-size:14.5px;
+  }
+  .tip-list li svg{width:20px;height:20px;flex:none;color:var(--amber);margin-top:2px;}
+
+  /* sources */
+  #sources ol{padding-left:20px;font-size:13.5px;}
+  #sources li{margin-bottom:12px;color:var(--ink-soft);}
+
+  footer{
+    text-align:center;padding:50px 24px 60px;color:var(--ink-soft);font-size:12.5px;
+    font-family:'Noto Serif JP',serif;letter-spacing:.05em;
+  }
+
+  /* summary diagram section */
+  .summary-wheel{
+    display:grid;grid-template-columns:1fr;gap:10px;margin:26px 0;
+  }
+  .summary-step{
+    background:var(--paper);border:1px solid var(--line);border-left:4px solid var(--teal);
+    border-radius:4px;padding:14px 18px;font-size:13.5px;
+  }
+  .summary-step b{color:var(--navy);display:block;font-size:14.5px;margin-bottom:3px;}
+
+  /* ---- comparison table ---- */
+  .cmp-table{width:100%;border-collapse:collapse;margin:22px 0;font-size:13.5px;}
+  .cmp-table th{
+    background:var(--navy);color:#fff;padding:12px 14px;
+    font-family:'Noto Serif JP',serif;font-weight:500;text-align:left;
+  }
+  .cmp-table td{padding:11px 14px;border-bottom:1px solid var(--line);vertical-align:top;}
+  .cmp-table tr:nth-child(even) td{background:rgba(47,111,108,.05);}
+  .cmp-table .col-plus{color:#1e6b52;font-weight:700;}
+  .cmp-table .col-minus{color:#8a3020;font-weight:700;}
+
+  /* ---- EF matrix ---- */
+  .ef-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:24px 0;}
+  .ef-card{
+    background:var(--paper);border:1px solid var(--line);border-radius:6px;
+    padding:16px 18px;
+  }
+  .ef-card .ef-title{
+    font-weight:700;font-size:14px;color:var(--navy);margin-bottom:8px;
+    display:flex;align-items:center;gap:8px;
+  }
+  .ef-card .ef-title svg{width:18px;height:18px;color:var(--teal);}
+  .ef-card .ef-match{font-size:12.5px;color:var(--ink-soft);}
+  .ef-card .ef-dot{
+    display:inline-block;width:9px;height:9px;border-radius:50%;
+    margin-right:5px;
+  }
+  .ef-dot.on{background:var(--teal);}
+  .ef-dot.part{background:var(--amber);}
+  .ef-dot.off{background:#c0b8aa;}
+
+  /* ---- custom collection cards ---- */
+  .cc-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:12px;margin:22px 0;}
+  .cc-card{
+    background:var(--paper);border:1px solid var(--line);border-radius:6px;
+    padding:16px;font-size:13.5px;
+  }
+  .cc-card .cc-icon{width:28px;height:28px;color:var(--amber);margin-bottom:10px;}
+  .cc-card .cc-name{font-weight:700;color:var(--navy);font-size:14px;margin-bottom:6px;}
+  .cc-card .cc-desc{color:var(--ink-soft);font-size:12.5px;line-height:1.65;}
+
+  /* ---- trait cards ---- */
+  .trait-section{margin:24px 0;}
+  .trait-header{
+    display:flex;align-items:center;gap:10px;
+    background:var(--navy);color:#fff;padding:12px 18px;border-radius:6px 6px 0 0;
+    font-weight:700;font-size:14.5px;
+  }
+  .trait-header svg{width:20px;height:20px;flex:none;}
+  .trait-body{
+    border:1px solid var(--navy);border-top:none;border-radius:0 0 6px 6px;
+    padding:18px;display:grid;grid-template-columns:1fr 1fr;gap:12px;
+  }
+  .trait-col h5{font-size:13.5px;margin:0 0 8px;color:var(--navy);}
+  .trait-col ul{margin:0;padding:0 0 0 14px;font-size:13px;color:var(--ink-soft);}
+  .trait-col ul li{margin-bottom:5px;}
+  .col-affinity{border-right:1px dashed var(--line);}
+
+  /* ---- handwriting diagram ---- */
+  .hw-compare{display:flex;gap:12px;margin:22px 0;flex-wrap:wrap;}
+  .hw-box{
+    flex:1 1 200px;background:var(--paper);border:1px solid var(--line);
+    border-radius:6px;padding:18px;font-size:13.5px;
+  }
+  .hw-box .hw-head{
+    font-weight:700;font-size:14px;color:var(--navy);
+    padding-bottom:8px;margin-bottom:10px;border-bottom:2px solid var(--teal);
+    display:flex;align-items:center;gap:8px;
+  }
+  .hw-box .hw-head svg{width:18px;height:18px;color:var(--teal);}
+
+  @media(max-width:480px){
+    .section{padding:52px 18px 44px;}
+    .zoom-row.l2{margin-left:10px;}
+    .zoom-row.l3{margin-left:20px;}
+    .zoom-row.l4{margin-left:30px;}
+    .ef-grid{grid-template-columns:1fr;}
+    .trait-body{grid-template-columns:1fr;}
+    .col-affinity{border-right:none;border-bottom:1px dashed var(--line);padding-bottom:10px;}
+  }
+</style>
+</head>
+<body>
+
+<nav id="topnav">
+  <div class="brand">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 4h11l5 5v11H4z"/><path d="M15 4v5h5"/><path d="M8 12h8M8 16h5"/></svg>
+    バレットジャーナル図解
+  </div>
+  <button id="navToggle">目次</button>
+</nav>
+<div id="navOverlay"></div>
+<div id="navPanel">
+  <button id="navClose">×</button>
+  <a href="#sec-intro"><span>00</span>はじめに</a>
+  <a href="#sec-what"><span>01</span>これは何か</a>
+  <a href="#sec-origin"><span>02</span>生まれた背景</a>
+  <a href="#sec-rapidlog"><span>03</span>仕組み①ラピッドロギング</a>
+  <a href="#sec-collections"><span>04</span>仕組み②コレクション</a>
+  <a href="#sec-migration"><span>05</span>仕組み③マイグレーション</a>
+  <a href="#sec-why"><span>06</span>なぜ効くのか</a>
+  <a href="#sec-flow"><span>07</span>全体の流れ</a>
+  <a href="#sec-support"><span>08</span>支援現場での可能性</a>
+  <a href="#sec-critical"><span>09</span>批判的視点</a>
+  <a href="#sec-handwriting"><span>10</span>手書きの認知的意味</a>
+  <a href="#sec-ef"><span>11</span>実行機能との対応図</a>
+  <a href="#sec-custom"><span>12</span>カスタムコレクション例</a>
+  <a href="#sec-digital"><span>13</span>アナログ vs. デジタル</a>
+  <a href="#sec-traits"><span>14</span>特性別の適合度</a>
+  <a href="#sec-tips"><span>15</span>導入時の工夫</a>
+  <a href="#sec-summary"><span>16</span>まとめ</a>
+  <a href="#sources"><span>17</span>情報源</a>
+</div>
+
+<!-- HERO -->
+<header id="hero">
+  <div class="section" style="padding-top:0;padding-bottom:0;">
+    <div class="hero-icon">
+      <svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="1.4">
+        <rect x="12" y="8" width="34" height="48" rx="2"/>
+        <line x1="12" y1="16" x2="46" y2="16"/>
+        <circle cx="20" cy="26" r="1.6" fill="currentColor" stroke="none"/>
+        <line x1="25" y1="26" x2="40" y2="26"/>
+        <circle cx="20" cy="34" r="1.6" fill="currentColor" stroke="none"/>
+        <line x1="25" y1="34" x2="40" y2="34"/>
+        <circle cx="20" cy="42" r="1.6" fill="currentColor" stroke="none"/>
+        <line x1="25" y1="42" x2="36" y2="42"/>
+        <path d="M46 44 L54 52 M52 46 L44 54" stroke-width="2"/>
+      </svg>
+    </div>
+    <div class="eyebrow">Note & Pen System</div>
+    <h1>ノート1冊とペン1本が、<br>なぜ「頭の中の混乱」を整理するのか</h1>
+    <p class="lead">バレットジャーナル（BuJo）という自己管理の手法を、仕組み・背景・エビデンスの確からしさまで含めて5分で理解する図解です。就労移行支援の現場で語られることも増えていますが、まずは「実際に何が起きているのか」を丁寧に見ていきます。</p>
+    <div class="scrolldown">
+      <span>SCROLL</span>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 4v16M6 14l6 6 6-6"/></svg>
+    </div>
+  </div>
+</header>
+
+<!-- 00 イントロ -->
+<section class="section fade-in" id="sec-intro">
+  <div class="kicker">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M12 8v4l3 2"/></svg>
+    はじめに
+  </div>
+  <h2>この図解で分かること</h2>
+  <p class="lead-q">「タスク管理アプリと何が違うのか」「なぜ手書きにこだわるのか」「支援スタッフとして知っておく価値はあるのか」</p>
+  <p>バレットジャーナルは、単なる「おしゃれな手帳術」として紹介されがちですが、中身を分解すると<strong>「記録の型（ラピッドロギング）」「情報の階層（コレクション）」「定期的な棚卸し（マイグレーション）」</strong>という3つの仕組みの組み合わせでできています。</p>
+  <p>この図解では、開発の背景から仕組み、そこに関わる心理学的な考え方、そして「どこまでがエビデンスに基づき、どこからが体験談の域を出ないか」まで、公認心理師の視点で整理していきます。</p>
+</section>
+
+<!-- 01 これは何か -->
+<section class="section fade-in" id="sec-what">
+  <div class="kicker">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 19.5A2.5 2.5 0 016.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 014 19.5v-15A2.5 2.5 0 016.5 2z"/></svg>
+    01｜これは何か
+  </div>
+  <h2>「アナログ版OS」としてのノート術</h2>
+  <p>バレットジャーナル（Bullet Journal、通称BuJo）とは、ノートとペンだけを使って「やること」「予定」「気づいたこと」を記録し、整理していく自己管理の方法です。専用アプリやテンプレートは必要なく、罫線でもドット方眼でも、極端に言えば白紙のノート1冊があれば始められます。</p>
+  <p>スケジュール帳・日記・ToDoリスト・アイデア帳の機能を、あらかじめ決まった書式に頼らず、<strong>使う人が自分で設計する「ノートの中の基本ソフト（OS）」</strong>のようなものだとイメージすると分かりやすいでしょう。決まっているのはページの内容ではなく、情報を書き留めて後から整理するための「手続きのルール」のほうです。</p>
+  <div class="note-box">
+    ポイント：BuJoは特定の商品名ではなく「方法」の名前です。市販の専用ノートも存在しますが、どんなノートを使うかは本質ではありません。
+  </div>
+</section>
+
+<!-- 02 開発の背景 -->
+<section class="section fade-in" id="sec-origin">
+  <div class="kicker">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-8 8-8s8 3.6 8 8"/></svg>
+    02｜生まれた背景
+  </div>
+  <h2>作ったのは、デザイナーであり当事者でもある人物</h2>
+  <p>この方法を考案したのは、プロダクトデザイナーのライダー・キャロル（Ryder Carroll）氏です。<span class="src-link" title="出典[2]参照">同氏は幼少期からADHD（注意欠如・多動症）の特性を持ち、まだ支援の情報が十分に得られない時代に、注意の逸れやすさ・先延ばし・過活動・そこから生じる圧倒感やストレスに長年苦しんでいたと述べています。</span></p>
+  <p>紙とペンを頼りに何年もの試行錯誤を重ねる中で、記録の取り方そのものを何度も作り直し、次第に「集中し、整理され、物事を実行できる自分」に近づくための独自の型が固まっていきました。それがのちに周囲へ広まり、2013年頃から「バレットジャーナル」として体系化・公開された、という経緯があります。</p>
+  <div class="note-box">
+    支援職として押さえておきたい点：BuJoは「発達障害の治療法」として開発されたものではなく、<strong>考案者個人が実行機能（計画・整理・切り替えなど）の弱さを補うために作った、自己流の代償方略（コンペンセーション・ストラテジー）が起点になっている</strong>という点です。この成り立ちが、後述する「支援現場での応用可能性」の話につながります。
+  </div>
+</section>
+
+<!-- 03 ラピッドロギング -->
+<section class="section fade-in" id="sec-rapidlog">
+  <div class="kicker">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 20l9-9-4-4-9 9v4z"/><path d="M14 7l3 3"/></svg>
+    03｜仕組み①ラピッドロギング
+  </div>
+  <h2>すべての記録を「3種類の記号」に圧縮する</h2>
+  <p>BuJoの土台になっているのが「ラピッドロギング（速記式の記録法）」です。頭に浮かんだことを長文で書くのではなく、短い一文と決まった記号（ビュレット）の組み合わせで、瞬時に書き留めていきます。</p>
+  <div class="rl-grid">
+    <div class="rl-item"><span class="rl-mark">•</span><span class="rl-label">タスク（やること）</span></div>
+    <div class="rl-item"><span class="rl-mark">○</span><span class="rl-label">イベント（予定・出来事）</span></div>
+    <div class="rl-item"><span class="rl-mark">－</span><span class="rl-label">ノート（気づき・メモ）</span></div>
+  </div>
+  <p>この3種類に、優先度や補足を示す「シグニファイア（記号の飾り）」を必要な範囲で足していきます。たとえば重要度を表す星印や、要注目を示す感嘆符などですが、<strong>これらは元々のルールに従う必要はなく、使う人が自分に合わせて決めてよい</strong>とされています。</p>
+
+  <p style="margin-top:28px;"><strong>実際にタップして試してみてください。</strong>1つのタスクが、状況に応じてどう記号を変えていくかのミニ実演です。</p>
+  <div id="bulletDemo">
+    <div class="stage" id="bd-stage">•</div>
+    <div class="stage-label" id="bd-label">未着手のタスク</div>
+    <div class="stage-desc" id="bd-desc">「資料を作成する」を書いた直後の状態。</div>
+    <button id="bd-next">次の状態へ</button>
+  </div>
+  <p class="rl-hint">※ 記号自体に絶対的な決まりはありませんが、ここでは考案者が示した基本形を使っています。</p>
+</section>
+
+<!-- 04 コレクション -->
+<section class="section fade-in" id="sec-collections">
+  <div class="kicker">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/></svg>
+    04｜仕組み②コレクション
+  </div>
+  <h2>情報を「時間の粒度」で4段階に分ける</h2>
+  <p>書き留めた記録は、そのままバラバラに置かれるわけではなく、「コレクション」と呼ばれる単位でページごとにまとめられます。基本となるのは次の4つで、いわばカメラのズームのように、視野の広さが違う4つの地図が用意されているイメージです。</p>
+  <div class="zoom-diagram">
+    <div class="zoom-row l1">
+      <svg class="zicon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M8 3v18M3 9h5"/></svg>
+      <div class="ztext"><strong>インデックス（索引）</strong><span>ノート全体の目次。何がどのページにあるかを後から探せるようにする</span></div>
+    </div>
+    <div class="zoom-row l2">
+      <svg class="zicon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18"/></svg>
+      <div class="ztext"><strong>フューチャーログ（数ヶ月先までの一覧）</strong><span>今すぐではないが、見失いたくない予定・タスクの一時保管場所</span></div>
+    </div>
+    <div class="zoom-row l3">
+      <svg class="zicon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 10h18M8 4v4"/></svg>
+      <div class="ztext"><strong>マンスリーログ（今月の一覧）</strong><span>その月の日付とタスク・予定の全体像を1〜2ページで見渡す</span></div>
+    </div>
+    <div class="zoom-row l4">
+      <svg class="zicon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+      <div class="ztext"><strong>デイリーログ（今日の記録）</strong><span>その日その場で、ラピッドロギングを使って書き込んでいく実際の記録欄</span></div>
+    </div>
+  </div>
+  <p>この4つに加えて、「読みたい本リスト」「体調記録」「習慣トラッカー」など、必要に応じて自作の専用ページ（カスタムコレクション）を追加していくこともできます。ページの使い方そのものが決まっているのではなく、<strong>「索引をつければ、ノートのどこに何を置いても迷子にならない」という設計思想</strong>が核になっています。</p>
+</section>
+
+<!-- 04b カスタムコレクション具体例 -->
+<section class="section fade-in" id="sec-custom">
+  <div class="kicker">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M12 8v4l2 2"/></svg>
+    12｜カスタムコレクションの具体例
+  </div>
+  <h2>「自分に必要なページ」を作れる、というのは実際どういうことか</h2>
+  <p>04で紹介した4つの基本構造（インデックス・フューチャーログ・マンスリーログ・デイリーログ）に加えて、使う人が自由に追加できるのが「カスタムコレクション」です。これが「自分仕様のOSに任意のアプリを追加できる」という柔軟性の実体になります。</p>
+  <p>就労移行支援の文脈で実際に活用が考えられる例を挙げます。</p>
+  <div class="cc-grid">
+    <div class="cc-card">
+      <svg class="cc-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M9 4v5M15 4v5"/></svg>
+      <div class="cc-name">習慣トラッカー</div>
+      <div class="cc-desc">睡眠・起床時刻・体操・服薬などを日ごとにチェック。継続の可視化と振り返りに使う。</div>
+    </div>
+    <div class="cc-card">
+      <svg class="cc-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 2a10 10 0 100 20"/><path d="M12 6v6l4 2"/><path d="M17 17l4 4"/><circle cx="19" cy="19" r="3"/></svg>
+      <div class="cc-name">体調・気分ログ</div>
+      <div class="cc-desc">日付×気分（数値またはシンプルな記号）を記録。波のパターンに気づく材料になる。</div>
+    </div>
+    <div class="cc-card">
+      <svg class="cc-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 01-2 2H5a2 2 0 01-2-2V5a2 2 0 012-2h11"/></svg>
+      <div class="cc-name">課題・宿題管理</div>
+      <div class="cc-desc">各訓練で出た課題・提出期限を一覧化。マンスリーログと連動させて期限管理に使う。</div>
+    </div>
+    <div class="cc-card">
+      <svg class="cc-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.6-8 8-8s8 4 8 8"/></svg>
+      <div class="cc-name">面接・自己理解メモ</div>
+      <div class="cc-desc">よく聞かれる質問と自分の回答例、強み・弱み整理などを書き溜める専用ページ。</div>
+    </div>
+    <div class="cc-card">
+      <svg class="cc-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M19 21H5a2 2 0 01-2-2V5a2 2 0 012-2h11l5 5v11a2 2 0 01-2 2z"/><path d="M17 21v-8H7v8M7 3v5h8"/></svg>
+      <div class="cc-name">通院・服薬記録</div>
+      <div class="cc-desc">受診日・処方内容・気になったことのメモ。診察時に主治医と話す材料として持参する使い方も。</div>
+    </div>
+    <div class="cc-card">
+      <svg class="cc-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/></svg>
+      <div class="cc-name">フィードバックメモ</div>
+      <div class="cc-desc">スタッフや職場実習先からもらったフィードバックを記録・蓄積。次の行動修正につなげる。</div>
+    </div>
+    <div class="cc-card">
+      <svg class="cc-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 20V10"/><path d="M18 20V4"/><path d="M6 20v-4"/></svg>
+      <div class="cc-name">ストレスサーモメーター</div>
+      <div class="cc-desc">週単位でストレスレベルを記号や数字で記録。傾向把握・支援者との共有に活用できる。</div>
+    </div>
+    <div class="cc-card">
+      <svg class="cc-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg>
+      <div class="cc-name">ルーティン一覧</div>
+      <div class="cc-desc">朝・夜・出勤前のルーティンをチェックリスト形式で固定化。ワーキングメモリの負荷を下げる。</div>
+    </div>
+  </div>
+  <div class="note-box">
+    重要な留意点：カスタムコレクションは「必要になったら追加する」のが基本です。最初から全部作ろうとすると、ページ作りが目的化してしまいます。デイリーログの中で同じことを何度も書くようになったら「専用ページを作るタイミング」というのが、考案者の推奨する判断の基準です。
+  </div>
+</section>
+
+<!-- 05 マイグレーション -->
+<section class="section fade-in" id="sec-migration">
+  <div class="kicker">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+    05｜仕組み③マイグレーション
+  </div>
+  <h2>BuJoの心臓部：「移すか、消すか」を定期的に問う</h2>
+  <p>3つ目の仕組みが「マイグレーション（移行）」です。月末や年末など、決まったタイミングで過去のログを見返し、終わっていないタスクひとつひとつについて次のいずれかを判断していきます。</p>
+  <div class="flow" style="margin-top:22px;">
+    <div class="flow-box">今もやる価値がある<br>→ 次の月へ書き写す（&gt;）</div>
+    <div class="flow-arrow">/</div>
+    <div class="flow-box">日付が決まったら実行したい<br>→ フューチャーログへ（&lt;）</div>
+    <div class="flow-arrow">/</div>
+    <div class="flow-box">もう重要ではない<br>→ 取り消し線で手放す</div>
+  </div>
+  <p>単に「やることを翌月に転記する作業」ではなく、<strong>「これは本当に自分の時間を使う価値があるタスクか」を一つひとつ自問する振り返りの儀式</strong>として位置づけられている点が特徴です。考案者は、これを「忙しくしていることと、実際に前に進んでいることの違いを分けるもの」だと説明しています。</p>
+  <div class="note-box">
+    重要なのは「全部を次に持ち越さない」という発想です。書いたことがそのまま自動でタスクとして生き続けるのではなく、定期的に棚卸しされ、意図的に取捨選択される仕組みになっています。
+  </div>
+</section>
+
+<!-- 05b 手書きの認知的意味 -->
+<section class="section fade-in" id="sec-handwriting">
+  <div class="kicker">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 20l9-9-4-4-9 9v4z"/><path d="M14 7l3 3"/></svg>
+    10｜なぜ「手書き」なのか
+  </div>
+  <h2>タイピングとの違いを、認知心理学の観点から整理する</h2>
+  <p>「なぜデジタルではなく紙に手書きするのか」という問いは、BuJoについて最もよく出る疑問の一つです。ここは感覚的な「なんとなく手書きのほうがいい」ではなく、研究知見から丁寧に説明できる部分です——ただし、この領域のエビデンスも現在も議論の只中にある点を先に断っておきます。</p>
+
+  <div class="hw-compare">
+    <div class="hw-box">
+      <div class="hw-head">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 20l9-9-4-4-9 9v4z"/></svg>
+        手書き（アナログ）
+      </div>
+      <ul style="margin:0;padding-left:16px;font-size:13px;color:var(--ink-soft);">
+        <li>書く速度の遅さが「要約・選択・言い換え」を促す</li>
+        <li>情報を処理しながら書くため、符号化が深くなりやすい</li>
+        <li>「どのページのどのあたりに書いたか」という空間的な手がかりが記憶の取り出しを助ける</li>
+        <li>通知・マルチタスクの誘惑がない（シングルタスク環境）</li>
+        <li>道具の取り出しコストが低い（充電・起動不要）</li>
+      </ul>
+    </div>
+    <div class="hw-box">
+      <div class="hw-head">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg>
+        タイピング（デジタル）
+      </div>
+      <ul style="margin:0;padding-left:16px;font-size:13px;color:var(--ink-soft);">
+        <li>書く速度が速い分、逐語記録に流れやすい（思考せずに記録だけが進む）</li>
+        <li>通知・Webブラウジングなど離脱の誘惑が常にある</li>
+        <li>検索・コピペ・クラウド同期など圧倒的に便利な側面もある</li>
+        <li>自動リマインダーなどワーキングメモリへの依存を補える機能がある</li>
+        <li>場所を選ばずアクセスできる</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="card">
+    <h4><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M9 12l2 2 4-4M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>Mueller &amp; Oppenheimer（2014）の研究——とその後</h4>
+    <span class="badge mid">確度：中（要注意：再現に失敗した追試が存在）</span>
+    <p>プリンストン大学のMuellerらは、講義を視聴した大学生を「手書きメモ群」と「ノートPC入力群」に分けて比較し、事実の単純再生では差がなかった一方、概念理解を問う設問では手書き群が優れていたと報告しました。その解釈は「タイピングが速すぎるため逐語的に書き写しやすく、処理の深さが浅くなる」というものです。</p>
+    <p style="font-size:13px;color:var(--ink-soft);">ただし2019年、MoreheadらがTEDトーク動画を使って直接追試を行ったところ、いずれの測定でも両群の成績に有意差は見られませんでした（メタ分析でも効果量は小さく有意でない）。同論文は「どちらが優れているかという結論を下すのは時期尚早」と述べています。この再現失敗は現在も続く論争の一部であり、「手書きは絶対に優れている」という断定は現時点では過大な主張になります。</p>
+    <p style="font-size:13px;color:var(--ink-soft);">研究上の争点はメモを取る文脈（講義受講）に関するものであり、BuJoのように「自分の思考を整理する」使い方に同じ知見がそのまま当てはまるかどうかも別途検討が必要です。</p>
+  </div>
+
+  <p>以上を踏まえると、「手書きが認知的に必ず優れている」という強い主張は難しい一方で、<strong>通知のないシングルタスク環境・空間的記憶の手がかり・書く速度の遅さによる選択的処理</strong>という3つの要素には、それぞれ独立した理由づけが可能です。「手書きだから意味がある」ではなく「手書きによって何が起きやすいか」という問いかたが、支援職として正確です。</p>
+</section>
+
+<!-- 06 なぜ効くのか -->
+<section class="wrap-band band-navy" id="sec-why">
+  <div class="section">
+    <div class="kicker" style="color:var(--amber-soft);">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 2a7 7 0 00-4 12.7V17a2 2 0 002 2h4a2 2 0 002-2v-2.3A7 7 0 0012 2z"/><path d="M10 21h4"/></svg>
+      06｜なぜ効くのか（心理学的な背景）
+    </div>
+    <h2>3つの隣接領域から借りてきた仕組み</h2>
+    <p>ここが公認心理師として一番丁寧に扱いたい部分です。<strong>「バレットジャーナルそのもの」を対象にした査読付きの実証研究（ランダム化比較試験など）は、現時点ではまだ乏しいのが実情です。</strong>ただし、BuJoを構成する個々の要素については、隣接する研究領域から一定の裏付けを借りてくることができます。</p>
+
+    <div class="card">
+      <h4><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="9"/><path d="M8 12l2.5 2.5L16 9"/></svg>ツァイガルニク効果（未完了課題の残存）</h4>
+      <span class="badge mid">確度：中（近年、見直しが進行中）</span>
+      <p>完了した物事より、未完了・中断した物事のほうが記憶に残りやすく、関係のない作業をしている最中にも侵入的に思い出されやすい、という現象です。「書き出して外に置く」ことで、この頭の中の未完了ループを一旦区切る働きが期待されるという説明づけに使われます。</p>
+      <p style="font-size:13px;color:var(--ink-soft);">ただし2025年に発表された系統的レビュー・メタ分析では、未完了課題の「記憶しやすさ」自体は再現されず、頑健に確認されたのは「中断した作業を再開したくなる」という別の現象（オフシアンキナ効果）のほうだったと報告されています。効果そのものの解釈には、現在も学術的な議論が続いています。</p>
+    </div>
+
+    <div class="card">
+      <h4><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="6" width="18" height="13" rx="2"/><path d="M3 10h18"/></svg>認知的オフロード（外部記憶化）</h4>
+      <span class="badge mid">確度：中（隣接領域からの類推）</span>
+      <p>人が同時に保持できる作業記憶（ワーキングメモリ）の容量には限りがあるとされ、頭の中だけで予定やタスクを抱え続けると、他の思考や作業に使える余力が圧迫されます。書き出して外部（紙）に置くことで、その負荷を軽くするという考え方です。</p>
+      <p style="font-size:13px;color:var(--ink-soft);">この「書くことで負荷が下がる」という発想自体は、感情や経験を書き出す表出的筆記（エクスプレッシブ・ライティング）研究など、隣接領域で報告されている知見です。BuJoのような短い記号中心の記録でも同じ効果が同程度に得られるかどうかは、直接検証されたわけではありません。</p>
+    </div>
+
+    <div class="card">
+      <h4><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M9 12l2 2 4-4"/><circle cx="12" cy="12" r="9"/></svg>セルフモニタリング（自己監視）</h4>
+      <span class="badge mid">確度：中（行動によって効果に差）</span>
+      <p>自分の行動や状態を記録すること自体が、行動を変える力を持つという考え方で、認知行動療法などでも古くから使われてきた技法です。習慣トラッカーによる可視化はこの原理を利用しています。</p>
+      <p style="font-size:13px;color:var(--ink-soft);">一方で、複数の行動変容技法を比較した大規模なメタレビューでは、セルフモニタリングの効果は対象とする行動によってばらつきが大きく、「一貫して効果がある」とまでは言えないという結果も出ています。座りっぱなし行動の減少など、対象を絞った研究では一定の効果が確認される一方、万能の技法ではありません。</p>
+    </div>
+
+    <div class="note-box" style="background:rgba(255,255,255,.07);color:#d8e0e4;">
+      まとめると：BuJoの「効きそうな理由」は説明可能ですが、それは複数の理論を組み合わせた「もっともらしい仮説」であり、BuJoという実践パッケージそのものの効果を直接検証したエビデンスではない、という一線を意識しておく必要があります。
+    </div>
+  </div>
+</section>
+
+<!-- 06b 実行機能との対応 -->
+<section class="section fade-in" id="sec-ef">
+  <div class="kicker">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M8 12l2.5 2.5L16 9"/></svg>
+    11｜実行機能の構成要素とBuJoの対応図
+  </div>
+  <h2>「実行機能の弱さを補う」とはどういうことか、分解して見る</h2>
+  <p>BuJoが「実行機能を支援する」という言説は就労移行支援の現場でも耳にしますが、「実行機能」という言葉が漠然と使われがちです。Diamond（2013）の整理をもとに、3つのコア要素（＋上位の実行機能）がBuJoのどの機能と対応しているかを可視化します。</p>
+  <p style="font-size:13px;color:var(--ink-soft);margin-top:-6px;margin-bottom:20px;">凡例：<span class="ef-dot on"></span>対応可能性が高い　<span class="ef-dot part"></span>部分的な対応　<span class="ef-dot off"></span>BuJoでの補完は限定的</p>
+  <div class="ef-grid">
+    <div class="ef-card">
+      <div class="ef-title">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M9 19V6l12-3v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="15" r="3"/></svg>
+        ワーキングメモリ<br><small>情報を一時的に保持して操作する力</small>
+      </div>
+      <div class="ef-match"><span class="ef-dot on"></span><strong>対応高：</strong>書き出すことで「頭の中で保持し続ける」負荷を紙に肩代わりさせる。デイリーログ・コレクションが主に担う。</div>
+    </div>
+    <div class="ef-card">
+      <div class="ef-title">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="9"/><path d="M8 12h8M12 8v8"/></svg>
+        抑制制御<br><small>自動的な反応や衝動を抑える力</small>
+      </div>
+      <div class="ef-match"><span class="ef-dot part"></span><strong>部分的：</strong>マイグレーションで「本当にこれをやるべきか」立ち止まる機会は設けられる。ただし衝動そのものを抑える直接的機能ではない。</div>
+    </div>
+    <div class="ef-card">
+      <div class="ef-title">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M17 8l4 4-4 4M3 12h18"/></svg>
+        認知的柔軟性<br><small>状況に応じて視点や行動を切り替える力</small>
+      </div>
+      <div class="ef-match"><span class="ef-dot off"></span><strong>補完は限定的：</strong>BuJoの構造自体が切り替えを促すわけではない。むしろ「慣れた書式への固執」が柔軟性を妨げる場合もある。</div>
+    </div>
+    <div class="ef-card">
+      <div class="ef-title">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 4v16h16M8 16l3-4 3 3 5-7"/></svg>
+        計画・目標管理<br><small>（上位の実行機能）</small>
+      </div>
+      <div class="ef-match"><span class="ef-dot on"></span><strong>対応高：</strong>フューチャーログ〜マンスリーログ〜デイリーログの階層化そのものが、長期目標を短期の行動へ分解する「見通しの構造」を提供する。</div>
+    </div>
+  </div>
+  <div class="note-box">
+    支援職として重要な視点：実行機能の障害プロフィールは<strong>診断名によってではなく、個人によって異なります</strong>。たとえば自閉スペクトラム症（ASD）では計画・認知的柔軟性への影響がより一貫して報告される一方、ADHD ではワーキングメモリや抑制制御の弱さが主なプロフィールとして多く見られますが、いずれも個人差が大きい。「ASDだからコレが合う」という一括りはせず、どの実行機能が特にその人の課題かを確認してからBuJoのどの機能を重点化するかを一緒に考える、というアプローチが現実的です。
+  </div>
+</section>
+
+<!-- 07 全体の流れ -->
+<section class="section fade-in section-wide" id="sec-flow">
+  <div class="kicker">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M17 2l4 4-4 4M3 12h18M7 22l-4-4 4-4"/></svg>
+    07｜全体の流れ
+  </div>
+  <h2>3つの仕組みが、どうつながっているか</h2>
+  <p>ここまでの3つの仕組み（ラピッドロギング／コレクション／マイグレーション）が、実際の1サイクルの中でどう機能しているかを図にすると、次のような循環になります。</p>
+  <div class="flow">
+    <div class="flow-box">① 思いついた瞬間に<br>デイリーログへ記号で記録</div>
+    <div class="flow-arrow">→</div>
+    <div class="flow-box">② 溜まった記録を<br>月末・年末に見返す</div>
+    <div class="flow-arrow">→</div>
+    <div class="flow-box">③ 一つずつ「移す／消す」を判断<br>（マイグレーション）</div>
+    <div class="flow-arrow">→</div>
+    <div class="flow-box">④ 生き残ったものが<br>次のマンスリー・フューチャーログへ</div>
+  </div>
+  <p style="text-align:center;color:var(--ink-soft);font-size:13.5px;margin-top:8px;">→ このサイクルが繰り返されることで、常に「今この瞬間に本当に必要なものだけ」が手元に残り続ける設計になっています。</p>
+</section>
+
+<!-- 08 支援現場での応用 -->
+<section class="section fade-in" id="sec-support">
+  <div class="kicker">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M17 20h5v-2a4 4 0 00-3-3.87M9 20H4v-2a4 4 0 013-3.87M9 7a4 4 0 118 0 4 4 0 01-8 0z"/></svg>
+    08｜支援現場での可能性
+  </div>
+  <h2>就労移行支援の文脈でどう位置づけられるか</h2>
+  <p>BuJoが元々、実行機能（計画・優先順位づけ・切り替えなど）の弱さを補うための当事者の自助的な工夫から生まれた経緯を踏まえると、就労移行支援の現場で語られる「外在化」「視覚化」「構造化」といった支援原則と、考え方の方向性が重なる部分があります。</p>
+  <ul class="tip-list">
+    <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 6h16M4 12h16M4 18h10"/></svg><div><strong>外在化：</strong>頭の中だけで管理しようとしていたタスクや予定を紙の上に出すことで、本人と支援者の両方が「今どこで詰まっているか」を共有しやすくなる可能性があります。</div></li>
+    <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M8 2v4M16 2v4M3 10h18"/></svg><div><strong>視覚化：</strong>記号による記録は、長文よりも一覧性が高く、パッと見て状態（未着手／完了／延期）が分かるという点で、視覚的な整理を好む特性と相性がよい場合があります。</div></li>
+    <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 4v16h16M8 16l3-4 3 3 5-7"/></svg><div><strong>定期レビューの型：</strong>マイグレーションという「決まったタイミングで棚卸しをする」構造は、振り返りの習慣がつきにくい人にとって、外的な区切りとして機能する可能性があります。</div></li>
+  </ul>
+  <div class="caution-box">
+    ただし注意点として、BuJoは自由度が非常に高い分、<strong>「何をどう書けばいいか」自体を毎回自分で決めなければならない負荷</strong>があります。実行機能に困難を抱える方にとっては、この自由度の高さがかえって導入のハードルになることも十分に考えられます。導入する場合は、後述するように既製のテンプレートや簡易フォーマットから始めるなどの工夫が現実的でしょう。
+  </div>
+</section>
+
+<!-- 09 批判的視点 -->
+<section class="wrap-band" style="background:var(--cream-dark);" id="sec-critical">
+  <div class="section">
+    <div class="kicker">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 9v4M12 17h.01"/><path d="M10.29 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0z"/></svg>
+      09｜批判的視点
+    </div>
+    <h2>過大評価しないために押さえておきたい限界</h2>
+
+    <div class="accordion">
+      <div class="accordion-item">
+        <div class="accordion-head" data-acc>
+          <span>① BuJo自体を検証した実証研究の乏しさ</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg>
+        </div>
+        <div class="accordion-body"><div class="accordion-body-inner">先述の通り、BuJoという実践そのものを対象とした査読付きの介入研究は乏しく、効果に関する語りの多くは体験談やブログ記事、あるいは隣接分野の研究からの類推にとどまっています。「効くらしい理由」の説明と、「効くことが確認された」という主張は、明確に区別する必要があります。</div></div>
+      </div>
+      <div class="accordion-item">
+        <div class="accordion-head" data-acc>
+          <span>② 完璧主義・燃え尽きのリスク</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg>
+        </div>
+        <div class="accordion-body"><div class="accordion-body-inner">SNS上で共有される装飾的なページ作りに影響され、見た目を整えること自体が目的化してしまい、本来の目的だったタスク管理から外れて燃え尽きてしまったという体験談が多数報告されています。「きれいに書けないなら意味がない」という完璧主義的な思考に陥りやすい構造がある点は、支援現場で紹介する際にも留意すべきです。</div></div>
+      </div>
+      <div class="accordion-item">
+        <div class="accordion-head" data-acc>
+          <span>③ 万人向けではない：自由度の高さが負担になる場合も</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg>
+        </div>
+        <div class="accordion-body"><div class="accordion-body-inner">「決まった書式がない」という柔軟性は長所である一方、書式を自分で決めること自体が負担になる人には向きません。継続できず挫折したという声も多く、「BuJoが合わない＝自己管理能力が低い」ということでは決してない点を、支援者側が誤解しないようにする必要があります。</div></div>
+      </div>
+      <div class="accordion-item">
+        <div class="accordion-head" data-acc>
+          <span>④ マイグレーション（転記）そのものの負荷</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg>
+        </div>
+        <div class="accordion-body"><div class="accordion-body-inner">ノートを新調するたびに、必要な情報を手作業で書き写す「引っ越し作業」が発生します。これ自体を負担に感じ、継続を断念したという当事者の声もあり、デジタルツールの「コピー＆検索」に慣れている人ほど、この手作業の手間をストレスに感じやすい可能性があります。</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 13 アナログ vs. デジタル -->
+<section class="section fade-in" id="sec-digital">
+  <div class="kicker">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg>
+    13｜アナログ vs. デジタル
+  </div>
+  <h2>「アナログじゃないといけないのか」という問いに向き合う</h2>
+  <p>BuJoは元々アナログ（紙とペン）の手法として設計されていますが、「デジタルでやってはいけない」わけではありません。考案者自身も、デジタルツールとの組み合わせを否定していません。支援現場で「スマホのほうが管理しやすい」という方に向けて、どちらを、あるいはどう組み合わせるかを判断するための比較です。</p>
+
+  <table class="cmp-table">
+    <thead>
+      <tr><th>比較軸</th><th>アナログ（紙）</th><th>デジタル（アプリ等）</th></tr>
+    </thead>
+    <tbody>
+      <tr><td><strong>通知・誘惑</strong></td><td class="col-plus">なし（シングルタスク環境）</td><td class="col-minus">通知・SNS等の誘惑が常に隣接</td></tr>
+      <tr><td><strong>リマインダー</strong></td><td class="col-minus">自分で見に行く必要がある</td><td class="col-plus">自動通知でワーキングメモリを補える</td></tr>
+      <tr><td><strong>検索・参照</strong></td><td class="col-minus">索引が必要、過去に遡る手間</td><td class="col-plus">全文検索で瞬時に参照可能</td></tr>
+      <tr><td><strong>携帯性</strong></td><td class="col-minus">ノートを持ち歩く必要</td><td class="col-plus">スマホ1台でどこでもアクセス</td></tr>
+      <tr><td><strong>書式の固定感</strong></td><td class="col-plus">白紙から自由に設計できる</td><td class="col-minus">アプリの仕様に縛られる場合も</td></tr>
+      <tr><td><strong>繰り返し予定</strong></td><td class="col-minus">毎回手で書く必要がある</td><td class="col-plus">自動入力・テンプレートで負荷減</td></tr>
+      <tr><td><strong>紛失・破損リスク</strong></td><td class="col-minus">紛失・水濡れ・盗難</td><td class="col-plus">クラウド同期で保全できる</td></tr>
+      <tr><td><strong>処理の深さ</strong></td><td class="col-plus">書く速度の遅さが選択的処理を促しやすい（ただし再現性は議論中）</td><td class="col-minus">タイピングの速さが逐語記録を招きやすい傾向</td></tr>
+    </tbody>
+  </table>
+
+  <p>「どちらが正解か」ではなく、<strong>「その人の弱さをどちらがより補えるか」</strong>で判断するのが現実的です。たとえば「外出先でノートを忘れやすい」「リマインダーがないと予定を忘れる」という方にはデジタルが有利です。「SNSを開くと作業が止まる」「手を動かすほうが落ち着く」という方にはアナログが合いやすい。</p>
+
+  <div class="note-box">
+    現実的な組み合わせ例：デイリーの思考整理は紙のBuJoで行い、期日のあるアポイントメントや服薬リマインダーはカレンダーアプリに入力するという「分担型」は、多くの実践者が自然に行き着く形です。「アナログかデジタルか」を二択で迫るより、「何のためにそのツールを使うか」を機能ごとに決めるアプローチを一緒に考えることが、支援者の役割として重要です。
+  </div>
+</section>
+
+<!-- 14 特性別の適合度 -->
+<section class="section fade-in" id="sec-traits">
+  <div class="kicker">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M17 20h5v-2a4 4 0 00-3-3.87M9 20H4v-2a4 4 0 013-3.87M9 7a4 4 0 118 0 4 4 0 01-8 0z"/></svg>
+    14｜特性別の適合度と注意点
+  </div>
+  <h2>「誰に合うか、誰に合いにくいか」を特性ごとに整理する</h2>
+  <p>批判的視点セクションで「万人向けではない」と述べましたが、より実践的に使えるよう、特性ごとに相性の良い機能・注意が必要な機能を整理します。あくまで傾向の話であり、<strong>個人の実行機能プロフィール・好み・生活環境によって適合は大きく異なります</strong>。</p>
+
+  <div class="trait-section">
+    <div class="trait-header" style="background:#1b2a41;">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>
+      ADHD（注意欠如・多動症）
+    </div>
+    <div class="trait-body">
+      <div class="trait-col col-affinity">
+        <h5 style="color:var(--teal);">相性がよい可能性がある点</h5>
+        <ul>
+          <li>ラピッドロギングの「思いついたらその場で記録する」という即時性</li>
+          <li>デイリーログが「外在化した第二の記憶」として機能しうる</li>
+          <li>システムを自分で設計できる自由度が好奇心・新鮮感と合う時期がある</li>
+          <li>習慣トラッカーによる行動の可視化</li>
+        </ul>
+      </div>
+      <div class="trait-col">
+        <h5 style="color:#8a3020;">注意・工夫が必要な点</h5>
+        <ul>
+          <li>ノート自体を持ち歩く・開くという動作が抜けやすい（「存在を忘れる」問題）</li>
+          <li>新しいシステムへの熱狂が冷めた後に継続できない傾向が報告される</li>
+          <li>装飾・デザインへの没入で本来の管理機能から離れやすい</li>
+          <li>デジタルリマインダーとの組み合わせが有効な場合が多い</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <div class="trait-section" style="margin-top:16px;">
+    <div class="trait-header" style="background:#2f6f6c;">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="9"/><path d="M9 9a3 3 0 015.2 2c0 2-3 3-3 3M12 17h.01"/></svg>
+      ASD（自閉スペクトラム症）
+    </div>
+    <div class="trait-body">
+      <div class="trait-col col-affinity">
+        <h5 style="color:var(--teal);">相性がよい可能性がある点</h5>
+        <ul>
+          <li>「書式を自分で決めていい」という原則が、自分のこだわりやパターンと合いやすい場合</li>
+          <li>デイリーログの記録が「今日何があったか」の言語化・外在化を助ける</li>
+          <li>ルーティン一覧コレクションが行動の予測可能性を高める</li>
+          <li>一貫した記録形式が安心感につながる場合がある</li>
+        </ul>
+      </div>
+      <div class="trait-col">
+        <h5 style="color:#8a3020;">注意・工夫が必要な点</h5>
+        <ul>
+          <li>ASDで最も一貫して報告される<strong>計画立案・認知的柔軟性の弱さ</strong>は、BuJoの「自由設計」そのものとの相性が問われる</li>
+          <li>「書式を完璧に統一したい」という傾向がBuJoの継続ではなくデザインへの固執になりやすい</li>
+          <li>マイグレーション（書き写し作業）が感覚過敏と重なる場合、負荷が大きくなる</li>
+          <li>切り替えの難しさから、既製フォーマットのほうが導入しやすい場合が多い</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <div class="trait-section" style="margin-top:16px;">
+    <div class="trait-header" style="background:#5c6b78;">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M18 8h1a4 4 0 010 8h-1M2 8h16v9a4 4 0 01-4 4H6a4 4 0 01-4-4V8zM6 1v3M10 1v3M14 1v3"/></svg>
+      うつ状態・エネルギーの低下
+    </div>
+    <div class="trait-body">
+      <div class="trait-col col-affinity">
+        <h5 style="color:var(--teal);">相性がよい可能性がある点</h5>
+        <ul>
+          <li>回復期に「今日できたこと」を1行記録するだけの最小限の使い方は、達成感の蓄積になりうる</li>
+          <li>体調・気分ログで波のパターンに気づき、支援者との共有ツールになる</li>
+          <li>紙に書くという行為自体がデジタル画面から離れる時間になる</li>
+        </ul>
+      </div>
+      <div class="trait-col">
+        <h5 style="color:#8a3020;">注意・工夫が必要な点</h5>
+        <ul>
+          <li>急性期・重症期は「何もしないこと」が最優先であり、BuJo導入の適切なタイミングではない</li>
+          <li>空白のページ（記録できなかった日）が視覚的に罪悪感を誘発しやすい</li>
+          <li>ページ作りの負担が体力・集中力を消耗する可能性がある</li>
+          <li>まず「日付と1行だけ」など最小限から始め、記録できない日を想定した設計を先に決めておくことが重要</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <div class="trait-section" style="margin-top:16px;">
+    <div class="trait-header" style="background:#7a5c28;">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+      過剰適応の傾向がある方
+    </div>
+    <div class="trait-body">
+      <div class="trait-col col-affinity">
+        <h5 style="color:var(--teal);">可能性がある点</h5>
+        <ul>
+          <li>マイグレーションの「これは本当にやりたいか」という自問が、「頼まれたからやる」から「自分が選んでやる」への気づきのきっかけになることがある</li>
+          <li>「自分のノート」という性質上、他者の目を気にせず記録できる</li>
+        </ul>
+      </div>
+      <div class="trait-col">
+        <h5 style="color:#8a3020;">注意・工夫が必要な点</h5>
+        <ul>
+          <li>SNSのBuJo画像と自分のページを比較し、見た目の完璧さを追う行動は過剰適応の一形態として表れやすい</li>
+          <li>「やるべきことを全部記録して全部終わらせなければ」という思考と組み合わさると、BuJoが負担の増幅装置になる</li>
+          <li>「何を書かないか・取り消していいか」も、積極的にBuJoの作業に含めることを伝える</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 10 導入時の工夫 -->
+<section class="section fade-in" id="sec-tips">
+  <div class="kicker">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4M4.93 19.07l2.83-2.83M16.24 7.76l2.83-2.83"/></svg>
+    15｜支援スタッフとして意識したい工夫
+  </div>
+  <h2>紹介する・しないの判断より先に</h2>
+  <ul class="tip-list">
+    <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M9 12l2 2 4-4M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg><div>「万能な支援ツール」としてではなく、「本人に合えば使える選択肢の一つ」として提示する。合わない場合の撤退ラインも最初に共有しておく。</div></li>
+    <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M9 21V9"/></svg><div>いきなり自由記述から始めず、シンプルな枠組み（3行だけの記号ログなど）から段階的に慣れてもらう。</div></li>
+    <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 4v16h16M8 16l3-4 3 3 5-7"/></svg><div>装飾（色分け・イラストなど）は「あくまで任意」であることを明確にし、見た目の完成度と実際の管理機能を混同させない。</div></li>
+    <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M17 8l4 4m0 0l-4 4m4-4H3"/></svg><div>マイグレーションの負荷が高い場合は、ノートを跨がず月ごとにページを区切るだけの簡易版や、デジタルとの併用も選択肢に入れる。</div></li>
+  </ul>
+</section>
+
+<!-- 11 まとめ -->
+<section class="wrap-band band-teal" id="sec-summary">
+  <div class="section">
+    <div class="kicker" style="color:#eaf6f2;">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M9 12l2 2 4-4M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+      16｜まとめ
+    </div>
+    <h2>一枚で振り返る、バレットジャーナルの全体像</h2>
+    <div class="summary-wheel">
+      <div class="summary-step"><b>1. 記号で速記する（ラピッドロギング）</b>タスク・イベント・ノートを•○－の3種の記号で、その場で短く書き留める。</div>
+      <div class="summary-step"><b>2. 時間の粒度ごとに整理する（コレクション）</b>索引・数ヶ月先・今月・今日、という4段階の地図に情報を分けて置く。</div>
+      <div class="summary-step"><b>3. 定期的に棚卸しする（マイグレーション）</b>月末・年末に見返し、「移す・消す」を一つずつ判断して手放す。</div>
+      <div class="summary-step"><b>4. 支えている考え方</b>未完了課題への注意の残りやすさ、書くことによる負荷の外部化、自己記録による行動変容――ただしこれらはBuJo単体を検証した結果ではなく、隣接領域からの応用的な仮説にとどまる。</div>
+      <div class="summary-step"><b>5. 手書きの意味</b>「書く速度の遅さが処理を深める」「通知のないシングルタスク環境」という説明は可能だが、デジタルに対する明確な優位性は研究上まだ決着していない。</div>
+      <div class="summary-step"><b>6. 実行機能との対応</b>ワーキングメモリ・計画立案への補完可能性が高い。認知的柔軟性への直接的補完は限定的。個人の実行機能プロフィールに応じて重点化する機能を変える。</div>
+      <div class="summary-step"><b>7. アナログかデジタルかより「何に使うか」</b>リマインダーはデジタル、思考整理はアナログ、という「分担型」が実態として多い。二択ではなく機能別の割り振りを一緒に考えることが現実的。</div>
+      <div class="summary-step"><b>8. 特性別の適合度</b>ADHD・ASD・うつ状態・過剰適応それぞれに「相性がよい点」と「注意が必要な点」がある。診断名で一括せず、その人の実行機能プロフィールと生活文脈で判断する。</div>
+      <div class="summary-step"><b>9. 現場での距離感</b>「構造化・視覚化・外在化」という支援の考え方とは親和性があるが、自由度の高さが逆に負担になる人もいる、万能ではないツール。</div>
+    </div>
+  </div>
+</section>
+
+<!-- 出典 -->
+<section class="section fade-in" id="sources">
+  <div class="kicker">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 19.5A2.5 2.5 0 016.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 014 19.5v-15A2.5 2.5 0 016.5 2z"/></svg>
+    情報源
+  </div>
+  <h2>参照した一次情報</h2>
+  <ol>
+    <li>Ryder Carroll, "What is the Bullet Journal Method?" — <a class="src-link" href="https://bulletjournal.com/blogs/faq/what-is-the-bullet-journal-method" target="_blank" rel="noopener">bulletjournal.com（公式FAQ）</a></li>
+    <li>Ryder Carroll 氏の経歴紹介ページ — <a class="src-link" href="https://bulletjournal.com/pages/rydercarroll" target="_blank" rel="noopener">bulletjournal.com</a></li>
+    <li>Ghibellini, R., & Meier, B. (2025). Interruption, recall and resumption: a meta-analysis of the Zeigarnik and Ovsiankina effects. — <a class="src-link" href="https://en.wikipedia.org/wiki/Zeigarnik_effect" target="_blank" rel="noopener">Zeigarnik effect（Wikipedia解説より）</a></li>
+    <li>Baumeister, R. F., & Masicampo, E. J. (2011). Consider It Done! Plan Making Can Eliminate the Cognitive Effects of Unfulfilled Goals. — 各種二次資料にて言及</li>
+    <li>座りっぱなし行動へのセルフモニタリング介入のメタ分析 — <a class="src-link" href="https://pmc.ncbi.nlm.nih.gov/articles/PMC6693254/" target="_blank" rel="noopener">International Journal of Behavioral Nutrition and Physical Activity (PMC)</a></li>
+    <li>自己制御系の行動変容技法（BCT）に関するメタレビュー — <a class="src-link" href="https://pmc.ncbi.nlm.nih.gov/articles/PMC7429262/" target="_blank" rel="noopener">PMC (PMC7429262)</a></li>
+    <li>Pennebaker, J. W. ら表出的筆記に関する研究紹介 — <a class="src-link" href="https://www.apa.org/news/podcasts/speaking-of-psychology/expressive-writing" target="_blank" rel="noopener">American Psychological Association</a></li>
+    <li>Mueller, P. A., &amp; Oppenheimer, D. M. (2014). The pen is mightier than the keyboard: Advantages of longhand over laptop note taking. <em>Psychological Science, 25</em>(6), 1159–1168. — <a class="src-link" href="https://journals.sagepub.com/doi/abs/10.1177/0956797614524581" target="_blank" rel="noopener">SAGE Journals</a></li>
+    <li>Morehead, K., Dunlosky, J., &amp; Rawson, K. A. (2019). How much mightier is the pen than the keyboard for note-taking? A replication and extension of Mueller and Oppenheimer (2014). <em>Educational Psychology Review, 31</em>(3), 753–780. — <a class="src-link" href="https://eric.ed.gov/?id=EJ1225471" target="_blank" rel="noopener">ERIC</a></li>
+    <li>Diamond, A. (2013). Executive functions. <em>Annual Review of Psychology, 64</em>, 135–168. — 実行機能の3コア構成要素（抑制制御・ワーキングメモリ・認知的柔軟性）の整理に使用</li>
+    <li>ASDと実行機能に関するレビュー（計画・認知的柔軟性が最も一貫して影響される領域として確認） — <a class="src-link" href="https://www.frontiersin.org/journals/psychiatry/articles/10.3389/fpsyt.2019.00753/full" target="_blank" rel="noopener">Frontiers in Psychiatry (2019)</a></li>
+    <li>ASDにおける実行機能の経時的変化のメタ分析 — <a class="src-link" href="https://onlinelibrary.wiley.com/doi/full/10.1002/aur.3196" target="_blank" rel="noopener">Autism Research (2024)</a></li>
+  </ol>
+  <p style="font-size:12px;color:var(--ink-soft);">※ 上記のうちブログ・メディア記事等の二次資料は、BuJoの仕組みや当事者の体験を把握するための参考として使用し、心理学的なメカニズムに関する記述は学術資料・査読誌に基づいて記載しています。</p>
+</section>
+
+<footer>岡村雄一郎</footer>
+
+<script>
+(function(){
+  // nav toggle
+  var navToggle=document.getElementById('navToggle');
+  var navPanel=document.getElementById('navPanel');
+  var navOverlay=document.getElementById('navOverlay');
+  var navClose=document.getElementById('navClose');
+  function openNav(){navPanel.classList.add('open');navOverlay.classList.add('open');}
+  function closeNav(){navPanel.classList.remove('open');navOverlay.classList.remove('open');}
+  navToggle.addEventListener('click',openNav);
+  navClose.addEventListener('click',closeNav);
+  navOverlay.addEventListener('click',closeNav);
+  navPanel.querySelectorAll('a').forEach(function(a){a.addEventListener('click',closeNav);});
+
+  // fade-in on scroll
+  var fadeEls=document.querySelectorAll('.fade-in');
+  var io=new IntersectionObserver(function(entries){
+    entries.forEach(function(entry){
+      if(entry.isIntersecting){entry.target.classList.add('visible');}
+    });
+  },{threshold:0.12});
+  fadeEls.forEach(function(el){io.observe(el);});
+
+  // accordion
+  document.querySelectorAll('[data-acc]').forEach(function(head){
+    head.addEventListener('click',function(){
+      var item=head.parentElement;
+      var wasOpen=item.classList.contains('open');
+      document.querySelectorAll('.accordion-item').forEach(function(i){i.classList.remove('open');});
+      if(!wasOpen){item.classList.add('open');}
+    });
+  });
+
+  // bullet demo cycle
+  var stages=[
+    {mark:'•',label:'未着手のタスク',desc:'「資料を作成する」を書いた直後の状態。'},
+    {mark:'X',label:'完了',desc:'タスクを終えたら、点を「X」に書き換える。'},
+    {mark:'&gt;',label:'マイグレーション（別の月へ移動）',desc:'まだ必要だが今月中に終わらなかったため、来月のログへ書き写す。'},
+    {mark:'&lt;',label:'フューチャーログへ予定（日付未定で先送り）',desc:'今すぐではないが必要なため、数ヶ月先の一覧ページへ移す。'},
+    {mark:'—',label:'取り消し（優先度なしと判断）',desc:'見直した結果、もう自分の時間を使う価値がないと判断し、線を引いて手放す。'}
+  ];
+  var idx=0;
+  var stageEl=document.getElementById('bd-stage');
+  var labelEl=document.getElementById('bd-label');
+  var descEl=document.getElementById('bd-desc');
+  document.getElementById('bd-next').addEventListener('click',function(){
+    idx=(idx+1)%stages.length;
+    stageEl.innerHTML=stages[idx].mark;
+    labelEl.textContent=stages[idx].label;
+    descEl.textContent=stages[idx].desc;
+  });
+})();
+</script>
+<p style="margin:0;padding:20px 24px;background:#eff1f1;color:#2c3235;font:15px/1.9 'Hiragino Sans','Noto Sans JP',sans-serif;text-align:center;position:relative;z-index:1"><a href="/zukai/" style="color:#2f5d73;text-decoration:underline;text-underline-offset:4px">図解の一覧へ戻る</a></p></body>
+</html>

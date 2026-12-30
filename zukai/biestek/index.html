@@ -1,0 +1,1782 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>バイスティックの7原則 - 対人援助の基本を理解する</title>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Noto Sans JP', sans-serif;
+            line-height: 1.8;
+            color: #2c3e50;
+            background: linear-gradient(135deg, #fafaf9 0%, #f0f4f8 100%);
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        /* ヘッダー */
+        header {
+            text-align: center;
+            padding: 60px 20px;
+            background: linear-gradient(135deg, #1a5f7a 0%, #2d8ca8 100%);
+            color: white;
+            border-radius: 0 0 30px 30px;
+            margin-bottom: 60px;
+            box-shadow: 0 10px 30px rgba(26, 95, 122, 0.3);
+        }
+
+        header h1 {
+            font-size: 2.5em;
+            margin-bottom: 20px;
+            font-weight: 700;
+        }
+
+        header p {
+            font-size: 1.2em;
+            opacity: 0.95;
+            max-width: 700px;
+            margin: 0 auto;
+        }
+
+        /* セクション共通 */
+        section {
+            background: white;
+            border-radius: 20px;
+            padding: 50px;
+            margin-bottom: 40px;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.08);
+        }
+
+        section h2 {
+            font-size: 2em;
+            color: #1a5f7a;
+            margin-bottom: 30px;
+            padding-bottom: 15px;
+            border-bottom: 3px solid #86c8d8;
+        }
+
+        section h3 {
+            font-size: 1.5em;
+            color: #2d8ca8;
+            margin: 30px 0 20px;
+        }
+
+        /* オープニング - 困った場面 */
+        .scenario-selector {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin: 30px 0;
+        }
+
+        .scenario-card {
+            background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+            padding: 25px;
+            border-radius: 15px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border: 2px solid transparent;
+        }
+
+        .scenario-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(26, 95, 122, 0.2);
+            border-color: #86c8d8;
+        }
+
+        .scenario-card.active {
+            background: linear-gradient(135deg, #e3f2fd 0%, #bbdefb 100%);
+            border-color: #1a5f7a;
+        }
+
+        .scenario-card i {
+            font-size: 2.5em;
+            color: #ff7b54;
+            margin-bottom: 15px;
+        }
+
+        .scenario-card h4 {
+            font-size: 1.1em;
+            margin-bottom: 10px;
+            color: #1a5f7a;
+        }
+
+        .scenario-detail {
+            display: none;
+            background: #fff8f5;
+            border-left: 4px solid #ff7b54;
+            padding: 25px;
+            margin: 25px 0;
+            border-radius: 10px;
+        }
+
+        .scenario-detail.active {
+            display: block;
+            animation: fadeIn 0.5s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* 7原則マップ */
+        .principles-map {
+            background: linear-gradient(135deg, #e8f5f7 0%, #d4eaf2 100%);
+            padding: 40px;
+            border-radius: 20px;
+            margin: 40px 0;
+        }
+
+        .principles-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin-top: 30px;
+        }
+
+        .principle-mini {
+            background: white;
+            padding: 20px;
+            border-radius: 12px;
+            text-align: center;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            border: 2px solid transparent;
+        }
+
+        .principle-mini:hover {
+            transform: scale(1.05);
+            border-color: #1a5f7a;
+            box-shadow: 0 8px 20px rgba(26, 95, 122, 0.2);
+        }
+
+        .principle-mini i {
+            font-size: 2em;
+            color: #2d8ca8;
+            margin-bottom: 10px;
+        }
+
+        .principle-mini h4 {
+            font-size: 0.95em;
+            color: #1a5f7a;
+        }
+
+        /* 各原則の詳細カード */
+        .principle-card {
+            background: white;
+            border-radius: 20px;
+            padding: 40px;
+            margin: 40px 0;
+            border: 3px solid #e0f2f7;
+            transition: all 0.3s ease;
+        }
+
+        .principle-card:hover {
+            border-color: #86c8d8;
+            box-shadow: 0 10px 30px rgba(26, 95, 122, 0.15);
+        }
+
+        .principle-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 30px;
+            padding-bottom: 20px;
+            border-bottom: 2px solid #e0f2f7;
+        }
+
+        .principle-number {
+            font-size: 3em;
+            font-weight: 700;
+            color: #86c8d8;
+            margin-right: 20px;
+            min-width: 70px;
+        }
+
+        .principle-title {
+            flex: 1;
+        }
+
+        .principle-title h3 {
+            font-size: 1.8em;
+            color: #1a5f7a;
+            margin: 0 0 10px 0;
+        }
+
+        .principle-title .en-name {
+            font-size: 1em;
+            color: #6c757d;
+            font-style: italic;
+        }
+
+        /* 失敗例 */
+        .failure-example {
+            background: #fff5f5;
+            border-left: 4px solid #ff7b54;
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .failure-example:hover {
+            background: #ffe8e8;
+        }
+
+        .failure-example .toggle-indicator {
+            float: right;
+            color: #ff7b54;
+            font-weight: bold;
+        }
+
+        .failure-content {
+            display: none;
+            margin-top: 15px;
+            padding-top: 15px;
+            border-top: 1px solid #ffcccc;
+        }
+
+        .failure-content.active {
+            display: block;
+        }
+
+        /* メカニズム説明 */
+        .mechanism {
+            background: linear-gradient(135deg, #e8f5e9 0%, #c8e6c9 100%);
+            padding: 25px;
+            border-radius: 15px;
+            margin: 25px 0;
+        }
+
+        .mechanism h4 {
+            color: #2e7d32;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+        }
+
+        .mechanism h4 i {
+            margin-right: 10px;
+            font-size: 1.3em;
+        }
+
+        /* 実践のコツ */
+        .practice-tips {
+            background: #f3e5f5;
+            padding: 25px;
+            border-radius: 15px;
+            margin: 25px 0;
+        }
+
+        .practice-tips h4 {
+            color: #6a1b9a;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+        }
+
+        .practice-tips h4 i {
+            margin-right: 10px;
+            font-size: 1.3em;
+        }
+
+        .practice-tips ul {
+            list-style: none;
+            padding-left: 0;
+        }
+
+        .practice-tips li {
+            padding: 10px 0 10px 30px;
+            position: relative;
+        }
+
+        .practice-tips li:before {
+            content: "✓";
+            position: absolute;
+            left: 0;
+            color: #6a1b9a;
+            font-weight: bold;
+            font-size: 1.2em;
+        }
+
+        /* 注意点 */
+        .caution {
+            background: #fff3e0;
+            border-left: 4px solid #ff9800;
+            padding: 20px;
+            margin: 25px 0;
+            border-radius: 10px;
+        }
+
+        .caution h4 {
+            color: #e65100;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+        }
+
+        .caution h4 i {
+            margin-right: 10px;
+        }
+
+        /* 相互作用図 */
+        .interaction-diagram {
+            background: white;
+            padding: 40px;
+            border-radius: 20px;
+            margin: 40px 0;
+            text-align: center;
+        }
+
+        .interaction-visual {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 30px;
+            margin: 40px 0;
+            flex-wrap: wrap;
+        }
+
+        .interaction-node {
+            background: linear-gradient(135deg, #e3f2fd 0%, #bbdefb 100%);
+            padding: 25px;
+            border-radius: 15px;
+            min-width: 150px;
+            font-weight: 500;
+            color: #1a5f7a;
+            position: relative;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .interaction-node:hover {
+            transform: scale(1.1);
+            box-shadow: 0 8px 20px rgba(26, 95, 122, 0.3);
+        }
+
+        .arrow {
+            font-size: 2em;
+            color: #86c8d8;
+        }
+
+        /* チェックリスト */
+        .checklist {
+            background: #f5f5f5;
+            padding: 30px;
+            border-radius: 15px;
+            margin: 30px 0;
+        }
+
+        .checklist-item {
+            background: white;
+            padding: 20px;
+            margin: 15px 0;
+            border-radius: 10px;
+            display: flex;
+            align-items: flex-start;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .checklist-item:hover {
+            background: #e3f2fd;
+        }
+
+        .checklist-item input[type="checkbox"] {
+            width: 24px;
+            height: 24px;
+            margin-right: 15px;
+            cursor: pointer;
+            flex-shrink: 0;
+        }
+
+        .checklist-item.checked {
+            background: #e8f5e9;
+            opacity: 0.7;
+        }
+
+        /* Q&A アコーディオン */
+        .qa-section {
+            margin: 40px 0;
+        }
+
+        .qa-item {
+            background: white;
+            border-radius: 15px;
+            margin: 20px 0;
+            overflow: hidden;
+            border: 2px solid #e0e0e0;
+            transition: all 0.3s ease;
+        }
+
+        .qa-item:hover {
+            border-color: #86c8d8;
+        }
+
+        .qa-question {
+            padding: 25px;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: #fafafa;
+            transition: all 0.3s ease;
+        }
+
+        .qa-question:hover {
+            background: #f0f4f8;
+        }
+
+        .qa-question h4 {
+            color: #1a5f7a;
+            margin: 0;
+            flex: 1;
+        }
+
+        .qa-question i {
+            color: #86c8d8;
+            transition: transform 0.3s ease;
+        }
+
+        .qa-item.active .qa-question i {
+            transform: rotate(180deg);
+        }
+
+        .qa-answer {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s ease;
+        }
+
+        .qa-item.active .qa-answer {
+            max-height: 1000px;
+        }
+
+        .qa-answer-content {
+            padding: 25px;
+            border-top: 1px solid #e0e0e0;
+        }
+
+        /* リファレンス */
+        .references {
+            background: #f8f9fa;
+            padding: 30px;
+            border-radius: 15px;
+            margin: 40px 0;
+        }
+
+        .references h3 {
+            color: #1a5f7a;
+            margin-bottom: 20px;
+        }
+
+        .references ul {
+            list-style: none;
+            padding: 0;
+        }
+
+        .references li {
+            padding: 15px 0;
+            border-bottom: 1px solid #dee2e6;
+        }
+
+        .references li:last-child {
+            border-bottom: none;
+        }
+
+        .references a {
+            color: #2d8ca8;
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+
+        .references a:hover {
+            color: #ff7b54;
+        }
+
+        .references i {
+            margin-right: 10px;
+            color: #6c757d;
+        }
+
+        /* フッター */
+        footer {
+            text-align: center;
+            padding: 40px 20px;
+            color: #6c757d;
+            margin-top: 60px;
+        }
+
+        /* レスポンシブ */
+        @media (max-width: 768px) {
+            header h1 {
+                font-size: 1.8em;
+            }
+
+            section {
+                padding: 30px 25px;
+            }
+
+            .principle-number {
+                font-size: 2em;
+                min-width: 50px;
+            }
+
+            .principle-title h3 {
+                font-size: 1.3em;
+            }
+
+            .interaction-visual {
+                flex-direction: column;
+            }
+
+            .arrow {
+                transform: rotate(90deg);
+            }
+        }
+
+        /* スムーズスクロール */
+        html {
+            scroll-behavior: smooth;
+        }
+
+        /* ハイライト効果 */
+        .highlight {
+            background: linear-gradient(transparent 60%, #fff9c4 60%);
+            padding: 0 4px;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>バイスティックの7原則</h1>
+        <p>対人援助における信頼関係の科学的基盤を理解する</p>
+    </header>
+
+    <div class="container">
+        <!-- Section 1: オープニング -->
+        <section id="opening">
+            <h2>支援がうまくいかない瞬間</h2>
+            <p>就労支援の現場で、こんな場面に出会ったことはありませんか？それぞれのカードをクリックして詳細を確認してください。</p>
+            
+            <div class="scenario-selector">
+                <div class="scenario-card" data-scenario="1">
+                    <i class="fas fa-user-slash"></i>
+                    <h4>アドバイスが伝わらない</h4>
+                    <p>良かれと思って助言したのに...</p>
+                </div>
+                <div class="scenario-card" data-scenario="2">
+                    <i class="fas fa-fire"></i>
+                    <h4>感情的に消耗する</h4>
+                    <p>クライエントの悩みに巻き込まれて...</p>
+                </div>
+                <div class="scenario-card" data-scenario="3">
+                    <i class="fas fa-balance-scale"></i>
+                    <h4>判断を押し付けてしまう</h4>
+                    <p>「それは良くない」と言ってしまい...</p>
+                </div>
+                <div class="scenario-card" data-scenario="4">
+                    <i class="fas fa-users"></i>
+                    <h4>似た事例と比較してしまう</h4>
+                    <p>「前にも同じような人がいて...」</p>
+                </div>
+            </div>
+
+            <div class="scenario-detail" data-detail="1">
+                <h4><i class="fas fa-user-slash"></i> アドバイスが伝わらない</h4>
+                <p>支援者：「この会社に応募してみてはどうですか？条件も合っていますし」<br>
+                利用者：「はあ...」（表情が曇る）<br>
+                支援者：「何か問題がありますか？」<br>
+                利用者：「いえ、別に...」（その後の面談で欠席が増える）</p>
+                <p><strong>何が起きたのか？</strong> 支援者は善意から助言したが、利用者の自己決定を尊重せず、一方的に解決策を提示してしまった。結果として、利用者は自分の意見が聞かれていないと感じ、信頼関係が損なわれた。</p>
+            </div>
+
+            <div class="scenario-detail" data-detail="2">
+                <h4><i class="fas fa-fire"></i> 感情的に消耗する</h4>
+                <p>支援者：「家族の問題で辛いんですね...私も同じような経験があって...」<br>
+                （支援者は共感のつもりで自分の体験を語る）<br>
+                面談後、支援者は自分も落ち込み、週末もそのことが頭から離れない。<br>
+                数ヶ月後、燃え尽き症候群（バーンアウト）の兆候が現れる。</p>
+                <p><strong>何が起きたのか？</strong> 共感と自己同一化の区別がつかず、適切な距離感を保てなかった。支援者は「統制された情緒的関与」ができず、クライエントの問題を自分の問題として抱え込んでしまった。</p>
+            </div>
+
+            <div class="scenario-detail" data-detail="3">
+                <h4><i class="fas fa-balance-scale"></i> 判断を押し付けてしまう</h4>
+                <p>利用者：「面接で嘘をついて、職歴を盛ってしまいました...」<br>
+                支援者：「それは良くないですね。嘘はダメです。正直に話さないと」<br>
+                利用者：「...」（沈黙。その後、本音を話さなくなる）</p>
+                <p><strong>何が起きたのか？</strong> 道徳的な評価を下すことで、利用者は自分が批判されたと感じた。支援者は「非審判的態度」を保てず、利用者が正直に話せる安全な場を失わせてしまった。</p>
+            </div>
+
+            <div class="scenario-detail" data-detail="4">
+                <h4><i class="fas fa-users"></i> 似た事例と比較してしまう</h4>
+                <p>支援者：「あなたと同じような発達障害の方で、前に成功した人がいるんです。その人は...」<br>
+                利用者：「でも、私はその人とは違うので...」<br>
+                支援者：「いえ、でも同じ診断ですから、やり方は同じでいいと思います」</p>
+                <p><strong>何が起きたのか？</strong> 診断名や属性で類型化し、個人としてのニーズを見落とした。「個別化の原則」を無視し、その人固有の状況や強みを理解しようとしなかった結果、一般論で片付けられたと利用者は感じた。</p>
+            </div>
+
+            <p style="margin-top: 40px; padding: 25px; background: #fff8f5; border-radius: 10px; border-left: 4px solid #ff7b54;">
+                <strong>これらの失敗に共通すること：</strong><br>
+                支援者の<span class="highlight">善意</span>と<span class="highlight">熱意</span>は十分にあった。しかし、<strong>「どう関わるべきか」という科学的な指針</strong>がなかったために、かえって援助関係を損ねてしまった。
+            </p>
+        </section>
+
+        <!-- Section 2: なぜ原則が必要か -->
+        <section id="why-principles">
+            <h2>なぜ「善意」だけでは不十分なのか</h2>
+            
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 30px; margin: 30px 0;">
+                <div style="background: #ffebee; padding: 25px; border-radius: 15px;">
+                    <h3 style="color: #c62828; margin-top: 0;"><i class="fas fa-heart-broken"></i> 善意だけの支援の問題</h3>
+                    <ul style="list-style: none; padding: 0;">
+                        <li style="margin: 15px 0;">❌ 支援者の価値観を押し付けてしまう</li>
+                        <li style="margin: 15px 0;">❌ 共依存関係に陥りやすい</li>
+                        <li style="margin: 15px 0;">❌ 支援者がバーンアウトする</li>
+                        <li style="margin: 15px 0;">❌ 一貫性のない対応になる</li>
+                        <li style="margin: 15px 0;">❌ クライエントの主体性を奪う</li>
+                    </ul>
+                </div>
+                <div style="background: #e8f5e9; padding: 25px; border-radius: 15px;">
+                    <h3 style="color: #2e7d32; margin-top: 0;"><i class="fas fa-check-circle"></i> 原則に基づく支援</h3>
+                    <ul style="list-style: none; padding: 0;">
+                        <li style="margin: 15px 0;">✓ クライエントの尊厳を守る</li>
+                        <li style="margin: 15px 0;">✓ 適切な距離感を保てる</li>
+                        <li style="margin: 15px 0;">✓ 持続可能な支援ができる</li>
+                        <li style="margin: 15px 0;">✓ チーム全体で質を保てる</li>
+                        <li style="margin: 15px 0;">✓ クライエント自身の力を引き出す</li>
+                    </ul>
+                </div>
+            </div>
+
+            <h3>バイスティックの登場背景</h3>
+            <p><strong>Felix P. Biestek</strong>（フェリックス・P・バイスティック）は、1957年に著書『The Casework Relationship』で、<span class="highlight">ケースワーク（個別援助技術）における援助関係の原則</span>を体系化しました。</p>
+            
+            <p>当時のソーシャルワークは、経験則や個人の感性に頼る部分が大きく、支援の質にばらつきがありました。バイスティックは、<strong>援助関係を科学的に分析</strong>し、誰もが習得・実践できる<strong>7つの原則</strong>として整理しました。</p>
+
+            <div style="background: linear-gradient(135deg, #e3f2fd 0%, #bbdefb 100%); padding: 30px; border-radius: 15px; margin: 30px 0;">
+                <h4 style="color: #1a5f7a; margin-top: 0;"><i class="fas fa-lightbulb"></i> 核心的な洞察</h4>
+                <p style="font-size: 1.1em; margin: 0;">「援助関係」それ自体が<span class="highlight">治療的価値</span>を持つ。つまり、<strong>「何をするか」だけでなく「どう関わるか」が、支援の成否を左右する</strong>のです。</p>
+            </div>
+
+            <p>この考え方は、カール・ロジャーズの<strong>来談者中心療法</strong>（受容・共感・自己一致）とも共鳴し、現在では<strong>ソーシャルワーク、カウンセリング、看護、介護、就労支援など、あらゆる対人援助職の基本原則</strong>として広く認められています。</p>
+        </section>
+
+        <!-- Section 3: 7原則の全体マップ -->
+        <section id="principles-map">
+            <h2>バイスティックの7原則 - 全体像</h2>
+            <p>7つの原則は、それぞれが独立しているのではなく、<strong>相互に関連し合いながら援助関係を支えています</strong>。</p>
+
+            <div class="principles-map">
+                <div style="text-align: center; margin-bottom: 30px;">
+                    <h3 style="color: #1a5f7a; margin: 0;">援助関係の3つの柱</h3>
+                </div>
+                
+                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 20px; margin-bottom: 30px;">
+                    <div style="background: white; padding: 25px; border-radius: 15px; text-align: center;">
+                        <i class="fas fa-heart" style="font-size: 2.5em; color: #ff7b54; margin-bottom: 15px;"></i>
+                        <h4 style="color: #1a5f7a;">関係の質</h4>
+                        <p style="font-size: 0.9em; color: #6c757d;">受容・非審判・統制された情緒的関与</p>
+                    </div>
+                    <div style="background: white; padding: 25px; border-radius: 15px; text-align: center;">
+                        <i class="fas fa-user-check" style="font-size: 2.5em; color: #4caf50; margin-bottom: 15px;"></i>
+                        <h4 style="color: #1a5f7a;">クライエントの主体性</h4>
+                        <p style="font-size: 0.9em; color: #6c757d;">個別化・自己決定・感情表出</p>
+                    </div>
+                    <div style="background: white; padding: 25px; border-radius: 15px; text-align: center;">
+                        <i class="fas fa-shield-alt" style="font-size: 2.5em; color: #2196f3; margin-bottom: 15px;"></i>
+                        <h4 style="color: #1a5f7a;">専門性の枠組み</h4>
+                        <p style="font-size: 0.9em; color: #6c757d;">秘密保持</p>
+                    </div>
+                </div>
+
+                <div class="principles-grid">
+                    <div class="principle-mini" data-principle="1">
+                        <i class="fas fa-user"></i>
+                        <h4>個別化</h4>
+                    </div>
+                    <div class="principle-mini" data-principle="2">
+                        <i class="fas fa-comments"></i>
+                        <h4>意図的な感情表出</h4>
+                    </div>
+                    <div class="principle-mini" data-principle="3">
+                        <i class="fas fa-balance-scale-right"></i>
+                        <h4>統制された情緒的関与</h4>
+                    </div>
+                    <div class="principle-mini" data-principle="4">
+                        <i class="fas fa-heart"></i>
+                        <h4>受容</h4>
+                    </div>
+                    <div class="principle-mini" data-principle="5">
+                        <i class="fas fa-gavel"></i>
+                        <h4>非審判的態度</h4>
+                    </div>
+                    <div class="principle-mini" data-principle="6">
+                        <i class="fas fa-hand-paper"></i>
+                        <h4>自己決定</h4>
+                    </div>
+                    <div class="principle-mini" data-principle="7">
+                        <i class="fas fa-lock"></i>
+                        <h4>秘密保持</h4>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 4: 各原則の詳細 -->
+        <section id="principles-detail">
+            <h2>7原則の詳細解説</h2>
+            <p>それぞれの原則について、よくある失敗例、定義、心理学的メカニズム、実践のコツを見ていきましょう。</p>
+
+            <!-- 原則1: 個別化 -->
+            <div class="principle-card" id="principle-1">
+                <div class="principle-header">
+                    <div class="principle-number">01</div>
+                    <div class="principle-title">
+                        <h3>個別化の原則</h3>
+                        <div class="en-name">Individualization</div>
+                    </div>
+                </div>
+
+                <div class="failure-example" onclick="toggleFailure(this)">
+                    <strong><i class="fas fa-times-circle"></i> よくある失敗例</strong>
+                    <span class="toggle-indicator">▼</span>
+                    <div class="failure-content">
+                        <p>「ASDの方はみんな同じような対応でいいはず」「前の利用者もこの方法でうまくいったから」と、診断名や過去の事例で類型化してしまう。結果、その人固有のニーズや強みを見落とし、「自分のことを理解されていない」と感じさせてしまう。</p>
+                    </div>
+                </div>
+
+                <h4>定義</h4>
+                <p>クライエントを<strong>唯一無二の個人</strong>として扱う。診断名、属性、過去の類似事例などで一般化せず、<span class="highlight">その人固有のニーズ、状況、背景、強み、価値観</span>を理解しようとする態度。</p>
+
+                <div class="mechanism">
+                    <h4><i class="fas fa-brain"></i> なぜ有効なのか - 心理学的メカニズム</h4>
+                    <p><strong>自己価値感の回復:</strong> 多くの支援対象者は、過去に「問題のある人」「できない人」として一括りにされた経験を持つ。個別化された関わりは、「自分は価値ある存在だ」という感覚を取り戻すきっかけになる。</p>
+                    <p><strong>内発的動機づけの促進:</strong> 自己決定理論（Deci & Ryan）によれば、人は「自律性」を感じると内発的に動機づけられる。画一的な対応ではなく、自分に合った支援を受けることで、主体的に取り組む意欲が生まれる。</p>
+                    <p><strong>正確なアセスメント:</strong> 個別性を無視すると、支援の方向性を誤る。例えば、「発達障害だから視覚支援」と決めつけず、その人の認知特性を詳しく見ることで、より効果的な支援策が見えてくる。</p>
+                </div>
+
+                <div class="practice-tips">
+                    <h4><i class="fas fa-lightbulb"></i> 実践のコツ</h4>
+                    <ul>
+                        <li><strong>「教えてください」の姿勢:</strong> 「ASDの方はこうですよね?」ではなく、「あなたの場合はどうですか?」と尋ねる</li>
+                        <li><strong>ストレングス視点:</strong> できないことだけでなく、その人なりの工夫や強みに注目する</li>
+                        <li><strong>文化的背景への配慮:</strong> 家族観、仕事観、障害観などは文化によって異なる。自分の価値観を当然視しない</li>
+                        <li><strong>記録の活用:</strong> 面談記録に「その人らしさ」が表れているか確認。名前を隠したら誰のことか分からない記録は個別化できていない証拠</li>
+                    </ul>
+                </div>
+
+                <div class="caution">
+                    <h4><i class="fas fa-exclamation-triangle"></i> 注意点・限界</h4>
+                    <p>個別化は時間とコストがかかる。グループワークや集団支援では、ある程度の標準化も必要。個別化と効率性のバランスをどう取るかは、組織全体で考えるべき課題。また、「個別性の尊重」が「特別扱い」や「不公平」と誤解されないよう、他の利用者や同僚への説明も重要。</p>
+                </div>
+            </div>
+
+            <!-- 原則2: 意図的な感情表出 -->
+            <div class="principle-card" id="principle-2">
+                <div class="principle-header">
+                    <div class="principle-number">02</div>
+                    <div class="principle-title">
+                        <h3>意図的な感情表出の原則</h3>
+                        <div class="en-name">Purposeful Expression of Feelings</div>
+                    </div>
+                </div>
+
+                <div class="failure-example" onclick="toggleFailure(this)">
+                    <strong><i class="fas fa-times-circle"></i> よくある失敗例</strong>
+                    <span class="toggle-indicator">▼</span>
+                    <div class="failure-content">
+                        <p>利用者が怒りや不安を表現し始めると、「大丈夫ですよ」「気にしないで」とすぐに慰めて感情を抑えようとする。あるいは、「そんなに怒らないでください」と制止する。結果、利用者は感情を抑圧し、本音を話せなくなる。</p>
+                    </div>
+                </div>
+
+                <h4>定義</h4>
+                <p>クライエントが<strong>否定的感情も含めて自由に感情を表現できる環境</strong>を作る。支援者は、感情表出を止めるのではなく、むしろ<span class="highlight">意図的に促し、受け止める</span>。感情の表出それ自体に治療的価値があると理解する。</p>
+
+                <div class="mechanism">
+                    <h4><i class="fas fa-brain"></i> なぜ有効なのか - 心理学的メカニズム</h4>
+                    <p><strong>カタルシス効果:</strong> 抑圧された感情を言葉にして外に出すことで、心理的緊張が和らぐ。精神分析の「浄化作用」の概念。</p>
+                    <p><strong>感情の整理:</strong> 漠然とした不安や怒りを言語化する過程で、自分の感情を客観視でき、整理できるようになる（感情のラベリング効果）。</p>
+                    <p><strong>信頼関係の基盤:</strong> 否定的感情を表現しても受け止めてもらえる経験は、「ここは安全な場所だ」という信頼感を生む。Rogers（ロジャーズ）の言う「無条件の肯定的関心」に通じる。</p>
+                    <p><strong>問題の明確化:</strong> 感情の背後にある本当のニーズや問題が見えてくる。表面的な不満の奥に、より根本的な課題が隠れていることが多い。</p>
+                </div>
+
+                <div class="practice-tips">
+                    <h4><i class="fas fa-lightbulb"></i> 実践のコツ</h4>
+                    <ul>
+                        <li><strong>沈黙を恐れない:</strong> 感情が溢れて言葉にならない時、焦って埋めようとせず、時間を与える</li>
+                        <li><strong>感情への言及:</strong> 「怒っているように見えますが?」「不安そうですね」と、観察したことを伝える（ただし押し付けない）</li>
+                        <li><strong>「〜してもいい」の許可:</strong> 「ここでは、思ったことを正直に話していいですよ」と明示的に伝える</li>
+                        <li><strong>否定的感情の正常化:</strong> 「そう感じるのは当然ですね」と、感情を持つこと自体を肯定する</li>
+                        <li><strong>感情と行動の区別:</strong> 「怒りを感じるのはOK。でも暴力はNG」のように、感情の表出と破壊的行動は分けて考える</li>
+                    </ul>
+                </div>
+
+                <div class="caution">
+                    <h4><i class="fas fa-exclamation-triangle"></i> 注意点・限界</h4>
+                    <p>感情表出は、グループワークでは配慮が必要。他の参加者に不快感を与える場合がある。また、感情表出だけで問題が解決するわけではない。表出された感情をどう受け止め、次の行動につなげるかが重要。さらに、支援者自身が感情労働によって消耗しないよう、スーパービジョンやセルフケアが不可欠。</p>
+                </div>
+            </div>
+
+            <!-- 原則3: 統制された情緒的関与 -->
+            <div class="principle-card" id="principle-3">
+                <div class="principle-header">
+                    <div class="principle-number">03</div>
+                    <div class="principle-title">
+                        <h3>統制された情緒的関与の原則</h3>
+                        <div class="en-name">Controlled Emotional Involvement</div>
+                    </div>
+                </div>
+
+                <div class="failure-example" onclick="toggleFailure(this)">
+                    <strong><i class="fas fa-times-circle"></i> よくある失敗例</strong>
+                    <span class="toggle-indicator">▼</span>
+                    <div class="failure-content">
+                        <p>利用者の悲惨な状況を聞いて、支援者も一緒に泣いてしまう。あるいは、「私も同じ経験があって...」と自分の話を始め、面談が支援者のケアの時間になってしまう。数ヶ月後、支援者はバーンアウトし、休職に至る。</p>
+                    </div>
+                </div>
+
+                <h4>定義</h4>
+                <p>支援者が<strong>自分の感情を自覚し、コントロールしながら</strong>、クライエントに関わる。<span class="highlight">共感はするが、巻き込まれない</span>。適切な距離感を保ちつつ、専門家として感情を「意図的に」使う。</p>
+
+                <div class="mechanism">
+                    <h4><i class="fas fa-brain"></i> なぜ有効なのか - 心理学的メカニズム</h4>
+                    <p><strong>バーンアウトの予防:</strong> 感情的に巻き込まれると、支援者は消耗し、長期的に支援を続けられなくなる。適切な距離感が、持続可能な支援を可能にする。</p>
+                    <p><strong>客観的判断の維持:</strong> 感情に飲み込まれると、冷静な判断ができなくなる。「統制」は冷淡さではなく、専門家としての責任ある態度。</p>
+                    <p><strong>クライエントの安心感:</strong> 支援者が動揺していると、クライエントは「この人に頼っていいのか」と不安になる。支援者の安定した態度が、安全な場を作る。</p>
+                    <p><strong>転移・逆転移の管理:</strong> 精神分析の概念。クライエントの態度に支援者が過剰反応したり（逆転移）、クライエントが支援者に特定の感情を投影したり（転移）することを、意識的に管理する。</p>
+                </div>
+
+                <div class="practice-tips">
+                    <h4><i class="fas fa-lightbulb"></i> 実践のコツ</h4>
+                    <ul>
+                        <li><strong>セルフモニタリング:</strong> 面談中、「今、自分はどんな感情を抱いているか?」を定期的にチェック</li>
+                        <li><strong>スーパービジョンの活用:</strong> 自分の感情反応について、上司や同僚と振り返る機会を持つ</li>
+                        <li><strong>私的領域との境界:</strong> 「私も同じ経験が...」という自己開示は、原則として避ける。どうしても必要な場合も、最小限に</li>
+                        <li><strong>面談後のデブリーフィング:</strong> 感情的に辛い面談の後は、同僚と話したり、記録を書いたりして感情を処理する</li>
+                        <li><strong>セルフケアの習慣:</strong> 仕事外での趣味、運動、休息など、自分を回復させる習慣を持つ</li>
+                    </ul>
+                </div>
+
+                <div class="caution">
+                    <h4><i class="fas fa-exclamation-triangle"></i> 注意点・限界</h4>
+                    <p>「統制」を「感情を見せない」と誤解すると、冷淡で機械的な対応になる。Rogers（ロジャーズ）の言う「自己一致」も重要で、適度に人間らしい反応も必要。バランスが難しい原則であり、経験とトレーニングが必要。また、組織として、支援者のメンタルヘルスをサポートする体制（スーパービジョン、休暇制度、相談窓口など）が不可欠。</p>
+                </div>
+            </div>
+
+            <!-- 原則4: 受容 -->
+            <div class="principle-card" id="principle-4">
+                <div class="principle-header">
+                    <div class="principle-number">04</div>
+                    <div class="principle-title">
+                        <h3>受容の原則</h3>
+                        <div class="en-name">Acceptance</div>
+                    </div>
+                </div>
+
+                <div class="failure-example" onclick="toggleFailure(this)">
+                    <strong><i class="fas fa-times-circle"></i> よくある失敗例</strong>
+                    <span class="toggle-indicator">▼</span>
+                    <div class="failure-content">
+                        <p>利用者が「就職したくない」と言うと、「それではダメです。前向きにならないと」と否定する。あるいは、利用者の短所ばかり指摘して、「ここを直さないと就職できません」と繰り返す。結果、利用者は自己肯定感を失い、支援から離脱する。</p>
+                    </div>
+                </div>
+
+                <h4>定義</h4>
+                <p>クライエントの<strong>長所も短所も、肯定的側面も否定的側面も含めて、ありのまま受け入れる</strong>。<span class="highlight">受容は「承認」や「同意」とは異なる</span>。望ましくない行動を変える必要性は認識しつつも、その人の存在そのものを否定しない。</p>
+
+                <div class="mechanism">
+                    <h4><i class="fas fa-brain"></i> なぜ有効なのか - 心理学的メカニズム</h4>
+                    <p><strong>自己肯定感の基盤:</strong> 条件付きでない受容（Rogersの「無条件の肯定的関心」）は、自己価値感を回復させる。「ダメな自分でも受け入れられる」経験が、変化への勇気を生む。</p>
+                    <p><strong>防衛機制の緩和:</strong> 批判されると、人は自己防衛のために言い訳したり、殻に閉じこもったりする。受容的な態度は、防衛の必要性を減らし、本音を話せる状態を作る。</p>
+                    <p><strong>変化のパラドックス:</strong> 「変わらなければ」というプレッシャーは、かえって変化を妨げる。「今のままでもいい」と受容されることで、逆に変化への動機が生まれる（動機づけ面接の基本原理）。</p>
+                    <p><strong>失敗から学ぶ土台:</strong> 失敗や挫折も受容されることで、それを学びの機会として捉え直せる。完璧主義から解放される。</p>
+                </div>
+
+                <div class="practice-tips">
+                    <h4><i class="fas fa-lightbulb"></i> 実践のコツ</h4>
+                    <ul>
+                        <li><strong>「それも一つの見方ですね」:</strong> 自分と異なる価値観も、まず受け止める</li>
+                        <li><strong>両価性の受容:</strong> 「就職したい」と「就職が怖い」という矛盾した感情が同時に存在することを認める</li>
+                        <li><strong>行動と人格の分離:</strong> 「遅刻」という行動は問題だが、「あなた」という人間を否定しない</li>
+                        <li><strong>非言語メッセージ:</strong> 言葉だけでなく、表情、声のトーン、姿勢で受容を示す</li>
+                        <li><strong>受容の限界の明示:</strong> 暴力や違法行為など、受容できない行動については、明確に境界を示す（それでも人格は否定しない）</li>
+                    </ul>
+                </div>
+
+                <div class="caution">
+                    <h4><i class="fas fa-exclamation-triangle"></i> 注意点・限界</h4>
+                    <p>受容は「何でも許す」ことではない。望ましくない行動を変える必要性は、むしろ明確に伝えるべき。ただし、その伝え方が批判的・審判的にならないよう注意する。また、受容には支援者の自己覚知が必要。自分の価値観と相容れない言動を受容するのは難しく、継続的なトレーニングが必要。</p>
+                </div>
+            </div>
+
+            <!-- 原則5: 非審判的態度 -->
+            <div class="principle-card" id="principle-5">
+                <div class="principle-header">
+                    <div class="principle-number">05</div>
+                    <div class="principle-title">
+                        <h3>非審判的態度の原則</h3>
+                        <div class="en-name">Nonjudgmental Attitude</div>
+                    </div>
+                </div>
+
+                <div class="failure-example" onclick="toggleFailure(this)">
+                    <strong><i class="fas fa-times-circle"></i> よくある失敗例</strong>
+                    <span class="toggle-indicator">▼</span>
+                    <div class="failure-content">
+                        <p>利用者が「面接をバックレてしまった」と打ち明けると、「それは無責任ですね」「社会人としてありえない」と道徳的に評価する。利用者は自分が裁かれたと感じ、二度と本音を話さなくなる。</p>
+                    </div>
+                </div>
+
+                <h4>定義</h4>
+                <p>クライエントの行動や価値観を<strong>「良い・悪い」「正しい・間違っている」という道徳的・倫理的基準で判断しない</strong>。評価するのではなく、<span class="highlight">その行動の背景にある理由や文脈を理解しようとする</span>態度。</p>
+
+                <div class="mechanism">
+                    <h4><i class="fas fa-brain"></i> なぜ有効なのか - 心理学的メカニズム</h4>
+                    <p><strong>自己開示の促進:</strong> 審判されない安全な場では、恥ずかしいことや失敗も正直に話せる。これが問題解決の第一歩。</p>
+                    <p><strong>内省の促進:</strong> 外部からの評価ではなく、自分自身で行動を振り返る機会を与える。他者の評価に左右されず、自分の価値観で考える力を育てる。</p>
+                    <p><strong>行動の理解:</strong> 「なぜそうしたのか」を理解せずに批判しても、問題は解決しない。非審判的態度により、行動の背景にある不安、恐れ、誤解などが見えてくる。</p>
+                    <p><strong>多様性の尊重:</strong> 価値観は人それぞれ。支援者の価値観を押し付けず、クライエントの価値観の中で最善の選択を考える。</p>
+                </div>
+
+                <div class="practice-tips">
+                    <h4><i class="fas fa-lightbulb"></i> 実践のコツ</h4>
+                    <ul>
+                        <li><strong>「教えてください」のスタンス:</strong> 「なぜそうしたのか、教えてもらえますか?」と、好奇心を持って尋ねる</li>
+                        <li><strong>評価的な言葉を避ける:</strong> 「良い・悪い」「正しい・間違い」ではなく、「効果的・非効果的」「役立つ・役立たない」など、機能的な観点で話す</li>
+                        <li><strong>価値観の相対化:</strong> 「一般的には〜とされていますが、あなたはどう考えますか?」と、規範と個人の考えを分ける</li>
+                        <li><strong>「もし〜だったら?」の質問:</strong> 「もし不安がなかったら、どうしたいですか?」など、審判せずに選択肢を広げる</li>
+                        <li><strong>行動の機能分析:</strong> ABA（応用行動分析）の視点で、「その行動はどんなニーズを満たしていたか?」を考える</li>
+                    </ul>
+                </div>
+
+                <div class="caution">
+                    <h4><i class="fas fa-exclamation-triangle"></i> 注意点・限界</h4>
+                    <p>非審判的態度は、違法行為や自他に危害を加える行為を見過ごすことではない。そうした場合は、明確に「それはできない」と境界を示す必要がある。ただし、その際も「あなたは悪い人だ」という人格否定ではなく、「その行動は問題だ」という行動への言及にとどめる。また、社会規範や法律についての情報提供は必要だが、それを押し付けるのではなく、クライエント自身が判断できるよう支援する。</p>
+                </div>
+            </div>
+
+            <!-- 原則6: 自己決定 -->
+            <div class="principle-card" id="principle-6">
+                <div class="principle-header">
+                    <div class="principle-number">06</div>
+                    <div class="principle-title">
+                        <h3>自己決定の原則</h3>
+                        <div class="en-name">Client Self-Determination</div>
+                    </div>
+                </div>
+
+                <div class="failure-example" onclick="toggleFailure(this)">
+                    <strong><i class="fas fa-times-circle"></i> よくある失敗例</strong>
+                    <span class="toggle-indicator">▼</span>
+                    <div class="failure-content">
+                        <p>支援者が「この仕事が向いている」と判断し、「ここに応募すべき」と強く勧める。利用者は消極的だが、押し切られて応募し、就職する。しかし数ヶ月後、「やっぱり合わない」と退職。利用者は「言われた通りにしたのに」と支援者を責め、信頼関係が壊れる。</p>
+                    </div>
+                </div>
+
+                <h4>定義</h4>
+                <p>クライエント自身が<strong>自分の人生を決める権利</strong>を尊重する。支援者は情報提供や選択肢の提示はするが、<span class="highlight">最終的な決定はクライエントに委ねる</span>。たとえ支援者から見て「良くない選択」に思えても、その権利を奪わない。</p>
+
+                <div class="mechanism">
+                    <h4><i class="fas fa-brain"></i> なぜ有効なのか - 心理学的メカニズム</h4>
+                    <p><strong>自律性の尊重:</strong> 自己決定理論（Deci & Ryan）によれば、「自律性」は内発的動機づけの源泉。自分で決めたことには、責任を持って取り組める。</p>
+                    <p><strong>学習機会の提供:</strong> 失敗も含めて、自分で決めた結果から学ぶことが成長につながる。他人が決めたことを実行するだけでは、学びは浅い。</p>
+                    <p><strong>依存の予防:</strong> 常に支援者が決定すると、クライエントは依存的になる。自己決定の経験を重ねることで、支援終了後も自立して生きていける。</p>
+                    <p><strong>責任の所在:</strong> 決定を押し付けると、うまくいかなかった時に「あなたのせいだ」と支援者が責められる。自己決定は、結果への責任も明確にする。</p>
+                </div>
+
+                <div class="practice-tips">
+                    <h4><i class="fas fa-lightbulb"></i> 実践のコツ</h4>
+                    <ul>
+                        <li><strong>選択肢の提示:</strong> 「〜すべき」ではなく、「選択肢としては、A、B、Cがあります。それぞれのメリット・デメリットは...」と情報提供</li>
+                        <li><strong>意思決定支援:</strong> 決定プロセスを一緒に考える。「何を大事にしたいか?」「それぞれの選択肢で、あなたの価値観が実現できるか?」</li>
+                        <li><strong>結果の予測:</strong> 「もしAを選んだら、こういうことが起きるかもしれません。それは受け入れられますか?」とリアリティチェック</li>
+                        <li><strong>小さな決定から:</strong> いきなり大きな決定を求めず、日常の小さな選択（面談の時間、話題の順番など）から自己決定を練習</li>
+                        <li><strong>決定の先送りも尊重:</strong> 「今は決められない」というのも一つの決定。無理に急がせない</li>
+                    </ul>
+                </div>
+
+                <div class="caution">
+                    <h4><i class="fas fa-exclamation-triangle"></i> 注意点・限界</h4>
+                    <p>自己決定には限界がある。自他に危害を及ぼす決定や、判断能力が著しく低下している場合（精神症状の悪化時など）は、保護的介入が必要。また、「選択肢」自体が支援者の価値観で限定されていないか、常に自己チェックが必要。さらに、「自己決定」の強調が、社会構造的な問題（就職先が少ない、差別がある等）を個人の責任に還元する危険性もあることを認識する。</p>
+                </div>
+            </div>
+
+            <!-- 原則7: 秘密保持 -->
+            <div class="principle-card" id="principle-7">
+                <div class="principle-header">
+                    <div class="principle-number">07</div>
+                    <div class="principle-title">
+                        <h3>秘密保持の原則</h3>
+                        <div class="en-name">Confidentiality</div>
+                    </div>
+                </div>
+
+                <div class="failure-example" onclick="toggleFailure(this)">
+                    <strong><i class="fas fa-times-circle"></i> よくある失敗例</strong>
+                    <span class="toggle-indicator">▼</span>
+                    <div class="failure-content">
+                        <p>スタッフの雑談で「Aさん、実は前科があるらしいよ」「Bさん、離婚したんだって」と、利用者の個人情報を共有する。あるいは、SNSに「今日の利用者さん、こんなことがあって大変だった」と投稿する。情報漏洩が発覚し、利用者の信頼を失う。</p>
+                    </div>
+                </div>
+
+                <h4>定義</h4>
+                <p>クライエントの<strong>個人情報やプライバシーを守る</strong>。面談で知り得た情報は、<span class="highlight">本人の同意なく他者に漏らさない</span>。ただし、生命の危険がある場合や法的義務がある場合など、例外も存在する。その例外についても、事前に説明する。</p>
+
+                <div class="mechanism">
+                    <h4><i class="fas fa-brain"></i> なぜ有効なのか - 心理学的メカニズム</h4>
+                    <p><strong>信頼関係の基盤:</strong> 「ここで話したことは外に漏れない」という保証がなければ、正直に話せない。秘密保持は、援助関係の大前提。</p>
+                    <p><strong>自己開示の促進:</strong> 恥ずかしいことや秘密にしていることも、秘密が守られると分かっていれば話せる。それが問題解決の手がかりになる。</p>
+                    <p><strong>プライバシーの権利:</strong> 個人情報保護は基本的人権。支援を受けるからといって、プライバシーを放棄する必要はない。</p>
+                    <p><strong>専門性の証:</strong> 秘密保持は、専門職としての倫理基準。守秘義務を守ることで、専門家としての信頼性を示す。</p>
+                </div>
+
+                <div class="practice-tips">
+                    <h4><i class="fas fa-lightbulb"></i> 実践のコツ</h4>
+                    <ul>
+                        <li><strong>初回面談での説明:</strong> 「ここで話したことは秘密にします。ただし、命の危険がある場合などは例外です」と明示</li>
+                        <li><strong>記録の管理:</strong> ケース記録は鍵のかかる場所に保管。PCはパスワード保護。離席時は画面をロック</li>
+                        <li><strong>同意取得の徹底:</strong> 他機関との情報共有、家族への説明など、事前に本人の書面同意を得る</li>
+                        <li><strong>匿名化:</strong> 事例検討や研修で事例を紹介する際は、特定されないよう十分に匿名化</li>
+                        <li><strong>スタッフ間の共有ルール:</strong> チーム内での情報共有は必要だが、「必要最小限」「関係者のみ」の原則を守る</li>
+                    </ul>
+                </div>
+
+                <div class="caution">
+                    <h4><i class="fas fa-exclamation-triangle"></i> 注意点・限界</h4>
+                    <p>秘密保持には<strong>法的・倫理的な例外</strong>がある：①自殺・他害の危険が切迫している場合、②児童虐待・高齢者虐待など通告義務がある場合、③裁判所からの開示命令がある場合、④感染症法などで届出義務がある場合。こうした例外については、初回面談時に説明しておく。また、「チーム支援」では複数のスタッフが情報を共有する必要があるため、「誰と誰の間で共有されるか」を明示することも重要。</p>
+                </div>
+            </div>
+
+        </section>
+
+        <!-- Section 5: 原則間の相互作用 -->
+        <section id="interaction">
+            <h2>原則間の相互作用</h2>
+            <p>7つの原則は独立しているのではなく、<strong>相互に関連し合いながら機能</strong>します。</p>
+
+            <div class="interaction-diagram">
+                <h3>相互作用の例</h3>
+                <div class="interaction-visual">
+                    <div class="interaction-node">受容</div>
+                    <div class="arrow">→</div>
+                    <div class="interaction-node">感情表出</div>
+                    <div class="arrow">→</div>
+                    <div class="interaction-node">自己決定</div>
+                </div>
+                <p style="color: #6c757d; margin-top: 20px;">ありのまま受け入れられることで、感情を安心して表出でき、その中で自分自身の本当の気持ちに気づき、自己決定が可能になる</p>
+            </div>
+
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 25px; margin: 40px 0;">
+                <div style="background: #f3e5f5; padding: 25px; border-radius: 15px;">
+                    <h4 style="color: #6a1b9a;"><i class="fas fa-link"></i> 個別化 × 非審判</h4>
+                    <p>その人固有の価値観を理解する（個別化）ことで、支援者自身の価値基準で判断しない（非審判）態度が可能になる</p>
+                </div>
+                <div style="background: #e8f5e9; padding: 25px; border-radius: 15px;">
+                    <h4 style="color: #2e7d32;"><i class="fas fa-link"></i> 統制された情緒的関与 × 秘密保持</h4>
+                    <p>適切な距離感を保つ（統制された情緒的関与)ことで、職業的な守秘義務（秘密保持）を守りやすくなる</p>
+                </div>
+                <div style="background: #e3f2fd; padding: 25px; border-radius: 15px;">
+                    <h4 style="color: #1a5f7a;"><i class="fas fa-link"></i> 受容 × 自己決定</h4>
+                    <p>失敗も含めて受け入れられる（受容）ことで、リスクを取って自分で決める（自己決定）勇気が生まれる</p>
+                </div>
+            </div>
+
+            <p style="background: #fff9c4; padding: 25px; border-radius: 10px; border-left: 4px solid #f9a825; margin-top: 30px;">
+                <strong><i class="fas fa-exclamation-circle"></i> 重要なポイント：</strong><br>
+                どれか一つだけを実践しても効果は限定的。7つの原則を<span class="highlight">統合的に</span>理解し、実践することで、初めて質の高い援助関係が成立します。
+            </p>
+        </section>
+
+        <!-- Section 6: 実践チェックリスト -->
+        <section id="checklist">
+            <h2>実践チェックリスト</h2>
+            <p>日々の支援で、7原則をどれくらい実践できているか、自己評価してみましょう。</p>
+
+            <div class="checklist">
+                <div class="checklist-item">
+                    <input type="checkbox" id="check1">
+                    <label for="check1"><strong>個別化：</strong> 診断名や属性で一般化せず、その人固有のニーズや強みに注目している</label>
+                </div>
+                <div class="checklist-item">
+                    <input type="checkbox" id="check2">
+                    <label for="check2"><strong>感情表出：</strong> 否定的な感情も含めて、感情を表現できる雰囲気を作っている</label>
+                </div>
+                <div class="checklist-item">
+                    <input type="checkbox" id="check3">
+                    <label for="check3"><strong>統制された情緒的関与：</strong> 自分の感情を自覚し、適切な距離感を保っている</label>
+                </div>
+                <div class="checklist-item">
+                    <input type="checkbox" id="check4">
+                    <label for="check4"><strong>受容：</strong> 長所も短所も含めて、ありのままを受け止めている</label>
+                </div>
+                <div class="checklist-item">
+                    <input type="checkbox" id="check5">
+                    <label for="check5"><strong>非審判：</strong> 道徳的評価をせず、行動の背景を理解しようとしている</label>
+                </div>
+                <div class="checklist-item">
+                    <input type="checkbox" id="check6">
+                    <label for="check6"><strong>自己決定：</strong> 選択肢を提示しても、最終決定は本人に委ねている</label>
+                </div>
+                <div class="checklist-item">
+                    <input type="checkbox" id="check7">
+                    <label for="check7"><strong>秘密保持：</strong> 個人情報を適切に管理し、本人の同意なく共有していない</label>
+                </div>
+                <div class="checklist-item">
+                    <input type="checkbox" id="check8">
+                    <label for="check8"><strong>統合的実践：</strong> 7つの原則を統合的に意識し、バランスよく実践している</label>
+                </div>
+                <div class="checklist-item">
+                    <input type="checkbox" id="check9">
+                    <label for="check9"><strong>継続的学習：</strong> スーパービジョンや研修で、自分の実践を振り返っている</label>
+                </div>
+            </div>
+
+            <p style="margin-top: 30px; padding: 20px; background: #e8f5e9; border-radius: 10px;">
+                <strong><i class="fas fa-info-circle"></i> 振り返りのヒント：</strong><br>
+                すべてにチェックが入らなくても大丈夫。完璧な実践は不可能です。大切なのは、<span class="highlight">「意識して取り組む」</span>こと、そして<span class="highlight">「継続的に学び続ける」</span>ことです。
+            </p>
+        </section>
+
+        <!-- Section 7: 実践トレーニングの方法 -->
+        <section id="training">
+            <h2>実践トレーニングの方法</h2>
+            <p>7原則を「知っている」から「実践できる」に変えるには、継続的なトレーニングが不可欠です。以下は、チームで取り組める具体的な方法です。</p>
+
+            <h3>1. ロールプレイによる体験学習</h3>
+            <div style="background: #f8f9fa; padding: 30px; border-radius: 15px; margin: 30px 0;">
+                <h4 style="color: #1a5f7a; margin-top: 0;"><i class="fas fa-users"></i> 基本的な進め方</h4>
+                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 20px; margin: 20px 0;">
+                    <div style="background: white; padding: 20px; border-radius: 10px;">
+                        <h5 style="color: #2d8ca8; margin-top: 0;">役割分担</h5>
+                        <p style="font-size: 0.95em;">・支援者役<br>・利用者役<br>・観察者役（2-3名）</p>
+                    </div>
+                    <div style="background: white; padding: 20px; border-radius: 10px;">
+                        <h5 style="color: #2d8ca8; margin-top: 0;">時間配分</h5>
+                        <p style="font-size: 0.95em;">・ロールプレイ: 10分<br>・振り返り: 15分<br>・役割交代</p>
+                    </div>
+                    <div style="background: white; padding: 20px; border-radius: 10px;">
+                        <h5 style="color: #2d8ca8; margin-top: 0;">フィードバック</h5>
+                        <p style="font-size: 0.95em;">・良かった点から<br>・原則に沿って<br>・具体的に</p>
+                    </div>
+                </div>
+
+                <h4 style="color: #1a5f7a; margin-top: 30px;"><i class="fas fa-clipboard-list"></i> 練習シナリオ例</h4>
+                <div style="background: white; padding: 25px; border-radius: 10px; margin: 15px 0;">
+                    <strong>シナリオ1: 「就職したくない」と言う利用者</strong>
+                    <p>利用者が「やっぱり就職は無理だと思う。働きたくない」と言い出した。<br>
+                    <em>焦点原則: 非審判的態度、受容、自己決定</em></p>
+                </div>
+                <div style="background: white; padding: 25px; border-radius: 10px; margin: 15px 0;">
+                    <strong>シナリオ2: 感情的になる利用者</strong>
+                    <p>面談中に利用者が過去の職場でのパワハラ体験を話し、涙を流し始めた。<br>
+                    <em>焦点原則: 意図的な感情表出、統制された情緒的関与</em></p>
+                </div>
+                <div style="background: white; padding: 25px; border-radius: 10px; margin: 15px 0;">
+                    <strong>シナリオ3: 似た事例と比較してしまう</strong>
+                    <p>以前に同じ診断名の利用者を支援した経験から、つい比較して「前の方は〜」と言ってしまう。<br>
+                    <em>焦点原則: 個別化</em></p>
+                </div>
+            </div>
+
+            <h3>2. 事例検討での7原則の活用</h3>
+            <div style="background: linear-gradient(135deg, #e8f5e9 0%, #c8e6c9 100%); padding: 30px; border-radius: 15px; margin: 30px 0;">
+                <h4 style="color: #2e7d32; margin-top: 0;"><i class="fas fa-comments"></i> 事例検討の構造化された進め方</h4>
+                <ol style="padding-left: 25px;">
+                    <li style="margin: 15px 0;"><strong>事例提示</strong>（5分）: 困っている場面を具体的に説明</li>
+                    <li style="margin: 15px 0;"><strong>質問タイム</strong>（5分）: 事実確認、背景理解</li>
+                    <li style="margin: 15px 0;"><strong>7原則チェック</strong>（10分）: どの原則が守られ/守られなかったか分析
+                        <ul style="margin-top: 10px;">
+                            <li>「個別化できていたか？」</li>
+                            <li>「感情表出を促せていたか？」</li>
+                            <li>「自分の感情をコントロールできていたか？」</li>
+                        </ul>
+                    </li>
+                    <li style="margin: 15px 0;"><strong>代替案検討</strong>（10分）: 7原則に基づいた対応方法を考える</li>
+                    <li style="margin: 15px 0;"><strong>学びの共有</strong>（5分）: 他のメンバーの気づきを共有</li>
+                </ol>
+            </div>
+
+            <h3>3. ペアワークでの振り返り</h3>
+            <div style="background: #fff3e0; padding: 25px; border-radius: 15px; margin: 30px 0;">
+                <h4 style="color: #e65100;"><i class="fas fa-exchange-alt"></i> 日常的な実践振り返り</h4>
+                <p>面談後15分、同僚とペアで振り返る習慣をつくる：</p>
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-top: 20px;">
+                    <div>
+                        <h5 style="color: #2d8ca8;">支援者から</h5>
+                        <ul style="list-style: none; padding: 0;">
+                            <li style="margin: 10px 0;">✓ どの場面が難しかったか</li>
+                            <li style="margin: 10px 0;">✓ どの原則を意識できたか</li>
+                            <li style="margin: 10px 0;">✓ 自分の感情はどうだったか</li>
+                        </ul>
+                    </div>
+                    <div>
+                        <h5 style="color: #2d8ca8;">ペアからの問いかけ</h5>
+                        <ul style="list-style: none; padding: 0;">
+                            <li style="margin: 10px 0;">? 本人の気持ちをどう受け止めた？</li>
+                            <li style="margin: 10px 0;">? 判断せず聞けていた？</li>
+                            <li style="margin: 10px 0;">? 次はどうしたい？</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <h3>4. 安全な学習環境をつくる</h3>
+            <div style="background: #e3f2fd; padding: 25px; border-radius: 15px; margin: 30px 0; border-left: 5px solid #1a5f7a;">
+                <h4 style="color: #1a5f7a; margin-top: 0;"><i class="fas fa-shield-alt"></i> 心理的安全性の確保</h4>
+                <p>トレーニングで最も重要なのは、<strong>失敗を安全に共有できる環境</strong>です。</p>
+                <ul>
+                    <li><strong>守秘義務の徹底</strong>: トレーニングで出た事例や失敗は外に出さない</li>
+                    <li><strong>批判の禁止</strong>: 「ダメ出し」ではなく「より良くする提案」をする</li>
+                    <li><strong>全員が当事者</strong>: ベテランも新人も、誰もが学び続けている前提</li>
+                    <li><strong>プロセス重視</strong>: 完璧な実践ではなく、振り返りと改善のプロセスを評価</li>
+                    <li><strong>失敗の正常化</strong>: 「7原則に完全に沿った支援」は理想であり、日々の実践は試行錯誤の連続</li>
+                </ul>
+            </div>
+
+            <p style="margin-top: 40px; padding: 25px; background: #fff9c4; border-radius: 10px; border-left: 4px solid #f9a825;">
+                <strong><i class="fas fa-lightbulb"></i> トレーニングの頻度の目安：</strong><br>
+                ・新人スタッフ: 週1回、最低3ヶ月<br>
+                ・既存スタッフ: 月1-2回の継続的な事例検討<br>
+                ・全体研修: 年2-3回、外部講師も活用<br><br>
+                <em>「一度学んだら終わり」ではなく、キャリアを通じて磨き続けるスキルです。</em>
+            </p>
+        </section>
+
+        <!-- Section 8: 組織的サポート体制 -->
+        <section id="organizational-support">
+            <h2>組織的サポート体制とスーパービジョン</h2>
+            <p>7原則を個人の努力だけで実践し続けるのは困難です。<strong>組織全体で支援者を支える仕組み</strong>が必要です。</p>
+
+            <h3>1. スーパービジョンの重要性</h3>
+            <div style="background: linear-gradient(135deg, #f3e5f5 0%, #e1bee7 100%); padding: 30px; border-radius: 15px; margin: 30px 0;">
+                <h4 style="color: #6a1b9a; margin-top: 0;"><i class="fas fa-chalkboard-teacher"></i> スーパービジョンとは</h4>
+                <p>経験豊富な先輩や外部専門家から、定期的に実践について指導・助言を受けるプロセス。支援の質を保ち、支援者自身のメンタルヘルスを守る重要な仕組みです。</p>
+
+                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 20px; margin-top: 25px;">
+                    <div style="background: white; padding: 25px; border-radius: 10px;">
+                        <h5 style="color: #6a1b9a; margin-top: 0;">管理的機能</h5>
+                        <p style="font-size: 0.95em;">支援の質を担保し、倫理的問題を防ぐ。記録の確認、支援方針の妥当性チェック。</p>
+                    </div>
+                    <div style="background: white; padding: 25px; border-radius: 10px;">
+                        <h5 style="color: #6a1b9a; margin-top: 0;">教育的機能</h5>
+                        <p style="font-size: 0.95em;">知識やスキルを高める。7原則の理解を深め、実践力を向上させる。</p>
+                    </div>
+                    <div style="background: white; padding: 25px; border-radius: 10px;">
+                        <h5 style="color: #6a1b9a; margin-top: 0;">支持的機能</h5>
+                        <p style="font-size: 0.95em;">感情的サポート。バーンアウト予防、困難事例への対処を支える。</p>
+                    </div>
+                </div>
+            </div>
+
+            <h4 style="margin-top: 30px;"><i class="fas fa-calendar-check"></i> スーパービジョンの実施例</h4>
+            <div style="background: white; padding: 25px; border-radius: 15px; border: 2px solid #e0e0e0; margin: 20px 0;">
+                <strong>個別スーパービジョン</strong>
+                <ul style="margin-top: 10px;">
+                    <li>頻度: 月1-2回、1回60分</li>
+                    <li>対象: 新人スタッフ（最低1年）、困難事例を抱えているスタッフ</li>
+                    <li>内容: 具体的な事例について、7原則の観点から振り返り</li>
+                </ul>
+            </div>
+            <div style="background: white; padding: 25px; border-radius: 15px; border: 2px solid #e0e0e0; margin: 20px 0;">
+                <strong>グループスーパービジョン</strong>
+                <ul style="margin-top: 10px;">
+                    <li>頻度: 月1回、1回90分</li>
+                    <li>対象: チーム全体</li>
+                    <li>内容: 事例提示と多角的検討、チームとしての支援方針の確認</li>
+                </ul>
+            </div>
+
+            <h3>2. チーム学習の促進</h3>
+            <div style="background: #e8f5e9; padding: 30px; border-radius: 15px; margin: 30px 0;">
+                <h4 style="color: #2e7d32; margin-top: 0;"><i class="fas fa-users-cog"></i> チーム全体で学び合う文化</h4>
+                <p>7原則は個人のスキルであると同時に、<strong>チームの共通言語</strong>としても機能します。</p>
+
+                <div style="background: white; padding: 25px; border-radius: 10px; margin: 20px 0;">
+                    <h5 style="color: #2d8ca8;">朝礼・終礼での「今日の原則」</h5>
+                    <p>毎日、1つの原則を取り上げ、短く共有する（5分）。<br>
+                    例：「今日は『個別化』。この人ならではの強みに注目しよう」</p>
+                </div>
+
+                <div style="background: white; padding: 25px; border-radius: 10px; margin: 20px 0;">
+                    <h5 style="color: #2d8ca8;">月次の事例検討会</h5>
+                    <p>全スタッフ参加で、困難事例を7原則の視点から検討。<br>
+                    「この場面で、どの原則が活かせたか/活かせなかったか」を議論</p>
+                </div>
+
+                <div style="background: white; padding: 25px; border-radius: 10px; margin: 20px 0;">
+                    <h5 style="color: #2d8ca8;">ピアサポート・バディ制度</h5>
+                    <p>新人と先輩がペアになり、日常的に相談できる関係を作る。<br>
+                    先輩も「教えることで学ぶ」効果がある</p>
+                </div>
+            </div>
+
+            <h3>3. バーンアウト予防のための組織的配慮</h3>
+            <div style="background: #ffebee; padding: 30px; border-radius: 15px; margin: 30px 0;">
+                <h4 style="color: #c62828; margin-top: 0;"><i class="fas fa-heart-broken"></i> なぜ組織的配慮が必要か</h4>
+                <p>「統制された情緒的関与」を個人の努力だけで維持するのは限界があります。感情労働の負担を組織で分散する仕組みが必要です。</p>
+
+                <h5 style="color: #c62828; margin-top: 25px;">具体的な配慮</h5>
+                <ul>
+                    <li><strong>適切なケースロード</strong>: 一人あたりの担当件数を過多にしない（目安: 20-30件）</li>
+                    <li><strong>チーム制</strong>: 一人で抱え込まず、複数のスタッフで分担・相談できる体制</li>
+                    <li><strong>休暇取得の推奨</strong>: 有給休暇を確実に取れる文化、連続休暇の奨励</li>
+                    <li><strong>感情的に負担の大きい事例への配慮</strong>: 自傷・自殺リスク、暴力リスクのある事例は複数で担当</li>
+                    <li><strong>デブリーフィング</strong>: 困難な面談の後、すぐに話せる同僚がいる環境</li>
+                    <li><strong>外部EAPの活用</strong>: スタッフ自身がカウンセリングを受けられる制度</li>
+                </ul>
+            </div>
+
+            <h3>4. 新人スタッフへの教育体制</h3>
+            <div style="background: #e1f5fe; padding: 30px; border-radius: 15px; margin: 30px 0;">
+                <h4 style="color: #01579b; margin-top: 0;"><i class="fas fa-graduation-cap"></i> 段階的な育成プログラム</h4>
+                
+                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 15px; margin: 25px 0;">
+                    <div style="background: white; padding: 20px; border-radius: 10px; border-left: 4px solid #1a5f7a;">
+                        <strong style="color: #1a5f7a;">第1段階（1-3ヶ月）</strong>
+                        <p style="font-size: 0.9em; margin-top: 10px;">7原則の基礎学習<br>見学・同席<br>週1回の振り返り</p>
+                    </div>
+                    <div style="background: white; padding: 20px; border-radius: 10px; border-left: 4px solid #2d8ca8;">
+                        <strong style="color: #2d8ca8;">第2段階（4-6ヶ月）</strong>
+                        <p style="font-size: 0.9em; margin-top: 10px;">単独面談開始<br>録音・逐語記録<br>月2回のSV</p>
+                    </div>
+                    <div style="background: white; padding: 20px; border-radius: 10px; border-left: 4px solid #86c8d8;">
+                        <strong style="color: #1a5f7a;">第3段階（7-12ヶ月）</strong>
+                        <p style="font-size: 0.9em; margin-top: 10px;">複雑事例への挑戦<br>事例検討での発表<br>月1回のSV</p>
+                    </div>
+                </div>
+            </div>
+
+            <p style="margin-top: 40px; padding: 25px; background: linear-gradient(135deg, #fff8e1 0%, #ffecb3 100%); border-radius: 10px; border-left: 4px solid #f57c00;">
+                <strong><i class="fas fa-exclamation-circle"></i> 重要な認識：</strong><br>
+                7原則の実践は、<strong>個人のスキル × 組織の支援体制</strong>で決まります。<br>
+                どれだけ優秀なスタッフでも、サポートのない環境ではバーンアウトします。<br>
+                逆に、適切なスーパービジョンとチーム学習があれば、新人でも着実に成長できます。<br><br>
+                <em>「支援者を支援する」組織づくりこそが、質の高い支援の基盤です。</em>
+            </p>
+        </section>
+
+        <!-- Section 9: 就労支援での具体的応用 -->
+        <section id="employment-support">
+            <h2>就労支援での具体的応用</h2>
+            <p>バイスティックの7原則は、就労移行支援の各場面でどのように活用できるのでしょうか。具体的な応用例を見ていきましょう。</p>
+
+            <h3>1. 初回面談での7原則</h3>
+            <div style="background: linear-gradient(135deg, #e8f5f7 0%, #d4eaf2 100%); padding: 30px; border-radius: 15px; margin: 30px 0;">
+                <h4 style="color: #1a5f7a; margin-top: 0;"><i class="fas fa-handshake"></i> 信頼関係構築の第一歩</h4>
+                <p>初回面談は、7原則を意識的に実践する絶好の機会です。</p>
+
+                <div style="background: white; padding: 25px; border-radius: 10px; margin: 20px 0;">
+                    <h5 style="color: #2d8ca8;"><i class="fas fa-user"></i> 個別化の実践</h5>
+                    <p><strong>❌ 避けるべき:</strong> 「発達障害の方は、こういう支援が効果的なので...」</p>
+                    <p><strong>✅ 良い例:</strong> 「あなた自身のことを教えてください。どんな時に困りますか？どんな工夫をされてきましたか？」</p>
+                    <p style="margin-top: 15px; padding: 15px; background: #f0f4f8; border-radius: 8px; font-size: 0.95em;">
+                        <strong>ポイント:</strong> 診断名や過去の事例で決めつけず、その人固有の経験と強みを丁寧に聞く。「前にも同じような方がいて」は禁句。
+                    </p>
+                </div>
+
+                <div style="background: white; padding: 25px; border-radius: 10px; margin: 20px 0;">
+                    <h5 style="color: #2d8ca8;"><i class="fas fa-heart"></i> 受容と非審判的態度</h5>
+                    <p><strong>❌ 避けるべき:</strong> 「1年も空白期間があるんですね。それは就職に不利ですよ」</p>
+                    <p><strong>✅ 良い例:</strong> 「1年間、どのように過ごされていたんですか？」（事実確認の後）「その間にご自身と向き合う時間が持てたんですね」</p>
+                    <p style="margin-top: 15px; padding: 15px; background: #f0f4f8; border-radius: 8px; font-size: 0.95em;">
+                        <strong>ポイント:</strong> 空白期間、離職歴、失敗経験を「マイナス」として評価せず、その背景と意味を理解しようとする。
+                    </p>
+                </div>
+
+                <div style="background: white; padding: 25px; border-radius: 10px; margin: 20px 0;">
+                    <h5 style="color: #2d8ca8;"><i class="fas fa-lock"></i> 秘密保持の説明</h5>
+                    <p><strong>✅ 初回で必ず伝える:</strong> 「ここでお話しいただいたことは、ご本人の同意なく外部に出すことはありません。ただし、命の危険がある場合など、ごく限られた例外があります」</p>
+                    <p style="margin-top: 15px; padding: 15px; background: #f0f4f8; border-radius: 8px; font-size: 0.95em;">
+                        <strong>ポイント:</strong> 安心して話せる場であることを明示する。例外も正直に伝えることで、かえって信頼感が生まれる。
+                    </p>
+                </div>
+            </div>
+
+            <h3>2. アセスメントと支援計画作成</h3>
+            <div style="background: #fff3e0; padding: 30px; border-radius: 15px; margin: 30px 0;">
+                <h4 style="color: #e65100; margin-top: 0;"><i class="fas fa-clipboard-check"></i> 本人主体のアセスメント</h4>
+                
+                <div style="background: white; padding: 25px; border-radius: 10px; margin: 20px 0; border-left: 4px solid #ff7b54;">
+                    <h5 style="color: #1a5f7a;">自己決定の原則を活かす</h5>
+                    <p><strong>❌ 支援者主導:</strong> 「あなたの課題は、コミュニケーション能力と時間管理です。だから、SSTと生活リズム訓練をやりましょう」</p>
+                    <p><strong>✅ 本人主体:</strong> 「働く上で、どんなことが心配ですか？」→（本人の回答を受けて）「それに対して、どんな準備ができそうですか？」→「選択肢として、A, B, Cがあります。それぞれのメリット・デメリットは...。どれが合いそうですか？」</p>
+                    <p style="margin-top: 15px; padding: 15px; background: #fff8f5; border-radius: 8px; font-size: 0.95em;">
+                        <strong>ポイント:</strong> アセスメント結果を一方的に伝えるのではなく、本人と一緒に「何が課題で、どう取り組むか」を考える。支援計画は「支援者が決めたこと」ではなく「本人が選んだこと」にする。
+                    </p>
+                </div>
+
+                <div style="background: white; padding: 25px; border-radius: 10px; margin: 20px 0; border-left: 4px solid #86c8d8;">
+                    <h5 style="color: #1a5f7a;">意図的な感情表出を促す</h5>
+                    <p>アセスメント面談で、「働くことへの不安」「過去の失敗体験」などの否定的感情も安全に表現できる場を作る。</p>
+                    <p style="margin-top: 10px;"><strong>質問例:</strong><br>
+                    「就職について、どんな気持ちがありますか？期待、不安、いろんな気持ちがあると思いますが」<br>
+                    「前の職場での経験で、辛かったことはありますか？」</p>
+                    <p style="margin-top: 15px; padding: 15px; background: #f0f4f8; border-radius: 8px; font-size: 0.95em;">
+                        <strong>ポイント:</strong> 感情表出それ自体が治療的。不安や恐れを言語化することで、リアリティチェックができ、対処法を一緒に考えられる。
+                    </p>
+                </div>
+            </div>
+
+            <h3>3. 日常的な支援場面</h3>
+            <div style="background: #f3e5f5; padding: 30px; border-radius: 15px; margin: 30px 0;">
+                <h4 style="color: #6a1b9a; margin-top: 0;"><i class="fas fa-calendar-day"></i> プログラム参加時の配慮</h4>
+
+                <div style="background: white; padding: 25px; border-radius: 10px; margin: 20px 0;">
+                    <h5 style="color: #2d8ca8;">グループワーク中の個別化</h5>
+                    <p>同じSST（社会生活技能訓練）でも、参加者それぞれのニーズは異なる。</p>
+                    <ul style="margin-top: 10px;">
+                        <li>Aさん: 「具体的な言葉の選び方」を学びたい</li>
+                        <li>Bさん: 「相手の反応を気にしすぎない」練習がしたい</li>
+                        <li>Cさん: 「失敗しても大丈夫」という経験がしたい</li>
+                    </ul>
+                    <p style="margin-top: 15px; padding: 15px; background: #faf3ff; border-radius: 8px; font-size: 0.95em;">
+                        同じプログラムでも、<strong>個別の目標設定と振り返り</strong>を行うことで、個別化を実現する。
+                    </p>
+                </div>
+
+                <div style="background: white; padding: 25px; border-radius: 10px; margin: 20px 0;">
+                    <h5 style="color: #2d8ca8;">欠席・遅刻への対応</h5>
+                    <p><strong>❌ 審判的態度:</strong> 「また遅刻ですか。就職したら通用しませんよ」</p>
+                    <p><strong>✅ 非審判的態度:</strong> 「今朝は何がありましたか？」→（話を聞いた後）「朝の準備、何か工夫できることありそうですか？」</p>
+                    <p style="margin-top: 15px; padding: 15px; background: #f0f4f8; border-radius: 8px; font-size: 0.95em;">
+                        <strong>ポイント:</strong> 行動の背景（睡眠障害、不安、家庭の事情など）を理解せずに叱責しても、問題は解決しない。非審判的に聞くことで、本当の課題が見えてくる。
+                    </p>
+                </div>
+            </div>
+
+            <h3>4. 就職活動支援での応用</h3>
+            <div style="background: linear-gradient(135deg, #e8f5e9 0%, #c8e6c9 100%); padding: 30px; border-radius: 15px; margin: 30px 0;">
+                <h4 style="color: #2e7d32; margin-top: 0;"><i class="fas fa-briefcase"></i> 自己決定を守りながらサポートする</h4>
+
+                <div style="background: white; padding: 25px; border-radius: 10px; margin: 20px 0;">
+                    <h5 style="color: #2d8ca8;">応募企業選定時</h5>
+                    <p><strong>❌ 支援者が決める:</strong> 「この求人が条件に合ってるから、応募しましょう」</p>
+                    <p><strong>✅ 情報提供と自己決定:</strong> 「候補として、この3社が条件に合いそうです。それぞれの特徴は...（説明）。どれに関心がありますか？」→「○○社を選んだ理由は？」→「応募に向けて、どんな準備をしますか？」</p>
+                </div>
+
+                <div style="background: white; padding: 25px; border-radius: 10px; margin: 20px 0;">
+                    <h5 style="color: #2d8ca8;">不採用後のサポート</h5>
+                    <p>失敗体験を安全に表現し、処理できる場を作る（意図的な感情表出）。</p>
+                    <p style="margin-top: 10px;"><strong>対応例:</strong><br>
+                    「残念でしたね。今、どんな気持ちですか？」→（沈黙や涙を受け止める）→「落ち込むのは当然です。少し時間を置いてから、次のことを考えましょうか」</p>
+                    <p style="margin-top: 15px; padding: 15px; background: #f1f8f4; border-radius: 8px; font-size: 0.95em;">
+                        <strong>避けるべき:</strong> すぐに「次、頑張りましょう！」と励ます。感情を抑圧させてしまう。
+                    </p>
+                </div>
+            </div>
+
+            <h3>5. 企業との連携での応用</h3>
+            <div style="background: #e1f5fe; padding: 30px; border-radius: 15px; margin: 30px 0;">
+                <h4 style="color: #01579b; margin-top: 0;"><i class="fas fa-building"></i> 本人の同意と秘密保持</h4>
+
+                <div style="background: white; padding: 25px; border-radius: 10px; margin: 20px 0; border-left: 4px solid #1a5f7a;">
+                    <h5 style="color: #1a5f7a;">企業への情報提供</h5>
+                    <p><strong>必須のプロセス:</strong></p>
+                    <ol style="padding-left: 25px; margin-top: 10px;">
+                        <li>本人に「企業に何を伝えるか」を具体的に説明</li>
+                        <li>書面での同意取得</li>
+                        <li>企業への説明内容を本人と一緒に確認</li>
+                        <li>企業に伝えた内容を、後で本人にも報告</li>
+                    </ol>
+                    <p style="margin-top: 15px; padding: 15px; background: #f0f8ff; border-radius: 8px; font-size: 0.95em;">
+                        <strong>NG例:</strong> 「企業から聞かれたから、本人の同意なく病歴や服薬情報を伝えてしまう」→ 秘密保持の原則違反であり、信頼関係を壊す。
+                    </p>
+                </div>
+
+                <div style="background: white; padding: 25px; border-radius: 10px; margin: 20px 0; border-left: 4px solid #2d8ca8;">
+                    <h5 style="color: #2d8ca8;">職場定着支援でのバランス</h5>
+                    <p>企業からの要望と本人の意向が食い違う時、<strong>本人の自己決定を尊重しつつ</strong>、現実的な調整を図る。</p>
+                    <p style="margin-top: 10px;"><strong>例:</strong> 企業「もっと残業してほしい」vs 本人「体調管理のため定時退社したい」</p>
+                    <p style="margin-top: 10px;"><strong>対応:</strong><br>
+                    本人と面談 →「企業からこういう要望が出ています。あなたはどう考えますか？」→「無理のない範囲で、どこまでなら対応できそうですか？」→ 本人の決定を尊重しつつ、企業と交渉</p>
+                </div>
+            </div>
+
+            <div style="margin-top: 40px; padding: 30px; background: linear-gradient(135deg, #fff9c4 0%, #fff59d 100%); border-radius: 15px; border-left: 5px solid #f57f17;">
+                <h4 style="color: #f57f17; margin-top: 0;"><i class="fas fa-star"></i> 就労支援における7原則の本質</h4>
+                <p style="font-size: 1.05em;">就労移行支援は、<strong>「就職させること」が目的ではなく、「その人らしい働き方を実現すること」</strong>が本質です。</p>
+                <p style="margin-top: 15px;">バイスティックの7原則は、支援者が「就職実績」や「企業の要望」に引っ張られず、<span style="background: linear-gradient(transparent 60%, #ffeb3b 60%); padding: 0 4px;">一人ひとりの尊厳と主体性を守る</span>ための羅針盤になります。</p>
+                <ul style="margin-top: 20px; padding-left: 25px;">
+                    <li>就職がゴールではなく、<strong>本人が納得して働き続けられること</strong>がゴール</li>
+                    <li>支援者の「良かれ」が、本人の主体性を奪っていないか、常に自己チェック</li>
+                    <li>「できないこと」ではなく「できること」「その人らしさ」に焦点を当てる</li>
+                    <li>就職しない選択、ペースを落とす選択も、<strong>本人の自己決定として尊重する</strong></li>
+                </ul>
+            </div>
+        </section>
+
+        <!-- Section 10: よくある質問と批判的視点 -->
+        <section id="qa">
+            <h2>よくある質問と批判的視点</h2>
+            <p>バイスティックの7原則に対して、よく寄せられる質問や批判的な観点についても考えてみましょう。</p>
+
+            <div class="qa-section">
+                <div class="qa-item">
+                    <div class="qa-question" onclick="toggleQA(this)">
+                        <h4>Q1: すべての原則を同時に守るのは不可能では？</h4>
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="qa-answer">
+                        <div class="qa-answer-content">
+                            <p><strong>A:</strong> その通りです。7原則はある意味「理想」であり、すべてを完璧に実践することは現実的ではありません。例えば、「自己決定」を尊重しつつ、自傷行為を止めなければならない場面では、原則間の<strong>ジレンマ</strong>が生じます。</p>
+                            <p>重要なのは、完璧を目指すことではなく、<span class="highlight">「今、どの原則を優先すべきか」を意識的に判断する</span>こと。そして、その判断をスーパービジョンで振り返り、チームで共有することです。原則は「絶対的な規則」ではなく、「判断の指針」として機能します。</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="qa-item">
+                    <div class="qa-question" onclick="toggleQA(this)">
+                        <h4>Q2: 西洋的な個人主義が前提では？日本文化には合わない？</h4>
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="qa-answer">
+                        <div class="qa-answer-content">
+                            <p><strong>A:</strong> 鋭い指摘です。バイスティックの原則は、アメリカの文化的背景（個人の自律性を重視）で生まれました。日本のような集団主義的文化では、<strong>「個」より「和」を優先</strong>する価値観があり、「自己決定」の解釈が異なる場合があります。</p>
+                            <p>例えば、日本では家族の意向を重視することが「良い」とされることも多い。そのため、7原則を<strong>文化的文脈に合わせて解釈</strong>する必要があります。「自己決定」を「家族の意見も含めて、本人が納得のいく決定をする」と捉え直すなど、柔軟な適用が求められます。</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="qa-item">
+                    <div class="qa-question" onclick="toggleQA(this)">
+                        <h4>Q3: 「受容」や「非審判」は、問題行動を容認することにならない？</h4>
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="qa-answer">
+                        <div class="qa-answer-content">
+                            <p><strong>A:</strong> 「受容」は「承認」や「同意」とは異なります。例えば、利用者が「面接をバックレた」ことを受容するとは、その<strong>人格を否定しない</strong>ということであり、行動を「良し」とすることではありません。</p>
+                            <p>むしろ、受容と非審判があるからこそ、<span class="highlight">「その行動は問題だが、なぜそうなったのか一緒に考えよう」</span>という建設的な対話が可能になります。道徳的批判は、クライエントを防衛的にし、問題解決を妨げます。受容は、問題に向き合うための「安全基地」を提供するのです。</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="qa-item">
+                    <div class="qa-question" onclick="toggleQA(this)">
+                        <h4>Q4: 時間とコストがかかりすぎる。効率的な支援には向かないのでは？</h4>
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="qa-answer">
+                        <div class="qa-answer-content">
+                            <p><strong>A:</strong> 確かに、7原則に基づく関係形成には時間がかかります。しかし、<strong>長期的には効率的</strong>です。信頼関係が築かれていないと、支援は進まず、かえって時間を浪費します。離脱率も高くなります。</p>
+                            <p>一方、信頼関係があれば、クライエントは主体的に取り組み、支援はスムーズに進みます。「急がば回れ」の格言通り、<span class="highlight">関係構築への初期投資が、後の効率を大きく向上させる</span>のです。</p>
+                            <p>ただし、組織として、支援者が丁寧に関わる時間を確保できる体制（適切なケースロード、スーパービジョン時間など）を整えることが前提です。</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="qa-item">
+                    <div class="qa-question" onclick="toggleQA(this)">
+                        <h4>Q5: 7原則だけで支援は成立する？他のスキルは不要？</h4>
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="qa-answer">
+                        <div class="qa-answer-content">
+                            <p><strong>A:</strong> いいえ、7原則は<strong>「必要条件」</strong>であり「十分条件」ではありません。援助関係の基盤を作る原則ですが、それだけでは不十分です。</p>
+                            <p>実際の支援には、以下のようなスキルや知識も必要です：</p>
+                            <ul>
+                                <li>・アセスメント能力（問題を適切に評価する）</li>
+                                <li>・具体的な支援技術（SST、認知行動療法、動機づけ面接など）</li>
+                                <li>・制度や資源についての知識</li>
+                                <li>・危機介入のスキル</li>
+                                <li>・多職種連携・チームワーク</li>
+                            </ul>
+                            <p>7原則は、これらのスキルを<strong>効果的に機能させるための土台</strong>です。技術と関係性の両輪があって、初めて質の高い支援が実現します。</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="qa-item">
+                    <div class="qa-question" onclick="toggleQA(this)">
+                        <h4>Q6: 原則を「知っている」ことと「実践できる」ことは別では？</h4>
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="qa-answer">
+                        <div class="qa-answer-content">
+                            <p><strong>A:</strong> まさにその通りです。7原則を頭で理解することと、実際の場面で体現することの間には大きなギャップがあります。</p>
+                            <p>実践力を高めるには、以下が必要です：</p>
+                            <ul>
+                                <li><strong>継続的なトレーニング：</strong> ロールプレイ、事例検討、ビデオレビューなど</li>
+                                <li><strong>スーパービジョン：</strong> 経験豊富な先輩からのフィードバック</li>
+                                <li><strong>自己覚知：</strong> 自分の価値観、偏見、感情反応への気づき</li>
+                                <li><strong>リフレクション：</strong> 実践を振り返り、次に活かす習慣</li>
+                                <li><strong>組織文化：</strong> チーム全体で7原則を大切にする風土</li>
+                            </ul>
+                            <p>原則は「学んで終わり」ではなく、<span class="highlight">キャリアを通じて磨き続けるもの</span>です。</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 8: まとめと参考資料 -->
+        <section id="summary">
+            <h2>まとめ</h2>
+            
+            <div style="background: linear-gradient(135deg, #e3f2fd 0%, #bbdefb 100%); padding: 40px; border-radius: 20px; margin: 30px 0;">
+                <h3 style="color: #1a5f7a; margin-top: 0; text-align: center;"><i class="fas fa-heart"></i> 援助関係それ自体が治療的価値を持つ</h3>
+                <p style="font-size: 1.1em; text-align: center; margin: 20px 0;">バイスティックの7原則は、<span class="highlight">「何をするか」だけでなく「どう関わるか」</span>の重要性を教えてくれます。</p>
+            </div>
+
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 20px; margin: 40px 0;">
+                <div style="background: white; padding: 25px; border-radius: 15px; border: 2px solid #e0f2f7;">
+                    <h4 style="color: #1a5f7a;"><i class="fas fa-check-circle"></i> 実践のために</h4>
+                    <ul style="list-style: none; padding: 0;">
+                        <li style="margin: 10px 0;">✓ 完璧を目指さない</li>
+                        <li style="margin: 10px 0;">✓ 継続的に学ぶ</li>
+                        <li style="margin: 10px 0;">✓ チームで支え合う</li>
+                        <li style="margin: 10px 0;">✓ 自己覚知を深める</li>
+                    </ul>
+                </div>
+                <div style="background: white; padding: 25px; border-radius: 15px; border: 2px solid #e0f2f7;">
+                    <h4 style="color: #1a5f7a;"><i class="fas fa-exclamation-circle"></i> 忘れてはいけないこと</h4>
+                    <ul style="list-style: none; padding: 0;">
+                        <li style="margin: 10px 0;">⚠ 原則は絶対ではない</li>
+                        <li style="margin: 10px 0;">⚠ 文化的文脈を考慮</li>
+                        <li style="margin: 10px 0;">⚠ 他のスキルも必要</li>
+                        <li style="margin: 10px 0;">⚠ 組織的支援が前提</li>
+                    </ul>
+                </div>
+            </div>
+
+            <p style="background: #fff8f5; padding: 30px; border-radius: 15px; border-left: 5px solid #ff7b54; margin: 40px 0;">
+                <strong style="font-size: 1.2em; color: #1a5f7a;">最後に：</strong><br>
+                バイスティックの7原則は、<strong>70年近く前に提唱されたにもかかわらず、今なお色あせない</strong>のはなぜでしょうか。それは、<span class="highlight">人間の尊厳と主体性を守る</span>という、普遍的な価値を基盤にしているからです。<br><br>
+                就労支援、カウンセリング、医療、福祉...対人援助のあらゆる場面で、この原則は私たちに問いかけます：<br>
+                <em>「あなたは、目の前の人を、本当に一人の人間として尊重していますか？」</em>
+            </p>
+        </section>
+
+        <!-- 参考資料 -->
+        <div class="references">
+            <h3><i class="fas fa-book"></i> 参考資料・情報源</h3>
+            
+            <h4 style="color: #1a5f7a; margin-top: 20px; margin-bottom: 10px;">基本文献</h4>
+            <ul>
+                <li><i class="fas fa-file-pdf"></i> Biestek, F. P. (1957). <em>The Casework Relationship</em>. Loyola University Press.（原著）</li>
+                <li><i class="fas fa-book"></i> F・P・バイスティック著、尾崎新・福田俊子・原田和幸訳 (2006). 『ケースワークの原則 新訳改訂版』 誠信書房</li>
+                <li><i class="fas fa-file-pdf"></i> Rogers, C. R. (1951). <em>Client-Centered Therapy</em>. Houghton Mifflin.</li>
+                <li><i class="fas fa-book"></i> カール・R・ロジャーズ著、諸富祥彦・末武康弘・保坂亨訳 (2005). 『ロジャーズ主要著作集2 クライエント中心療法』 岩崎学術出版社</li>
+            </ul>
+            
+            <h4 style="color: #1a5f7a; margin-top: 20px; margin-bottom: 10px;">理論的背景</h4>
+            <ul>
+                <li><i class="fas fa-book"></i> Deci, E. L., & Ryan, R. M. (2000). Self-determination theory and the facilitation of intrinsic motivation. <em>American Psychologist</em>, 55(1), 68-78.</li>
+                <li><i class="fas fa-book"></i> 尾崎新・福山和女 (2003). 『ソーシャルワークの理論と実践』 ミネルヴァ書房</li>
+                <li><i class="fas fa-book"></i> 北島英治・渡部律子 (2015). 『対人援助の技法 - 良好な関係をつくる』 中央法規出版</li>
+            </ul>
+            
+            <h4 style="color: #1a5f7a; margin-top: 20px; margin-bottom: 10px;">実践・応用</h4>
+            <ul>
+                <li><i class="fas fa-external-link-alt"></i> <a href="https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/hukushi_kaigo/shougaishahukushi/" target="_blank" rel="noopener">厚生労働省 - 障害者福祉</a></li>
+                <li><i class="fas fa-external-link-alt"></i> <a href="https://www.jasw.jp/about/rinri/" target="_blank" rel="noopener">日本社会福祉士会 - 倫理綱領</a></li>
+                <li><i class="fas fa-external-link-alt"></i> <a href="https://www.jeed.go.jp/" target="_blank" rel="noopener">独立行政法人高齢・障害・求職者雇用支援機構（JEED）</a></li>
+            </ul>
+
+            <p style="margin-top: 30px; padding: 20px; background: #f8f9fa; border-radius: 10px; border-left: 4px solid #1a5f7a;">
+                <strong><i class="fas fa-info-circle"></i> さらに学びたい方へ：</strong><br>
+                各地の社会福祉協議会や職能団体が開催する研修、スーパービジョン、事例検討会への参加をお勧めします。理論の理解と実践経験の往復が、支援の質を高めます。
+            </p>
+        </div>
+
+        <footer>
+            <p>この資料は学習を目的として作成されています。</p>
+            <p>© 2025 岡村雄一郎 資料</p>
+        </footer>
+    </div>
+
+    <script>
+        // シナリオカードのクリック処理
+        document.querySelectorAll('.scenario-card').forEach(card => {
+            card.addEventListener('click', function() {
+                const scenario = this.getAttribute('data-scenario');
+                
+                // すべてのカードとディテールの active クラスを削除
+                document.querySelectorAll('.scenario-card').forEach(c => c.classList.remove('active'));
+                document.querySelectorAll('.scenario-detail').forEach(d => d.classList.remove('active'));
+                
+                // クリックされたカードとディテールに active クラスを追加
+                this.classList.add('active');
+                document.querySelector(`[data-detail="${scenario}"]`).classList.add('active');
+            });
+        });
+
+        // 失敗例のトグル
+        function toggleFailure(element) {
+            const content = element.querySelector('.failure-content');
+            const indicator = element.querySelector('.toggle-indicator');
+            content.classList.toggle('active');
+            indicator.textContent = content.classList.contains('active') ? '▲' : '▼';
+        }
+
+        // Q&Aのトグル
+        function toggleQA(element) {
+            const qaItem = element.closest('.qa-item');
+            qaItem.classList.toggle('active');
+        }
+
+        // 原則ミニカードのクリックでスクロール
+        document.querySelectorAll('.principle-mini').forEach(mini => {
+            mini.addEventListener('click', function() {
+                const principle = this.getAttribute('data-principle');
+                const target = document.querySelector(`#principle-${principle}`);
+                if (target) {
+                    target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                    // ハイライト効果
+                    target.style.backgroundColor = '#e3f2fd';
+                    setTimeout(() => {
+                        target.style.backgroundColor = '';
+                    }, 1500);
+                }
+            });
+        });
+
+        // チェックリストの状態管理
+        document.querySelectorAll('.checklist-item input[type="checkbox"]').forEach(checkbox => {
+            checkbox.addEventListener('change', function() {
+                const item = this.closest('.checklist-item');
+                if (this.checked) {
+                    item.classList.add('checked');
+                } else {
+                    item.classList.remove('checked');
+                }
+            });
+        });
+
+        // スクロールアニメーション（オプション）
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -100px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.principle-card').forEach(card => {
+            card.style.opacity = '0';
+            card.style.transform = 'translateY(20px)';
+            card.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+            observer.observe(card);
+        });
+    </script>
+<p style="margin:0;padding:20px 24px;background:#eff1f1;color:#2c3235;font:15px/1.9 'Hiragino Sans','Noto Sans JP',sans-serif;text-align:center;position:relative;z-index:1"><a href="/zukai/" style="color:#2f5d73;text-decoration:underline;text-underline-offset:4px">図解の一覧へ戻る</a></p></body>
+</html>

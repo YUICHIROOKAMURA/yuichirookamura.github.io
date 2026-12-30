@@ -1,0 +1,1561 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>エンパワメントとは</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Helvetica Neue', Arial, 'Hiragino Kaku Gothic ProN', 'Hiragino Sans', Meiryo, sans-serif;
+            line-height: 1.8;
+            color: #333;
+            background: linear-gradient(135deg, #FF6B6B 0%, #FFA07A 100%);
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            overflow: hidden;
+        }
+
+        /* ヘッダー */
+        .header {
+            background: linear-gradient(135deg, #FF6B6B 0%, #FF8E53 100%);
+            color: white;
+            padding: 60px 40px;
+            text-align: center;
+        }
+
+        .header h1 {
+            font-size: 2.8em;
+            margin-bottom: 20px;
+            font-weight: 700;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.2);
+        }
+
+        .header .subtitle {
+            font-size: 1.3em;
+            opacity: 0.95;
+            font-weight: 300;
+        }
+
+        /* セクション共通 */
+        .section {
+            padding: 60px 40px;
+            border-bottom: 1px solid #e0e0e0;
+        }
+
+        .section:last-child {
+            border-bottom: none;
+        }
+
+        .section-title {
+            font-size: 2em;
+            color: #FF6B6B;
+            margin-bottom: 30px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .section-title i {
+            color: #FF8E53;
+        }
+
+        /* 導入: 対比場面 */
+        .comparison-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+            margin: 40px 0;
+        }
+
+        @media (max-width: 768px) {
+            .comparison-container {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .scene-card {
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            padding: 30px;
+            border-radius: 15px;
+            border: 3px solid transparent;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            position: relative;
+        }
+
+        .scene-card.before {
+            border-color: #e74c3c;
+        }
+
+        .scene-card.after {
+            border-color: #27ae60;
+        }
+
+        .scene-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+        }
+
+        .scene-label {
+            display: inline-block;
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-weight: 700;
+            font-size: 0.9em;
+            margin-bottom: 20px;
+        }
+
+        .scene-label.before {
+            background: #e74c3c;
+            color: white;
+        }
+
+        .scene-label.after {
+            background: #27ae60;
+            color: white;
+        }
+
+        .scene-title {
+            font-size: 1.4em;
+            font-weight: 700;
+            margin-bottom: 15px;
+            color: #2c3e50;
+        }
+
+        .dialogue {
+            background: white;
+            padding: 15px;
+            border-radius: 10px;
+            margin: 10px 0;
+            border-left: 4px solid #FF6B6B;
+            font-size: 0.95em;
+        }
+
+        .dialogue .speaker {
+            font-weight: 700;
+            color: #FF6B6B;
+            margin-bottom: 5px;
+        }
+
+        .impact-label {
+            margin-top: 20px;
+            padding: 15px;
+            border-radius: 10px;
+            font-weight: 600;
+            text-align: center;
+        }
+
+        .impact-label.negative {
+            background: #ffe5e5;
+            color: #c0392b;
+        }
+
+        .impact-label.positive {
+            background: #d5f4e6;
+            color: #27ae60;
+        }
+
+        /* 詳細展開ボタン */
+        .expand-btn {
+            background: linear-gradient(135deg, #FF6B6B 0%, #FF8E53 100%);
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 25px;
+            cursor: pointer;
+            font-size: 1em;
+            font-weight: 600;
+            margin-top: 20px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            transition: all 0.3s ease;
+        }
+
+        .expand-btn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 5px 15px rgba(255, 107, 107, 0.4);
+        }
+
+        .expanded-content {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.5s ease;
+        }
+
+        .expanded-content.active {
+            max-height: 2000px;
+        }
+
+        /* 問題の本質 */
+        .problem-diagram {
+            background: linear-gradient(135deg, #ffeaa7 0%, #fdcb6e 100%);
+            padding: 40px;
+            border-radius: 15px;
+            margin: 30px 0;
+        }
+
+        .problem-flow {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .flow-step {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+
+        .flow-icon {
+            font-size: 2em;
+            color: #e74c3c;
+            min-width: 50px;
+            text-align: center;
+        }
+
+        .flow-arrow {
+            text-align: center;
+            color: #e74c3c;
+            font-size: 1.5em;
+        }
+
+        /* エンパワメントの定義 */
+        .definition-box {
+            background: linear-gradient(135deg, #a8edea 0%, #fed6e3 100%);
+            padding: 40px;
+            border-radius: 15px;
+            margin: 30px 0;
+            border: 3px solid #FF6B6B;
+        }
+
+        .definition-box .main-text {
+            font-size: 1.5em;
+            font-weight: 700;
+            color: #2c3e50;
+            margin-bottom: 20px;
+            line-height: 1.6;
+        }
+
+        .definition-box .sub-text {
+            font-size: 1.1em;
+            color: #555;
+            margin-top: 15px;
+        }
+
+        .key-point {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            margin: 15px 0;
+            border-left: 5px solid #27ae60;
+        }
+
+        /* 構造転換の図解 */
+        .structure-comparison {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+            margin: 40px 0;
+        }
+
+        @media (max-width: 768px) {
+            .structure-comparison {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .structure-card {
+            padding: 30px;
+            border-radius: 15px;
+            text-align: center;
+        }
+
+        .structure-card.old {
+            background: linear-gradient(135deg, #ffeaa7 0%, #fdcb6e 100%);
+        }
+
+        .structure-card.new {
+            background: linear-gradient(135deg, #a8edea 0%, #fed6e3 100%);
+        }
+
+        .structure-title {
+            font-size: 1.5em;
+            font-weight: 700;
+            margin-bottom: 30px;
+            color: #2c3e50;
+        }
+
+        .role-diagram {
+            margin: 30px 0;
+        }
+
+        .role {
+            background: white;
+            padding: 15px;
+            border-radius: 10px;
+            margin: 15px 0;
+            font-weight: 600;
+        }
+
+        .arrow-down {
+            font-size: 2em;
+            color: #e74c3c;
+            margin: 10px 0;
+        }
+
+        .arrow-double {
+            font-size: 2em;
+            color: #27ae60;
+            margin: 10px 0;
+        }
+
+        /* 3つのレベル（同心円） */
+        .levels-container {
+            margin: 40px 0;
+        }
+
+        .level-accordion {
+            margin: 20px 0;
+        }
+
+        .level-header {
+            background: linear-gradient(135deg, #FF6B6B 0%, #FF8E53 100%);
+            color: white;
+            padding: 20px 30px;
+            border-radius: 10px;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            transition: all 0.3s ease;
+        }
+
+        .level-header:hover {
+            transform: translateX(10px);
+            box-shadow: 0 5px 15px rgba(255, 107, 107, 0.4);
+        }
+
+        .level-title-group {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .level-icon {
+            font-size: 2em;
+        }
+
+        .level-title {
+            font-size: 1.4em;
+            font-weight: 700;
+        }
+
+        .level-toggle {
+            font-size: 1.5em;
+            transition: transform 0.3s ease;
+        }
+
+        .level-toggle.active {
+            transform: rotate(180deg);
+        }
+
+        .level-content {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.5s ease;
+            background: #f8f9fa;
+            border-radius: 0 0 10px 10px;
+        }
+
+        .level-content.active {
+            max-height: 2000px;
+            padding: 30px;
+        }
+
+        .level-detail {
+            margin: 20px 0;
+        }
+
+        .level-detail h4 {
+            color: #FF6B6B;
+            margin-bottom: 10px;
+            font-size: 1.2em;
+        }
+
+        .example-list {
+            list-style: none;
+            padding: 0;
+        }
+
+        .example-list li {
+            padding: 10px 0 10px 30px;
+            position: relative;
+        }
+
+        .example-list li:before {
+            content: "✓";
+            position: absolute;
+            left: 0;
+            color: #27ae60;
+            font-weight: 700;
+            font-size: 1.2em;
+        }
+
+        /* 実践ガイド */
+        .practice-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 25px;
+            margin: 30px 0;
+        }
+
+        .practice-card {
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            padding: 25px;
+            border-radius: 15px;
+            border-left: 5px solid #FF6B6B;
+            transition: all 0.3s ease;
+        }
+
+        .practice-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+        }
+
+        .practice-card h4 {
+            color: #FF6B6B;
+            margin-bottom: 15px;
+            font-size: 1.3em;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .practice-example {
+            background: white;
+            padding: 15px;
+            border-radius: 8px;
+            margin: 10px 0;
+            font-size: 0.95em;
+        }
+
+        .practice-example .label {
+            font-weight: 700;
+            margin-bottom: 5px;
+        }
+
+        .practice-example.bad .label {
+            color: #e74c3c;
+        }
+
+        .practice-example.good .label {
+            color: #27ae60;
+        }
+
+        /* 批判的視点 */
+        .critical-section {
+            background: linear-gradient(135deg, #ffeaa7 0%, #fdcb6e 100%);
+            padding: 40px;
+            border-radius: 15px;
+            margin: 30px 0;
+        }
+
+        .warning-box {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            margin: 15px 0;
+            border-left: 5px solid #e67e22;
+        }
+
+        .warning-box h4 {
+            color: #e67e22;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        /* チェックリスト */
+        .checklist {
+            background: linear-gradient(135deg, #d5f4e6 0%, #a8edea 100%);
+            padding: 30px;
+            border-radius: 15px;
+            margin: 30px 0;
+        }
+
+        .checklist-item {
+            background: white;
+            padding: 15px;
+            border-radius: 10px;
+            margin: 15px 0;
+            display: flex;
+            align-items: flex-start;
+            gap: 15px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .checklist-item:hover {
+            transform: translateX(10px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+
+        .checkbox {
+            width: 30px;
+            height: 30px;
+            border: 3px solid #FF6B6B;
+            border-radius: 5px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            font-size: 1.2em;
+            color: white;
+            transition: all 0.3s ease;
+        }
+
+        .checklist-item.checked .checkbox {
+            background: #27ae60;
+            border-color: #27ae60;
+        }
+
+        /* リソース */
+        .resource-list {
+            list-style: none;
+            padding: 0;
+        }
+
+        .resource-item {
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            padding: 20px;
+            border-radius: 10px;
+            margin: 15px 0;
+            transition: all 0.3s ease;
+        }
+
+        .resource-item:hover {
+            transform: translateX(10px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+
+        .resource-item a {
+            color: #FF6B6B;
+            text-decoration: none;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .resource-item a:hover {
+            color: #FF8E53;
+        }
+
+        .resource-description {
+            color: #666;
+            margin-top: 10px;
+            font-size: 0.95em;
+        }
+
+        /* フッター */
+        .footer {
+            background: #2c3e50;
+            color: white;
+            text-align: center;
+            padding: 30px;
+            font-size: 0.9em;
+        }
+
+        /* ハイライト */
+        .highlight {
+            background: linear-gradient(transparent 60%, #fed6e3 60%);
+            padding: 0 5px;
+            font-weight: 600;
+        }
+
+        /* 引用 */
+        .quote {
+            border-left: 5px solid #667eea;
+            padding-left: 20px;
+            margin: 20px 0;
+            font-style: italic;
+            color: #555;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- ヘッダー -->
+        <div class="header">
+            <h1>エンパワメントとは</h1>
+            <div class="subtitle">支援の構造を転換する、もう一つの視点</div>
+        </div>
+
+        <!-- セクション1: 2つの支援場面 -->
+        <div class="section">
+            <h2 class="section-title">
+                <i class="fas fa-users"></i>
+                2つの支援場面を比較してみましょう
+            </h2>
+            <p>どちらも「利用者のため」と思って行われる支援です。しかし、その結果は大きく異なります。</p>
+
+            <div class="comparison-container">
+                <!-- Before場面 -->
+                <div class="scene-card before">
+                    <div class="scene-label before">従来型の支援</div>
+                    <div class="scene-title">場面A: 専門家主導</div>
+                    <div class="dialogue">
+                        <div class="speaker">支援者:</div>
+                        「適性検査の結果、あなたには事務職が向いています。パソコンスキルを身につけましょう。毎日この課題をこなしてください」
+                    </div>
+                    <div class="dialogue">
+                        <div class="speaker">利用者:</div>
+                        「はい...（でも接客業に興味があったんだけど...）」
+                    </div>
+                    <div class="impact-label negative">
+                        <i class="fas fa-arrow-down"></i> 自己決定の機会を奪う
+                    </div>
+                </div>
+
+                <!-- After場面 -->
+                <div class="scene-card after">
+                    <div class="scene-label after">エンパワメント型の支援</div>
+                    <div class="scene-title">場面B: パートナーシップ</div>
+                    <div class="dialogue">
+                        <div class="speaker">支援者:</div>
+                        「どんな仕事に興味がありますか？いくつか職場見学をして、感じたことを一緒に考えましょう」
+                    </div>
+                    <div class="dialogue">
+                        <div class="speaker">利用者:</div>
+                        「接客に興味があります。実際に見てみたいです」
+                    </div>
+                    <div class="impact-label positive">
+                        <i class="fas fa-arrow-up"></i> 自己決定の機会を創出
+                    </div>
+                </div>
+            </div>
+
+            <button class="expand-btn" onclick="toggleExpand('scene-detail')">
+                <span>なぜこんなに違うのか？</span>
+                <i class="fas fa-chevron-down"></i>
+            </button>
+
+            <div class="expanded-content" id="scene-detail">
+                <div style="margin-top: 30px; padding: 25px; background: #f8f9fa; border-radius: 10px;">
+                    <h3 style="color: #667eea; margin-bottom: 20px;">構造の違い</h3>
+                    <p><strong>場面Aの問題:</strong></p>
+                    <ul style="padding-left: 30px; margin: 15px 0;">
+                        <li>支援者が「専門家」として一方的に判断</li>
+                        <li>利用者の希望や意思は二の次</li>
+                        <li>「できない人」を「できるようにする」という前提</li>
+                        <li>結果として依存関係を生み、自己効力感を低下させる</li>
+                    </ul>
+                    <p style="margin-top: 20px;"><strong>場面Bの特徴:</strong></p>
+                    <ul style="padding-left: 30px; margin: 15px 0;">
+                        <li>利用者の意思を出発点にする</li>
+                        <li>支援者は情報提供と探索のサポート役</li>
+                        <li>「本人が決める」プロセスを重視</li>
+                        <li>結果として自己効力感が育ち、主体性が高まる</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- セクション2: 問題の本質 -->
+        <div class="section">
+            <h2 class="section-title">
+                <i class="fas fa-exclamation-triangle"></i>
+                なぜ「良かれと思った支援」が逆効果になるのか
+            </h2>
+
+            <div class="problem-diagram">
+                <h3 style="margin-bottom: 25px; color: #2c3e50;">従来型支援の悪循環</h3>
+                <div class="problem-flow">
+                    <div class="flow-step">
+                        <div class="flow-icon"><i class="fas fa-user-tie"></i></div>
+                        <div>
+                            <strong>1. 専門家が問題を定義</strong><br>
+                            「あなたの課題は〇〇です」→ 利用者は受動的な立場に
+                        </div>
+                    </div>
+                    <div class="flow-arrow"><i class="fas fa-arrow-down"></i></div>
+                    <div class="flow-step">
+                        <div class="flow-icon"><i class="fas fa-clipboard-list"></i></div>
+                        <div>
+                            <strong>2. 専門家が解決策を提示</strong><br>
+                            「この訓練をすれば改善します」→ 自分で考える機会が奪われる
+                        </div>
+                    </div>
+                    <div class="flow-arrow"><i class="fas fa-arrow-down"></i></div>
+                    <div class="flow-step">
+                        <div class="flow-icon"><i class="fas fa-user-clock"></i></div>
+                        <div>
+                            <strong>3. 利用者は指示待ち状態に</strong><br>
+                            「次は何をすればいいですか?」→ 依存関係の形成
+                        </div>
+                    </div>
+                    <div class="flow-arrow"><i class="fas fa-arrow-down"></i></div>
+                    <div class="flow-step">
+                        <div class="flow-icon"><i class="fas fa-ban"></i></div>
+                        <div>
+                            <strong>4. 自己効力感の低下</strong><br>
+                            「私は一人では何もできない」→ さらなる依存の強化
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div style="margin-top: 30px; padding: 25px; background: #fff3cd; border-radius: 10px; border-left: 5px solid #ffc107;">
+                <h4 style="color: #856404; margin-bottom: 15px;">
+                    <i class="fas fa-lightbulb"></i> 根本的な問題
+                </h4>
+                <p style="color: #856404;">
+                    この構造の問題は、<span class="highlight">支援者と利用者の間に「権力の非対称性」が存在すること</span>です。
+                    どんなに善意であっても、「私が判断してあげる」「私が教えてあげる」という姿勢は、
+                    相手の自己決定権を奪い、「あなたは一人では決められない人」というメッセージを暗黙に伝えてしまいます。
+                </p>
+            </div>
+        </div>
+
+        <!-- セクション3: エンパワメントとは -->
+        <div class="section">
+            <h2 class="section-title">
+                <i class="fas fa-seedling"></i>
+                エンパワメントとは何か
+            </h2>
+
+            <div class="definition-box">
+                <div class="main-text">
+                    エンパワメントとは、<br>
+                    人が本来持っている力を発揮できるようにすること
+                </div>
+                <div class="sub-text">
+                    英語の「Empower」は「力を与える」という意味ですが、<br>
+                    実際には<span class="highlight">「力を与える」のではなく「力を奪っていた構造を変える」</span>こと。<br>
+                    人はもともと力を持っているのに、社会の構造や支援の方法がその力を発揮できなくしていたのです。
+                </div>
+            </div>
+
+            <div class="key-point">
+                <h4 style="color: #27ae60; margin-bottom: 10px;">
+                    <i class="fas fa-check-circle"></i> 核心的な考え方
+                </h4>
+                <ul style="padding-left: 30px; margin-top: 15px;">
+                    <li><strong>人は本来、自分の人生をコントロールする力を持っている</strong></li>
+                    <li><strong>しかし、社会の構造や支援の方法がその力を奪ってきた</strong></li>
+                    <li><strong>支援者の役割は「教える」ことではなく「環境を整える」こと</strong></li>
+                    <li><strong>当事者こそが自分の専門家である</strong></li>
+                </ul>
+            </div>
+
+            <div style="margin-top: 40px;">
+                <h3 style="color: #FF6B6B; margin-bottom: 20px;">歴史的背景</h3>
+                <p>
+                    エンパワメントの概念は、1960-70年代の公民権運動・障害者運動・フェミニズム運動の中で生まれました。
+                    従来の支援は「専門家が問題を診断し、治療・矯正する」という<span class="highlight">パターナリズム（家父長主義）</span>的なものでした。
+                </p>
+                <p style="margin-top: 15px;">
+                    これに対し、当事者たちは「私たちのことを私たち抜きで決めるな（Nothing About Us Without Us）」と訴え、
+                    支援の構造そのものの変革を求めたのです。1976年、ソーシャルワーカーのBarbara Solomonが
+                    「Black Empowerment」で理論化して以降、福祉領域の中核概念となりました。
+                </p>
+            </div>
+        </div>
+
+        <!-- セクション4: 支援構造の転換 -->
+        <div class="section">
+            <h2 class="section-title">
+                <i class="fas fa-sync-alt"></i>
+                支援の構造転換
+            </h2>
+            <p>エンパワメントは、支援者と利用者の関係性を根本から変えます。</p>
+
+            <div class="structure-comparison">
+                <!-- 従来型 -->
+                <div class="structure-card old">
+                    <div class="structure-title">従来型支援</div>
+                    <div class="role-diagram">
+                        <div class="role" style="background: #e74c3c; color: white;">
+                            <i class="fas fa-user-tie"></i> 専門家<br>
+                            <small>問題を診断・指導する人</small>
+                        </div>
+                        <div class="arrow-down"><i class="fas fa-long-arrow-alt-down"></i></div>
+                        <div class="role">
+                            <i class="fas fa-user"></i> 利用者<br>
+                            <small>指示を受ける人</small>
+                        </div>
+                    </div>
+                    <div style="margin-top: 20px; font-size: 0.9em; color: #666;">
+                        <i class="fas fa-times-circle" style="color: #e74c3c;"></i> 一方向の関係<br>
+                        <i class="fas fa-times-circle" style="color: #e74c3c;"></i> 権力の非対称性<br>
+                        <i class="fas fa-times-circle" style="color: #e74c3c;"></i> 依存を生む
+                    </div>
+                </div>
+
+                <!-- エンパワメント型 -->
+                <div class="structure-card new">
+                    <div class="structure-title">エンパワメント型支援</div>
+                    <div class="role-diagram">
+                        <div class="role" style="background: #27ae60; color: white;">
+                            <i class="fas fa-user"></i> 当事者<br>
+                            <small>自分の人生の専門家</small>
+                        </div>
+                        <div class="arrow-double"><i class="fas fa-exchange-alt"></i></div>
+                        <div class="role" style="background: #FF8E53; color: white;">
+                            <i class="fas fa-hands-helping"></i> 支援者<br>
+                            <small>パートナー・触媒</small>
+                        </div>
+                    </div>
+                    <div style="margin-top: 20px; font-size: 0.9em; color: #666;">
+                        <i class="fas fa-check-circle" style="color: #27ae60;"></i> 双方向の関係<br>
+                        <i class="fas fa-check-circle" style="color: #27ae60;"></i> 対等なパートナーシップ<br>
+                        <i class="fas fa-check-circle" style="color: #27ae60;"></i> 自律を促す
+                    </div>
+                </div>
+            </div>
+
+            <div style="margin-top: 40px; padding: 25px; background: #e3f2fd; border-radius: 10px;">
+                <h4 style="color: #1976d2; margin-bottom: 15px;">
+                    <i class="fas fa-key"></i> 支援者の役割の変化
+                </h4>
+                <table style="width: 100%; border-collapse: collapse;">
+                    <tr style="background: white;">
+                        <td style="padding: 15px; border-radius: 5px; width: 50%;"><strong>従来:</strong> 問題解決者</td>
+                        <td style="padding: 15px;"><i class="fas fa-arrow-right" style="color: #FF6B6B;"></i></td>
+                        <td style="padding: 15px; border-radius: 5px; width: 50%; background: #fff9c4;"><strong>転換後:</strong> ファシリテーター</td>
+                    </tr>
+                    <tr style="height: 10px;"></tr>
+                    <tr style="background: white;">
+                        <td style="padding: 15px; border-radius: 5px;"><strong>従来:</strong> 知識の提供者</td>
+                        <td style="padding: 15px;"><i class="fas fa-arrow-right" style="color: #FF6B6B;"></i></td>
+                        <td style="padding: 15px; border-radius: 5px; background: #fff9c4;"><strong>転換後:</strong> 共同探索者</td>
+                    </tr>
+                    <tr style="height: 10px;"></tr>
+                    <tr style="background: white;">
+                        <td style="padding: 15px; border-radius: 5px;"><strong>従来:</strong> 指導者</td>
+                        <td style="padding: 15px;"><i class="fas fa-arrow-right" style="color: #FF6B6B;"></i></td>
+                        <td style="padding: 15px; border-radius: 5px; background: #fff9c4;"><strong>転換後:</strong> パートナー・触媒</td>
+                    </tr>
+                </table>
+            </div>
+        </div>
+
+        <!-- セクション5: 3つのレベル -->
+        <div class="section">
+            <h2 class="section-title">
+                <i class="fas fa-layer-group"></i>
+                エンパワメントの3つのレベル
+            </h2>
+            <p>エンパワメントは、個人の内面から社会参加まで、同心円状に広がる多層的なプロセスです。</p>
+
+            <div style="text-align: center; margin: 40px 0;">
+                <svg viewBox="0 0 400 400" style="max-width: 400px; width: 100%;">
+                    <!-- 外側の円: 行動的エンパワメント -->
+                    <circle cx="200" cy="200" r="180" fill="#a8edea" opacity="0.3" />
+                    <text x="200" y="50" text-anchor="middle" font-size="16" font-weight="700" fill="#2c3e50">
+                        レベル3: 行動的エンパワメント
+                    </text>
+                    <text x="200" y="70" text-anchor="middle" font-size="12" fill="#666">
+                        社会参加・権利擁護
+                    </text>
+                    
+                    <!-- 中間の円: 相互作用的エンパワメント -->
+                    <circle cx="200" cy="200" r="120" fill="#fed6e3" opacity="0.5" />
+                    <text x="200" y="120" text-anchor="middle" font-size="16" font-weight="700" fill="#2c3e50">
+                        レベル2: 相互作用的
+                    </text>
+                    <text x="200" y="138" text-anchor="middle" font-size="12" fill="#666">
+                        対人関係・リソース
+                    </text>
+                    
+                    <!-- 内側の円: 内的エンパワメント -->
+                    <circle cx="200" cy="200" r="60" fill="#ffd700" opacity="0.6" />
+                    <text x="200" y="195" text-anchor="middle" font-size="16" font-weight="700" fill="#2c3e50">
+                        レベル1
+                    </text>
+                    <text x="200" y="212" text-anchor="middle" font-size="14" fill="#2c3e50">
+                        内的
+                    </text>
+                </svg>
+            </div>
+
+            <div class="levels-container">
+                <!-- レベル1: 内的エンパワメント -->
+                <div class="level-accordion">
+                    <div class="level-header" onclick="toggleLevel('level1')">
+                        <div class="level-title-group">
+                            <div class="level-icon">🌱</div>
+                            <div>
+                                <div class="level-title">レベル1: 内的エンパワメント</div>
+                                <div style="font-size: 0.9em; opacity: 0.9;">個人の内面で起こる変化</div>
+                            </div>
+                        </div>
+                        <div class="level-toggle" id="toggle-level1"><i class="fas fa-chevron-down"></i></div>
+                    </div>
+                    <div class="level-content" id="content-level1">
+                        <div class="level-detail">
+                            <h4><i class="fas fa-star"></i> 自己効力感の向上</h4>
+                            <p>「私にもできる」「やってみよう」という感覚が育つ</p>
+                            <ul class="example-list">
+                                <li>小さな成功体験の積み重ね</li>
+                                <li>自分の強みの再発見</li>
+                                <li>失敗を「学び」として捉え直す</li>
+                            </ul>
+                        </div>
+
+                        <div class="level-detail">
+                            <h4><i class="fas fa-eye"></i> 批判的意識の獲得</h4>
+                            <p>「問題は自分のせいだけではない」という気づき</p>
+                            <ul class="example-list">
+                                <li>社会的障壁の存在を認識する</li>
+                                <li>「できない」のは環境のせいかもしれないと理解する</li>
+                                <li>自己責任論から脱却する</li>
+                            </ul>
+                        </div>
+
+                        <div class="level-detail">
+                            <h4><i class="fas fa-road"></i> 選択肢の認識</h4>
+                            <p>「別のやり方がある」「選べる」と知ること</p>
+                            <ul class="example-list">
+                                <li>情報へのアクセス</li>
+                                <li>複数の選択肢を知る</li>
+                                <li>自分で選ぶ経験をする</li>
+                            </ul>
+                        </div>
+
+                        <div style="margin-top: 25px; padding: 20px; background: #fff9c4; border-radius: 10px;">
+                            <strong>支援者がすべきこと:</strong>
+                            <ul style="padding-left: 25px; margin-top: 10px;">
+                                <li>達成可能な目標設定を一緒に考える</li>
+                                <li>「できたこと」に焦点を当てるフィードバック</li>
+                                <li>選択肢を提示し、選ぶ機会を提供する</li>
+                                <li>「あなたの感じ方は正しい」と承認する</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- レベル2: 相互作用的エンパワメント -->
+                <div class="level-accordion">
+                    <div class="level-header" onclick="toggleLevel('level2')">
+                        <div class="level-title-group">
+                            <div class="level-icon">🤝</div>
+                            <div>
+                                <div class="level-title">レベル2: 相互作用的エンパワメント</div>
+                                <div style="font-size: 0.9em; opacity: 0.9;">他者との関係で起こる変化</div>
+                            </div>
+                        </div>
+                        <div class="level-toggle" id="toggle-level2"><i class="fas fa-chevron-down"></i></div>
+                    </div>
+                    <div class="level-content" id="content-level2">
+                        <div class="level-detail">
+                            <h4><i class="fas fa-key"></i> リソースへのアクセス</h4>
+                            <p>必要な情報・支援・機会に繋がる</p>
+                            <ul class="example-list">
+                                <li>情報の透明性を確保する</li>
+                                <li>制度・サービスの使い方を学ぶ</li>
+                                <li>専門家に質問する力をつける</li>
+                            </ul>
+                        </div>
+
+                        <div class="level-detail">
+                            <h4><i class="fas fa-users"></i> ネットワーク構築</h4>
+                            <p>孤立から脱却し、相互支援関係を築く</p>
+                            <ul class="example-list">
+                                <li>ピアサポートグループへの参加</li>
+                                <li>同じ経験をした仲間との出会い</li>
+                                <li>「自分だけじゃない」という実感</li>
+                            </ul>
+                        </div>
+
+                        <div class="level-detail">
+                            <h4><i class="fas fa-puzzle-piece"></i> 協働的問題解決</h4>
+                            <p>支援者や仲間と一緒に解決策を探る</p>
+                            <ul class="example-list">
+                                <li>「答えを与える」のではなく「一緒に考える」</li>
+                                <li>当事者の経験知を尊重する</li>
+                                <li>試行錯誤のプロセスを支える</li>
+                            </ul>
+                        </div>
+
+                        <div style="margin-top: 25px; padding: 20px; background: #fff9c4; border-radius: 10px;">
+                            <strong>支援者がすべきこと:</strong>
+                            <ul style="padding-left: 25px; margin-top: 10px;">
+                                <li>情報を隠さず、透明性を保つ</li>
+                                <li>ピア同士が繋がる場を作る</li>
+                                <li>「教える」ではなく「一緒に探す」姿勢</li>
+                                <li>当事者の経験知を専門知と同等に扱う</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- レベル3: 行動的エンパワメント -->
+                <div class="level-accordion">
+                    <div class="level-header" onclick="toggleLevel('level3')">
+                        <div class="level-title-group">
+                            <div class="level-icon">🚀</div>
+                            <div>
+                                <div class="level-title">レベル3: 行動的エンパワメント</div>
+                                <div style="font-size: 0.9em; opacity: 0.9;">社会参加・社会変革への行動</div>
+                            </div>
+                        </div>
+                        <div class="level-toggle" id="toggle-level3"><i class="fas fa-chevron-down"></i></div>
+                    </div>
+                    <div class="level-content" id="content-level3">
+                        <div class="level-detail">
+                            <h4><i class="fas fa-megaphone"></i> 権利擁護（アドボカシー）</h4>
+                            <p>自分や他者の権利を主張する</p>
+                            <ul class="example-list">
+                                <li>職場での合理的配慮を求める</li>
+                                <li>不当な扱いに声を上げる</li>
+                                <li>自己権利擁護（セルフアドボカシー）の実践</li>
+                            </ul>
+                        </div>
+
+                        <div class="level-detail">
+                            <h4><i class="fas fa-vote-yea"></i> 社会変革への参加</h4>
+                            <p>制度や仕組みを変える活動に関わる</p>
+                            <ul class="example-list">
+                                <li>当事者団体への参加</li>
+                                <li>政策提言活動</li>
+                                <li>「当事者抜きで決めない」を実現する</li>
+                            </ul>
+                        </div>
+
+                        <div class="level-detail">
+                            <h4><i class="fas fa-hands-helping"></i> コミュニティ形成</h4>
+                            <p>支え合いの場を自ら作る</p>
+                            <ul class="example-list">
+                                <li>ピアサポートグループの運営</li>
+                                <li>経験を後続の人に伝える</li>
+                                <li>相互エンパワメントの循環を生む</li>
+                            </ul>
+                        </div>
+
+                        <div style="margin-top: 25px; padding: 20px; background: #fff9c4; border-radius: 10px;">
+                            <strong>支援者がすべきこと:</strong>
+                            <ul style="padding-left: 25px; margin-top: 10px;">
+                                <li>リスクテイクを支える（失敗しても安全な環境）</li>
+                                <li>当事者活動への参加を後押しする</li>
+                                <li>権利擁護の方法を一緒に学ぶ</li>
+                                <li>支援者自身が社会変革の視点を持つ</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div style="margin-top: 40px; padding: 25px; background: #e8f5e9; border-radius: 10px; border-left: 5px solid #27ae60;">
+                <h4 style="color: #27ae60; margin-bottom: 15px;">
+                    <i class="fas fa-info-circle"></i> 重要なポイント
+                </h4>
+                <p>
+                    これら3つのレベルは<span class="highlight">順番に進むものではなく、同時並行で進む</span>ものです。
+                    また、一度達成したら終わりではなく、状況に応じて行ったり来たりする<span class="highlight">循環的なプロセス</span>です。
+                </p>
+                <p style="margin-top: 15px;">
+                    支援者は、利用者が今どのレベルで何を必要としているかを、本人と一緒に探りながら支援します。
+                </p>
+            </div>
+        </div>
+
+        <!-- セクション6: 実践ガイド -->
+        <div class="section">
+            <h2 class="section-title">
+                <i class="fas fa-compass"></i>
+                就労移行支援での実践ガイド
+            </h2>
+            <p>エンパワメントの理念を、実際の支援場面でどう実践するか。具体例で見ていきましょう。</p>
+
+            <div class="practice-grid">
+                <!-- 実践1: 目標設定 -->
+                <div class="practice-card">
+                    <h4><i class="fas fa-bullseye"></i> 目標設定の場面</h4>
+                    
+                    <div class="practice-example bad">
+                        <div class="label">× 従来型</div>
+                        「検査結果から、あなたには軽作業が向いています。まずは作業訓練から始めましょう」
+                    </div>
+                    
+                    <div class="practice-example good">
+                        <div class="label">○ エンパワメント型</div>
+                        「どんな仕事に興味がありますか？興味のある分野をいくつか体験して、感じたことを一緒に振り返りましょう」
+                    </div>
+                    
+                    <div style="margin-top: 15px; padding: 15px; background: #e3f2fd; border-radius: 8px; font-size: 0.9em;">
+                        <strong>ポイント:</strong> 本人の意思を出発点にし、探索のプロセスを支える
+                    </div>
+                </div>
+
+                <!-- 実践2: 困難への対応 -->
+                <div class="practice-card">
+                    <h4><i class="fas fa-tools"></i> 困難への対応</h4>
+                    
+                    <div class="practice-example bad">
+                        <div class="label">× 従来型</div>
+                        「この手順通りにやれば大丈夫です。まずはこれを覚えてください」
+                    </div>
+                    
+                    <div class="practice-example good">
+                        <div class="label">○ エンパワメント型</div>
+                        「この作業で困っていることは何ですか？どうすればやりやすくなると思いますか？一緒に工夫を考えてみましょう」
+                    </div>
+                    
+                    <div style="margin-top: 15px; padding: 15px; background: #e3f2fd; border-radius: 8px; font-size: 0.9em;">
+                        <strong>ポイント:</strong> 答えを与えるのではなく、本人の中にある答えを引き出す
+                    </div>
+                </div>
+
+                <!-- 実践3: 失敗への対応 -->
+                <div class="practice-card">
+                    <h4><i class="fas fa-chart-line"></i> 失敗への対応</h4>
+                    
+                    <div class="practice-example bad">
+                        <div class="label">× 従来型</div>
+                        「やり方が間違っていました。次はこうしてください」
+                    </div>
+                    
+                    <div class="practice-example good">
+                        <div class="label">○ エンパワメント型</div>
+                        「やってみてどうでしたか？何が難しかったですか？次はどう試してみたいですか？」
+                    </div>
+                    
+                    <div style="margin-top: 15px; padding: 15px; background: #e3f2fd; border-radius: 8px; font-size: 0.9em;">
+                        <strong>ポイント:</strong> 失敗を「学びの機会」として、次の行動を本人が選ぶ
+                    </div>
+                </div>
+
+                <!-- 実践4: 情報提供 -->
+                <div class="practice-card">
+                    <h4><i class="fas fa-info"></i> 情報提供</h4>
+                    
+                    <div class="practice-example bad">
+                        <div class="label">× 従来型</div>
+                        「この情報は難しいので、結論だけ伝えます。〇〇することになりました」
+                    </div>
+                    
+                    <div class="practice-example good">
+                        <div class="label">○ エンパワメント型</div>
+                        「こういう情報があります（資料を一緒に見る）。これを見てどう感じますか？選択肢についてもっと知りたいことはありますか？」
+                    </div>
+                    
+                    <div style="margin-top: 15px; padding: 15px; background: #e3f2fd; border-radius: 8px; font-size: 0.9em;">
+                        <strong>ポイント:</strong> 情報の透明性を保ち、理解を確認しながら進める
+                    </div>
+                </div>
+
+                <!-- 実践5: 強みの発見 -->
+                <div class="practice-card">
+                    <h4><i class="fas fa-star"></i> 強みの発見</h4>
+                    
+                    <div class="practice-example bad">
+                        <div class="label">× 従来型</div>
+                        「苦手なことを克服するために、この訓練をしましょう」
+                    </div>
+                    
+                    <div class="practice-example good">
+                        <div class="label">○ エンパワメント型</div>
+                        「今日の作業で『自分でもうまくできた』と感じたことはありますか？それはなぜだと思いますか？」
+                    </div>
+                    
+                    <div style="margin-top: 15px; padding: 15px; background: #e3f2fd; border-radius: 8px; font-size: 0.9em;">
+                        <strong>ポイント:</strong> ストレングスモデル - 強みに焦点を当てる
+                    </div>
+                </div>
+
+                <!-- 実践6: 合理的配慮 -->
+                <div class="practice-card">
+                    <h4><i class="fas fa-universal-access"></i> 合理的配慮</h4>
+                    
+                    <div class="practice-example bad">
+                        <div class="label">× 従来型</div>
+                        「あなたにはこの配慮が必要だと思います。企業に伝えておきます」
+                    </div>
+                    
+                    <div class="practice-example good">
+                        <div class="label">○ エンパワメント型</div>
+                        「どんな環境だと働きやすいですか？どんな配慮があれば力を発揮できそうですか？一緒に企業に伝える言葉を考えましょう」
+                    </div>
+                    
+                    <div style="margin-top: 15px; padding: 15px; background: #e3f2fd; border-radius: 8px; font-size: 0.9em;">
+                        <strong>ポイント:</strong> 自己権利擁護のスキルを育てる
+                    </div>
+                </div>
+            </div>
+
+            <div style="margin-top: 40px; padding: 30px; background: linear-gradient(135deg, #a8edea 0%, #fed6e3 100%); border-radius: 15px;">
+                <h3 style="color: #2c3e50; margin-bottom: 20px;">
+                    <i class="fas fa-lightbulb"></i> 共通する実践原則
+                </h3>
+                <ul style="padding-left: 25px; line-height: 2;">
+                    <li><strong>質問形で対話する:</strong> 「〇〇してください」ではなく「どうしたいですか？」</li>
+                    <li><strong>選択肢を示す:</strong> 一つの正解ではなく、複数の選択肢</li>
+                    <li><strong>プロセスを尊重する:</strong> 結果よりも、自分で決めるプロセスが重要</li>
+                    <li><strong>小さな成功を積む:</strong> 達成可能な目標設定で自己効力感を育てる</li>
+                    <li><strong>失敗を許容する:</strong> 試行錯誤は学びのプロセス</li>
+                    <li><strong>当事者の経験知を尊重する:</strong> 「あなたが一番よく分かっている」</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- セクション7: 批判的視点 -->
+        <div class="section">
+            <h2 class="section-title">
+                <i class="fas fa-balance-scale"></i>
+                批判的視点: 限界と注意点
+            </h2>
+            <p>エンパワメントは重要な概念ですが、万能ではありません。批判的に理解することが、適切な実践に繋がります。</p>
+
+            <div class="critical-section">
+                <h3 style="margin-bottom: 25px; color: #2c3e50;">エンパワメントの限界と課題</h3>
+
+                <div class="warning-box">
+                    <h4><i class="fas fa-exclamation-circle"></i> 1. 概念の曖昧さ</h4>
+                    <p>
+                        「エンパワメント」は抽象的な概念であり、<span class="highlight">何をすればエンパワメントになるのか明確でない</span>ことがあります。
+                        そのため、実践者によって解釈が大きく異なり、場合によっては従来型の支援と変わらないこともあります。
+                    </p>
+                    <p style="margin-top: 10px; font-weight: 600; color: #d35400;">
+                        → 対策: 具体的な行動指針を持ち、定期的に振り返る
+                    </p>
+                </div>
+
+                <div class="warning-box">
+                    <h4><i class="fas fa-exclamation-circle"></i> 2. 「エンパワメントしてあげる」という矛盾</h4>
+                    <p>
+                        「私があなたをエンパワメントします」という時点で、<span class="highlight">権力関係が存在している</span>ことになります。
+                        本当のエンパワメントは、支援者が「力を与える」のではなく、「力を奪っていた構造を取り除く」ことです。
+                    </p>
+                    <p style="margin-top: 10px; font-weight: 600; color: #d35400;">
+                        → 対策: 「支援者も学び、変わる」姿勢を持つ
+                    </p>
+                </div>
+
+                <div class="warning-box">
+                    <h4><i class="fas fa-exclamation-circle"></i> 3. 個人主義的な批判</h4>
+                    <p>
+                        エンパワメントが「個人の能力向上」に偏ると、<span class="highlight">構造的な問題を個人の責任にすり替える</span>危険性があります。
+                        例えば「就職できないのは、あなたがエンパワーされていないから」という誤った解釈は、
+                        社会の障壁（差別、合理的配慮の不足など）を見えなくしてしまいます。
+                    </p>
+                    <p style="margin-top: 10px; font-weight: 600; color: #d35400;">
+                        → 対策: 社会変革の視点を常に持つ（レベル3を忘れない）
+                    </p>
+                </div>
+
+                <div class="warning-box">
+                    <h4><i class="fas fa-exclamation-circle"></i> 4. 文化的配慮の欠如</h4>
+                    <p>
+                        エンパワメントは、自己主張や自律を重視する<span class="highlight">西洋的価値観</span>に基づいています。
+                        日本の文化では「和を尊ぶ」「控えめ」が美徳とされることもあり、
+                        一律に「自己主張すべき」と押し付けることは、文化的暴力になりかねません。
+                    </p>
+                    <p style="margin-top: 10px; font-weight: 600; color: #d35400;">
+                        → 対策: 本人の価値観や文化的背景を尊重する
+                    </p>
+                </div>
+
+                <div class="warning-box">
+                    <h4><i class="fas fa-exclamation-circle"></i> 5. 時間とリソースの制約</h4>
+                    <p>
+                        エンパワメント型支援は、<span class="highlight">時間がかかります</span>。「答えを与える」方が早く、効率的に見えます。
+                        しかし、短期的な効率を追求すると、長期的には依存を生み、本人の成長機会を奪います。
+                    </p>
+                    <p style="margin-top: 10px; font-weight: 600; color: #d35400;">
+                        → 対策: 組織全体でエンパワメントの価値を共有し、時間を確保する
+                    </p>
+                </div>
+
+                <div class="warning-box">
+                    <h4><i class="fas fa-exclamation-circle"></i> 6. エビデンスの限界</h4>
+                    <p>
+                        エンパワメントの効果を<span class="highlight">科学的に測定するのは難しい</span>です。
+                        数値化しにくい「主観的な力の感覚」が核心だからです。
+                    </p>
+                    <p style="margin-top: 10px;">
+                        メンタルヘルス領域では自己効力感向上のエビデンスがある程度蓄積されていますが、
+                        RCT（ランダム化比較試験）などの厳密な研究は限られており、
+                        <strong>エンパワメントそのものの効果を直接証明する強固なエビデンスは不足しています。</strong>
+                    </p>
+                    <p style="margin-top: 10px;">
+                        しかし、これは「効果がない」ことを意味しません。
+                        人権や尊厳といった<span class="highlight">価値の問題</span>は、必ずしもRCTで証明する必要はありません。
+                        エンパワメントは、「効果的な技法」である以前に、<strong>「人として当然の権利を尊重する姿勢」</strong>なのです。
+                    </p>
+                    <p style="margin-top: 10px; font-weight: 600; color: #d35400;">
+                        → 対策: エビデンスの限界を認めつつ、人権擁護の価値観として大切にする
+                    </p>
+                </div>
+            </div>
+
+            <div style="margin-top: 40px; padding: 30px; background: #fff3cd; border-radius: 15px; border-left: 5px solid #ffc107;">
+                <h4 style="color: #856404; margin-bottom: 15px;">
+                    <i class="fas fa-shield-alt"></i> 濫用を防ぐために
+                </h4>
+                <p style="color: #856404;">
+                    エンパワメントの名のもとに、<span class="highlight">支援を放棄する</span>ことがあってはいけません。
+                    「自分で決めなさい」と突き放すのはエンパワメントではなく、ネグレクトです。
+                </p>
+                <ul style="padding-left: 25px; margin-top: 15px; color: #856404;">
+                    <li>情報提供、選択肢の提示、探索の伴走は支援者の責任</li>
+                    <li>本人が望む時は、具体的なアドバイスも必要</li>
+                    <li>「支援者の都合」でエンパワメントを使わない</li>
+                    <li>緊急時や危機的状況では、適切に介入する</li>
+                </ul>
+            </div>
+
+            <div style="margin-top: 40px; padding: 30px; background: #e3f2fd; border-radius: 15px; border-left: 5px solid #2196f3;">
+                <h4 style="color: #1565c0; margin-bottom: 15px;">
+                    <i class="fas fa-users"></i> 最も重要な視点: 障害は社会側にある
+                </h4>
+                <p style="color: #1565c0;">
+                    エンパワメントの根底には、<span class="highlight">「障害は個人ではなく社会の側にある」</span>という社会モデルの考え方があります。
+                </p>
+                <p style="color: #1565c0; margin-top: 15px;">
+                    例えば、車椅子ユーザーが建物に入れないのは「車椅子を使っているから」ではなく、
+                    「段差があるから」です。問題は個人の身体ではなく、社会の構造にあります。
+                </p>
+                <p style="color: #1565c0; margin-top: 15px;">
+                    就労支援においても、「就職できない原因は本人の能力不足」と考えるのではなく、
+                    <strong>「社会の側に何か障壁があるのではないか」</strong>という視点を常に持つことが重要です。
+                    エンパワメントとは、個人を変えることではなく、<span class="highlight">個人を取り巻く環境や関係性を変えること</span>なのです。
+                </p>
+            </div>
+        </div>
+
+        <!-- セクション8: セルフチェック -->
+        <div class="section">
+            <h2 class="section-title">
+                <i class="fas fa-clipboard-check"></i>
+                実践セルフチェックリスト
+            </h2>
+            <p>自分の支援がエンパワメント的かどうか、定期的に振り返りましょう。</p>
+
+            <div class="checklist">
+                <h3 style="margin-bottom: 20px; color: #2c3e50;">日々の支援でチェック</h3>
+                
+                <div class="checklist-item" onclick="toggleCheck(this)">
+                    <div class="checkbox"></div>
+                    <div>
+                        <strong>利用者の意思を出発点にしている</strong><br>
+                        <span style="font-size: 0.9em; color: #666;">「私が決める」ではなく「あなたはどう思う？」から始める</span>
+                    </div>
+                </div>
+
+                <div class="checklist-item" onclick="toggleCheck(this)">
+                    <div class="checkbox"></div>
+                    <div>
+                        <strong>複数の選択肢を示している</strong><br>
+                        <span style="font-size: 0.9em; color: #666;">一つの正解を押し付けず、選ぶ機会を提供する</span>
+                    </div>
+                </div>
+
+                <div class="checklist-item" onclick="toggleCheck(this)">
+                    <div class="checkbox"></div>
+                    <div>
+                        <strong>情報を透明に共有している</strong><br>
+                        <span style="font-size: 0.9em; color: #666;">「難しいから」と情報を隠さない</span>
+                    </div>
+                </div>
+
+                <div class="checklist-item" onclick="toggleCheck(this)">
+                    <div class="checkbox"></div>
+                    <div>
+                        <strong>質問形で対話している</strong><br>
+                        <span style="font-size: 0.9em; color: #666;">指示ではなく質問で、本人の考えを引き出す</span>
+                    </div>
+                </div>
+
+                <div class="checklist-item" onclick="toggleCheck(this)">
+                    <div class="checkbox"></div>
+                    <div>
+                        <strong>小さな成功に焦点を当てている</strong><br>
+                        <span style="font-size: 0.9em; color: #666;">「できなかったこと」より「できたこと」をフィードバック</span>
+                    </div>
+                </div>
+
+                <div class="checklist-item" onclick="toggleCheck(this)">
+                    <div class="checkbox"></div>
+                    <div>
+                        <strong>失敗を許容し、学びに変えている</strong><br>
+                        <span style="font-size: 0.9em; color: #666;">失敗を責めず、「何が学べたか」を一緒に考える</span>
+                    </div>
+                </div>
+
+                <div class="checklist-item" onclick="toggleCheck(this)">
+                    <div class="checkbox"></div>
+                    <div>
+                        <strong>当事者の経験知を尊重している</strong><br>
+                        <span style="font-size: 0.9em; color: #666;">「あなたが一番よく分かっている」と認める</span>
+                    </div>
+                </div>
+
+                <div class="checklist-item" onclick="toggleCheck(this)">
+                    <div class="checkbox"></div>
+                    <div>
+                        <strong>リスクテイクを支えている</strong><br>
+                        <span style="font-size: 0.9em; color: #666;">失敗しても安全な環境を作り、挑戦を応援する</span>
+                    </div>
+                </div>
+
+                <div class="checklist-item" onclick="toggleCheck(this)">
+                    <div class="checkbox"></div>
+                    <div>
+                        <strong>社会の障壁を意識している</strong><br>
+                        <span style="font-size: 0.9em; color: #666;">個人の問題だけでなく、構造的問題にも目を向ける</span>
+                    </div>
+                </div>
+
+                <div class="checklist-item" onclick="toggleCheck(this)">
+                    <div class="checkbox"></div>
+                    <div>
+                        <strong>自分自身も学び続けている</strong><br>
+                        <span style="font-size: 0.9em; color: #666;">支援者も利用者から学び、変わっていく姿勢を持つ</span>
+                    </div>
+                </div>
+            </div>
+
+            <div style="margin-top: 30px; padding: 25px; background: #e8f5e9; border-radius: 10px;">
+                <p style="color: #27ae60; font-weight: 600;">
+                    <i class="fas fa-info-circle"></i> すべてにチェックが入る必要はありません。
+                    日々の実践の中で、少しずつエンパワメント的な関わりを増やしていくことが大切です。
+                </p>
+            </div>
+        </div>
+
+        <!-- セクション9: リソース -->
+        <div class="section">
+            <h2 class="section-title">
+                <i class="fas fa-book"></i>
+                さらに学ぶための情報源
+            </h2>
+
+            <ul class="resource-list">
+                <li class="resource-item">
+                    <a href="https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/hukushi_kaigo/shougaishahukushi/" target="_blank">
+                        <i class="fas fa-external-link-alt"></i>
+                        厚生労働省 障害者福祉
+                    </a>
+                    <div class="resource-description">
+                        障害者支援に関する制度、政策の公式情報
+                    </div>
+                </li>
+
+                <li class="resource-item">
+                    <a href="https://www.dinf.ne.jp/" target="_blank">
+                        <i class="fas fa-external-link-alt"></i>
+                        障害保健福祉研究情報システム（DINF）
+                    </a>
+                    <div class="resource-description">
+                        障害分野の研究情報、国際動向
+                    </div>
+                </li>
+
+                <li class="resource-item">
+                    <a href="https://www.jeed.go.jp/" target="_blank">
+                        <i class="fas fa-external-link-alt"></i>
+                        独立行政法人高齢・障害・求職者雇用支援機構（JEED）
+                    </a>
+                    <div class="resource-description">
+                        就労支援に関する調査研究、マニュアル
+                    </div>
+                </li>
+
+                <li class="resource-item">
+                    <div style="color: #2c3e50;">
+                        <i class="fas fa-book-open"></i>
+                        <strong>推薦図書</strong>
+                    </div>
+                    <div class="resource-description">
+                        ・久保紘章・副田あけみ編『エンパワメント実践の理論と技法』(中央法規出版, 2003)<br>
+                        ・Barbara Solomon『Black Empowerment』(1976) - エンパワメント理論の古典<br>
+                        ・パウロ・フレイレ『被抑圧者の教育学』(亜紀書房, 2011) - 批判的意識の概念
+                    </div>
+                </li>
+
+                <li class="resource-item">
+                    <div style="color: #2c3e50;">
+                        <i class="fas fa-search"></i>
+                        <strong>キーワード検索</strong>
+                    </div>
+                    <div class="resource-description">
+                        「エンパワメント」「ストレングスモデル」「リカバリー」「自己決定支援」「権利擁護」などで検索すると、関連情報が見つかります
+                    </div>
+                </li>
+            </ul>
+
+            <div style="margin-top: 40px; padding: 25px; background: linear-gradient(135deg, #FF6B6B 0%, #FF8E53 100%); border-radius: 15px; color: white;">
+                <h4 style="margin-bottom: 15px;">
+                    <i class="fas fa-comments"></i> 組織内での学び合い
+                </h4>
+                <p>
+                    エンパワメントは一人で実践するより、チームで学び合うことが効果的です。
+                    ケース会議や勉強会で、「今日の支援はエンパワメント的だったか？」を振り返る時間を持ちましょう。
+                </p>
+                <p style="margin-top: 15px;">
+                    支援者同士が対等に意見を交わし、互いに学び合う関係性自体が、
+                    利用者へのエンパワメント的支援のモデルになります。
+                </p>
+            </div>
+        </div>
+
+        <!-- フッター -->
+        <div class="footer">
+            <p>この資料は教育を目的として作成されました</p>
+            <p style="margin-top: 10px; font-size: 0.85em; opacity: 0.8;">
+                エンパワメントの実践は、一人ひとりの尊厳を守り、<br>
+                本人の力を信じることから始まります
+            </p>
+        </div>
+    </div>
+
+    <script>
+        // 展開ボタン
+        function toggleExpand(id) {
+            const content = document.getElementById(id);
+            content.classList.toggle('active');
+        }
+
+        // アコーディオン
+        function toggleLevel(levelId) {
+            const content = document.getElementById('content-' + levelId);
+            const toggle = document.getElementById('toggle-' + levelId);
+            
+            content.classList.toggle('active');
+            toggle.classList.toggle('active');
+        }
+
+        // チェックリスト
+        function toggleCheck(element) {
+            element.classList.toggle('checked');
+            const checkbox = element.querySelector('.checkbox');
+            if (element.classList.contains('checked')) {
+                checkbox.innerHTML = '<i class="fas fa-check"></i>';
+            } else {
+                checkbox.innerHTML = '';
+            }
+        }
+    </script>
+<p style="margin:0;padding:20px 24px;background:#eff1f1;color:#2c3235;font:15px/1.9 'Hiragino Sans','Noto Sans JP',sans-serif;text-align:center;position:relative;z-index:1"><a href="/zukai/" style="color:#2f5d73;text-decoration:underline;text-underline-offset:4px">図解の一覧へ戻る</a></p></body>
+</html>

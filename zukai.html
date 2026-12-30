@@ -1,0 +1,17 @@
+---
+layout: default
+title: 図解
+image: /assets/ogp/zukai.png
+description: 支援や心理学、哲学について作ってきた図解の一覧です。
+permalink: /zukai/
+---
+{% assign groups = site.data.zukai | group_by: "category" %}
+<div class="in wide">
+  <h1>図解</h1>
+  <p class="sub">支援や心理学、哲学について作ってきた図解です。それぞれ別のページで開きます。制度や研究の内容は、作った時点のものです。関連するノートの終わりにも、同じ図解を載せています。</p>
+  <nav class="cats" aria-label="分類">{% for g in groups %}<a href="#z{{ forloop.index }}">{{ g.name }}<small>{{ g.items.size }}</small></a>{% endfor %}</nav>
+  {% for g in groups %}
+  <section class="cat" id="z{{ forloop.index }}"><h2>{{ g.name }}</h2>
+  <ul class="notes">{% for z in g.items %}<li><a href="{{ z.url | relative_url }}"><b>{{ z.title }}</b>{% if z.description %}<span class="d">{{ z.description }}</span>{% endif %}</a></li>{% endfor %}</ul></section>
+  {% endfor %}
+</div>

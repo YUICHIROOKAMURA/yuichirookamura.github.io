@@ -1,0 +1,1762 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>愛着障害 ― 実践リファレンス</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@300;400;500;700&family=Noto+Serif+JP:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --navy:#1B2A38;
+  --navy-soft:#2C3F52;
+  --teal:#1E6E66;
+  --teal-light:#2E8E84;
+  --teal-pale:#E4EFEC;
+  --amber:#B97D33;
+  --amber-pale:#F5EADA;
+  --cream:#F6F1E7;
+  --cream-deep:#EDE6D8;
+  --white:#FFFFFF;
+  --gray:#6B7785;
+  --line:#D8D2C4;
+  --red:#A6432F;
+  --red-pale:#F5E3DE;
+  --maxw:940px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  font-family:'Noto Sans JP',sans-serif;
+  background:var(--cream);
+  color:var(--navy);
+  line-height:1.9;
+  font-weight:400;
+  -webkit-font-smoothing:antialiased;
+}
+.wrap{max-width:var(--maxw);margin:0 auto;padding:0 24px}
+
+/* ---------- progress ---------- */
+#progress{position:fixed;top:0;left:0;height:3px;background:var(--teal);width:0%;z-index:200;transition:width .1s linear}
+
+/* ---------- nav ---------- */
+#nav{position:sticky;top:0;background:rgba(27,42,56,.97);z-index:150;backdrop-filter:blur(6px);border-bottom:1px solid rgba(255,255,255,.1)}
+#nav .navinner{max-width:var(--maxw);margin:0 auto;display:flex;overflow-x:auto;gap:2px;padding:0 12px;scrollbar-width:none}
+#nav .navinner::-webkit-scrollbar{display:none}
+#nav button{
+  background:none;border:none;color:#B9C4CE;font-family:inherit;font-size:12px;
+  padding:13px 11px;white-space:nowrap;cursor:pointer;border-bottom:2px solid transparent;
+  transition:color .2s,border-color .2s;letter-spacing:.02em;
+}
+#nav button:hover{color:var(--white)}
+#nav button.active{color:var(--white);border-bottom-color:var(--amber)}
+
+/* ---------- hero ---------- */
+#hero{
+  background:linear-gradient(165deg,#152331 0%,#1B2A38 45%,#24384A 100%);
+  color:var(--cream);padding:88px 0 76px;position:relative;overflow:hidden;
+}
+#hero::after{
+  content:"";position:absolute;right:-120px;top:-100px;width:440px;height:440px;
+  border-radius:50%;border:1px solid rgba(255,255,255,.07);
+}
+#hero::before{
+  content:"";position:absolute;right:-40px;bottom:-180px;width:320px;height:320px;
+  border-radius:50%;border:1px solid rgba(46,142,132,.22);
+}
+.eyebrow{
+  font-size:11px;letter-spacing:.28em;color:var(--amber);
+  font-weight:500;margin-bottom:22px;
+}
+#hero h1{
+  font-family:'Noto Serif JP',serif;font-size:clamp(30px,6.4vw,50px);
+  font-weight:700;line-height:1.32;margin-bottom:26px;letter-spacing:.01em;
+}
+#hero h1 em{font-style:normal;color:var(--teal-light)}
+.hero-lead{font-size:15.5px;line-height:2.05;color:#CFD8DF;max-width:660px;font-weight:300}
+.hero-lead strong{color:var(--white);font-weight:500}
+.hero-meta{
+  margin-top:38px;padding-top:24px;border-top:1px solid rgba(255,255,255,.14);
+  font-size:12px;color:#8B99A6;line-height:1.9;
+}
+
+/* ---------- section ---------- */
+section{padding:74px 0;border-bottom:1px solid var(--line)}
+section:nth-of-type(even){background:var(--white)}
+.snum{
+  display:inline-block;font-family:'Noto Serif JP',serif;font-size:12px;
+  color:var(--amber);letter-spacing:.2em;margin-bottom:12px;font-weight:600;
+}
+h2{
+  font-family:'Noto Serif JP',serif;font-size:clamp(21px,4.3vw,30px);
+  font-weight:700;line-height:1.5;margin-bottom:18px;letter-spacing:.01em;
+}
+h3{
+  font-family:'Noto Serif JP',serif;font-size:17.5px;font-weight:600;
+  margin:34px 0 14px;line-height:1.6;
+}
+p{font-size:15px;line-height:2.05;margin-bottom:16px}
+p.lead{font-size:16px;color:var(--navy-soft);line-height:2.1}
+strong{font-weight:700}
+.hl{background:linear-gradient(transparent 62%,var(--amber-pale) 62%);font-weight:500}
+.hl-t{background:linear-gradient(transparent 62%,var(--teal-pale) 62%);font-weight:500}
+
+/* ---------- reveal ---------- */
+.rv{opacity:0;transform:translateY(22px);transition:opacity .7s ease,transform .7s ease}
+.rv.in{opacity:1;transform:none}
+
+/* ---------- badge ---------- */
+.badge{
+  display:inline-flex;align-items:center;gap:5px;font-size:10.5px;font-weight:500;
+  padding:3px 9px;border-radius:11px;letter-spacing:.06em;vertical-align:middle;
+  white-space:nowrap;
+}
+.b-high{background:var(--teal-pale);color:#16564F;border:1px solid #A9CDC7}
+.b-mid{background:var(--amber-pale);color:#8A5A1E;border:1px solid #DFC49A}
+.b-low{background:#EFEFF1;color:#5B6570;border:1px solid #D2D5D9}
+.badge .dot{width:5px;height:5px;border-radius:50%;background:currentColor;flex:none}
+
+/* ---------- cards ---------- */
+.card{
+  background:var(--white);border:1px solid var(--line);border-radius:9px;
+  padding:26px 24px;margin:20px 0;
+}
+section:nth-of-type(even) .card{background:var(--cream)}
+.card-t{
+  font-family:'Noto Serif JP',serif;font-weight:600;font-size:16px;
+  margin-bottom:12px;display:flex;align-items:center;gap:10px;line-height:1.5;
+}
+.card p:last-child{margin-bottom:0}
+
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:24px 0}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:24px 0}
+@media(max-width:720px){.grid2,.grid3{grid-template-columns:1fr}}
+
+/* ---------- icon ---------- */
+.ico{width:22px;height:22px;flex:none;stroke:var(--teal);fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.ico-a{stroke:var(--amber)}
+.ico-r{stroke:var(--red)}
+.ico-lg{width:34px;height:34px;stroke-width:1.3}
+
+/* ---------- callout ---------- */
+.callout{
+  border-left:3px solid var(--teal);background:var(--teal-pale);
+  padding:20px 22px;margin:24px 0;border-radius:0 7px 7px 0;
+}
+.callout.warn{border-left-color:var(--red);background:var(--red-pale)}
+.callout.amber{border-left-color:var(--amber);background:var(--amber-pale)}
+.callout-t{font-weight:700;font-size:14px;margin-bottom:8px;display:flex;align-items:center;gap:8px}
+.callout p{font-size:14px;line-height:1.95;margin-bottom:0}
+.callout p+p{margin-top:10px}
+
+/* ---------- table ---------- */
+.tbl-wrap{overflow-x:auto;margin:24px 0;-webkit-overflow-scrolling:touch}
+table{border-collapse:collapse;width:100%;font-size:13.5px;min-width:560px;background:var(--white)}
+section:nth-of-type(even) table{background:var(--cream)}
+th,td{border:1px solid var(--line);padding:12px 13px;text-align:left;vertical-align:top;line-height:1.8}
+th{background:var(--navy);color:var(--cream);font-weight:500;font-size:12.5px;letter-spacing:.04em}
+td.lbl{background:var(--cream-deep);font-weight:500;width:24%}
+section:nth-of-type(even) td.lbl{background:var(--cream-deep)}
+
+/* ---------- accordion ---------- */
+.acc{border:1px solid var(--line);border-radius:8px;overflow:hidden;margin:12px 0;background:var(--white)}
+section:nth-of-type(even) .acc{background:var(--cream)}
+.acc-h{
+  width:100%;text-align:left;background:none;border:none;cursor:pointer;
+  padding:17px 20px;font-family:inherit;font-size:14.5px;font-weight:500;color:var(--navy);
+  display:flex;justify-content:space-between;align-items:center;gap:14px;line-height:1.6;
+}
+.acc-h:hover{background:rgba(30,110,102,.05)}
+.acc-h .chev{
+  width:17px;height:17px;flex:none;stroke:var(--teal);fill:none;stroke-width:2;
+  transition:transform .3s;stroke-linecap:round;stroke-linejoin:round;
+}
+.acc.open .chev{transform:rotate(180deg)}
+.acc-b{max-height:0;overflow:hidden;transition:max-height .4s ease}
+.acc-b-in{padding:2px 20px 20px;font-size:14px;line-height:2;color:var(--navy-soft)}
+.acc-b-in p{font-size:14px}
+.acc-b-in p:last-child{margin-bottom:0}
+.crit-tag{
+  display:inline-block;background:var(--navy);color:var(--cream);font-size:10.5px;
+  padding:2px 8px;border-radius:4px;margin-right:9px;font-weight:500;letter-spacing:.05em;
+}
+
+/* ---------- flow ---------- */
+.flow{margin:28px 0}
+.flow-step{display:flex;gap:18px;margin-bottom:0;position:relative;padding-bottom:26px}
+.flow-step:last-child{padding-bottom:0}
+.flow-step::before{
+  content:"";position:absolute;left:17px;top:38px;bottom:0;width:1px;background:var(--line);
+}
+.flow-step:last-child::before{display:none}
+.flow-n{
+  width:35px;height:35px;flex:none;border-radius:50%;background:var(--white);
+  border:1.5px solid var(--teal);color:var(--teal);display:flex;align-items:center;
+  justify-content:center;font-size:13px;font-weight:700;z-index:2;font-family:'Noto Serif JP',serif;
+}
+.flow-c{flex:1;padding-top:3px}
+.flow-c h4{font-size:15px;font-weight:700;margin-bottom:7px;line-height:1.6}
+.flow-c p{font-size:13.5px;line-height:1.95;color:var(--navy-soft);margin-bottom:0}
+
+/* ---------- stat ---------- */
+.stat{
+  background:var(--white);border:1px solid var(--line);border-radius:9px;
+  padding:22px 20px;text-align:center;
+}
+section:nth-of-type(even) .stat{background:var(--cream)}
+.stat-n{
+  font-family:'Noto Serif JP',serif;font-size:33px;font-weight:700;
+  color:var(--teal);line-height:1.2;margin-bottom:6px;
+}
+.stat-n.amber{color:var(--amber)}
+.stat-n.navy{color:var(--navy)}
+.stat-l{font-size:12.5px;color:var(--gray);line-height:1.75}
+
+/* ---------- vs ---------- */
+.vs{display:grid;grid-template-columns:1fr auto 1fr;gap:0;margin:26px 0;align-items:stretch}
+@media(max-width:720px){.vs{grid-template-columns:1fr}}
+.vs-col{padding:24px 22px;border:1px solid var(--line)}
+.vs-col.l{background:var(--teal-pale);border-radius:9px 0 0 9px}
+.vs-col.r{background:var(--amber-pale);border-radius:0 9px 9px 0}
+@media(max-width:720px){
+  .vs-col.l{border-radius:9px 9px 0 0}
+  .vs-col.r{border-radius:0 0 9px 9px;border-top:none}
+}
+.vs-mid{
+  display:flex;align-items:center;justify-content:center;padding:0 16px;
+  background:var(--white);border-top:1px solid var(--line);border-bottom:1px solid var(--line);
+  font-family:'Noto Serif JP',serif;font-weight:700;color:var(--gray);font-size:13px;
+}
+@media(max-width:720px){.vs-mid{padding:9px;border-left:1px solid var(--line);border-right:1px solid var(--line)}}
+.vs-h{font-family:'Noto Serif JP',serif;font-weight:700;font-size:15.5px;margin-bottom:12px;line-height:1.5}
+.vs-col ul{list-style:none;font-size:13.5px;line-height:1.95}
+.vs-col li{padding-left:16px;position:relative;margin-bottom:9px}
+.vs-col li::before{content:"";position:absolute;left:0;top:11px;width:6px;height:6px;border-radius:50%;background:var(--teal)}
+.vs-col.r li::before{background:var(--amber)}
+
+ul.plain{list-style:none;margin:14px 0}
+ul.plain li{
+  padding-left:22px;position:relative;font-size:14.5px;line-height:2;margin-bottom:10px;
+}
+ul.plain li::before{
+  content:"";position:absolute;left:2px;top:12px;width:7px;height:7px;
+  border:1.5px solid var(--teal);border-radius:2px;transform:rotate(45deg);
+}
+ul.plain.warn li::before{border-color:var(--red)}
+
+.note{font-size:12.5px;color:var(--gray);line-height:1.85;margin-top:12px}
+
+/* ---------- src ---------- */
+.src-list{list-style:none;margin-top:22px}
+.src-list li{
+  padding:14px 0;border-bottom:1px solid rgba(255,255,255,.11);font-size:13px;line-height:1.85;
+}
+.src-list a{color:var(--teal-light);text-decoration:none;border-bottom:1px solid rgba(46,142,132,.45)}
+.src-list a:hover{color:var(--white);border-bottom-color:var(--white)}
+.src-cat{
+  font-size:11px;letter-spacing:.2em;color:var(--amber);margin:30px 0 6px;font-weight:500;
+}
+#sources{background:var(--navy);color:#C9D2DA;border-bottom:none}
+#sources h2{color:var(--cream)}
+#sources p{color:#A8B4BF;font-size:14px}
+#sources .snum{color:var(--amber)}
+footer{background:#141F2A;color:#6E7C89;padding:34px 0;text-align:center;font-size:12px}
+
+svg.diagram{width:100%;height:auto;display:block;margin:26px 0}
+</style>
+</head>
+<body>
+<div id="progress"></div>
+
+<header id="hero">
+  <div class="wrap">
+    <div class="eyebrow">実践リファレンス</div>
+    <h1>愛着障害</h1>
+    <p class="hero-lead">
+      愛着障害とは、DSM-5-TRとICD-11に収載された<strong>二つの診断名</strong>を指します。内にこもる<strong>反応性アタッチメント症</strong>と、誰にでも無差別に近づく<strong>脱抑制型対人交流症</strong>。どちらも、極度に不十分な養育を受けた子どもに限って診断されます。<br><br>
+      この二つには、精神医学では異例の特徴があります。<strong>「どんな養育を受けたか」という原因そのものが、診断基準の中に条件として書き込まれている</strong>のです。症状がいくら揃っていても、その歴史が確認できなければ診断は成立しません。<br><br>
+      この資料は、その診断基準の中身を専門用語を使わずに開き、どこまでが科学的に確かめられていて、どこからがそうでないのかを、線を引きながら辿ります。
+    </p>
+    <div class="hero-meta">
+      準拠：DSM-5-TR／ICD-11／AACAP診療パラメータ（2016）／APSAC特別委員会報告（2006）
+    </div>
+  </div>
+</header>
+
+<nav id="nav">
+  <div class="navinner">
+    <button data-target="s1">3つの意味</button>
+    <button data-target="s2">土台</button>
+    <button data-target="s3">連続体と分類</button>
+    <button data-target="s3b">無秩序型</button>
+    <button data-target="s4">診断の歴史</button>
+    <button data-target="s5">RAD</button>
+    <button data-target="s6">DSED</button>
+    <button data-target="s7">比較</button>
+    <button data-target="s8">異例の構造</button>
+    <button data-target="s9">どれだけ稀か</button>
+    <button data-target="s10">回復の証拠</button>
+    <button data-target="s10b">日本の状況</button>
+    <button data-target="s11">有害な治療</button>
+    <button data-target="s11b">効く介入</button>
+    <button data-target="s12">鑑別</button>
+    <button data-target="s13">大人の愛着障害</button>
+    <button data-target="s13b">複雑性PTSD</button>
+    <button data-target="s14">現場で</button>
+    <button data-target="s14b">文化的批判</button>
+    <button data-target="s15">限界</button>
+    <button data-target="sources">出典</button>
+  </div>
+</nav>
+
+<!-- ========== 1 ========== -->
+<section id="s1">
+  <div class="wrap rv">
+    <div class="snum">SECTION 01</div>
+    <h2>「愛着障害」という言葉は、三つの別々のものを指している</h2>
+    <p class="lead">
+      この言葉が混乱を生むのは、まったく異なる三つの対象に同じ名前が使われているからです。話が噛み合わないとき、たいてい話し手と聞き手が別の層を見ています。まずこの三層を分離することから始めます。
+    </p>
+
+    <div class="grid3">
+      <div class="card">
+        <div class="card-t">
+          <svg class="ico" viewBox="0 0 24 24"><path d="M12 20a8 8 0 100-16 8 8 0 000 16z"/><path d="M8 15s1.5 2 4 2 4-2 4-2"/><path d="M9 9h.01M15 9h.01"/></svg>
+          日常語
+        </div>
+        <p style="font-size:13.5px;line-height:1.95">
+          「あの人、愛着障害っぽい」のような会話上の表現。人の距離感の取りづらさ全般を指す<strong>比喩</strong>であり、医学的な内容を持ちません。
+        </p>
+      </div>
+      <div class="card" style="border-color:var(--teal);border-width:1.5px">
+        <div class="card-t">
+          <svg class="ico" viewBox="0 0 24 24"><path d="M9 3H5a2 2 0 00-2 2v14a2 2 0 002 2h14a2 2 0 002-2V5a2 2 0 00-2-2h-4"/><path d="M9 3v4h6V3"/><path d="M8 12h8M8 16h5"/></svg>
+          臨床診断
+        </div>
+        <p style="font-size:13.5px;line-height:1.95">
+          DSM-5-TRとICD-11に載る<strong>二つの正式な診断名</strong>。極度に不十分な養育を受けた、主に幼児期の子どもに限って下されます。<span class="hl-t">この資料の中心はここ</span>です。
+        </p>
+      </div>
+      <div class="card">
+        <div class="card-t">
+          <svg class="ico ico-a" viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 016.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 014 19.5v-15A2.5 2.5 0 016.5 2z"/></svg>
+          自己理解のラベル
+        </div>
+        <p style="font-size:13.5px;line-height:1.95">
+          一般書やSNSで広まった「大人の愛着障害」。<strong>診断名としては存在しません</strong>。生きづらさに説明を与える枠組みとして機能していますが、科学的地位は別に検討が必要です。
+        </p>
+      </div>
+    </div>
+
+    <div class="callout">
+      <div class="callout-t">
+        <svg class="ico" viewBox="0 0 24 24" style="width:18px;height:18px"><circle cx="12" cy="12" r="9"/><path d="M12 16v-4M12 8h.01"/></svg>
+        この資料の立ち位置
+      </div>
+      <p>三つのうち、真ん中の「臨床診断」を徹底的に開きます。そのうえで最後に、右端の「大人の愛着障害」が臨床診断とどこで繋がり、どこで切れているのかを検討します。左端の日常語は、以降扱いません。</p>
+    </div>
+  </div>
+</section>
+
+<!-- ========== 2 ========== -->
+<section id="s2">
+  <div class="wrap rv">
+    <div class="snum">SECTION 02</div>
+    <h2>土台の確認：アタッチメントは「困ったときの避難システム」</h2>
+    <p class="lead">
+      診断の話に入る前に、そもそも何が壊れているのかを確認します。アタッチメント（愛着）は、愛情や仲の良さのことではありません。<span class="hl">危機の瞬間に、特定の相手にくっついて安全を回復しようとする生存の仕組み</span>です。
+    </p>
+
+    <svg class="diagram" viewBox="0 0 700 250" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="アタッチメントシステムの循環図">
+      <defs>
+        <marker id="ah" markerWidth="9" markerHeight="9" refX="7" refY="3.2" orient="auto">
+          <path d="M0,0 L7,3.2 L0,6.4 z" fill="#1E6E66"/>
+        </marker>
+      </defs>
+      <rect x="30" y="95" width="140" height="60" rx="7" fill="#FFFFFF" stroke="#D8D2C4"/>
+      <text x="100" y="120" text-anchor="middle" font-family="Noto Sans JP" font-size="13" font-weight="500" fill="#1B2A38">不安・恐怖</text>
+      <text x="100" y="140" text-anchor="middle" font-family="Noto Sans JP" font-size="11" fill="#6B7785">危機の発生</text>
+
+      <path d="M175 125 H 235" stroke="#1E6E66" stroke-width="1.6" marker-end="url(#ah)"/>
+
+      <rect x="240" y="95" width="150" height="60" rx="7" fill="#E4EFEC" stroke="#1E6E66"/>
+      <text x="315" y="120" text-anchor="middle" font-family="Noto Sans JP" font-size="13" font-weight="500" fill="#16564F">特定の人に近づく</text>
+      <text x="315" y="140" text-anchor="middle" font-family="Noto Sans JP" font-size="11" fill="#1E6E66">泣く・追う・しがみつく</text>
+
+      <path d="M395 125 H 455" stroke="#1E6E66" stroke-width="1.6" marker-end="url(#ah)"/>
+
+      <rect x="460" y="95" width="150" height="60" rx="7" fill="#FFFFFF" stroke="#D8D2C4"/>
+      <text x="535" y="120" text-anchor="middle" font-family="Noto Sans JP" font-size="13" font-weight="500" fill="#1B2A38">落ち着きが戻る</text>
+      <text x="535" y="140" text-anchor="middle" font-family="Noto Sans JP" font-size="11" fill="#6B7785">再び外の世界へ</text>
+
+      <path d="M535 90 C 535 40, 315 40, 315 40 C 315 40, 100 40, 100 88" stroke="#B97D33" stroke-width="1.4" fill="none" stroke-dasharray="5 4" marker-end="url(#ah)"/>
+      <text x="330" y="32" text-anchor="middle" font-family="Noto Sans JP" font-size="11.5" fill="#B97D33">この一周を何千回も繰り返して仕組みが育つ</text>
+
+      <text x="350" y="200" text-anchor="middle" font-family="Noto Serif JP" font-size="13.5" font-weight="600" fill="#1B2A38">愛着障害では、この回路そのものが立ち上がっていない</text>
+      <text x="350" y="222" text-anchor="middle" font-family="Noto Sans JP" font-size="11.5" fill="#6B7785">「近づく相手がいない」または「誰に近づいてもいい」という状態になる</text>
+    </svg>
+
+    <p>
+      重要なのは、この仕組みが<strong>相手からの応答によって育つ</strong>という点です。泣いても誰も来ない、来る人が毎回違う、という環境が続くと、脳はこの回路を組み立てる材料を得られません。愛着障害とは、性格の問題でも、本人の努力不足でもなく、<span class="hl-t">回路を組み立てるための入力が物理的に不足した結果</span>として理解されます。
+    </p>
+
+    <div class="callout amber">
+      <div class="callout-t">
+        <svg class="ico ico-a" viewBox="0 0 24 24" style="width:18px;height:18px"><path d="M12 9v4M12 17h.01"/><path d="M10.3 3.9L1.8 18a2 2 0 001.7 3h17a2 2 0 001.7-3L14.7 3.9a2 2 0 00-3.4 0z"/></svg>
+        「愛情が足りなかった」という言い方は不正確
+      </div>
+      <p>問題は愛情の量ではなく、<strong>応答の一貫性と、特定の相手が継続して存在すること</strong>です。愛情深い養育者が何人も入れ替わる環境は、愛情はあっても愛着障害のリスク要因になります。この区別は、家族を責めない支援を組み立てるうえで実務的にも重要です。</p>
+    </div>
+  </div>
+</section>
+
+<!-- ========== 3 ========== -->
+<section id="s3">
+  <div class="wrap rv">
+    <div class="snum">SECTION 03</div>
+    <h2>愛着スタイルと愛着障害は、測っているものが違う</h2>
+    <p class="lead">
+      ここが最大の誤解ポイントです。名前が似ているため地続きに見えますが、両者は<strong>研究の系譜も、測定方法も、対象人口も異なります</strong>。片方は全員に当てはまる連続的な傾向で、もう片方は極めて稀なカテゴリです。
+    </p>
+
+    <div class="vs">
+      <div class="vs-col l">
+        <div class="vs-h">愛着スタイル</div>
+        <ul>
+          <li><strong>連続体</strong>。誰もが座標のどこかに位置する</li>
+          <li>不安・回避という二つの軸の程度で表す</li>
+          <li>健常発達の範囲内の個人差</li>
+          <li>対象は<strong>全人口</strong></li>
+          <li>質問紙や面接で測る</li>
+          <li>病気ではないので「治療」の対象ではない</li>
+        </ul>
+      </div>
+      <div class="vs-mid">≠</div>
+      <div class="vs-col r">
+        <div class="vs-h">愛着障害</div>
+        <ul>
+          <li><strong>カテゴリ</strong>。基準を満たすか満たさないか</li>
+          <li>二つの独立した診断名として定義</li>
+          <li>精神疾患としての診断</li>
+          <li>対象は<strong>極度の養育剥奪を経験した子ども</strong></li>
+          <li>養育歴の確認と行動観察で診断</li>
+          <li>臨床的介入の対象</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="callout warn">
+      <div class="callout-t">
+        <svg class="ico ico-r" viewBox="0 0 24 24" style="width:18px;height:18px"><circle cx="12" cy="12" r="9"/><path d="M15 9l-6 6M9 9l6 6"/></svg>
+        よくある誤り
+      </div>
+      <p><strong>「回避型が重くなると愛着障害になる」——これは誤りです。</strong>愛着スタイルの極端さと愛着障害は連続していません。回避傾向が非常に強い成人が大量にいる一方で、その人たちは愛着障害の診断基準をまったく満たしません。診断に必要な「極度に不十分な養育の歴史」という条件が欠けているためです。</p>
+      <p>スタイルの強度をいくら上げても障害にはならない。この非連続性がなぜ生じるのかは、セクション09で見る診断の構造から導かれます。<strong>ただし、この二極のあいだに置かれがちな第三の概念があります。</strong>次のセクションで、それを先に片付けます。</p>
+    </div>
+  </div>
+</section>
+
+<!-- ========== 3b 無秩序型愛着 ========== -->
+<section id="s3b">
+  <div class="wrap rv">
+    <div class="snum">SECTION 04</div>
+    <h2>三つ目の位置：無秩序型愛着は、そのどちらでもない</h2>
+    <p class="lead">
+      前のセクションで、スタイルと障害を二極に分けました。しかし現場でこの二つの間に置かれ、しばしば両方と混同される第三の概念があります。<strong>無秩序型愛着（disorganized attachment）</strong>です。「無秩序型は愛着障害の軽症版」という理解は広く見られますが、<span class="hl">これは誤りです</span>。
+    </p>
+
+    <h3>何を指しているのか</h3>
+    <p>
+      エインズワースが確立した観察法（ストレンジ・シチュエーション法）は、生後12〜18か月頃の乳児が、養育者と短時間離れて再会する場面での振る舞いを観察するものです。当初は<strong>安定型・回避型・アンビヴァレント型</strong>の三分類でした。この三つはいずれも、<strong>不安に対処するための一貫した作戦</strong>だと理解されています。回避型は感情を抑えて距離を取るという作戦、アンビヴァレント型は感情を強く出して注意を引き続けるという作戦です。
+    </p>
+    <p>
+      1980年代、メインとソロモンが第四の分類を追加しました。それが無秩序型です。ただしこれは<strong>四つ目の作戦ではありません</strong>。むしろ<span class="hl-t">作戦そのものが数秒間、破綻する瞬間</span>を指します。
+    </p>
+
+    <ul class="plain">
+      <li>養育者に近づきかけて、途中で向きを変える</li>
+      <li>その場で動きが止まる、固まる（フリーズ）</li>
+      <li>近づきながら顔を背ける、といった矛盾した動作が同時に出る</li>
+      <li>養育者に対して怯えた表情が向く</li>
+    </ul>
+
+    <p>
+      なぜこうなるのか。有力な説明は、<strong>養育者が同時に「安全の避難先」であり「恐怖の発生源」でもあるとき、乳児は解決不能な状態に置かれる</strong>というものです。逃げる先が、逃げる理由と同一になる。近づく指令と離れる指令が同時に出て、行動が破綻します。
+    </p>
+
+    <div class="grid3">
+      <div class="stat">
+        <div class="stat-n">15<span style="font-size:20px">%</span></div>
+        <div class="stat-l">中流階層の一般家庭の乳児のうち<br>無秩序型に分類される割合<br><span class="badge b-high" style="margin-top:8px"><span class="dot"></span>確度：高（メタ分析）</span></div>
+      </div>
+      <div class="stat">
+        <div class="stat-n amber">48<span style="font-size:20px">%</span></div>
+        <div class="stat-l">被虐待児サンプルでの<br>無秩序型の割合<br><span class="badge b-high" style="margin-top:8px"><span class="dot"></span>確度：高（メタ分析）</span></div>
+      </div>
+      <div class="stat">
+        <div class="stat-n navy">9<span style="font-size:20px">%</span></div>
+        <div class="stat-l">同じ被虐待児サンプルで<br>安定型に分類された割合<br><span class="badge b-high" style="margin-top:8px"><span class="dot"></span>確度：高（メタ分析）</span></div>
+      </div>
+    </div>
+
+    <p class="note">
+      van IJzendoornら（1999）の約80研究・6,000組を対象としたメタ分析による数値です。「一般家庭で15%」という数字が示すのは、<strong>無秩序型は決して稀ではない</strong>ということです。虐待がなくても、およそ6〜7人に1人が該当します。この一点だけでも、無秩序型と愛着障害が別物であることが分かります。
+    </p>
+
+    <h3>研究者自身による、異例の警告</h3>
+    <p>
+      この概念には、専門家集団による明示的な注意喚起が出されています。2017年、<cite>Attachment &amp; Human Development</cite> 誌に発表されたコンセンサス・ステートメントです。特筆すべきは、<strong>無秩序型分類の考案者であるメインとソロモン自身が著者に名を連ねている</strong>ことです。愛着障害研究の中心人物であるジーナも参加しています。要点は三つです。
+    </p>
+
+    <div class="callout warn">
+      <div class="callout-t">
+        <svg class="ico ico-r" viewBox="0 0 24 24" style="width:18px;height:18px"><path d="M12 9v4M12 17h.01"/><path d="M10.3 3.9L1.8 18a2 2 0 001.7 3h17a2 2 0 001.7-3L14.7 3.9a2 2 0 00-3.4 0z"/></svg>
+        コンセンサス・ステートメント（2017）の三つの結論
+      </div>
+      <p><strong>1. 無秩序型は、個人レベルで妥当性が確認された臨床診断ではない。</strong>同ステートメントは、DSM／ICDに収載されている二つの愛着障害とは<span class="hl">明確に区別されるべきだ</span>と述べています。診断名ではなく、実験場面での行動分類です。</p>
+      <p><strong>2. 虐待の証拠として使ってはならない。</strong>ストレンジ・シチュエーション法の分類は虐待の証拠ではなく、個別の児童保護の判断に用いるべきではないとされました。理由は二方向にあります——虐待を受けた子ども全員が無秩序型になるわけではないため<strong>見落としが生じ</strong>、また虐待以外のさまざまな「子どもを驚かせる養育者の振る舞い」でも無秩序型は生じるため<strong>誤検出も生じます</strong>。</p>
+      <p><strong>3. 集団レベルでの予測力は小〜中程度にとどまる。</strong>無秩序型はのちの社会的・行動的問題の予測因子ではありますが、その大きさは小〜中程度であり、<strong>無秩序型が必ず後の問題を引き起こすわけではない</strong>と明記されています。</p>
+    </div>
+
+    <p>
+      この警告が出された背景には、児童福祉や司法の現場で、無秩序型の判定が<strong>虐待のスクリーニング手段として使われ始めていた</strong>という事情があります。ステートメントの著者らは、この誤用の根本には「時間も訓練も足りないまま重い判断を迫られる実務者が、近道を必要としている構造」があると指摘しており、実務者を責める書き方をしていません。<span class="badge b-high"><span class="dot"></span>確度：高</span>
+    </p>
+
+    <h3>三つの概念を一枚に並べる</h3>
+
+    <div class="tbl-wrap">
+      <table>
+        <thead>
+          <tr><th style="width:22%"></th><th style="width:26%">愛着スタイル</th><th style="width:26%">無秩序型愛着</th><th style="width:26%">愛着障害（RAD／DSED）</th></tr>
+        </thead>
+        <tbody>
+          <tr><td class="lbl">性質</td><td>連続体上の傾向</td><td>観察場面での行動分類</td><td><strong>精神疾患の診断</strong></td></tr>
+          <tr><td class="lbl">診断としての地位</td><td>診断ではない</td><td><strong>診断ではない</strong></td><td>DSM-5-TR／ICD-11に収載</td></tr>
+          <tr><td class="lbl">主な測定法</td><td>質問紙・面接</td><td>ストレンジ・シチュエーション法（乳児期・実験室）</td><td>養育歴の確認＋臨床評価</td></tr>
+          <tr><td class="lbl">原因の要件</td><td>なし</td><td><strong>なし</strong>（虐待がなくても生じる）</td><td>極度に不十分な養育が<strong>必須</strong></td></tr>
+          <tr><td class="lbl">一般人口での頻度</td><td>全員が該当</td><td>約15%</td><td>極めて稀</td></tr>
+          <tr><td class="lbl">壊れているもの</td><td>何も壊れていない</td><td>対処の作戦が一時的に破綻する</td><td>愛着の仕組みそのもの、または向け先の選択</td></tr>
+          <tr><td class="lbl">個別判断への使用</td><td>不適</td><td><strong>不適（明示的に警告あり）</strong></td><td>臨床家による診断として使用可</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="callout">
+      <div class="callout-t">
+        <svg class="ico" viewBox="0 0 24 24" style="width:18px;height:18px"><path d="M2 12h4l3 9 4-18 3 9h6"/></svg>
+        整理すると
+      </div>
+      <p>三つは<strong>強さの順に並んでいるのではありません</strong>。それぞれ、別の方法で、別の対象を、別の目的で測っています。無秩序型と愛着障害は「原因が虐待やネグレクトに関係しうる」という点で隣接しますが、<span class="hl-t">無秩序型には原因の要件がなく、診断としての地位もない</span>という決定的な違いがあります。</p>
+      <p>就労支援の文脈でつけ加えるなら、ストレンジ・シチュエーション法は<strong>乳児を対象とした実験手続き</strong>です。成人に対して「無秩序型かどうか」を判定することは、この方法ではできません。成人向けの別の面接法は存在しますが、訓練を受けた評定者による研究用の手続きであり、支援場面で使うものではありません。</p>
+    </div>
+  </div>
+</section>
+
+<!-- ========== 4 ========== -->
+<section id="s4">
+  <div class="wrap rv">
+    <div class="snum">SECTION 05</div>
+    <h2>診断はどう変わってきたか：一つの障害が二つに割れるまで</h2>
+    <p class="lead">
+      現在の診断の形は、施設で育った子どもたちの長期研究から得られた知見によって、一度大きく組み替えられています。この経緯を知ると、なぜ今の基準がこの形なのかが理解できます。
+    </p>
+
+    <div class="flow">
+      <div class="flow-step">
+        <div class="flow-n">1</div>
+        <div class="flow-c">
+          <h4>1950年代 — ボウルビィの問題提起</h4>
+          <p>戦災孤児や施設児の発達研究から、養育者の継続的な不在が子どもの発達に深刻な影響を与えるという主張が出されます。アタッチメント理論の出発点であり、同時に愛着障害という発想の源でもあります。</p>
+        </div>
+      </div>
+      <div class="flow-step">
+        <div class="flow-n">2</div>
+        <div class="flow-c">
+          <h4>DSM-IV期 — 一つの障害、二つのタイプ</h4>
+          <p>「反応性愛着障害」という<strong>一つの診断名</strong>の下に、内にこもる「抑制型」と、誰にでも無差別に近づく「脱抑制型」という二つの下位分類が置かれました。どちらも同じ原因（虐待・ネグレクト）から生じる同じ障害の別の顔だと考えられていました。</p>
+        </div>
+      </div>
+      <div class="flow-step">
+        <div class="flow-n">3</div>
+        <div class="flow-c">
+          <h4>研究が前提を崩す</h4>
+          <p>施設養育児を追跡した研究から、二つのタイプが<strong>まったく違う振る舞いをする</strong>ことが分かってきます。抑制型の症状は養育環境が改善すると比較的よく消えるのに対し、脱抑制型は家庭に移った後も長く残る。経過が違うなら、同じ障害の二つの顔ではなく別物ではないか、という疑問が生まれます。</p>
+        </div>
+      </div>
+      <div class="flow-step">
+        <div class="flow-n">4</div>
+        <div class="flow-c">
+          <h4>2013年 DSM-5 — 分割</h4>
+          <p><span class="hl">一つの障害が二つの独立した診断に分けられました。</span>「反応性アタッチメント症（RAD）」は内にこもる症状のみを指すようになり、無差別に近づく症状は「脱抑制型対人交流症（DSED）」という別の診断として独立します。さらに両者とも、「心的外傷およびストレス因関連症群」という章に置かれました。<span class="badge b-high"><span class="dot"></span>確度：高</span></p>
+        </div>
+      </div>
+      <div class="flow-step">
+        <div class="flow-n">5</div>
+        <div class="flow-c">
+          <h4>ICD-11 — WHOも同じ判断</h4>
+          <p>正確に言えば、WHOのICD-10は<strong>以前から両者を別コードとして扱っていました</strong>（F94.1 と F94.2）。つまりDSMのほうが後からICDに合流した形です。ICD-11では<strong>6B44 反応性アタッチメント症</strong>と<strong>6B45 脱抑制性対人交流症</strong>となり、分離を維持したまま、DSM-5と同じくストレス関連症群へと配置が移されました。<span class="badge b-high"><span class="dot"></span>確度：高</span></p>
+        </div>
+      </div>
+    </div>
+
+    <div class="callout">
+      <div class="callout-t">
+        <svg class="ico" viewBox="0 0 24 24" style="width:18px;height:18px"><path d="M2 12h4l3 9 4-18 3 9h6"/></svg>
+        この分割が意味すること
+      </div>
+      <p>「愛着障害」という単一の病気は、現在の診断体系には<strong>存在しません</strong>。存在するのは二つの別の診断です。この二つは原因を共有しますが、症状の方向が正反対で、経過も治療反応も異なります。以降、それぞれを個別に見ていきます。</p>
+    </div>
+  </div>
+</section>
+
+<!-- ========== 5 ========== -->
+<section id="s5">
+  <div class="wrap rv">
+    <div class="snum">SECTION 06</div>
+    <h2>反応性アタッチメント症（RAD）を開く</h2>
+    <p class="lead">
+      内にこもる側の診断です。診断基準は七つの条件で構成され、<strong>そのすべてを満たす必要があります</strong>。一つずつ、専門用語を開きながら確認します。各項目をタップすると、実際に何を見ているのかが読めます。
+    </p>
+
+    <div class="acc">
+      <button class="acc-h"><span><span class="crit-tag">基準A</span>助けを求めない、助けても受け取らない</span>
+        <svg class="chev" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></button>
+      <div class="acc-b"><div class="acc-b-in">
+        <p>二つの項目<strong>両方</strong>が必要です。①つらいときに、ほとんど慰めを求めない。②慰められても、ほとんど反応しない。</p>
+        <p>これは「甘えるのが下手」という程度の話ではありません。転んで泣いている子が、そばに大人がいても近づかず、抱き上げられても身体が緩まない、という状態です。<span class="hl-t">セクション02で見た避難システムが、入口でも出口でも作動していない</span>ことを意味します。</p>
+      </div></div>
+    </div>
+
+    <div class="acc">
+      <button class="acc-h"><span><span class="crit-tag">基準B</span>対人・感情面の持続的な乱れ（3項目中2つ以上）</span>
+        <svg class="chev" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></button>
+      <div class="acc-b"><div class="acc-b-in">
+        <p>①人への社会的・感情的な反応が乏しい。②喜びや楽しさといった<strong>心地よい感情の表出が限られている</strong>。③脅威のない場面でも、説明のつかない苛立ち・悲しみ・怖がりが現れる。</p>
+        <p>三つ目が診断上とくに重要です。危険でも叱られてもいない、普通のやりとりの最中に、理由の見えない不機嫌や恐れが立ち上がる。この「文脈と噛み合わない感情」が、単なる内気さや人見知りとRADを分ける手がかりになります。</p>
+      </div></div>
+    </div>
+
+    <div class="acc">
+      <button class="acc-h"><span><span class="crit-tag">基準C</span>極度に不十分な養育を受けた歴史がある</span>
+        <svg class="chev" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></button>
+      <div class="acc-b"><div class="acc-b-in">
+        <p>次の三つのうち<strong>少なくとも一つ</strong>が必要です。①社会的ネグレクトや剥奪（基本的な情緒的欲求が慢性的に満たされない）。②主たる養育者が繰り返し変わる（里親の転々とした変更など）。③特定の相手と愛着を結ぶ機会が著しく制限される環境での養育（子どもに対して大人の数が極端に少ない施設など）。</p>
+        <p>この基準の存在が、RADという診断のすべてを規定しています。詳しくはセクション09で扱います。</p>
+      </div></div>
+    </div>
+
+    <div class="acc">
+      <button class="acc-h"><span><span class="crit-tag">基準D</span>基準Cが基準Aの原因だと考えられる</span>
+        <svg class="chev" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></button>
+      <div class="acc-b"><div class="acc-b-in">
+        <p>不十分な養育と、現在の症状のあいだに<strong>因果関係が推定できる</strong>ことを求めます。単に両方が存在するだけでは足りず、時間的な前後関係と、他の説明がつかないことの確認が必要です。</p>
+      </div></div>
+    </div>
+
+    <div class="acc">
+      <button class="acc-h"><span><span class="crit-tag">基準E</span>自閉スペクトラム症の基準を満たさない</span>
+        <svg class="chev" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></button>
+      <div class="acc-b"><div class="acc-b-in">
+        <p>ASDの診断基準を満たす場合、RADとは診断しないという<strong>除外規定</strong>です。両者はどちらも対人反応の乏しさとして現れうるため、鑑別が必要になります。</p>
+        <p>ただしこの除外規定自体には研究者からの批判があります。セクション15で詳しく検討します。<span class="badge b-mid"><span class="dot"></span>確度：中（議論中）</span></p>
+      </div></div>
+    </div>
+
+    <div class="acc">
+      <button class="acc-h"><span><span class="crit-tag">基準F</span>5歳になる前に明らかになっている</span>
+        <svg class="chev" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></button>
+      <div class="acc-b"><div class="acc-b-in">
+        <p>症状が5歳より前に現れていることが必要です。<span class="hl">成人になってから初めてこの診断がつくことは、定義上ありません。</span>この一行が、セクション16で扱う「大人の愛着障害」問題の核心になります。</p>
+      </div></div>
+    </div>
+
+    <div class="acc">
+      <button class="acc-h"><span><span class="crit-tag">基準G</span>発達年齢が生後9か月以上である</span>
+        <svg class="chev" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></button>
+      <div class="acc-b"><div class="acc-b-in">
+        <p>生後9か月頃までに、乳児は特定の相手を選んで愛着を向ける能力を獲得します。<strong>まだその能力が育っていない段階では、その能力の障害を診断できない</strong>という論理です。重度の知的障害を伴う場合は、暦年齢ではなく発達年齢で判断します。</p>
+      </div></div>
+    </div>
+
+    <p class="note">DSM-5-TRでは、症状が12か月以上続く場合を「持続性」、全症状が高い水準で現れる場合を「重度」として特定します。</p>
+  </div>
+</section>
+
+<!-- ========== 6 ========== -->
+<section id="s6">
+  <div class="wrap rv">
+    <div class="snum">SECTION 07</div>
+    <h2>脱抑制型対人交流症（DSED）を開く</h2>
+    <p class="lead">
+      RADとは正反対に見える診断です。人を避けるのではなく、<strong>誰に対しても等しく近づいてしまう</strong>。一見すると社交的で人懐こく、問題があるように見えないため、見落とされやすい側面があります。
+    </p>
+
+    <div class="acc">
+      <button class="acc-h"><span><span class="crit-tag">基準A</span>見知らぬ大人への接近（4項目中2つ以上）</span>
+        <svg class="chev" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></button>
+      <div class="acc-b"><div class="acc-b-in">
+        <p>①初対面の大人に近づくときの<strong>ためらいがない、または極端に少ない</strong>。②年齢や文化の基準から逸脱するほど、なれなれしい言動や身体接触をする。③知らない場所で養育者から離れても、<strong>振り返って確認しない</strong>。④知らない大人について行くことに、ほとんど躊躇がない。</p>
+        <p>三つ目が診断上とくに繊細です。定型発達の子どもは、新奇な場面で必ず養育者を振り返り、表情を確認してから行動します（社会的参照）。この「安全基地に照会する動作」が抜け落ちていることが、DSEDの核にあります。</p>
+      </div></div>
+    </div>
+
+    <div class="acc">
+      <button class="acc-h"><span><span class="crit-tag">基準B</span>衝動性だけでは説明できず、社会的な脱抑制を含む</span>
+        <svg class="chev" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></button>
+      <div class="acc-b"><div class="acc-b-in">
+        <p>ADHDに見られるような一般的な衝動性では説明がつかないことを求めます。<strong>ADHDの衝動性は行動面・認知面に広く現れますが、DSEDの脱抑制は対人領域に限定して現れる</strong>——これが実務上の鑑別の勘所です。<span class="badge b-high"><span class="dot"></span>確度：高（AACAP診療パラメータ）</span></p>
+      </div></div>
+    </div>
+
+    <div class="acc">
+      <button class="acc-h"><span><span class="crit-tag">基準C・D</span>極度に不十分な養育の歴史とその因果</span>
+        <svg class="chev" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></button>
+      <div class="acc-b"><div class="acc-b-in">
+        <p>RADの基準C・Dと<strong>まったく同じ内容</strong>です。ネグレクト、養育者の繰り返しの交代、愛着形成の機会が制限された環境での養育のいずれかがあり、それが症状の原因と推定できること。二つの診断が原因を共有していることが、ここに明示されています。</p>
+      </div></div>
+    </div>
+
+    <div class="acc">
+      <button class="acc-h"><span><span class="crit-tag">基準E</span>発達年齢が生後9か月以上である</span>
+        <svg class="chev" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></button>
+      <div class="acc-b"><div class="acc-b-in">
+        <p>RADの基準Gと同じです。</p>
+      </div></div>
+    </div>
+
+    <div class="callout amber">
+      <div class="callout-t">
+        <svg class="ico ico-a" viewBox="0 0 24 24" style="width:18px;height:18px"><circle cx="12" cy="12" r="9"/><path d="M12 16v-4M12 8h.01"/></svg>
+        RADとの構造上の重要な違い
+      </div>
+      <p><strong>DSM-5では</strong>、DSEDに<strong>「自閉スペクトラム症を除外する」という基準がありません</strong>。また、<strong>「5歳前に明らかになる」という発症時期の基準もありません</strong>。この非対称は偶然ではなく、二つが別の障害だという判断を診断基準の構造そのものが反映しています。</p>
+      <p>ただし<strong>ICD-11では扱いが異なります</strong>。ICD-11の解説では、DSEDの診断年齢の規定はRADと同様（5歳まで、かつ発達年齢9か月以上）とされています。体系によって規定が違う点は、文献を読む際の注意点です。<span class="badge b-mid"><span class="dot"></span>確度：中</span></p>
+      <p>そして実際、DSEDの症状は<span class="hl">養育環境が改善した後も長く残ることが追跡研究で確認されています</span>。RADが環境の改善に比較的よく反応するのとは対照的です。</p>
+    </div>
+  </div>
+</section>
+
+<!-- ========== 7 ========== -->
+<section id="s7">
+  <div class="wrap rv">
+    <div class="snum">SECTION 08</div>
+    <h2>二つの診断を一枚に並べる</h2>
+    <p class="lead">
+      同じ原因から出発しながら、症状の方向も、経過も、必要な対応も分かれます。この表は、ケース検討で判断に迷ったときの参照点として使えます。
+    </p>
+
+    <div class="tbl-wrap">
+      <table>
+        <thead>
+          <tr><th style="width:20%"></th><th style="width:40%">反応性アタッチメント症（RAD）</th><th style="width:40%">脱抑制型対人交流症（DSED）</th></tr>
+        </thead>
+        <tbody>
+          <tr><td class="lbl">ICD-11コード</td><td>6B44</td><td>6B45</td></tr>
+          <tr><td class="lbl">行動の方向</td><td>内へ。人から引く、慰めを求めない</td><td>外へ。誰彼かまわず近づく</td></tr>
+          <tr><td class="lbl">見た目の印象</td><td>元気がない、暗い、反応が薄い</td><td><strong>人懐こい、社交的</strong>に見えてしまう</td></tr>
+          <tr><td class="lbl">感情の特徴</td><td>喜びの表出が少なく、理由の見えない不機嫌や恐れ</td><td>感情面の基準は診断項目に含まれない</td></tr>
+          <tr><td class="lbl">中核の欠損</td><td>愛着行動そのものが立ち上がらない</td><td>愛着の<strong>向け先が選ばれない</strong></td></tr>
+          <tr><td class="lbl">ASD除外規定<br><span style="font-size:11px;color:#6B7785">（DSM-5）</span></td><td>あり（ASDの基準を満たせば診断しない）</td><td><strong>なし</strong></td></tr>
+          <tr><td class="lbl">発症時期の基準<br><span style="font-size:11px;color:#6B7785">（DSM-5）</span></td><td>5歳より前に明らかになること</td><td><strong>規定なし</strong>（ICD-11ではRADと同様の規定あり）</td></tr>
+          <tr><td class="lbl">環境改善への反応</td><td>比較的よく反応し、症状が軽減しやすい</td><td><strong>改善後も長期に残存しやすい</strong></td></tr>
+          <tr><td class="lbl">最大の実務リスク</td><td>ASDや抑うつと取り違える</td><td>問題として認識されず<strong>見逃される</strong></td></tr>
+          <tr><td class="lbl">安全上の懸念</td><td>支援関係が結ばれにくい</td><td>知らない大人について行く。<strong>被害リスクが高い</strong></td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="callout warn">
+      <div class="callout-t">
+        <svg class="ico ico-r" viewBox="0 0 24 24" style="width:18px;height:18px"><path d="M12 9v4M12 17h.01"/><path d="M10.3 3.9L1.8 18a2 2 0 001.7 3h17a2 2 0 001.7-3L14.7 3.9a2 2 0 00-3.4 0z"/></svg>
+        DSEDの「人懐こさ」を長所と誤読しない
+      </div>
+      <p>DSEDのある子どもは、初対面の支援者にすぐ打ち解け、「関係づくりが早い」と評価されがちです。しかしそれは関係が結ばれているのではなく、<strong>誰に対しても同じ反応が出ている</strong>だけです。同じ距離の近さを、次の日には別の誰かにも向けます。</p>
+      <p>この状態は、知らない相手について行く行動と直結するため、性的搾取や労働搾取の被害リスクを実際に高めます。「人懐こくていい子」という記述がケース記録に並んでいるときこそ、確認が必要な場面です。</p>
+    </div>
+  </div>
+</section>
+
+<!-- ========== 8 ========== -->
+<section id="s8">
+  <div class="wrap rv">
+    <div class="snum">SECTION 09</div>
+    <h2>この診断が精神医学のなかで異例である理由</h2>
+    <p class="lead">
+      ここがこの資料の中核です。<strong>愛着障害の二つの診断には、「原因」が診断基準そのものに書き込まれています</strong>。これは現代の精神科診断ではきわめて珍しい構造で、この一点から、有病率も、治療法も、大人に診断がない理由も、すべて導かれます。
+    </p>
+
+    <svg class="diagram" viewBox="0 0 700 300" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="通常の精神科診断と愛着障害の診断構造の比較">
+      <text x="175" y="24" text-anchor="middle" font-family="Noto Serif JP" font-size="14" font-weight="600" fill="#6B7785">通常の精神科診断</text>
+      <rect x="45" y="42" width="260" height="52" rx="7" fill="#FFFFFF" stroke="#D8D2C4"/>
+      <text x="175" y="64" text-anchor="middle" font-family="Noto Sans JP" font-size="12.5" font-weight="500" fill="#1B2A38">症状のリストを満たすか</text>
+      <text x="175" y="83" text-anchor="middle" font-family="Noto Sans JP" font-size="11" fill="#6B7785">例：抑うつ気分・興味の減退…</text>
+      <path d="M175 98 V 122" stroke="#6B7785" stroke-width="1.4" marker-end="url(#ah2)"/>
+      <rect x="45" y="126" width="260" height="46" rx="7" fill="#EFEFF1" stroke="#D2D5D9"/>
+      <text x="175" y="154" text-anchor="middle" font-family="Noto Sans JP" font-size="12.5" fill="#1B2A38">診断がつく</text>
+      <text x="175" y="200" text-anchor="middle" font-family="Noto Sans JP" font-size="11.5" fill="#6B7785">原因は問わない。</text>
+      <text x="175" y="219" text-anchor="middle" font-family="Noto Sans JP" font-size="11.5" fill="#6B7785">なぜそうなったかは診断の条件ではない</text>
+
+      <line x1="350" y1="20" x2="350" y2="250" stroke="#D8D2C4" stroke-width="1" stroke-dasharray="4 4"/>
+
+      <text x="525" y="24" text-anchor="middle" font-family="Noto Serif JP" font-size="14" font-weight="600" fill="#1E6E66">愛着障害の診断</text>
+      <rect x="395" y="42" width="260" height="52" rx="7" fill="#FFFFFF" stroke="#D8D2C4"/>
+      <text x="525" y="64" text-anchor="middle" font-family="Noto Sans JP" font-size="12.5" font-weight="500" fill="#1B2A38">症状のリストを満たすか</text>
+      <text x="525" y="83" text-anchor="middle" font-family="Noto Sans JP" font-size="11" fill="#6B7785">RADの基準A・B ／ DSEDの基準A</text>
+      <path d="M525 98 V 118" stroke="#1E6E66" stroke-width="1.6" marker-end="url(#ah2t)"/>
+      <rect x="395" y="122" width="260" height="56" rx="7" fill="#E4EFEC" stroke="#1E6E66" stroke-width="1.5"/>
+      <text x="525" y="145" text-anchor="middle" font-family="Noto Sans JP" font-size="12.5" font-weight="700" fill="#16564F">＋ 極度に不十分な養育の歴史</text>
+      <text x="525" y="165" text-anchor="middle" font-family="Noto Sans JP" font-size="11" fill="#1E6E66">これが確認できなければ診断できない</text>
+      <path d="M525 182 V 202" stroke="#1E6E66" stroke-width="1.6" marker-end="url(#ah2t)"/>
+      <rect x="395" y="206" width="260" height="44" rx="7" fill="#1B2A38"/>
+      <text x="525" y="233" text-anchor="middle" font-family="Noto Sans JP" font-size="12.5" font-weight="500" fill="#F6F1E7">診断がつく</text>
+      <text x="525" y="278" text-anchor="middle" font-family="Noto Sans JP" font-size="11.5" fill="#B97D33">原因が診断の必要条件になっている</text>
+
+      <defs>
+        <marker id="ah2" markerWidth="9" markerHeight="9" refX="7" refY="3.2" orient="auto"><path d="M0,0 L7,3.2 L0,6.4 z" fill="#6B7785"/></marker>
+        <marker id="ah2t" markerWidth="9" markerHeight="9" refX="7" refY="3.2" orient="auto"><path d="M0,0 L7,3.2 L0,6.4 z" fill="#1E6E66"/></marker>
+      </defs>
+    </svg>
+
+    <h3>この構造から、四つの帰結が自動的に出てくる</h3>
+
+    <div class="grid2">
+      <div class="card">
+        <div class="card-t"><svg class="ico" viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg>症状だけでは診断できない</div>
+        <p style="font-size:13.5px;line-height:1.95">どれほど典型的な行動が揃っていても、養育歴が確認できなければ診断は成立しません。行動観察だけで「愛着障害だと思う」と言うことは、原理的にできません。</p>
+      </div>
+      <div class="card">
+        <div class="card-t"><svg class="ico" viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg>だから極めて稀になる</div>
+        <p style="font-size:13.5px;line-height:1.95">条件が「極度の養育剥奪」に限定されるため、対象人口が構造的に小さくなります。次のセクションの数字は、この帰結です。</p>
+      </div>
+      <div class="card">
+        <div class="card-t"><svg class="ico" viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg>治療の第一手が環境になる</div>
+        <p style="font-size:13.5px;line-height:1.95">原因が養育環境なら、介入すべきは本人の内面ではなく環境です。「安定して応答してくれる特定の大人を確保する」ことが治療の中心に来ます。</p>
+      </div>
+      <div class="card">
+        <div class="card-t"><svg class="ico" viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg>大人には診断できない</div>
+        <p style="font-size:13.5px;line-height:1.95">RADは5歳前の発症が条件です。成人期に初めて診断されることは定義上ありえません。セクション16の議論はここから出発します。</p>
+      </div>
+    </div>
+
+    <div class="callout">
+      <div class="callout-t">
+        <svg class="ico" viewBox="0 0 24 24" style="width:18px;height:18px"><circle cx="12" cy="12" r="9"/><path d="M12 16v-4M12 8h.01"/></svg>
+        支援者にとっての含意
+      </div>
+      <p>この構造は、支援の枠組みを<strong>個人の病理から環境の条件へと移す</strong>働きをします。「この人はこういう性格だから」ではなく「この人が経験した環境には何が欠けていたか」「今の環境には何を用意すればよいか」という問いに変わる。就労支援の現場でこの診断概念を参照する価値があるとすれば、多くはこの視点の転換にあります。</p>
+    </div>
+  </div>
+</section>
+
+<!-- ========== 9 ========== -->
+<section id="s9">
+  <div class="wrap rv">
+    <div class="snum">SECTION 10</div>
+    <h2>どれくらい稀なのか：数字で確認する</h2>
+    <p class="lead">
+      「愛着障害」という言葉の流通量と、実際の診断数のあいだには、大きな隔たりがあります。ここでは確認できた数字だけを、それぞれ何を測った数字なのかを明示して並べます。
+    </p>
+
+    <div class="grid3">
+      <div class="stat">
+        <div class="stat-n">40<span style="font-size:20px">%</span></div>
+        <div class="stat-l">施設で暮らす幼児のうち<br>RADの明らかな徴候を示す割合<br><span class="badge b-mid" style="margin-top:8px"><span class="dot"></span>確度：中</span></div>
+      </div>
+      <div class="stat">
+        <div class="stat-n amber">4.1<span style="font-size:20px">%</span></div>
+        <div class="stat-l">施設養育を経験した54か月児のうち<br>抑制型RADに該当した割合<br><span class="badge b-mid" style="margin-top:8px"><span class="dot"></span>確度：中</span></div>
+      </div>
+      <div class="stat">
+        <div class="stat-n navy">0<span style="font-size:20px">件</span></div>
+        <div class="stat-l">ルーマニアの一般小児350名の<br>地域調査で見つかったRAD症例<br><span class="badge b-mid" style="margin-top:8px"><span class="dot"></span>確度：中</span></div>
+      </div>
+    </div>
+
+    <p>
+      これらは<cite>AACAP（米国児童青年精神医学会）診療パラメータ（2016）</cite>が整理した数字です。同パラメータは、RADの有病率について<strong>公表された地域調査が一件しかない</strong>ことを明記しており、推定の基盤自体が薄いことを認めています。
+    </p>
+
+    <h3>唯一の大規模疫学調査</h3>
+    <p>
+      英国グラスゴーの<strong>Minnisら（2013年、British Journal of Psychiatry）</strong>は、貧困度の高い都市地区に住む6〜8歳の子ども1,646名<strong>全員</strong>を対象にスクリーニングを実施しました。結果、RADの確定診断に相当する子どもの割合は<strong>1.40%（95%信頼区間 0.94〜2.10）</strong>と推計されました。<span class="badge b-high"><span class="dot"></span>確度：高</span>
+    </p>
+
+    <div class="callout amber">
+      <div class="callout-t">
+        <svg class="ico ico-a" viewBox="0 0 24 24" style="width:18px;height:18px"><path d="M12 9v4M12 17h.01"/><path d="M10.3 3.9L1.8 18a2 2 0 001.7 3h17a2 2 0 001.7-3L14.7 3.9a2 2 0 00-3.4 0z"/></svg>
+        この1.4%を読み違えない
+      </div>
+      <p>この数字は<strong>「貧困度の高い地区」という限定された集団</strong>のものであり、一般人口全体の有病率ではありません。調査は施設児ではなく地域で暮らす子どもを対象にしており、著者らは「この剥奪的な集団において、RADは稀ではなかった」と結論しています。裏を返せば、剥奪的でない集団の数字はこの調査からは分かりません。</p>
+      <p>また、この調査はDSM-5の分割以前の枠組みで実施されており、現在のRADとDSEDの区別とは完全には対応しません。数字を引用する際は、この二点を必ず添える必要があります。</p>
+    </div>
+
+    <div class="callout warn">
+      <div class="callout-t">
+        <svg class="ico ico-r" viewBox="0 0 24 24" style="width:18px;height:18px"><circle cx="12" cy="12" r="9"/><path d="M15 9l-6 6M9 9l6 6"/></svg>
+        成人の有病率データは存在しない
+      </div>
+      <p>成人を対象としたRAD／DSEDの有病率調査は、診断そのものが成人に適用されないため<strong>存在しません</strong>。「大人の◯人に一人が愛着障害」といった記述を見かけた場合、それは臨床診断の数字ではありません。</p>
+    </div>
+  </div>
+</section>
+
+<!-- ========== 10 ========== -->
+<section id="s10">
+  <div class="wrap rv">
+    <div class="snum">SECTION 11</div>
+    <h2>環境を変えると何が起きるか：ブカレスト早期介入プロジェクト</h2>
+    <p class="lead">
+      この分野で最も強いエビデンスは、倫理的にも例外的な一つの研究から来ています。<strong>施設養育と里親養育を無作為に割り付けた、史上唯一のランダム化比較試験</strong>です。
+    </p>
+
+    <div class="flow">
+      <div class="flow-step">
+        <div class="flow-n">1</div>
+        <div class="flow-c">
+          <h4>背景</h4>
+          <p>チャウシェスク政権崩壊後のルーマニアには、大規模施設で育つ乳幼児が多数存在しました。2000年、研究チームはブカレスト市内の6施設に暮らす<strong>136名</strong>の子どもを対象に調査を開始します。開始時の平均年齢は約22か月でした。</p>
+        </div>
+      </div>
+      <div class="flow-step">
+        <div class="flow-n">2</div>
+        <div class="flow-c">
+          <h4>無作為割り付け</h4>
+          <p>ベースライン評価の後、子どもたちは<strong>質の高い里親養育に移る群</strong>と、<strong>施設養育を継続する群</strong>に無作為に割り付けられました。さらに、施設経験のない地域の子どもたちが比較群として設定されます。里親家庭には研究チームから心理的・経済的支援が継続的に提供されました。</p>
+        </div>
+      </div>
+      <div class="flow-step">
+        <div class="flow-n">3</div>
+        <div class="flow-c">
+          <h4>42か月時点の結果</h4>
+          <p>安定した愛着を形成していた子どもの割合は、里親群<strong>49.2%</strong>に対し、施設継続群<strong>17.5%</strong>でした。<span class="badge b-high"><span class="dot"></span>確度：高（RCT）</span></p>
+        </div>
+      </div>
+      <div class="flow-step">
+        <div class="flow-n">4</div>
+        <div class="flow-c">
+          <h4>12歳時点の追跡</h4>
+          <p>介入群では<strong>RADの徴候が明確に減少</strong>していました。一方、<strong>DSEDの減少は限定的</strong>でした。さらに、家庭に移る年齢が遅いほど、措置変更の回数が多いほど、施設で過ごした期間が長いほど、DSEDの徴候が残りやすいことが示されています。</p>
+        </div>
+      </div>
+      <div class="flow-step">
+        <div class="flow-n">5</div>
+        <div class="flow-c">
+          <h4>回復のパターン</h4>
+          <p>里親群は認知・言語・情緒の広い領域で施設継続群を上回りましたが、<strong>多くの領域で施設経験のない子どもの水準までは戻りませんでした</strong>。回復を左右した要因は、早期の措置、養育の質、そして措置の安定性でした。</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="grid2">
+      <div class="callout" style="margin:0">
+        <div class="callout-t">
+          <svg class="ico" viewBox="0 0 24 24" style="width:18px;height:18px"><path d="M20 6L9 17l-5-5"/></svg>
+          この研究が確立したこと
+        </div>
+        <p><strong>環境を変えれば症状は変わる。</strong>愛着障害は固定した特性ではなく、養育条件に応じて動く状態です。そして早ければ早いほど回復の幅が大きい。</p>
+      </div>
+      <div class="callout warn" style="margin:0">
+        <div class="callout-t">
+          <svg class="ico ico-r" viewBox="0 0 24 24" style="width:18px;height:18px"><path d="M12 9v4M12 17h.01"/><path d="M10.3 3.9L1.8 18a2 2 0 001.7 3h17a2 2 0 001.7-3L14.7 3.9a2 2 0 00-3.4 0z"/></svg>
+          同時に慎重であるべきこと
+        </div>
+        <p><strong>回復は不完全でした。</strong>「環境さえ整えば元に戻る」という楽観も、エビデンスに反します。とくにDSEDは長く残る。この非対称は支援計画の前提になります。</p>
+      </div>
+    </div>
+
+    <p class="note">
+      補足として、この研究の倫理的性格に触れておく必要があります。施設養育の継続を「割り付け」ることの是非は、研究開始当初から議論の対象でした。現在、同種の研究が新たに実施されることは考えにくく、そのため我々はこの一件の知見に大きく依存しています。エビデンスの強さと、それが一つの研究から来ているという脆さを、同時に抱えておくべき領域です。
+    </p>
+  </div>
+</section>
+
+<!-- ========== 12 日本の社会的養護 ========== -->
+<section id="s10b">
+  <div class="wrap rv">
+    <div class="snum">SECTION 12</div>
+    <h2>日本に置き換える：社会的養護の数字とケアリーバー</h2>
+    <p class="lead">
+      前のセクションのブカレスト研究は「施設か、家庭か」を問うたものでした。<strong>日本はこの問いの当事者です。</strong>ここまで扱ってきたエビデンスの大半は欧米由来ですが、就労支援の現場に直結するのは日本側の数字です。
+    </p>
+
+    <h3>社会的養護の規模</h3>
+    <p>
+      令和3年度末時点で、社会的養護のもとに置かれている子どもは<strong>約41,773人</strong>です。内訳は、里親等が7,798人、児童養護施設・乳児院が25,359人、その他の施設等が8,616人。そして<strong>これらの子どもの半数以上が、保護者からの虐待を受けた経験を持ちます</strong>。<span class="badge b-high"><span class="dot"></span>確度：高（公的統計）</span>
+    </p>
+
+    <h3>家庭養育優先原則と、目標との隔たり</h3>
+    <p>
+      平成28年の児童福祉法改正で<strong>家庭養育優先原則</strong>が法に明記され、平成29年の「新しい社会的養育ビジョン」がその具体化を示しました。里親等委託率は平成24年度末の14.8%から令和4年度末には<strong>24.3%</strong>へと上昇しています。ただし、国が掲げた目標との差は大きく開いたままです。
+    </p>
+
+    <div class="tbl-wrap">
+      <table>
+        <thead><tr><th style="width:34%">年齢区分</th><th style="width:33%">国の目標</th><th style="width:33%">実績（令和3年度末）</th></tr></thead>
+        <tbody>
+          <tr><td class="lbl">3歳未満</td><td>5年以内に75%以上</td><td><strong>25.3%</strong></td></tr>
+          <tr><td class="lbl">3歳〜就学前</td><td>7年以内に75%以上</td><td><strong>30.9%</strong></td></tr>
+          <tr><td class="lbl">学童期以降</td><td>10年以内に50%以上</td><td><strong>21.7%</strong></td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <p>
+      ブカレスト研究が示した回復の条件は<strong>「早く・質高く・安定して」家庭的な養育に移すこと</strong>でした。とりわけ3歳未満の時期の重要性が繰り返し確認されています。その3歳未満で、目標75%に対して実績が25.3%にとどまっている。この隔たりは、エビデンスと制度運用のあいだにある距離をそのまま表しています。
+    </p>
+
+    <div class="callout amber">
+      <div class="callout-t">
+        <svg class="ico ico-a" viewBox="0 0 24 24" style="width:18px;height:18px"><path d="M12 9v4M12 17h.01"/><path d="M10.3 3.9L1.8 18a2 2 0 001.7 3h17a2 2 0 001.7-3L14.7 3.9a2 2 0 00-3.4 0z"/></svg>
+        ただし、ルーマニアと日本を同一視してはならない
+      </div>
+      <p>ブカレスト研究の対象は、子どもに対する大人の数が極端に少ない<strong>大規模施設</strong>でした。日本の児童養護施設は小規模化・地域分散化が進められており、養育環境の水準は同列に論じられません。「施設イコール剥奪」という短絡は、施設で丁寧な養育にあたっている職員への不当な評価であり、事実としても誤りです。</p>
+      <p>BEIPの知見から取り出すべきは「施設は悪い」という結論ではなく、<span class="hl">応答の一貫性・関係の安定性・移行の早さという三つの条件が結果を左右する</span>という点です。これは施設か家庭かを問わず成立します。</p>
+    </div>
+
+    <h3>ケアリーバー：措置を離れた後に何が起きているか</h3>
+    <p>
+      令和3年3月、<strong>社会的養護を経験した人（ケアリーバー）を対象とした日本初の全国調査</strong>の結果が公表されました。就労移行支援の現場に最も近い数字です。
+    </p>
+
+    <div class="grid3">
+      <div class="stat">
+        <div class="stat-n navy">2.0<span style="font-size:20px">%</span></div>
+        <div class="stat-l">最終学歴が4年制大学卒<br>（現在通学中の人を除く）<br><span class="badge b-high" style="margin-top:8px"><span class="dot"></span>確度：高</span></div>
+      </div>
+      <div class="stat">
+        <div class="stat-n amber">44.4<span style="font-size:20px">%</span></div>
+        <div class="stat-l">働いている人のうち<br>非正規雇用の割合<br><span class="badge b-high" style="margin-top:8px"><span class="dot"></span>確度：高</span></div>
+      </div>
+      <div class="stat">
+        <div class="stat-n">約5人に1人</div>
+        <div class="stat-l">施設等からのサポートを<br>受けていない<br><span class="badge b-mid" style="margin-top:8px"><span class="dot"></span>確度：中</span></div>
+      </div>
+    </div>
+
+    <p class="note">
+      最終学歴の内訳は、中学卒15.4%、全日制高校卒54.5%、定時制・通信制高校卒9.5%、専門学校・短期大学卒10.6%、4年制大学卒2.0%。就労形態は正社員51.8%、非正規雇用44.4%でした。
+    </p>
+
+    <div class="callout">
+      <div class="callout-t">
+        <svg class="ico" viewBox="0 0 24 24" style="width:18px;height:18px"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87M16 3.13a4 4 0 010 7.75"/></svg>
+        支援の現場にとって何を意味するか
+      </div>
+      <p>この数字が示すのは、<strong>「困ったときに相談する相手がいない」状態で社会に出る人が一定数いる</strong>ということです。セクション02で見たアタッチメントの仕組み——危機のときに特定の相手に近づいて安全を回復する——は、成人期には具体的な人間関係の網として実装されます。その網が薄いまま就労に向かう人がいる。</p>
+      <p><strong>ただし決定的に重要な区別があります。</strong>ケアリーバーであることと、愛着障害の診断を満たすことは別です。<span class="hl">社会的養護を経験した人の大多数は、RADやDSEDの診断基準を満たしません。</span>生育歴を知ったことで診断的な推測を始めるのは、この資料が一貫して避けようとしている態度そのものです。数字が示すのは診断の必要性ではなく、<strong>関係の網を組み直す支援の必要性</strong>です。</p>
+    </div>
+  </div>
+</section>
+
+<!-- ========== 11 ========== -->
+<section id="s11">
+  <div class="wrap rv">
+    <div class="snum">SECTION 13</div>
+    <h2>この分野が抱える暗い歴史：やってはいけない介入</h2>
+    <p class="lead">
+      愛着障害というテーマを扱ううえで、避けて通れない経緯があります。<strong>「愛着を修復する」という名目で行われた介入によって、子どもが死亡した事件が実際に複数起きています。</strong>これは過去の話ではなく、現在の診療指針が明文で禁止を書き込んでいる理由そのものです。
+    </p>
+
+    <p>
+      1990年代以降、米国を中心に「アタッチメント・セラピー」と総称される一群の技法が、里親家庭や養子縁組家庭に広まりました。これらは<strong>アタッチメント理論の研究者が支持したものではなく</strong>、理論の名前だけを借りた別系統の実践でした。2000年にはコロラド州で、養子縁組された女児が「再誕生療法」と呼ばれる手技の最中に窒息死する事件が起きています。同様の死亡・重度虐待事例は複数報告されました。
+    </p>
+
+    <h3>専門職団体による明示的な禁止</h3>
+    <p>
+      2006年、<cite>米国子ども虐待専門家協会（APSAC）</cite>の特別委員会が報告書を公表し、以下の技法を<strong>「害のリスクがあり、有効性の証拠がないため禁忌である」</strong>と明記しました。この報告は米国心理学会の関連部門からも承認されています。
+    </p>
+
+    <ul class="plain warn">
+      <li>身体的な強制、心理的・身体的に強いられた抱え込み（ホールディング）</li>
+      <li>身体拘束、身体的な力による支配</li>
+      <li>怒りの発散を強制的に引き出す手技</li>
+      <li>年齢退行を強いること</li>
+      <li>屈辱を与えること</li>
+      <li>食事や水分を与えない、あるいは強制的に摂らせること</li>
+      <li>長時間の社会的隔離</li>
+      <li>子どもに対する過度な統制・支配の姿勢を養育者に指導すること</li>
+    </ul>
+
+    <p>
+      さらに<cite>AACAP診療パラメータ（2016）</cite>は、勧告10として<strong>「同意によらない身体拘束や強制を伴う手技、トラウマの再体験を強いる手技、再愛着のための退行の促進を実施してはならない」</strong>と述べ、その理由を<strong>「経験的根拠がなく、重大な有害事象と関連しているため」</strong>としています。<span class="badge b-high"><span class="dot"></span>確度：高</span>
+    </p>
+
+    <div class="callout warn">
+      <div class="callout-t">
+        <svg class="ico ico-r" viewBox="0 0 24 24" style="width:18px;height:18px"><path d="M12 9v4M12 17h.01"/><path d="M10.3 3.9L1.8 18a2 2 0 001.7 3h17a2 2 0 001.7-3L14.7 3.9a2 2 0 00-3.4 0z"/></svg>
+        なぜこれが起きたのかを構造として理解する
+      </div>
+      <p>これらの技法には共通の発想がありました。<strong>「愛着は、強制的に依存状態を作り出せば形成できる」</strong>という前提です。抵抗を力で崩し、退行させ、無力な状態にすれば、養育者への愛着が生まれるはずだ、と。</p>
+      <p>しかしセクション02で見た通り、アタッチメントは<span class="hl">応答の一貫した積み重ね</span>によって育ちます。強制はその逆——予測不可能で圧倒的な他者経験であり、愛着形成をさらに壊す方向に働きます。理論を誤読したことが、そのまま加害に直結した事例です。</p>
+    </div>
+
+    <p>
+      <strong>薬物療法についても注意が必要です。</strong>AACAP診療パラメータは、<strong>RADとDSEDの中核症状に対する薬物療法は適応とならない</strong>と勧告しています。併存する他の疾患への処方はありえますが、愛着障害そのものに効く薬は確認されていません。<span class="badge b-high"><span class="dot"></span>確度：高</span>
+    </p>
+
+    <h3>では、何が推奨されているのか</h3>
+    <p>
+      現在の診療指針が推奨するのは、驚くほど地味な方針です。<strong>ネグレクト環境からの離脱を確保したうえで、情緒的に応答できる特定の養育者を確保すること。</strong>そして治療は、子どもに直接施すのではなく、<strong>養育者を通じて、養育者と子どもの関係に働きかける形</strong>で行うこと。DSEDについては、養育者ではない大人との接触を一定程度制限することが有用な場合があるとされています。
+    </p>
+    <p class="note">
+      ただしAACAPパラメータ自身が、RADとDSEDに対して<strong>妥当性が確認された介入プログラムは、ネグレクト環境からの移動を除いて存在しない</strong>と認めています。上記の推奨は、専門家の合意と関連領域の知見からの外挿であり、直接の効果検証を経たものではありません。<span class="badge b-mid"><span class="dot"></span>確度：中</span>
+    </p>
+  </div>
+</section>
+
+<!-- ========== 14 効果が確認された介入 ========== -->
+<section id="s11b">
+  <div class="wrap rv">
+    <div class="snum">SECTION 14</div>
+    <h2>では、効果が確認されたものは何もないのか</h2>
+    <p class="lead">
+      前のセクションは「やってはいけないこと」で終わりました。これだけでは片手落ちです。<strong>RADとDSEDそのものを治療するプログラムは確立していません。しかし、隣接する領域には、複数のランダム化比較試験を経た介入が存在します。</strong>
+    </p>
+
+    <div class="callout amber">
+      <div class="callout-t">
+        <svg class="ico ico-a" viewBox="0 0 24 24" style="width:18px;height:18px"><circle cx="12" cy="12" r="9"/><path d="M12 16v-4M12 8h.01"/></svg>
+        最初に、対象の違いを明確にする
+      </div>
+      <p>以下の介入は<strong>「愛着障害の治療法」ではありません</strong>。目的は、リスクの高い養育者と乳幼児の組に働きかけて、<span class="hl">応答的な養育の質を上げ、安定した愛着形成を促す</span>ことです。つまり予防的介入です。この違いを曖昧にすると、セクション13で見た誤用の轍を踏むことになります。</p>
+    </div>
+
+    <h3>ABC（Attachment and Biobehavioral Catch-up）</h3>
+    <p>
+      生後6か月〜2歳頃の子どもと養育者を対象とした、<strong>10回の家庭訪問プログラム</strong>です。子どもが求めてきたときに応答的に世話をすること、子どもの主導に従うこと、子どもを怖がらせる振る舞いを減らすことを、養育者に具体的に練習してもらいます。
+    </p>
+
+    <div class="grid2">
+      <div class="card">
+        <div class="card-t"><svg class="ico" viewBox="0 0 24 24"><path d="M2 12h4l3 9 4-18 3 9h6"/></svg>ランダム化比較試験の結果</div>
+        <p style="font-size:13.5px;line-height:1.95">介入群では無秩序型が<strong>32%</strong>（対照群57%）、安定型が<strong>52%</strong>（対照群33%）。児童保護機関の関与があった家庭を対象にした試験です。</p>
+      </div>
+      <div class="card">
+        <div class="card-t"><svg class="ico" viewBox="0 0 24 24"><path d="M12 20a8 8 0 100-16 8 8 0 000 16z"/><path d="M12 8v4l3 2"/></svg>効果の持続</div>
+        <p style="font-size:13.5px;line-height:1.95">乳児期に10回の介入を受けた子どもは、<strong>9歳時点でも愛着の安心感が高い</strong>ことが確認されています（効果量 d = 0.49）。約8年後の追跡です。</p>
+      </div>
+    </div>
+
+    <p>
+      効果は行動面だけではありません。ストレス反応の指標であるコルチゾールの日内リズムが正常化し、その効果が介入後3年間持続することも報告されています。ABCはカリフォルニア児童福祉エビデンス・クリアリングハウスで<strong>最上位のエビデンス評価</strong>を受けています。<span class="badge b-high"><span class="dot"></span>確度：高（複数RCT）</span>
+    </p>
+
+    <h3>VIPP-SD（ビデオフィードバックによる養育支援）</h3>
+    <p>
+      養育者と子どものやりとりを録画し、それを一緒に見ながらフィードバックする介入です。<strong>12件のランダム化比較試験・1,116名の養育者</strong>を対象とした検討で、応答的な養育を促進する効果が確認されており、子どもの社会情緒面への良い影響も報告されています。<span class="badge b-high"><span class="dot"></span>確度：高（複数RCT）</span>
+    </p>
+
+    <h3>これらから読み取るべき構造</h3>
+    <div class="callout">
+      <div class="callout-t">
+        <svg class="ico" viewBox="0 0 24 24" style="width:18px;height:18px"><path d="M20 6L9 17l-5-5"/></svg>
+        効果があったのは、子どもを治す介入ではなかった
+      </div>
+      <p>ABCもVIPP-SDも、<strong>子どもに直接何かを施すプログラムではありません</strong>。どちらも<span class="hl-t">応答する側の振る舞いを変える</span>ことに焦点を当てています。効果が確認されたのはそちらでした。一方、セクション13で見た有害な技法は、いずれも子どもの側を強制的に変えようとするものでした。</p>
+      <p>この対比は、就労支援にもそのまま移せます。我々が変えられるのは利用者さんの内面ではなく、<strong>スタッフ側の応答の質と、環境の予測可能性</strong>です。そしてエビデンスが支持しているのは、まさにそちら側です。</p>
+    </div>
+
+    <div class="callout warn">
+      <div class="callout-t">
+        <svg class="ico ico-r" viewBox="0 0 24 24" style="width:18px;height:18px"><path d="M12 9v4M12 17h.01"/><path d="M10.3 3.9L1.8 18a2 2 0 001.7 3h17a2 2 0 001.7-3L14.7 3.9a2 2 0 00-3.4 0z"/></svg>
+        過大評価しないための三つの留保
+      </div>
+      <p><strong>1.</strong> これらは<strong>乳幼児と養育者の組</strong>を対象とした介入です。成人の就労支援に直接転用できるものではありません。</p>
+      <p><strong>2.</strong> 効果量は中程度であり、劇的な変化を約束するものではありません。介入群でも無秩序型が32%残っています。</p>
+      <p><strong>3.</strong> 日本での実施と効果検証は、ほとんど行われていません。</p>
+    </div>
+  </div>
+</section>
+
+<!-- ========== 12 ========== -->
+<section id="s12">
+  <div class="wrap rv">
+    <div class="snum">SECTION 15</div>
+    <h2>発達障害との鑑別、そして重なりをめぐる論争</h2>
+    <p class="lead">
+      就労移行支援の現場で最も実務的な論点です。愛着障害の症状は、自閉スペクトラム症やADHDの特性と表面的によく似ます。この鑑別は難しいだけでなく、<strong>診断基準の妥当性そのものが現在も議論されています</strong>。
+    </p>
+
+    <div class="tbl-wrap">
+      <table>
+        <thead>
+          <tr><th style="width:22%">見分けの軸</th><th style="width:26%">RAD</th><th style="width:26%">自閉スペクトラム症</th><th style="width:26%">DSED／ADHD</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="lbl">養育歴</td>
+            <td>極度に不十分な養育が<strong>必須</strong></td>
+            <td>養育とは無関係に生じる</td>
+            <td>DSEDは必須／ADHDは不要</td>
+          </tr>
+          <tr>
+            <td class="lbl">対人関心</td>
+            <td>関心の基盤はあるが、慰めを求める行動が出ない</td>
+            <td>社会的相互性そのものの質的な違い</td>
+            <td>関心は旺盛。向け先が選ばれない</td>
+          </tr>
+          <tr>
+            <td class="lbl">こだわり・常同行動</td>
+            <td>診断項目に含まれない</td>
+            <td>限定された興味・反復行動が<strong>必須</strong></td>
+            <td>診断項目に含まれない</td>
+          </tr>
+          <tr>
+            <td class="lbl">衝動性の範囲</td>
+            <td>該当しない</td>
+            <td>該当しない</td>
+            <td><strong>ADHDは行動・認知に広く／DSEDは対人領域に限定</strong></td>
+          </tr>
+          <tr>
+            <td class="lbl">環境改善への反応</td>
+            <td>反応しやすい</td>
+            <td>特性自体は環境で変わらない</td>
+            <td>DSEDは反応が鈍い</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3>DSM-5の除外規定に対する批判</h3>
+    <p>
+      DSM-5とICD-11はいずれも、RADの診断にあたって<strong>ASDを除外診断とする</strong>立場を取っています。つまりASDの基準を満たすならRADとは診断しない。しかし、この規定には研究上の反論があります。
+    </p>
+    <p>
+      Mayesらの研究は、RADまたはDSEDのある子どもたちにおいて<strong>自閉症の徴候との重なりが見られなかった</strong>ことから、両者は別個に評価可能であり、<span class="hl">同じ子どもがASDとRADの両方の基準を満たすことは概念的にありうる</span>と論じています。つまり、DSM-5の除外規定は臨床実態に合っていない可能性がある、という指摘です。<span class="badge b-mid"><span class="dot"></span>確度：中（議論中）</span>
+    </p>
+    <p>
+      またMinnisら（2020）は一般人口を対象に自閉症症状と愛着障害症状の重なりを検討し、被虐待児においては<strong>トラウマ関連の問題と神経発達の問題が併存することが一般的である</strong>にもかかわらず、研究でも臨床でも別々に扱われがちだと問題提起しています。
+    </p>
+
+    <div class="callout amber">
+      <div class="callout-t">
+        <svg class="ico ico-a" viewBox="0 0 24 24" style="width:18px;height:18px"><path d="M9 18h6M10 22h4"/><path d="M12 2a7 7 0 00-4 12.7V17h8v-2.3A7 7 0 0012 2z"/></svg>
+        支援現場としてこの論争をどう扱うか
+      </div>
+      <p>この論争が示しているのは、<strong>「どちらか一方に決める」という発想自体が現実に合わない可能性</strong>です。虐待やネグレクトを経験した子どもに神経発達の特性が併存することは珍しくなく、片方を診断することでもう片方が見えなくなるリスクがあります。</p>
+      <p>実務的には、鑑別を確定させることより、<span class="hl-t">目の前の人に今どんな環境調整が必要かを個別に組み立てること</span>が有効です。診断名の詮索は、我々の役割ではありません。</p>
+    </div>
+  </div>
+</section>
+
+<!-- ========== 13 ========== -->
+<section id="s13">
+  <div class="wrap rv">
+    <div class="snum">SECTION 16</div>
+    <h2>「大人の愛着障害」を批判的に検討する</h2>
+    <p class="lead">
+      ここまでの内容を踏まえて、日本の一般書やSNSで広く流通している概念に向き合います。<strong>この検討の目的は、そう自認している方を否定することではありません。</strong>何が科学的に確立していて、何がそうでないかを分けたうえで、では支援者は何をすればよいのかを考えるためです。
+    </p>
+
+    <h3>事実として確認できること</h3>
+    <ul class="plain">
+      <li><strong>「大人の愛着障害」という診断名は、DSM-5-TRにもICD-11にも存在しません。</strong>RADは5歳前の発症を必須とし、DSEDも子どもの発達文脈で定義されています。</li>
+      <li>成人期に初めてこの診断がつくことは、基準の構造上ありえません。</li>
+      <li>したがって、成人を対象とした有病率、経過、治療効果のデータは<strong>存在しません</strong>。</li>
+      <li>一方で、DSEDの徴候が青年期まで持続することはブカレスト研究で確認されています。<span class="hl-t">「幼児期に始まった状態が大人になっても残る」ことと、「大人に愛着障害を診断できる」ことは別の話</span>です。</li>
+    </ul>
+
+    <h3>ではなぜこれほど広まったのか</h3>
+    <p>
+      この概念が持つ説明力を、軽く見るべきではないと考えます。人間関係の反復する困難、感情調節の難しさ、自己否定感——こうした経験に対して、「育った環境に由来する」という物語は、<strong>本人を責めない説明</strong>を提供します。医学的診断がない領域で苦しんでいる人にとって、それは実際に救いとして機能します。
+    </p>
+    <p>
+      同時に、この物語には三つのリスクがあります。
+    </p>
+
+    <div class="grid3">
+      <div class="card">
+        <div class="card-t"><svg class="ico ico-r" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M15 9l-6 6M9 9l6 6"/></svg>説明の固定化</div>
+        <p style="font-size:13.5px;line-height:1.95">過去に原因を求める説明は、<strong>変えられるものへの注意を逸らす</strong>ことがあります。「愛着障害だから仕方ない」という結論に着地すると、今できる環境調整の検討が止まります。</p>
+      </div>
+      <div class="card">
+        <div class="card-t"><svg class="ico ico-r" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M15 9l-6 6M9 9l6 6"/></svg>他の状態の見落とし</div>
+        <p style="font-size:13.5px;line-height:1.95">同じ困りごとが、未診断のASD・ADHD、PTSD、うつ病、不安症などから来ている可能性があります。愛着の物語で完結させると、<strong>介入可能な状態が見落とされます</strong>。</p>
+      </div>
+      <div class="card">
+        <div class="card-t"><svg class="ico ico-r" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M15 9l-6 6M9 9l6 6"/></svg>家族への帰責</div>
+        <p style="font-size:13.5px;line-height:1.95">「親のせいだ」という単純な因果に収束すると、<strong>家族関係をさらに損なう</strong>ことがあります。愛着障害の診断が要求する養育環境は極端なものであり、通常の家庭に安易に当てはめるべきではありません。</p>
+      </div>
+    </div>
+
+    <div class="callout">
+      <div class="callout-t">
+        <svg class="ico" viewBox="0 0 24 24" style="width:18px;height:18px"><path d="M12 20a8 8 0 100-16 8 8 0 000 16z"/><path d="M12 8v4l3 2"/></svg>
+        「自分は愛着障害だと思う」と言われたとき
+      </div>
+      <p>否定も肯定もせず、その言葉が<strong>何を指しているのかを聞く</strong>のが出発点だと考えます。診断名の正誤を論じることは我々の役割ではなく、また本人にとって有益でもありません。</p>
+      <p>その言葉の下にあるのは、多くの場合<span class="hl">具体的な困りごと</span>です——人との距離感がつかめない、些細なことで見捨てられる不安が立つ、フィードバックが怖い。そこまで具体化できれば、それは環境調整と支援計画で扱える対象になります。ラベルではなく、その中身に降りていく。</p>
+    </div>
+  </div>
+</section>
+
+<!-- ========== 17 複雑性PTSD ========== -->
+<section id="s13b">
+  <div class="wrap rv">
+    <div class="snum">SECTION 17</div>
+    <h2>では、成人の訴えをどこで受けるのか：複雑性PTSD</h2>
+    <p class="lead">
+      前のセクションは「大人の愛着障害という診断は存在しない」で終わりました。<strong>批判だけして代案を示さないのは不十分です。</strong>成人に適用できる正式な診断が、実は近年新設されています。
+    </p>
+
+    <h3>ICD-11の複雑性PTSD</h3>
+    <p>
+      WHOの国際疾病分類第11版で、<strong>複雑性PTSD（C-PTSD）</strong>が初めてPTSDと区別された診断として記載されました。診断名として<strong>2022年1月1日から正式に発効</strong>しています。成人に適用できる診断であり、ここが愛着障害との決定的な違いです。<span class="badge b-high"><span class="dot"></span>確度：高</span>
+    </p>
+
+    <div class="flow">
+      <div class="flow-step">
+        <div class="flow-n">1</div>
+        <div class="flow-c">
+          <h4>出来事の条件 ― ここは誤解されやすい</h4>
+          <p>出来事は<strong>生命の危険や脅威をもたらすもの</strong>である必要があります。ただし<span class="hl">複雑性PTSDに固有の出来事基準は存在せず、通常のPTSDと同一の基準が採用されています</span>。診断の説明には「多くの場合は持続的・反復的であり、そこから逃れることが困難または不可能」という但し書きが付きますが、<strong>これは要件ではありません</strong>。単回のトラウマ体験から複雑性PTSDが生じることもあれば、反復的な体験から通常のPTSDが生じることもある、と整理されています。<span class="badge b-high"><span class="dot"></span>確度：高（金 2021）</span></p>
+        </div>
+      </div>
+      <div class="flow-step">
+        <div class="flow-n">2</div>
+        <div class="flow-c">
+          <h4>PTSDの中核3症状</h4>
+          <p><strong>再体験</strong>（記憶が今起きているかのように蘇る）、<strong>回避</strong>（想起させるものを避ける）、<strong>脅威の持続的な知覚</strong>（常に警戒している、過剰に驚く）。</p>
+        </div>
+      </div>
+      <div class="flow-step">
+        <div class="flow-n">3</div>
+        <div class="flow-c">
+          <h4>自己組織化の障害（DSO）3症状</h4>
+          <p>複雑性PTSDに固有の部分であり、診断をPTSDから独立させる根拠となったのは、出来事ではなく<strong>この症状の特異性</strong>でした。<strong>感情調節の困難</strong>、<strong>否定的な自己概念</strong>（自分は無価値だ、敗北しているという持続的な信念）、<strong>対人関係の困難</strong>（関係を築き維持することの難しさ）。</p>
+        </div>
+      </div>
+      <div class="flow-step">
+        <div class="flow-n">4</div>
+        <div class="flow-c">
+          <h4>診断の成立</h4>
+          <p>出来事の条件を満たしたうえで、<strong>上記6症状のすべてと、生活領域における著しい機能障害</strong>が必要です。ハードルは低くありません。</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="callout">
+      <div class="callout-t">
+        <svg class="ico" viewBox="0 0 24 24" style="width:18px;height:18px"><path d="M2 12h4l3 9 4-18 3 9h6"/></svg>
+        なぜこれが「大人の愛着障害」問題への答えになりうるのか
+      </div>
+      <p>「大人の愛着障害」として語られる訴えを並べてみます——<strong>感情の波が激しい／自分には価値がないと感じ続けている／人間関係が続かない</strong>。これは自己組織化の障害（DSO）の3症状と、そのまま重なります。</p>
+      <p>つまり、<span class="hl">診断名が存在しない領域だと思われていた訴えの一部は、正式な診断の枠内に入りうる</span>ということです。「診断はありません」で終わらせるのではなく、「医療につながる道はあります」と伝えられる。これは実務上、大きな違いです。</p>
+    </div>
+
+    <h3>ここでも慎重であるべきこと</h3>
+    <ul class="plain warn">
+      <li><strong>6症状すべてを満たす例は多くない。</strong>出来事の条件を満たしても、6つ全てには届かない閾値下の例が相当数存在すると指摘されています。<span class="badge b-mid"><span class="dot"></span>確度：中</span></li>
+      <li><strong>「長期反復のトラウマ＝複雑性PTSD」ではない。</strong>上記の通り、反復性は要件ではありません。この点は一般向けの解説でしばしば誤って伝えられています。<span class="badge b-high"><span class="dot"></span>確度：高</span></li>
+      <li><strong>PTSDとの症候的な線引きも自明ではない。</strong>DSM-5のPTSDには「認知と気分の陰性の変化」という症状群があり、複雑性PTSDに相当する状態をPTSDとして診断することがある程度可能です。ICD-11はこれをPTSDに含めず鑑別を重視する設計です。つまり<strong>どちらの体系を使うかで診断名が変わりうる</strong>ということになります。<span class="badge b-mid"><span class="dot"></span>確度：中</span></li>
+      <li><strong>境界性パーソナリティ症との鑑別が論点になっている。</strong>両者は症状が重なり、併存例の扱いも含めて研究が続いています。<span class="badge b-mid"><span class="dot"></span>確度：中</span></li>
+      <li><strong>そして当然、我々が判断することではありません。</strong>複雑性PTSDもまた臨床診断です。</li>
+    </ul>
+
+    <div class="tbl-wrap">
+      <table>
+        <thead><tr><th style="width:25%"></th><th style="width:25%">愛着障害（RAD／DSED）</th><th style="width:25%">複雑性PTSD</th><th style="width:25%">「大人の愛着障害」</th></tr></thead>
+        <tbody>
+          <tr><td class="lbl">診断としての地位</td><td>DSM-5-TR／ICD-11</td><td><strong>ICD-11（2022年発効）</strong></td><td>なし</td></tr>
+          <tr><td class="lbl">成人への適用</td><td>不可</td><td><strong>可能</strong></td><td>—</td></tr>
+          <tr><td class="lbl">中核症状</td><td>愛着行動の欠如／向け先の無選択</td><td>PTSD3症状＋感情調節・自己概念・対人関係</td><td>定義が一定しない</td></tr>
+          <tr><td class="lbl">支援者の役割</td><td colspan="2">観察事実を医療へ伝える。診断はしない</td><td>訴えの中身を具体化する</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <p>
+      実務としての結論は単純です。<strong>「自分は愛着障害だと思う」という訴えに対して、我々が診断を下すことも否定することもありません。</strong>ただ、その訴えを受け止める先が医療の側に用意されていることを知っておく。そして本人が望むなら、そこにつながる道筋を一緒に考える。それが我々の位置です。
+    </p>
+  </div>
+</section>
+
+<!-- ========== 14 ========== -->
+<section id="s14">
+  <div class="wrap rv">
+    <div class="snum">SECTION 18</div>
+    <h2>就労支援の現場で、我々にできること・できないこと</h2>
+    <p class="lead">
+      役割の境界を明確にしておきます。非臨床スタッフが担える領域と、担ってはいけない領域の区分は、利用者さんの安全と、スタッフ自身を守るためにも必要です。
+    </p>
+
+    <div class="tbl-wrap">
+      <table>
+        <thead>
+          <tr><th style="width:33%">領域</th><th style="width:33%">支援スタッフができること</th><th style="width:34%">してはいけないこと</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="lbl">診断</td>
+            <td>本人が語る困りごとを具体的に記述して共有する</td>
+            <td>「愛着障害だと思う」と<strong>見立てを口にする</strong>／ケース記録に診断名として書く</td>
+          </tr>
+          <tr>
+            <td class="lbl">生育歴</td>
+            <td>本人が自発的に話したことを受け止める</td>
+            <td>虐待やネグレクトの有無を<strong>掘り下げて聴取する</strong>（トラウマの再賦活リスク）</td>
+          </tr>
+          <tr>
+            <td class="lbl">関係のつくり方</td>
+            <td>予告する・約束を守る・対応を一定に保つ</td>
+            <td>「安全基地になる」ことを目標に置き、<strong>特定スタッフに依存を集中させる</strong></td>
+          </tr>
+          <tr>
+            <td class="lbl">介入</td>
+            <td>環境調整、業務手順の構造化、フィードバックの形式の工夫</td>
+            <td>愛着の修復を目的とした<strong>心理的介入を行う</strong></td>
+          </tr>
+          <tr>
+            <td class="lbl">連携</td>
+            <td>主治医・相談支援専門員へ観察事実を伝える</td>
+            <td>解釈を加えて伝える／医療の判断を先取りする</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3>診断名を使わずに実装できること</h3>
+    <p>
+      この領域のエビデンスが指し示す方針は、実は<strong>愛着障害という診断がなくても、そのまま良い支援になります</strong>。ブカレスト研究が示した回復の条件——応答の一貫性、関係の安定性、環境の予測可能性——は、そのまま就労支援の環境設計の原則です。
+    </p>
+
+    <div class="grid2">
+      <div class="card">
+        <div class="card-t"><svg class="ico" viewBox="0 0 24 24"><path d="M12 20a8 8 0 100-16 8 8 0 000 16z"/><path d="M12 8v4l3 2"/></svg>予測可能性を上げる</div>
+        <p style="font-size:13.5px;line-height:1.95">何が、いつ、どういう順番で起きるかを事前に共有する。変更があるときは、変更があること自体を早めに伝える。<strong>不意打ちを減らすこと</strong>が、警戒の水準を下げます。</p>
+      </div>
+      <div class="card">
+        <div class="card-t"><svg class="ico" viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87M16 3.13a4 4 0 010 7.75"/></svg>依存先を分散する</div>
+        <p style="font-size:13.5px;line-height:1.95">特定のスタッフだけが対応する形は、その人の異動や休職で関係が断絶します。<strong>複数のスタッフが同じ水準で応答できる体制</strong>のほうが、結果的に安定します。</p>
+      </div>
+      <div class="card">
+        <div class="card-t"><svg class="ico" viewBox="0 0 24 24"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 01-2 2H5a2 2 0 01-2-2V5a2 2 0 012-2h11"/></svg>フィードバックの形を整える</div>
+        <p style="font-size:13.5px;line-height:1.95">否定的な指摘が「関係の終わり」の合図として受け取られることがあります。<strong>指摘と関係継続を明示的に分けて伝える</strong>——「ここは直そう。来週も一緒にやります」という形が有効な場合があります。</p>
+      </div>
+      <div class="card">
+        <div class="card-t"><svg class="ico" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>境界を安全側に設定する</div>
+        <p style="font-size:13.5px;line-height:1.95">距離が急速に近づく方に対しては、<strong>関係の枠を明確に保つこと自体が保護になります</strong>。連絡手段、時間、場所の枠を守ることは冷たさではなく、安全の提供です。</p>
+      </div>
+    </div>
+
+    <div class="callout">
+      <div class="callout-t">
+        <svg class="ico" viewBox="0 0 24 24" style="width:18px;height:18px"><path d="M2 12h4l3 9 4-18 3 9h6"/></svg>
+        まとめると
+      </div>
+      <p>愛着障害という診断概念から支援現場が受け取るべきものは、診断のスキルではなく、<strong>「行動を人格ではなく環境の履歴として読む視点」</strong>と、<strong>「一貫した応答という地味な条件が実際に効くという知見」</strong>の二つだと考えます。この二つは、診断名を一度も口にしなくても実装できます。</p>
+    </div>
+  </div>
+</section>
+
+<!-- ========== 19 文化的批判 ========== -->
+<section id="s14b">
+  <div class="wrap rv">
+    <div class="snum">SECTION 19</div>
+    <h2>理論そのものへの批判：愛着理論は普遍的か</h2>
+    <p class="lead">
+      ここまで、愛着理論を前提として話を進めてきました。しかしこの資料が批判的であろうとするなら、<strong>前提そのものへの批判も扱わなければ不誠実です。</strong>愛着理論は近年、その普遍性の主張をめぐって強い異議を受けています。
+    </p>
+
+    <h3>ケラーによる問題提起</h3>
+    <p>
+      2018年、発達心理学者ハイディ・ケラーは米国科学アカデミー紀要（PNAS）に論文を発表し、<strong>愛着理論は西洋中流階級の子育て観を代表しているにすぎず、世界の大多数を占める養育の価値観と実践を無視している</strong>と主張しました。それにもかかわらず、理論はそのすべての構成要素について普遍性を主張している、というのが批判の核です。<span class="badge b-mid"><span class="dot"></span>確度：中（議論中）</span>
+    </p>
+
+    <div class="vs">
+      <div class="vs-col l">
+        <div class="vs-h">西洋中流階級型</div>
+        <ul>
+          <li>乳児が主導する</li>
+          <li>環境が乳児の望みや好みに応答する</li>
+          <li>養育者は子どもの心の状態を推し量ろうとする</li>
+          <li>愛着は<strong>交渉可能な情緒的絆</strong>として構想される</li>
+          <li>主たる養育者は一人という前提</li>
+        </ul>
+      </div>
+      <div class="vs-mid">対比</div>
+      <div class="vs-col r">
+        <div class="vs-h">多くの非西洋・農村型</div>
+        <ul>
+          <li>養育者が主導する</li>
+          <li>養育者は何が最善かを知る専門家として振る舞う</li>
+          <li>子どもの心の状態を探索することを前提としない</li>
+          <li>愛着は<strong>責任のネットワーク</strong>として構想される</li>
+          <li>複数の養育者が日常的に関わる</li>
+        </ul>
+      </div>
+    </div>
+
+    <p>
+      ケラーが強調するのは、この違いが<strong>倫理的な帰結を持つ</strong>という点です。普遍性を主張することは、臨床場面・家庭裁判所の判断・教育実践において<span class="hl">養育の質を評価する際の道徳的な判断を伴います</span>。「子どもを独立した主体として扱う」という前提を持たない家族が、その前提に照らして不適切と評価されうる。
+    </p>
+
+    <h3>日本という文脈</h3>
+    <p>
+      日本については、ロスバウムらが2000年に米国と日本の愛着のあり方を比較した論考を発表しており、<strong>「安心」の成り立ち方が文化によって異なりうる</strong>ことを論じています。日本の養育文化における近接性や相互依存の位置づけが、西洋の枠組みでそのまま評価できるのかという問いです。この論争は決着していません。
+    </p>
+
+    <h3>反論の立場</h3>
+    <p>
+      批判に対しては、<strong>「一様性なき普遍性」</strong>という立場からの応答があります。乳児の合図に適切に応答すること自体は文化を超えて広く見られるが、<span class="hl-t">その応答の行動形式やタイミングは、文化的な意味体系と養育の生態によって異なる</span>という整理です。普遍的なのは機能であって、形ではない、という主張になります。<span class="badge b-mid"><span class="dot"></span>確度：中（議論中）</span>
+    </p>
+
+    <div class="callout">
+      <div class="callout-t">
+        <svg class="ico" viewBox="0 0 24 24" style="width:18px;height:18px"><circle cx="12" cy="12" r="9"/><path d="M12 16v-4M12 8h.01"/></svg>
+        この批判は、愛着障害の診断をどこまで揺るがすか
+      </div>
+      <p>批判の射程を正確に見積もる必要があります。<strong>愛着障害（RAD／DSED）の診断は、この文化批判の影響を相対的に受けにくい部分にあります。</strong>診断が要求するのは「敏感な応答性が足りない」という程度の話ではなく、<span class="hl">特定の相手と愛着を結ぶ機会そのものが奪われた極端な条件</span>だからです。近づく相手が誰もいないことは、どの文化においても剥奪です。</p>
+      <p>一方、<strong>「敏感な応答性」を尺度として養育の質を評価する部分</strong>——セクション14で見た介入プログラムが依拠している部分——には、文化的な前提が含まれています。批判は理論の全体を無効化するのではなく、<strong>どの部分がどの程度普遍的なのかを問い直している</strong>と読むのが妥当です。</p>
+    </div>
+
+    <div class="callout amber">
+      <div class="callout-t">
+        <svg class="ico ico-a" viewBox="0 0 24 24" style="width:18px;height:18px"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+        支援現場にとっての含意
+      </div>
+      <p>これは、<strong>我々が利用者さんの家族の養育を評価する立場にないことの、もう一つの理由</strong>です。「この人の親は応答的でなかったのだろう」という推測は、診断的に不適切であるだけでなく、特定の文化的前提を無自覚に基準として持ち込むことでもあります。生育歴の話を聴くとき、評価ではなく理解にとどまる——その線を守る根拠が、ここにもあります。</p>
+    </div>
+  </div>
+</section>
+
+<!-- ========== 15 ========== -->
+<section id="s15">
+  <div class="wrap rv">
+    <div class="snum">SECTION 20</div>
+    <h2>この分野で分かっていないこと</h2>
+    <p class="lead">
+      誠実に扱うために、確立していない部分を明示します。以下は、現時点で研究者自身が限界として認めている論点です。
+    </p>
+
+    <div class="acc">
+      <button class="acc-h"><span>有病率の推定基盤が薄い</span><svg class="chev" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></button>
+      <div class="acc-b"><div class="acc-b-in">
+        <p>AACAP診療パラメータは、RADの有病率について公表された地域調査が<strong>一件しかない</strong>ことを明記しています。Minnisらの1.4%という数字も、貧困度の高い一地区の推計であり、一般化には限界があります。<span class="badge b-low"><span class="dot"></span>確度：低</span></p>
+      </div></div>
+    </div>
+
+    <div class="acc">
+      <button class="acc-h"><span>効果が検証された治療プログラムが存在しない</span><svg class="chev" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></button>
+      <div class="acc-b"><div class="acc-b-in">
+        <p>ネグレクト環境からの移動を除いて、RADとDSEDに対して<strong>妥当性が確認された介入プログラムはない</strong>と診療パラメータ自身が認めています。現在の推奨は専門家の合意に基づくもので、直接の効果検証を経ていません。<span class="badge b-low"><span class="dot"></span>確度：低</span></p>
+      </div></div>
+    </div>
+
+    <div class="acc">
+      <button class="acc-h"><span>ASD除外規定の妥当性が未決着</span><svg class="chev" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></button>
+      <div class="acc-b"><div class="acc-b-in">
+        <p>DSM-5がRADに課したASD除外規定について、併存を認めるべきだとする研究が出ています。次の改訂でこの規定が変わる可能性があります。<span class="badge b-mid"><span class="dot"></span>確度：中（議論中）</span></p>
+      </div></div>
+    </div>
+
+    <div class="acc">
+      <button class="acc-h"><span>なぜ一部の子どもだけが発症するのかが不明</span><svg class="chev" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></button>
+      <div class="acc-b"><div class="acc-b-in">
+        <p>重度のネグレクトを経験した子どものうち、実際にRADやDSEDを発症するのは<strong>一部にとどまります</strong>。何がその差を生むのか——遺伝的要因、剥奪の時期、部分的に得られた応答の有無——は十分に解明されていません。<span class="badge b-low"><span class="dot"></span>確度：低</span></p>
+      </div></div>
+    </div>
+
+    <div class="acc">
+      <button class="acc-h"><span>成人期の転帰がほぼ未知</span><svg class="chev" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></button>
+      <div class="acc-b"><div class="acc-b-in">
+        <p>幼児期にRADやDSEDと診断された人が成人期にどうなるのかを、体系的に追跡したデータは限られています。ブカレスト研究の追跡が青年期まで到達していますが、成人期の職業生活や対人関係への影響については<strong>知見がほとんどありません</strong>。就労支援の文脈で言えば、この診断から労働場面への直接的な予測を立てる根拠はない、ということになります。<span class="badge b-low"><span class="dot"></span>確度：低</span></p>
+      </div></div>
+    </div>
+
+    <div class="acc">
+      <button class="acc-h"><span>日本語圏の実証データが乏しい</span><svg class="chev" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></button>
+      <div class="acc-b"><div class="acc-b-in">
+        <p>本資料で扱ったエビデンスは、その大半が欧米——とくにルーマニア、英国、米国——の研究に由来します。セクション12で日本の制度的な数値は扱いましたが、<strong>日本の社会的養護の文脈における愛着障害の有病率や、介入効果の実証データはほとんどありません</strong>。文化的・制度的な違いがどう影響するかは慎重に考える必要があります。<span class="badge b-low"><span class="dot"></span>確度：低</span></p>
+      </div></div>
+    </div>
+
+    <div class="callout amber">
+      <div class="callout-t">
+        <svg class="ico ico-a" viewBox="0 0 24 24" style="width:18px;height:18px"><circle cx="12" cy="12" r="9"/><path d="M12 16v-4M12 8h.01"/></svg>
+        限界を並べたうえで
+      </div>
+      <p>これだけ不確かさがある領域だからこそ、<strong>断定的な語り口には注意が必要です</strong>。「愛着障害は◯◯で治る」「◯◯すれば愛着は修復できる」という言い切りに出会ったら、その根拠がどこにあるのかを確認する。この分野の歴史が示す通り、確信に満ちた言い切りが最も危険な結果を招いてきました。</p>
+    </div>
+  </div>
+</section>
+
+<!-- ========== SOURCES ========== -->
+<section id="sources">
+  <div class="wrap rv">
+    <div class="snum">SOURCES</div>
+    <h2>情報源</h2>
+    <p>本資料の記述は以下に基づきます。すべてリンク先で原典を確認できます。</p>
+
+    <div class="src-cat">診断基準</div>
+    <ul class="src-list">
+      <li>American Psychiatric Association. <em>DSM-5-TR</em>. 心的外傷およびストレス因関連症群（反応性アタッチメント症／脱抑制型対人交流症）</li>
+      <li>WHO. <em>ICD-11 for Mortality and Morbidity Statistics</em>. 6B45 Disinhibited social engagement disorder — <a href="https://www.findacode.com/icd-11/code-467941148.html" target="_blank" rel="noopener">コード情報</a></li>
+      <li>金吉晴「ICD-11におけるストレス関連症群と解離症群の診断動向」<em>精神神経学雑誌</em> 123(10):676-683, 2021（ICD-10からICD-11への対応表、RAD・DSEDの解説を含む） — <a href="https://journal.jspn.or.jp/jspn/openpdf/1230100676.pdf" target="_blank" rel="noopener">全文PDF</a></li>
+    </ul>
+
+    <div class="src-cat">診療指針・専門職団体報告</div>
+    <ul class="src-list">
+      <li>Zeanah CH, Chesher T, Boris N, et al. (2016) Practice Parameter for the Assessment and Treatment of Children and Adolescents With Reactive Attachment Disorder and Disinhibited Social Engagement Disorder. <em>J Am Acad Child Adolesc Psychiatry</em> — <a href="https://www.carelonbehavioralhealth.com/content/dam/digital/carelon/cbh-assets/documents/historical/aacap-practice-parameter-assessment-treatment-children-adolescents-reactive-attachment-disorder-disinhibited-social-engagement-disorder.pdf" target="_blank" rel="noopener">全文PDF</a></li>
+      <li>Chaffin M, Hanson R, Saunders BE, et al. (2006) Report of the APSAC Task Force on Attachment Therapy, Reactive Attachment Disorder, and Attachment Problems. <em>Child Maltreatment</em> 11(1):76-89 — <a href="https://depts.washington.edu/uwhatc/PDF/AttachmentTaskForceAPSAC.pdf" target="_blank" rel="noopener">全文PDF</a></li>
+      <li>California Evidence-Based Clearinghouse for Child Welfare — <a href="https://www.cebc4cw.org/topic-area/attachment-interventions-child-adolescent/" target="_blank" rel="noopener">Attachment Interventions（禁忌技法の一覧）</a></li>
+    </ul>
+
+    <div class="src-cat">疫学</div>
+    <ul class="src-list">
+      <li>Minnis H, Macmillan S, Pritchett R, et al. (2013) Prevalence of reactive attachment disorder in a deprived population. <em>British Journal of Psychiatry</em> 202(5):342-346 — <a href="https://pubmed.ncbi.nlm.nih.gov/23580380/" target="_blank" rel="noopener">PubMed</a> ／ <a href="https://www.gla.ac.uk/media/Media_475649_smxx.pdf" target="_blank" rel="noopener">全文PDF</a></li>
+      <li>Pritchett R, Pritchett J, Marshall E, Davidson C, Minnis H. (2013) Reactive Attachment Disorder in the General Population: A Hidden ESSENCE Disorder. <em>The Scientific World Journal</em> — <a href="https://www.ncbi.nlm.nih.gov/pmc/articles/PMC3654285/" target="_blank" rel="noopener">PMC全文</a></li>
+    </ul>
+
+    <div class="src-cat">介入エビデンス（ブカレスト早期介入プロジェクト）</div>
+    <ul class="src-list">
+      <li>Zeanah CH, Humphreys KL, Fox NA, Nelson CA. (2017) Alternatives for abandoned children: insights from the Bucharest Early Intervention Project. <em>Current Opinion in Psychology</em> — <a href="https://www.sciencedirect.com/science/article/abs/pii/S2352250X16301713" target="_blank" rel="noopener">ScienceDirect</a></li>
+      <li>Smyke AT, Zeanah CH, Fox NA, Nelson CA, Guthrie D. Placement in Foster Care Enhances Quality of Attachment Among Young Institutionalized Children. <em>Child Development</em> — <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC4098033/" target="_blank" rel="noopener">PMC全文</a></li>
+      <li>Bucharest Early Intervention Project 研究概要 — <a href="https://clinicaltrials.gov/study/NCT00747396" target="_blank" rel="noopener">ClinicalTrials.gov</a></li>
+      <li>A Comprehensive Multilevel Analysis of the Bucharest Early Intervention Project. <em>American Journal of Psychiatry</em> — <a href="https://www.psychiatryonline.org/doi/full/10.1176/appi.ajp.20220672" target="_blank" rel="noopener">論文ページ</a></li>
+    </ul>
+
+    <div class="src-cat">無秩序型愛着</div>
+    <ul class="src-list">
+      <li>Granqvist P, Sroufe LA, Dozier M, Hesse E, Steele M, van IJzendoorn M, Solomon J, Zeanah CH, et al. (2017) Disorganized attachment in infancy: a review of the phenomenon and its implications for clinicians and policy-makers. <em>Attachment &amp; Human Development</em> 19(6):534-558（著者42名。無秩序型分類の考案者であるMary Main・Judith Solomon、および愛着障害研究のCharles H. Zeanahを含む） — <a href="https://www.ncbi.nlm.nih.gov/pmc/articles/PMC5600694/" target="_blank" rel="noopener">PMC全文</a></li>
+      <li>van IJzendoorn MH, Schuengel C, Bakermans-Kranenburg MJ. (1999) Disorganized attachment in early childhood: Meta-analysis of precursors, concomitants, and sequelae. <em>Development and Psychopathology</em> 11:225-249 — <a href="https://www.cambridge.org/core/journals/development-and-psychopathology/article/abs/disorganized-attachment-in-early-childhood-metaanalysis-of-precursors-concomitants-and-sequelae/87A710EAEC0C4167E02811B62CB284CF" target="_blank" rel="noopener">Cambridge Core</a></li>
+      <li>Cyr C, Euser EM, Bakermans-Kranenburg MJ, van IJzendoorn MH. (2010) Attachment security and disorganization in maltreating and high-risk families: a series of meta-analyses — <a href="https://pubmed.ncbi.nlm.nih.gov/20102649/" target="_blank" rel="noopener">PubMed</a></li>
+    </ul>
+
+    <div class="src-cat">日本の社会的養護・ケアリーバー</div>
+    <ul class="src-list">
+      <li>こども家庭庁支援局家庭福祉課「里親等委託の推進」（令和6年11月30日） — <a href="https://nf-kodomokatei.jp/wp-content/uploads/2024/11/241130_komatsu.pdf" target="_blank" rel="noopener">資料PDF（里親等委託率の推移）</a></li>
+      <li>総務省行政評価局「社会的養護に関する調査 －里親委託を中心として－ 結果報告書」（令和6年6月） — <a href="https://www.soumu.go.jp/main_content/000950912.pdf" target="_blank" rel="noopener">全文PDF</a> ／ <a href="https://www.soumu.go.jp/main_content/000950909.pdf" target="_blank" rel="noopener">概要（児童数・委託率実績）</a></li>
+      <li>総務省行政評価局「要保護児童の社会的養護に関する実態調査 結果報告書」（令和2年12月） — <a href="https://www.soumu.go.jp/main_content/000723069.pdf" target="_blank" rel="noopener">全文PDF</a></li>
+      <li>ケアリーバー（社会的養護経験者）全国調査（厚生労働省による委託調査、令和3年3月結果公表）の結果概要 — <a href="https://careleaver-pj.wappa-no-kai.jp/syakaitekiyogo/" target="_blank" rel="noopener">解説ページ</a></li>
+    </ul>
+
+    <div class="src-cat">効果が確認された介入</div>
+    <ul class="src-list">
+      <li>Bernard K, Dozier M, Bick J, et al. (2012) Enhancing attachment organization among maltreated children: results of a randomized clinical trial. <em>Child Development</em> 83:623-636 — <a href="https://pubmed.ncbi.nlm.nih.gov/22239483/" target="_blank" rel="noopener">PubMed</a></li>
+      <li>Sustained effects on attachment security in middle childhood: RCT of the ABC intervention. <em>J Child Psychol Psychiatry</em> — <a href="https://pubmed.ncbi.nlm.nih.gov/31677152/" target="_blank" rel="noopener">PubMed</a></li>
+      <li>National Child Traumatic Stress Network. Attachment and Biobehavioral Catch-up (ABC) ファクトシート — <a href="https://www.nctsn.org/sites/default/files/interventions/attachment-and-biobehavioral-catch-up-072025.pdf" target="_blank" rel="noopener">PDF</a></li>
+      <li>ATTACHMENT AND BIOBEHAVIORAL CATCH-UP: A SYSTEMATIC REVIEW — <a href="https://pubmed.ncbi.nlm.nih.gov/30365173/" target="_blank" rel="noopener">PubMed</a></li>
+      <li>Improving parenting, child attachment, and externalizing behaviors: Meta-analysis of the first 25 RCTs on VIPP-SD. <em>Development and Psychopathology</em> — <a href="https://www.cambridge.org/core/journals/development-and-psychopathology/article/improving-parenting-child-attachment-and-externalizing-behaviors-metaanalysis-of-the-first-25-randomized-controlled-trials-on-the-effects-of-videofeedback-intervention-to-promote-positive-parenting-and-sensitive-discipline/D6711F49014002C4FFB1A713E2A28743" target="_blank" rel="noopener">Cambridge Core</a></li>
+    </ul>
+
+    <div class="src-cat">複雑性PTSD</div>
+    <ul class="src-list">
+      <li>複雑性PTSD診断におけるICD-11導入後の期待（<em>European Journal of Psychotraumatology</em> 掲載研究の解説） — <a href="https://www.carenet.com/news/general/carenet/53955" target="_blank" rel="noopener">ケアネット</a></li>
+      <li>Kazlauskas E, et al. (2018) The structure of ICD-11 PTSD and complex PTSD — <a href="https://www.ncbi.nlm.nih.gov/pmc/articles/PMC7874935/" target="_blank" rel="noopener">PMC全文</a></li>
+    </ul>
+
+    <div class="src-cat">理論への文化的批判</div>
+    <ul class="src-list">
+      <li>Keller H. (2018) Universality claim of attachment theory: Children's socioemotional development across cultures. <em>PNAS</em> 115(45):11414-11419 — <a href="https://www.pnas.org/doi/10.1073/pnas.1720325115" target="_blank" rel="noopener">全文</a></li>
+      <li>Rothbaum F, Weisz J, Pott M, Miyake K, Morelli G. (2000) Attachment and culture: Security in the United States and Japan. <em>American Psychologist</em> 55(10):1093-1104</li>
+      <li>Mesman J, et al. (2018) Universality without uniformity: A culturally inclusive approach to sensitive responsiveness in infant caregiving. <em>Child Development</em> 89:837-850</li>
+    </ul>
+
+    <div class="src-cat">鑑別・併存をめぐる議論</div>
+    <ul class="src-list">
+      <li>Minnis H, Messow CM, McConnachie A, et al. (2020) Autism and attachment disorder symptoms in the general population: Prevalence, overlap, and burden — <a href="https://journals.sagepub.com/doi/full/10.1177/2516103220902778" target="_blank" rel="noopener">SAGE Journals</a></li>
+      <li>ACAMH. Detaching RAD from DSED: the rationale and research requirements — <a href="https://www.acamh.org/app/uploads/2018/05/Detaching-RAD-from-DSED-the-rationale-and-research-requirements.pdf" target="_blank" rel="noopener">PDF</a></li>
+      <li>Lehmann S, Breivik K, Heiervang ER, Havik T, Havik OE. Reactive Attachment Disorder and Disinhibited Social Engagement Disorder in School-Aged Foster Children — <a href="https://www.ncbi.nlm.nih.gov/pmc/articles/PMC4785216/" target="_blank" rel="noopener">PMC全文</a></li>
+      <li>Archambault M, Cyr C, Minnis H, et al. (2025) Validation of the RAD and DSED Assessment (RADA) — <a href="https://journals.sagepub.com/doi/10.1177/10731911241276625" target="_blank" rel="noopener">SAGE Journals</a></li>
+    </ul>
+
+    <div class="src-cat">日本語の解説</div>
+    <ul class="src-list">
+      <li>LITALICO発達ナビ「愛着障害とは？医学的な診断名、愛着障害と発達障害との関連について」（専門家監修） — <a href="https://h-navi.jp/column/article/35026098" target="_blank" rel="noopener">記事</a></li>
+      <li>舩渡川智之「愛着形成の問題を抱える生徒への支援」東邦大学医学部精神神経医学講座 — <a href="https://www.lab.toho-u.ac.jp/med/omori/mentalhealth/jyonan/eeagrl0000000iap-att/16jyounan(2).pdf" target="_blank" rel="noopener">資料PDF</a></li>
+    </ul>
+
+    <p style="margin-top:34px;font-size:13px;color:#8B99A6;line-height:1.95">
+      本資料は学習を目的とした整理であり、診断や治療の指針ではありません。個別の判断は必ず主治医・専門機関の見解によってください。記述に誤りを見つけた場合はご指摘ください。
+    </p>
+  </div>
+</section>
+
+<footer>岡村雄一郎</footer>
+
+<script>
+(function(){
+  // progress bar
+  var bar = document.getElementById('progress');
+  function updateBar(){
+    var h = document.documentElement.scrollHeight - window.innerHeight;
+    var p = h > 0 ? (window.scrollY / h) * 100 : 0;
+    bar.style.width = p + '%';
+  }
+
+  // nav
+  var navBtns = Array.prototype.slice.call(document.querySelectorAll('#nav button'));
+  navBtns.forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var el = document.getElementById(btn.getAttribute('data-target'));
+      if(!el) return;
+      var navH = document.getElementById('nav').offsetHeight;
+      var y = el.getBoundingClientRect().top + window.scrollY - navH + 1;
+      window.scrollTo({top:y, behavior:'smooth'});
+    });
+  });
+
+  var sections = Array.prototype.slice.call(document.querySelectorAll('section[id]'));
+  function updateNav(){
+    var navH = document.getElementById('nav').offsetHeight;
+    var current = null;
+    sections.forEach(function(s){
+      if(s.getBoundingClientRect().top - navH - 10 <= 0) current = s.id;
+    });
+    navBtns.forEach(function(b){
+      var on = b.getAttribute('data-target') === current;
+      b.classList.toggle('active', on);
+      if(on){
+        var inner = document.querySelector('#nav .navinner');
+        var bl = b.offsetLeft, bw = b.offsetWidth, sl = inner.scrollLeft, sw = inner.clientWidth;
+        if(bl < sl || bl + bw > sl + sw){
+          inner.scrollTo({left: bl - sw/2 + bw/2, behavior:'smooth'});
+        }
+      }
+    });
+  }
+
+  var ticking = false;
+  window.addEventListener('scroll', function(){
+    if(!ticking){
+      window.requestAnimationFrame(function(){
+        updateBar(); updateNav(); ticking = false;
+      });
+      ticking = true;
+    }
+  }, {passive:true});
+
+  // reveal
+  if('IntersectionObserver' in window){
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(e){
+        if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); }
+      });
+    }, {threshold:0.08, rootMargin:'0px 0px -40px 0px'});
+    document.querySelectorAll('.rv').forEach(function(el){ io.observe(el); });
+  } else {
+    document.querySelectorAll('.rv').forEach(function(el){ el.classList.add('in'); });
+  }
+
+  // accordion
+  document.querySelectorAll('.acc-h').forEach(function(h){
+    h.addEventListener('click', function(){
+      var acc = h.parentElement;
+      var body = acc.querySelector('.acc-b');
+      var open = acc.classList.toggle('open');
+      body.style.maxHeight = open ? (body.scrollHeight + 'px') : '0px';
+    });
+  });
+  window.addEventListener('resize', function(){
+    document.querySelectorAll('.acc.open .acc-b').forEach(function(b){
+      b.style.maxHeight = b.scrollHeight + 'px';
+    });
+  });
+
+  updateBar(); updateNav();
+})();
+</script>
+<p style="margin:0;padding:20px 24px;background:#eff1f1;color:#2c3235;font:15px/1.9 'Hiragino Sans','Noto Sans JP',sans-serif;text-align:center;position:relative;z-index:1"><a href="/zukai/" style="color:#2f5d73;text-decoration:underline;text-underline-offset:4px">図解の一覧へ戻る</a></p></body>
+</html>

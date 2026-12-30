@@ -1,0 +1,20 @@
+---
+layout: default
+---
+{% assign h = site.data.home %}
+<div class="in">
+<section class="card{% if h.photo == nil or h.photo == "" %} nophoto{% endif %}">
+  <div class="me">
+    <h1>{{ site.title }}</h1>
+    <p class="lead">{{ h.lead }}</p>
+    <p class="who">岡村雄一郎</p>
+    <p>{{ h.intro }}</p>
+    <h2>最近のノート</h2>
+    <ul>{% for p in site.posts limit:3 %}<li><a href="{{ p.url | relative_url }}">{{ p.title }}</a></li>{% endfor %}</ul>
+  </div>
+  {% if h.photo and h.photo != "" %}<img src="{{ h.photo | relative_url }}" alt="岡村雄一郎の顔写真">{% endif %}
+</section>
+<section class="row"><h2>何のために働くか</h2><ul>{% for m in h.mission %}<li>{{ m }}</li>{% endfor %}</ul></section>
+<section class="row"><h2>どんな社会をつくりたいか</h2><ul>{% for m in h.vision %}<li>{{ m }}</li>{% endfor %}</ul></section>
+<section class="row"><h2>信じていること</h2><dl class="val">{% for v in h.values %}<div><dt>{{ v.name }}</dt><dd>{{ v.text }}</dd></div>{% endfor %}</dl></section>
+</div>

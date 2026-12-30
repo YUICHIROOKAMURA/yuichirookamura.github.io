@@ -1,0 +1,1422 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>統合失調症を理解する</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@400;600;700&family=Noto+Sans+JP:wght@300;400;500;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --navy:#1a2b4a; --navy-deep:#0e1e35; --navy-mid:#2a3d62;
+      --teal:#2d7d7d; --teal-light:#4a9f9f;
+      --amber:#c97a0a; --amber-light:#e8a030;
+      --cream:#f5f0e8; --cream-dark:#e8dfd0;
+      --white:#ffffff;
+      --text-main:#1e1e1e; --text-mid:#4a4a4a; --text-muted:#7a7a7a;
+      --pos:#b83225; --pos-bg:#fef3f2; --pos-mid:#7a2018;
+      --neg:#1e5fa0; --neg-bg:#f0f5fc; --neg-mid:#143e6b;
+      --cog:#156b38; --cog-bg:#f0faf4; --cog-mid:#0d4825;
+      --serif:'Noto Serif JP',serif; --sans:'Noto Sans JP',sans-serif;
+      --radius:12px; --shadow:0 4px 20px rgba(0,0,0,0.07);
+      --shadow-lg:0 8px 32px rgba(0,0,0,0.13);
+    }
+    *,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{font-family:var(--sans);background:var(--cream);color:var(--text-main);line-height:1.8;overflow-x:hidden}
+    #prog{position:fixed;top:0;left:0;height:3px;width:0%;background:linear-gradient(90deg,var(--teal),var(--amber));z-index:1100;transition:width .08s linear}
+    #nav{position:sticky;top:0;z-index:1000;background:rgba(14,30,53,.96);backdrop-filter:blur(12px);border-bottom:1px solid rgba(255,255,255,.09)}
+    .nav-wrap{max-width:900px;margin:0 auto;display:flex;overflow-x:auto;scrollbar-width:none;padding:0 1rem}
+    .nav-wrap::-webkit-scrollbar{display:none}
+    .nav-wrap a{color:rgba(255,255,255,.62);text-decoration:none;font-size:.72rem;font-weight:500;padding:.82rem .88rem;white-space:nowrap;border-bottom:2px solid transparent;transition:color .2s,border-color .2s;display:inline-block}
+    .nav-wrap a:hover,.nav-wrap a.active{color:var(--amber-light);border-bottom-color:var(--amber)}
+    .container{max-width:860px;margin:0 auto;padding:0 1.5rem}
+    section{padding:5rem 0}
+    section.alt{background:var(--white)}
+    .sec-label{display:inline-flex;align-items:center;gap:.5rem;font-size:.68rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--teal);margin-bottom:.6rem}
+    .sec-label .ln{display:inline-block;width:22px;height:2px;background:var(--teal)}
+    .sec-head{font-family:var(--serif);font-size:clamp(1.55rem,3vw,2.1rem);font-weight:700;color:var(--navy);line-height:1.38;margin-bottom:.4rem}
+    .sec-sub{font-size:.92rem;color:var(--text-mid);margin-bottom:2.25rem;max-width:600px;line-height:1.75}
+    .divider{width:44px;height:3px;background:linear-gradient(90deg,var(--teal),var(--amber));border-radius:2px;margin:.8rem 0 2rem}
+    .fi{opacity:0;transform:translateY(28px);transition:opacity .6s ease,transform .6s ease}
+    .fi.d1{transition-delay:.1s}.fi.d2{transition-delay:.2s}.fi.d3{transition-delay:.3s}.fi.d4{transition-delay:.4s}
+    .fi.visible{opacity:1;transform:none}
+    #hero{background:linear-gradient(140deg,var(--navy-deep) 0%,#142d52 55%,#0a2a1e 100%);color:var(--white);padding:5rem 0 4.5rem;position:relative;overflow:hidden}
+    #hero::before{content:'';position:absolute;top:-40%;right:-15%;width:500px;height:500px;background:radial-gradient(circle,rgba(45,125,125,.18) 0%,transparent 70%);pointer-events:none}
+    .hero-grid{display:grid;grid-template-columns:1fr 320px;gap:2.5rem;align-items:center}
+    @media(max-width:700px){.hero-grid{grid-template-columns:1fr}.hero-iceberg{order:-1;max-width:260px;margin:0 auto}}
+    .hero-eyebrow{font-size:.68rem;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--teal-light);margin-bottom:1.2rem}
+    .hero-title{font-family:var(--serif);font-size:clamp(1.9rem,4vw,3rem);font-weight:700;line-height:1.28;margin-bottom:1rem}
+    .hero-desc{font-size:.95rem;color:rgba(255,255,255,.72);line-height:1.85;margin-bottom:2.5rem;max-width:480px}
+    .hero-stats{display:grid;grid-template-columns:repeat(2,1fr);gap:.85rem}
+    .hstat{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.11);border-radius:10px;padding:1.1rem 1rem}
+    .hstat-num{font-family:var(--serif);font-size:1.85rem;font-weight:700;color:var(--amber-light);line-height:1}
+    .hstat-unit{font-size:.82rem;font-weight:700;color:var(--amber-light)}
+    .hstat-lbl{font-size:.73rem;color:rgba(255,255,255,.58);line-height:1.45;margin-top:.3rem}
+    .mf-grid{display:grid;gap:1.1rem}
+    .mf-card{border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow)}
+    .mf-myth{background:#fdf3f2;border-left:4px solid var(--pos);padding:.9rem 1.2rem;display:flex;gap:.7rem;align-items:flex-start}
+    .mf-fact{background:#f0f8f5;border-left:4px solid var(--teal);padding:.9rem 1.2rem;display:flex;gap:.7rem;align-items:flex-start}
+    .mf-tag{font-size:.62rem;font-weight:700;letter-spacing:.08em;padding:.18rem .48rem;border-radius:3px;white-space:nowrap;margin-top:.12rem;flex-shrink:0}
+    .tag-myth{background:var(--pos);color:#fff}.tag-fact{background:var(--teal);color:#fff}
+    .mf-myth p{font-size:.87rem;color:#6b2020;line-height:1.65}
+    .mf-fact p{font-size:.87rem;color:#1a4a38;line-height:1.65}
+    .note-box{background:#fffbf0;border:1px solid #ecc86a;border-left:4px solid var(--amber);border-radius:var(--radius);padding:1.1rem 1.4rem;margin:1.75rem 0;font-size:.86rem;color:#4a3800;line-height:1.72}
+    .note-box strong{color:var(--amber)}
+    .info-box{background:#f0f5fc;border:1px solid #aed0ef;border-left:4px solid var(--neg);border-radius:var(--radius);padding:1.1rem 1.4rem;margin:1.25rem 0;font-size:.86rem;color:#1a3050;line-height:1.72}
+    .key-box{background:linear-gradient(135deg,var(--navy) 0%,var(--navy-mid) 100%);color:#fff;border-radius:var(--radius);padding:1.5rem 1.75rem;margin:2rem 0}
+    .key-box h4{font-family:var(--serif);font-size:1rem;color:var(--amber-light);margin-bottom:.7rem}
+    .key-box p{font-size:.86rem;color:rgba(255,255,255,.84);line-height:1.75}
+    .crit-grid{display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin:1.5rem 0}
+    @media(max-width:580px){.crit-grid{grid-template-columns:1fr}}
+    .crit-card{background:var(--white);border-radius:var(--radius);padding:1.2rem;box-shadow:var(--shadow);border-top:3px solid var(--teal)}
+    .crit-card h4{font-family:var(--serif);font-size:.92rem;color:var(--navy);margin-bottom:.45rem}
+    .crit-card p{font-size:.82rem;color:var(--text-mid);line-height:1.62}
+    .two-col{display:grid;grid-template-columns:1fr 1fr;gap:2rem;align-items:start}
+    @media(max-width:580px){.two-col{grid-template-columns:1fr}}
+    .sym-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.15rem;margin:2rem 0}
+    @media(max-width:700px){.sym-grid{grid-template-columns:1fr}}
+    .sym-card{border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow);transition:transform .24s,box-shadow .24s}
+    .sym-card:hover{transform:translateY(-4px);box-shadow:var(--shadow-lg)}
+    .sym-head{padding:1.4rem 1.2rem 1rem;text-align:center}
+    .sym-head.pos{background:var(--pos)}.sym-head.neg{background:var(--neg)}.sym-head.cog{background:var(--cog)}
+    .sym-icon{width:44px;height:44px;margin:0 auto .7rem}
+    .sym-ttl{font-family:var(--serif);font-size:1.02rem;font-weight:700;color:#fff;margin-bottom:.15rem}
+    .sym-sub{font-size:.7rem;color:rgba(255,255,255,.78);letter-spacing:.04em}
+    .sym-body{padding:1.2rem}
+    .sym-body.pos{background:var(--pos-bg)}.sym-body.neg{background:var(--neg-bg)}.sym-body.cog{background:var(--cog-bg)}
+    .sym-vis{display:inline-flex;align-items:center;gap:.25rem;font-size:.68rem;font-weight:700;padding:.2rem .55rem;border-radius:20px;margin-bottom:.75rem}
+    .vis-h{background:#fde8e8;color:var(--pos)}.vis-m{background:#e8eef8;color:var(--neg)}.vis-l{background:#e8f4ee;color:var(--cog)}
+    .sym-list{list-style:none}
+    .sym-list li{font-size:.82rem;color:var(--text-main);padding:.38rem 0;border-bottom:1px solid rgba(0,0,0,.05);display:flex;gap:.45rem;align-items:flex-start;line-height:1.5}
+    .sym-list li:last-child{border-bottom:none}
+    .sym-list li::before{content:'';display:inline-block;width:5px;height:5px;border-radius:50%;margin-top:.48rem;flex-shrink:0}
+    .sym-body.pos .sym-list li::before{background:var(--pos)}
+    .sym-body.neg .sym-list li::before{background:var(--neg)}
+    .sym-body.cog .sym-list li::before{background:var(--cog)}
+    .sym-note{margin-top:.9rem;padding:.7rem .9rem;border-radius:8px;font-size:.77rem;line-height:1.62}
+    .sym-note.pos{background:rgba(184,50,37,.07);color:var(--pos-mid)}
+    .sym-note.neg{background:rgba(30,95,160,.07);color:var(--neg-mid)}
+    .sym-note.cog{background:rgba(21,107,56,.07);color:var(--cog-mid)}
+    .brain-wrap{display:grid;grid-template-columns:290px 1fr;gap:2rem;align-items:start;margin:2rem 0}
+    @media(max-width:620px){.brain-wrap{grid-template-columns:1fr}}
+    .pway-stack{display:flex;flex-direction:column;gap:.88rem}
+    .pway{border-radius:var(--radius);padding:1rem 1.2rem;border-left:4px solid}
+    .pway.p1{background:#fff5f2;border-color:#c0392b}.pway.p2{background:#f0f5ff;border-color:#2c6ba0}.pway.p3{background:#f0fff6;border-color:#27ae60}
+    .pway h4{font-size:.83rem;font-weight:700;color:var(--navy);margin-bottom:.28rem}
+    .pway p{font-size:.8rem;color:var(--text-mid);line-height:1.65}
+    .timeline{position:relative;margin:2.25rem 0}
+    .timeline::before{content:'';position:absolute;left:30px;top:0;bottom:0;width:2px;background:linear-gradient(180deg,var(--teal),var(--amber))}
+    .tl-item{display:flex;gap:1.4rem;margin-bottom:1.75rem;position:relative}
+    .tl-dot{width:16px;height:16px;border-radius:50%;border:3px solid var(--white);box-shadow:0 0 0 2px var(--teal);background:var(--teal);flex-shrink:0;margin-top:.32rem;margin-left:22px;position:relative;z-index:1}
+    .tl-dot.am{background:var(--amber);box-shadow:0 0 0 2px var(--amber)}.tl-dot.rd{background:#c0392b;box-shadow:0 0 0 2px #c0392b}
+    .tl-body{background:var(--white);border-radius:var(--radius);padding:1.15rem;box-shadow:var(--shadow);flex:1}
+    .tl-phase{font-size:.65rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--teal);margin-bottom:.2rem}
+    .tl-phase.am{color:var(--amber)}.tl-phase.rd{color:#c0392b}
+    .tl-ttl{font-family:var(--serif);font-size:1.02rem;color:var(--navy);font-weight:700;margin-bottom:.45rem}
+    .tl-txt{font-size:.84rem;color:var(--text-mid);line-height:1.7}
+    .treat-grid{display:grid;grid-template-columns:1fr 1fr;gap:1.15rem;margin:1.4rem 0}
+    @media(max-width:580px){.treat-grid{grid-template-columns:1fr}}
+    .treat-card{background:var(--white);border-radius:var(--radius);padding:1.4rem;box-shadow:var(--shadow)}
+    .treat-card h4{font-family:var(--serif);font-size:.97rem;color:var(--navy);margin-bottom:.7rem;display:flex;align-items:center;gap:.45rem}
+    .treat-card ul{list-style:none}
+    .treat-card ul li{font-size:.82rem;color:var(--text-mid);padding:.3rem 0;border-bottom:1px solid var(--cream-dark);display:flex;gap:.45rem;line-height:1.55}
+    .treat-card ul li:last-child{border-bottom:none}
+    .treat-card ul li::before{content:'▸';color:var(--teal);flex-shrink:0}
+    .se-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(175px,1fr));gap:.75rem;margin:1.2rem 0}
+    .se-chip{background:#fff6f0;border:1px solid #f0c090;border-radius:10px;padding:.85rem 1rem}
+    .se-chip strong{display:block;color:#903800;margin-bottom:.2rem;font-size:.78rem}
+    .se-chip p{font-size:.78rem;color:var(--text-mid);line-height:1.52}
+    .cog-bars{margin:1.5rem 0}
+    .cog-bar-item{margin-bottom:1.3rem}
+    .cog-bar-top{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:.38rem}
+    .cog-bar-lbl{font-size:.88rem;font-weight:500;color:var(--navy)}
+    .cog-bar-note{font-size:.72rem;color:var(--text-muted)}
+    .cog-track{height:10px;background:var(--cream-dark);border-radius:5px;overflow:hidden}
+    .cog-fill{height:100%;border-radius:5px;background:linear-gradient(90deg,var(--teal),var(--navy));width:0%;transition:width 1.1s cubic-bezier(.22,1,.36,1)}
+    .cog-fill.am{background:linear-gradient(90deg,var(--amber),#8a5000)}
+    .cog-bar-desc{font-size:.77rem;color:var(--text-muted);margin-top:.25rem;line-height:1.5}
+    .step-flow{display:flex;flex-direction:column}
+    .step-row{display:flex;gap:1.2rem}
+    .step-l{display:flex;flex-direction:column;align-items:center;width:38px;flex-shrink:0}
+    .step-circ{width:38px;height:38px;border-radius:50%;color:#fff;font-weight:700;font-size:.9rem;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+    .step-line{width:2px;flex:1;background:var(--cream-dark);margin:4px 0;min-height:18px}
+    .step-content{padding:.2rem 0 1.5rem;flex:1}
+    .step-content h5{font-family:var(--serif);font-size:.94rem;color:var(--navy);margin-bottom:.28rem}
+    .step-content p{font-size:.83rem;color:var(--text-mid);line-height:1.65}
+    .accordion{margin:1.5rem 0}
+    .acc-item{border:1px solid var(--cream-dark);border-radius:var(--radius);margin-bottom:.65rem;overflow:hidden}
+    .acc-hd{background:var(--white);padding:.95rem 1.2rem;cursor:pointer;display:flex;justify-content:space-between;align-items:center;user-select:none;transition:background .18s}
+    .acc-hd:hover{background:var(--cream)}
+    .acc-hd h4{font-size:.9rem;font-weight:700;color:var(--navy);display:flex;align-items:center;gap:.55rem}
+    .acc-arrow{width:18px;height:18px;transition:transform .28s;color:var(--text-muted);flex-shrink:0}
+    .acc-item.open .acc-arrow{transform:rotate(180deg)}
+    .acc-body{background:var(--cream);padding:0 1.2rem;max-height:0;overflow:hidden;transition:max-height .36s ease,padding .3s ease}
+    .acc-item.open .acc-body{max-height:1200px;padding:1.2rem}
+    .acc-body>p,.acc-body>ul{font-size:.84rem;color:var(--text-mid);line-height:1.72}
+    .acc-body ul{list-style:none;margin-top:.6rem}
+    .acc-body ul li{padding:.24rem 0;padding-left:1.1rem;position:relative}
+    .acc-body ul li::before{content:'→';position:absolute;left:0;color:var(--teal);font-size:.72rem}
+    .acc-inner{margin-top:.8rem;padding:.75rem .9rem;background:#fff;border-radius:8px;font-size:.79rem;color:var(--text-mid);line-height:1.62}
+    .relapse-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(195px,1fr));gap:.75rem;margin:1.1rem 0}
+    .relapse-card{background:#fffaf0;border:1px solid #e8c870;border-radius:var(--radius);padding:.95rem 1rem}
+    .relapse-card h5{font-size:.75rem;font-weight:700;color:var(--amber);text-transform:uppercase;letter-spacing:.08em;margin-bottom:.45rem}
+    .relapse-card ul{list-style:none}
+    .relapse-card ul li{font-size:.8rem;color:var(--text-mid);padding:.2rem 0;padding-left:.8rem;position:relative}
+    .relapse-card ul li::before{content:'▸';position:absolute;left:0;color:var(--amber);font-size:.68rem}
+    .ips-list{display:flex;flex-direction:column;gap:1.1rem}
+    .ips-item{display:flex;gap:1rem;align-items:flex-start}
+    .ips-num{width:34px;height:34px;border-radius:50%;background:var(--teal);color:#fff;font-weight:700;font-size:.88rem;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+    .ips-cnt h5{font-size:.9rem;font-weight:700;color:var(--navy);margin-bottom:.18rem}
+    .ips-cnt p{font-size:.81rem;color:var(--text-mid);line-height:1.62}
+    #recovery{background:linear-gradient(140deg,#0d1e34 0%,#0e2a1a 100%);color:#fff}
+    #recovery .sec-label{color:var(--amber-light)}
+    #recovery .sec-label .ln{background:var(--amber-light)}
+    #recovery .sec-head{color:#fff}
+    #recovery .sec-sub{color:rgba(255,255,255,.7)}
+    .rec-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:1.1rem;margin:2rem 0}
+    @media(max-width:580px){.rec-stats{grid-template-columns:1fr}}
+    .rec-stat{text-align:center;padding:1.4rem 1rem;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.1);border-radius:var(--radius)}
+    .rec-num{font-family:var(--serif);font-size:2.4rem;font-weight:700;color:var(--amber-light);line-height:1;margin-bottom:.4rem}
+    .rec-lbl{font-size:.78rem;color:rgba(255,255,255,.62);line-height:1.5}
+    .quote-blk{border-left:3px solid var(--amber);padding:1rem 1.5rem;margin:2rem 0;font-style:italic;color:rgba(255,255,255,.8);font-size:1rem;line-height:1.82}
+    .rec-panel{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.11);border-radius:var(--radius);padding:1.4rem 1.65rem;margin-top:1.5rem}
+    .rec-panel h4{font-family:var(--serif);font-size:1rem;color:var(--amber-light);margin-bottom:.85rem}
+    .rec-panel ul{list-style:none}
+    .rec-panel ul li{font-size:.86rem;color:rgba(255,255,255,.74);padding:.3rem 0;border-bottom:1px solid rgba(255,255,255,.08);line-height:1.65}
+    .rec-panel ul li:last-child{border-bottom:none}
+    .rec-panel ul li::before{content:'▸ ';color:var(--amber-light)}
+    .rec-note{background:rgba(255,255,255,.05);border:1px solid rgba(232,160,48,.35);border-left:4px solid var(--amber);border-radius:var(--radius);padding:1.1rem 1.4rem;margin:1.75rem 0;font-size:.85rem;color:rgba(255,255,255,.78);line-height:1.72}
+    .rec-note strong{color:var(--amber-light)}
+    #sources{background:var(--navy-deep);color:rgba(255,255,255,.78)}
+    #sources .sec-label{color:var(--teal-light)}
+    #sources .sec-label .ln{background:var(--teal-light)}
+    #sources .sec-head{color:#fff}
+    .src-list{list-style:none;margin-top:1.4rem}
+    .src-list li{padding:.72rem 0;border-bottom:1px solid rgba(255,255,255,.08);font-size:.8rem;line-height:1.65}
+    .src-list li:last-child{border-bottom:none}
+    .src-num{font-weight:700;color:var(--amber-light);margin-right:.4rem}
+    .src-list a{color:var(--teal-light);text-decoration:none}
+    .src-list a:hover{color:var(--amber-light);text-decoration:underline}
+    footer{background:#070f1e;padding:1.75rem;text-align:center;font-size:.76rem;color:rgba(255,255,255,.35)}
+    @media(max-width:480px){section{padding:3.5rem 0}.sec-head{font-size:1.45rem}}
+  </style>
+</head>
+<body>
+<div id="prog"></div>
+<nav id="nav" aria-label="セクションナビゲーション">
+  <div class="nav-wrap">
+    <a href="#stigma">偏見を解く</a>
+    <a href="#diagnosis">診断と疫学</a>
+    <a href="#symptoms">3つの症状群</a>
+    <a href="#experience">当事者の声</a>
+    <a href="#brain">脳のしくみ</a>
+    <a href="#course">経過と治療</a>
+    <a href="#remission">寛解と認知回復</a>
+    <a href="#physical">身体的健康</a>
+    <a href="#work">就労への影響</a>
+    <a href="#support">支援の実践</a>
+    <a href="#recovery">リカバリー</a>
+    <a href="#sources">参考文献</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section id="hero" aria-label="はじめに">
+  <div class="container">
+    <div class="hero-grid">
+      <div class="fi">
+        <p class="hero-eyebrow">精神障害の理解</p>
+        <h1 class="hero-title">統合失調症を<br>理解する</h1>
+        <p class="hero-desc">見えている症状は、氷山の一角にすぎない。就労移行支援において正確な理解は、適切な支援の唯一の出発点です。</p>
+        <div class="hero-stats">
+          <div class="hstat">
+            <div class="hstat-num">約1<span class="hstat-unit">%</span></div>
+            <div class="hstat-lbl">生涯有病率（世界共通・男女差なし）</div>
+          </div>
+          <div class="hstat">
+            <div class="hstat-num">88<span class="hstat-unit">万人</span></div>
+            <div class="hstat-lbl">国内推計患者数（厚労省 2020年患者調査）</div>
+          </div>
+          <div class="hstat">
+            <div class="hstat-num">10<span class="hstat-unit">〜30代</span></div>
+            <div class="hstat-lbl">発症のピーク年代（生産年齢層が中心）</div>
+          </div>
+          <div class="hstat">
+            <div class="hstat-num">3<span class="hstat-unit">つ</span></div>
+            <div class="hstat-lbl">症状群のうち2つは外から見えにくい</div>
+          </div>
+        </div>
+      </div>
+      <div class="hero-iceberg fi d2" aria-hidden="true">
+        <svg viewBox="0 0 280 330" xmlns="http://www.w3.org/2000/svg">
+          <text x="14" y="26" font-family="Noto Sans JP,sans-serif" font-size="9" fill="rgba(255,255,255,0.38)" letter-spacing="1">見えやすい</text>
+          <polygon points="140,16 102,130 178,130" fill="rgba(184,50,37,0.82)"/>
+          <text x="140" y="64" text-anchor="middle" font-family="Noto Serif JP,serif" font-size="11" font-weight="700" fill="white">陽性症状</text>
+          <text x="140" y="81" text-anchor="middle" font-family="Noto Sans JP,sans-serif" font-size="8.5" fill="rgba(255,255,255,0.82)">幻覚・妄想など</text>
+          <text x="140" y="98" text-anchor="middle" font-family="Noto Sans JP,sans-serif" font-size="7.5" fill="rgba(255,255,255,0.6)">薬が比較的効きやすい</text>
+          <path d="M0 133 Q35 122 70 133 Q105 144 140 133 Q175 122 210 133 Q245 144 280 133 L280 145 L0 145 Z" fill="rgba(45,125,125,0.22)"/>
+          <path d="M0 130 Q35 119 70 130 Q105 141 140 130 Q175 119 210 130 Q245 141 280 130" fill="none" stroke="rgba(74,159,159,0.7)" stroke-width="1.5"/>
+          <text x="268" y="128" text-anchor="end" font-family="Noto Sans JP,sans-serif" font-size="8" fill="rgba(74,159,159,0.9)">水面</text>
+          <rect x="0" y="145" width="280" height="185" fill="rgba(18,45,75,0.45)"/>
+          <polygon points="102,145 178,145 218,242 62,242" fill="rgba(30,95,160,0.76)"/>
+          <polygon points="62,242 218,242 255,320 25,320" fill="rgba(21,107,56,0.74)"/>
+          <text x="140" y="177" text-anchor="middle" font-family="Noto Serif JP,serif" font-size="11" font-weight="700" fill="white">陰性症状</text>
+          <text x="140" y="194" text-anchor="middle" font-family="Noto Sans JP,sans-serif" font-size="8.5" fill="rgba(255,255,255,0.8)">意欲低下・感情の平板化など</text>
+          <text x="140" y="211" text-anchor="middle" font-family="Noto Sans JP,sans-serif" font-size="7.5" fill="rgba(255,255,255,0.6)">薬だけでは改善しにくい</text>
+          <text x="14" y="208" font-family="Noto Sans JP,sans-serif" font-size="8" fill="rgba(255,255,255,0.26)" letter-spacing="1">見えにくい</text>
+          <text x="140" y="264" text-anchor="middle" font-family="Noto Serif JP,serif" font-size="11" font-weight="700" fill="white">認知症状</text>
+          <text x="140" y="281" text-anchor="middle" font-family="Noto Sans JP,sans-serif" font-size="8.5" fill="rgba(255,255,255,0.8)">記憶・処理速度・実行機能など</text>
+          <text x="140" y="298" text-anchor="middle" font-family="Noto Sans JP,sans-serif" font-size="7.5" fill="rgba(255,255,255,0.6)">就労継続への最大の障壁</text>
+          <text x="14" y="285" font-family="Noto Sans JP,sans-serif" font-size="8" fill="rgba(255,255,255,0.18)" letter-spacing="1">最も気づかれにくい</text>
+        </svg>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SECTION 1: STIGMA -->
+<section id="stigma">
+  <div class="container">
+    <div class="sec-label fi"><span class="ln"></span>Section 01</div>
+    <h2 class="sec-head fi">「怖い」「わからない」<br>—まず偏見を解くことから</h2>
+    <div class="divider fi"></div>
+    <p class="sec-sub fi">統合失調症は今なお深い誤解を抱えた疾患です。スタッフが正確に理解するには、まず広く信じられている「誤った常識」を確認することが不可欠です。</p>
+
+    <div class="mf-grid">
+      <div class="mf-card fi">
+        <div class="mf-myth"><span class="mf-tag tag-myth">現場の誤解</span><p>「意欲がない」「やる気が見えない」—陰性症状は怠けや甘えだ</p></div>
+        <div class="mf-fact"><span class="mf-tag tag-fact">事実</span><p>陰性症状（意欲低下・感情の平板化・自発性の欠如）は、神経学的な症状です。前頭前野へのドーパミン供給不足が背景にあり、本人の「意志の問題」ではありません。「頑張れ」という励ましが逆効果になる理由はここにあります。就労支援の現場で最も多く起きる誤解のひとつです。</p></div>
+      </div>
+      <div class="mf-card fi d1">
+        <div class="mf-myth"><span class="mf-tag tag-myth">誤解</span><p>「二重人格」の病気だ</p></div>
+        <div class="mf-fact"><span class="mf-tag tag-fact">事実</span><p>「統合失調」という語感から誤解されますが、解離性同一症（いわゆる「二重人格」）とは全く異なる疾患です。統合失調症は知覚・思考・感情・意欲などの精神機能が<strong>統合された状態として働きにくくなる</strong>神経発達関連の疾患であり、人格が分裂するわけではありません。</p></div>
+      </div>
+      <div class="mf-card fi d2">
+        <div class="mf-myth"><span class="mf-tag tag-myth">誤解</span><p>一度発症したら回復しない。一生入院が必要だ</p></div>
+        <div class="mf-fact"><span class="mf-tag tag-fact">事実</span><p>長期追跡研究では、適切な治療と支援を受けた場合に約3分の1が社会的に良好な回復を遂げています。日本の長期入院問題は疾患の本質ではなく、医療制度の構造的問題（入院中心主義・地域ケア体制の遅れ）に起因します。治療・支援の質が予後を大きく左右します。（Harding et al., 1987; WHO国際研究）</p></div>
+      </div>
+      <div class="mf-card fi d3">
+        <div class="mf-myth"><span class="mf-tag tag-myth">誤解</span><p>「働けている人が統合失調症なはずがない」</p></div>
+        <div class="mf-fact"><span class="mf-tag tag-fact">事実</span><p>統合失調症の症状は非常に多様で、外見からは判断できません。陽性症状が目立たず、陰性症状・認知症状が主体の方も多くいます。就労移行支援を利用している方の多くは日常生活はおくれるが職場での継続的な作業遂行に困難を抱えている状態です。「働けているなら問題ない」は支援の放棄と同義です。</p></div>
+      </div>
+    </div>
+
+    <div class="note-box fi"><strong>スタッフへの問いかけ：</strong>あなた自身が「統合失調症」と聞いて思い浮かべるイメージはどこから来ていますか？ テレビドラマ、ニュース報道、それとも実際の当事者との接触？ メディアが描く統合失調症像は現実の当事者の多様な姿をほとんど反映していません。「知っているつもり」こそが支援の最大の障壁になります。</div>
+  </div>
+</section>
+
+<!-- SECTION 2: DIAGNOSIS -->
+<section id="diagnosis" class="alt">
+  <div class="container">
+    <div class="sec-label fi"><span class="ln"></span>Section 02</div>
+    <h2 class="sec-head fi">統合失調症とは何か<br>—診断と疫学の基礎</h2>
+    <div class="divider fi"></div>
+    <p class="fi" style="font-size:.92rem;color:var(--text-mid);line-height:1.82;margin-bottom:1.5rem;">統合失調症は<strong>知覚・思考・感情・意欲・社会的機能</strong>など多くの精神機能に影響を及ぼす神経発達に関わる脳疾患です。単一の生物学的原因は確定されておらず、遺伝・環境・発達の複雑な相互作用による<strong>多因子疾患</strong>と理解されています。</p>
+
+    <div class="key-box fi">
+      <h4>DSM-5 診断基準のポイント（平易な言葉で）</h4>
+      <p>次の5項目のうち、<strong>①〜③のうち少なくとも1つを含む2項目以上</strong>が<strong>1ヶ月以上の活動期</strong>に存在し、<strong>6ヶ月以上</strong>の機能低下が継続すること。①妄想（根拠なき強い確信）　②幻覚（実際にはないものを感じる—幻聴が最多）　③まとまりのない会話・行動　④陰性症状（意欲の低下・感情の乏しさ等）　⑤認知・行動水準の著しい乱れ。加えて、薬物・身体疾患・他の精神疾患では説明できないことが必要。</p>
+    </div>
+
+    <div class="crit-grid fi">
+      <div class="crit-card"><h4>① 必須の特徴的症状</h4><p>妄想・幻覚・まとまりのない会話のうち少なくとも1つが必須。これがないと統合失調症の診断はできません。</p></div>
+      <div class="crit-card"><h4>② 陰性症状または認知の変化</h4><p>感情表出の乏しさ、意欲の欠如、言語の貧困、認知機能の低下なども症状要件に含まれます。</p></div>
+      <div class="crit-card"><h4>③ 持続期間の要件</h4><p>活動期1ヶ月以上 + 前駆期・残遺期を含む全経過6ヶ月以上。一時的な精神的不調では診断されません。</p></div>
+      <div class="crit-card"><h4>④ 機能水準の低下</h4><p>仕事・対人関係・自己管理のどれかで発症前と比較して著しく低下していること。</p></div>
+    </div>
+
+    <div class="note-box fi"><strong>診断カテゴリーへの留保：</strong>「統合失調症」は現在のところ症状クラスターに基づく診断であり、単一の生物学的マーカーで確定できるわけではありません。症状の重さ・種類は個人差が非常に大きく、<strong>同じ診断名でも全く異なる困難を抱えている</strong>ことを常に念頭に置く必要があります。近年は統合失調症スペクトラムとして捉える考え方も強まっています。</div>
+
+    <h3 class="fi" style="font-family:var(--serif);font-size:1.08rem;color:var(--navy);margin:2.25rem 0 1rem;">疫学：誰がなりうる病気か</h3>
+    <div class="two-col fi">
+      <div>
+        <p style="font-size:.87rem;color:var(--text-mid);line-height:1.82;margin-bottom:1rem;">生涯有病率は世界各国でほぼ一致して<strong>0.7〜1%</strong>程度です（McGrath et al., 2008）。男女の有病率に大きな差はありませんが、男性は平均<strong>5〜7年早く</strong>発症する傾向があります（男性：10代後半〜20代が典型、女性：20代〜30代前半）。</p>
+        <p style="font-size:.87rem;color:var(--text-mid);line-height:1.82;">リスク因子として遺伝（一卵性双生児の一致率は<strong>約33〜50%</strong>—研究・測定方法によって幅がある。最大規模のデンマーク研究では33%）、周産期合併症、都市環境、移住、大麻の長期使用などが挙げられますが、単一原因では説明できない多因子疾患です。</p>
+      </div>
+      <div>
+        <div class="info-box"><strong>日本の現状</strong><br>厚生労働省「令和2年患者調査」では、統合失調症・統合失調症型障害・妄想性障害の総患者数は<strong>約88万人</strong>と推計されています。精神科病院への1年以上の長期入院患者の中で最も多い疾患でもあり、日本の精神医療の入院中心主義と深く関係しています。就労移行支援においては精神障害者が最も多い利用者層であり、その中で統合失調症スペクトラムを持つ方が歴史的に主要なグループを形成しています。</div>
+      </div>
+    </div>
+
+    <h3 class="fi" style="font-family:var(--serif);font-size:1.05rem;color:var(--navy);margin:2.5rem 0 1rem;">共存疾患—「統合失調症だけ」ではないことが多い</h3>
+    <p class="fi" style="font-size:.88rem;color:var(--text-mid);line-height:1.8;margin-bottom:1.25rem;">統合失調症の当事者の多くは複数の精神医学的問題を同時に抱えています。これを見落とすと「統合失調症の症状が悪化した」と誤読し、実際の問題（うつ病の悪化、アルコール問題など）への介入が遅れます。</p>
+    <div class="crit-grid fi">
+      <div class="crit-card" style="border-top-color:var(--neg);">
+        <h4>うつ病・抑うつ症状（約50%）</h4>
+        <p>統合失調症後抑うつ（急性期後に生じるうつ）を含む。陰性症状との鑑別が難しい。希死念慮が増すため自殺リスクのアセスメントも必要。生涯<strong>自殺企図率は約25〜30%</strong>（メタ分析; Lam et al., 2020）、生涯<strong>自殺死亡率は約5%</strong>（Palmer et al., 2005）—数字の混同に注意。</p>
+      </div>
+      <div class="crit-card" style="border-top-color:var(--amber);">
+        <h4>不安障害・社交不安（30〜40%）</h4>
+        <p>社交不安障害との合併は特に多い。「人と話すのが怖い」「職場の人目が気になる」という訴えが不安障害由来であるケースがある。就労場面での対人困難の一因になりうる。</p>
+      </div>
+      <div class="crit-card" style="border-top-color:var(--pos);">
+        <h4>物質使用障害（大麻・アルコール）</h4>
+        <p>大麻使用は統合失調症の発症リスクを高め症状を悪化させる。アルコールは一般人口の2〜5倍の問題使用率。「症状が急に悪化した」背景に飲酒・大麻使用があるケースは稀ではない。</p>
+      </div>
+      <div class="crit-card" style="border-top-color:var(--cog);">
+        <h4>PTSD・トラウマ</h4>
+        <p>急性期の体験自体（強制入院・保護室・幻覚の恐怖）がトラウマになる場合がある。発症以前の虐待・ネグレクト歴との関連も研究されている。トラウマインフォームドな視点が必要。</p>
+      </div>
+    </div>
+    <div class="note-box fi"><strong>支援実務への含意：</strong>「統合失調症の症状が悪化した」という見立てをする前に、うつ病の悪化・飲酒・不安の増大という別の要因を検討する習慣が重要です。これは診断的判断ではなく「何が変わったか」を丁寧に聴くことで見えてきます。</div>
+
+    <h3 class="fi" style="font-family:var(--serif);font-size:1.05rem;color:var(--navy);margin:2.5rem 0 1rem;">なぜ発症するのか — ストレス脆弱性モデル</h3>
+    <p class="fi" style="font-size:.88rem;color:var(--text-mid);line-height:1.8;margin-bottom:1.5rem;">「なぜこの人が統合失調症を発症したのか」への現時点での最も有力な答えがストレス脆弱性モデルです（Zubin &amp; Spring, 1977）。<strong>生物学的な脆弱性（素因）と環境ストレスの組み合わせ</strong>が一定の閾値を超えたときに発症が起きると考えます。これは支援の設計に直接つながる重要な枠組みです。</p>
+
+    <div class="brain-wrap fi">
+      <div style="width:100%;max-width:300px;margin:0 auto;">
+        <svg viewBox="0 0 280 240" xmlns="http://www.w3.org/2000/svg" aria-label="ストレス脆弱性モデル図">
+          <rect width="280" height="240" fill="#f5f0e8" rx="10"/>
+          <text x="140" y="18" text-anchor="middle" font-family="Noto Sans JP,sans-serif" font-size="10" fill="#1a2b4a" font-weight="700">ストレス脆弱性モデル</text>
+          <!-- Axes -->
+          <line x1="44" y1="195" x2="255" y2="195" stroke="#888" stroke-width="1.5" marker-end="url(#arrG)"/>
+          <line x1="44" y1="195" x2="44" y2="22" stroke="#888" stroke-width="1.5" marker-end="url(#arrG)"/>
+          <text x="150" y="215" text-anchor="middle" font-family="Noto Sans JP,sans-serif" font-size="9" fill="#555">環境ストレス →</text>
+          <text x="16" y="110" text-anchor="middle" font-family="Noto Sans JP,sans-serif" font-size="9" fill="#555" transform="rotate(-90 16 110)">生物学的脆弱性 →</text>
+          <!-- Threshold curve -->
+          <path d="M50 60 Q90 80 140 130 Q180 165 255 185" fill="none" stroke="#c0392b" stroke-width="2" stroke-dasharray="6,3"/>
+          <!-- Zone labels -->
+          <text x="200" y="70" text-anchor="middle" font-family="Noto Sans JP,sans-serif" font-size="9" fill="#c0392b" font-weight="700">発症域</text>
+          <text x="90" y="175" text-anchor="middle" font-family="Noto Sans JP,sans-serif" font-size="9" fill="#2d7d7d" font-weight="700">非発症域</text>
+          <!-- Sample points -->
+          <!-- High vuln, low stress → borderline -->
+          <circle cx="80" cy="75" r="6" fill="rgba(201,122,10,0.7)"/>
+          <text x="95" y="72" font-family="Noto Sans JP,sans-serif" font-size="8" fill="#7a4800">高脆弱性×低ストレス</text>
+          <!-- Low vuln, high stress → borderline -->
+          <circle cx="210" cy="158" r="6" fill="rgba(201,122,10,0.7)"/>
+          <text x="145" y="172" font-family="Noto Sans JP,sans-serif" font-size="8" fill="#7a4800">低脆弱性×高ストレス</text>
+          <!-- High vuln, high stress → onset -->
+          <circle cx="190" cy="78" r="6" fill="rgba(184,50,37,0.85)"/>
+          <text x="155" y="66" font-family="Noto Sans JP,sans-serif" font-size="8" fill="#c0392b">両方高→発症リスク↑</text>
+          <!-- Threshold label -->
+          <text x="222" y="120" font-family="Noto Sans JP,sans-serif" font-size="8" fill="#c0392b">発症閾値</text>
+          <defs>
+            <marker id="arrG" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto">
+              <path d="M0,0 L6,3 L0,6 Z" fill="#888"/>
+            </marker>
+          </defs>
+        </svg>
+      </div>
+      <div class="pway-stack">
+        <div class="pway p1">
+          <h4>脆弱性（Vulnerability）とは</h4>
+          <p>遺伝的素因、周産期の問題、神経発達上の特性など、生物学的に持ち込まれる感受性の高さ。これ自体は変えられませんが、あるかどうかは「発症するかどうか」を決定しません。</p>
+        </div>
+        <div class="pway p2">
+          <h4>ストレス（Stress）とは</h4>
+          <p>生活上の出来事、対人関係の葛藤、過重な負荷、睡眠不足、大麻・薬物使用、都市環境など。<strong>これは環境調整で減らせます。</strong>これが就労支援における環境配慮の理論的根拠です。</p>
+        </div>
+        <div class="pway p3">
+          <h4>就労支援への直接的含意</h4>
+          <p>「なぜこの人は体調が悪化したか」を考えるとき、病気そのものの悪化ではなくストレス負荷の増大として捉えられる。負荷を下げれば閾値を超えにくくなる。「働く量」「人間関係の密度」の調整は医療的介入と並ぶ再発予防手段です。</p>
+        </div>
+      </div>
+    </div>
+    <div class="note-box fi"><strong>批判的留保：</strong>ストレス脆弱性モデルは理解しやすい枠組みですが、単純化しすぎると「本人の脆弱性が問題だ」という個人帰属の罠に陥ります。脆弱性を高める社会的要因（貧困・差別・孤立）への視点も同時に持つ必要があります。また「ストレスさえなければ発症しない」という過度な楽観も誤りです。</div>
+
+  </div>
+</section>
+
+<!-- SECTION 3: SYMPTOMS -->
+<section id="symptoms">
+  <div class="container">
+    <div class="sec-label fi"><span class="ln"></span>Section 03</div>
+    <h2 class="sec-head fi">3つの症状群<br>—「見える症状」だけで判断してはならない</h2>
+    <div class="divider fi"></div>
+    <p class="sec-sub fi">「幻覚や妄想がある病気」というイメージは不完全です。就労継続に最も影響するのは、実は目に見えにくい「陰性症状」と「認知症状」です。3つを立体的に理解することが支援の土台になります。</p>
+
+    <div class="sym-grid">
+      <!-- 陽性症状 -->
+      <div class="sym-card fi">
+        <div class="sym-head pos">
+          <svg class="sym-icon" viewBox="0 0 44 44" fill="none" stroke="white" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="22" cy="22" r="16"/>
+            <path d="M22 12 Q28 18 22 22 Q16 26 22 32"/>
+            <circle cx="22" cy="35" r="1.8" fill="white" stroke="none"/>
+          </svg>
+          <div class="sym-ttl">陽性症状</div>
+          <div class="sym-sub">Positive Symptoms</div>
+        </div>
+        <div class="sym-body pos">
+          <span class="sym-vis vis-h">▲ 外から見えやすい</span>
+          <ul class="sym-list">
+            <li>幻聴・幻視などの幻覚<br><span style="font-size:.72rem;color:#999">「声が聞こえる」が最も多い</span></li>
+            <li>妄想（被害・誇大・関係妄想）<br><span style="font-size:.72rem;color:#999">根拠のない強い確信</span></li>
+            <li>思考のまとまりのなさ<br><span style="font-size:.72rem;color:#999">脈絡が飛ぶ、話がつながらない</span></li>
+            <li>奇異な行動・興奮状態</li>
+            <li>緊張症（カタトニア）</li>
+          </ul>
+          <div class="sym-note pos"><strong>支援者へ：</strong>陽性症状は薬物療法で比較的改善しやすい。ただし薬が効いていても「声が聞こえる」という方も多く、「薬を飲んでいるのに症状がある」は珍しくありません。</div>
+        </div>
+      </div>
+
+      <!-- 陰性症状 -->
+      <div class="sym-card fi d1">
+        <div class="sym-head neg">
+          <svg class="sym-icon" viewBox="0 0 44 44" fill="none" stroke="white" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="22" cy="16" r="8"/>
+            <path d="M9 40 Q9 28 22 28 Q35 28 35 40"/>
+            <line x1="16" y1="18" x2="19" y2="18"/>
+            <line x1="25" y1="18" x2="28" y2="18"/>
+            <line x1="17" y1="22" x2="27" y2="22"/>
+          </svg>
+          <div class="sym-ttl">陰性症状</div>
+          <div class="sym-sub">Negative Symptoms</div>
+        </div>
+        <div class="sym-body neg">
+          <span class="sym-vis vis-m">▼ 外から見えにくい</span>
+          <ul class="sym-list">
+            <li>感情表出の低下<br><span style="font-size:.72rem;color:#999">表情が少ない、声の抑揚がなくなる</span></li>
+            <li>意欲・自発性の低下（アボリション）<br><span style="font-size:.72rem;color:#999">「やる気がない」と誤解されやすい</span></li>
+            <li>楽しみを感じにくい（アンヘドニア）</li>
+            <li>言葉の貧困化（アロジア）<br><span style="font-size:.72rem;color:#999">会話が短くなり内容が乏しくなる</span></li>
+            <li>社会的引きこもり</li>
+          </ul>
+          <div class="sym-note neg"><strong>支援者へ：</strong>陰性症状は「怠け」「サボり」と誤解されやすいですが、これは神経学的な症状です。叱咤・励ましは逆効果になることがあります。薬よりも心理社会的アプローチが中心です。</div>
+        </div>
+      </div>
+
+      <!-- 認知症状 -->
+      <div class="sym-card fi d2">
+        <div class="sym-head cog">
+          <svg class="sym-icon" viewBox="0 0 44 44" fill="none" stroke="white" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="6" y="8" width="32" height="26" rx="4"/>
+            <line x1="6" y1="16" x2="38" y2="16"/>
+            <line x1="6" y1="22" x2="26" y2="22"/>
+            <line x1="6" y1="28" x2="20" y2="28"/>
+            <circle cx="33" cy="28" r="5"/>
+            <line x1="37" y1="32" x2="40" y2="35"/>
+          </svg>
+          <div class="sym-ttl">認知症状</div>
+          <div class="sym-sub">Cognitive Symptoms</div>
+        </div>
+        <div class="sym-body cog">
+          <span class="sym-vis vis-l">◆ 最も気づかれにくい</span>
+          <ul class="sym-list">
+            <li>作業記憶の低下<br><span style="font-size:.72rem;color:#999">複数のことを同時に覚えていられない</span></li>
+            <li>処理速度の低下<br><span style="font-size:.72rem;color:#999">情報の処理に時間がかかる</span></li>
+            <li>持続的注意・集中の困難<br><span style="font-size:.72rem;color:#999">気が散りやすい、集中を維持しにくい</span></li>
+            <li>実行機能の低下<br><span style="font-size:.72rem;color:#999">計画・段取り・問題解決が難しい</span></li>
+            <li>言語記憶・学習の困難</li>
+          </ul>
+          <div class="sym-note cog"><strong>支援者へ：</strong>認知症状は就労継続に最も影響します。現時点では薬でほとんど改善せず、環境調整・認知リハビリが中心的アプローチです。</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="key-box fi">
+      <h4>「3つの症状群」を立体的に理解する</h4>
+      <p>陽性症状だけをみていると「症状が落ち着いたら回復した」と誤解しがちです。しかし陰性症状・認知症状は薬が効いた後も持続しやすく、就労移行支援の場面では「なぜできないのか」の根本原因になっていることが多い。支援者の問いは常に「今この人の困難はどの症状群に起因しているか？」であるべきです。同じ診断名でも症状の組み合わせは千差万別であり、個別化された理解なしに支援は機能しません。</p>
+    </div>
+  </div>
+</section>
+
+
+<!-- SECTION 3b: LIVED EXPERIENCE -->
+<section id="experience">
+  <div class="container">
+    <div class="sec-label fi"><span class="ln"></span>Section 03 補足</div>
+    <h2 class="sec-head fi">当事者の内側から見た世界<br>—症状は「観察」できるが「体験」できない</h2>
+    <div class="divider fi"></div>
+    <p class="fi" style="font-size:.92rem;color:var(--text-mid);line-height:1.82;margin-bottom:2rem;">現在の資料では症状を「外から記述」してきました。しかしスタッフが本当に必要としているのは、当事者が何を経験しているかを想像できる力です。「幻聴がある」という記述と「常に誰かに話しかけられ続けている」という体験の間には、支援の質を左右する大きな差があります。</p>
+
+    <div class="treat-grid fi">
+      <div class="treat-card">
+        <h4>
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--teal)" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" y1="19" x2="12" y2="23"/><line x1="8" y1="23" x2="16" y2="23"/></svg>
+          幻聴はどのような体験か
+        </h4>
+        <ul>
+          <li>「声が聞こえる」は耳で聞こえる音と同じリアリティを持つ。「気のせいだ」とは本人には感じられない</li>
+          <li>内容は批判的・侮辱的・命令的なものが多い（「お前はダメだ」「死ね」など）。常に聞こえ続ける場合、会話や作業への集中は構造的に困難になる</li>
+          <li>声に対して口頭で返答することがある（独語）—奇異に見えるが当事者には自然な応答</li>
+          <li>「声と折り合いをつける」ことを目指す人も多い。声を完全に消すことが唯一の目標ではない</li>
+        </ul>
+      </div>
+      <div class="treat-card">
+        <h4>
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--teal)" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg>
+          妄想はどのような体験か
+        </h4>
+        <ul>
+          <li>妄想は「誤った信念」ではなく当事者にとって完全にリアルな現実。「それは違う」という説得は通常逆効果（信念を強化する）</li>
+          <li>被害妄想の場合、世界全体が自分に敵意を持っていると感じる。その状態でスタッフに信頼を寄せることは当事者にとって大きなチャレンジ</li>
+          <li>妄想の内容そのものよりも、それによって生じる苦痛・孤立に焦点を当てるほうが関係構築につながる</li>
+          <li>否定も肯定もしない、しかし孤立させない関わりが基本</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="key-box fi">
+      <h4>Hearing Voices Movement（声を聴く運動）</h4>
+      <p>オランダの精神科医Marius Rommeと当事者Sandra Escherは1987年から、幻聴を「症状」としてではなく「体験」として理解しようとする運動を起こしました。幻聴を持つ人の多くが声と共存しながら生活していること、声の内容が過去のトラウマと関連することも多いことが明らかにされています。Eleanor Longdenはかつて統合失調症と診断され重度の幻聴を持ちながら、後に心理学の博士号を取得し研究者になりました。「声は病気ではなく、耐えがたい体験への意味ある応答かもしれない」という視点は、当事者の体験を再構成する力があります。（Romme &amp; Escher, 1989; Longden, 2013 TED Talk）</p>
+    </div>
+
+    <div class="mf-grid fi">
+      <div class="mf-card">
+        <div class="mf-myth"><span class="mf-tag tag-myth">旧来の関わり</span><p>「声は病気の症状なので、薬で消すことが目標。声のことを詳しく聞くと症状を強化する」</p></div>
+        <div class="mf-fact"><span class="mf-tag tag-fact">現在の理解</span><p>声について安全に話せる関係が、当事者が声と折り合いをつける力を育てる。「声が何を言っているか」よりも「声がある中でどう過ごせるか」を一緒に考えることが支援になりうる。（CBTpの基本的立場）</p></div>
+      </div>
+      <div class="mf-card">
+        <div class="mf-myth"><span class="mf-tag tag-myth">旧来の関わり</span><p>「妄想的な訴えは否定する。または話を合わせる」</p></div>
+        <div class="mf-fact"><span class="mf-tag tag-fact">現在の理解</span><p>内容の真偽を正すのではなく、「それは辛い体験ですね」と苦痛に共感することが信頼につながる。否定も肯定もしない、しかし孤立させない関わりが基本。</p></div>
+      </div>
+    </div>
+
+    <div class="note-box fi"><strong>スタッフへの問い：</strong>幻聴が常に聞こえている状態で、あなたは面談に集中できますか？ 声が「お前はダメだ」と言い続けている中で、就活書類を書けますか？ この想像力が、「できない」への共感の出発点になります。</div>
+
+    <h3 class="fi" style="font-family:var(--serif);font-size:1.05rem;color:var(--navy);margin:2.5rem 0 1rem;">病識（Insight）—「病気の自覚がない」は否認ではない</h3>
+    <p class="fi" style="font-size:.88rem;color:var(--text-mid);line-height:1.8;margin-bottom:1.25rem;">就労支援の現場で「なぜ支援を受けているかわからない」「薬を飲む必要はない」という方に出会うことがあります。これを「頑固さ」「否認」と捉えると支援関係が壊れます。病識の欠如は、統合失調症において神経学的に生じる<strong>疾患の特徴のひとつ</strong>です。</p>
+
+    <div class="crit-grid fi">
+      <div class="crit-card" style="border-top-color:var(--pos);">
+        <h4>病識の3層構造（David, 1990）</h4>
+        <p><strong>① 病気の認識：</strong>「自分は精神疾患を持っているか」<br><strong>② 症状の認識：</strong>「その症状が自分を困らせているか」<br><strong>③ 治療必要性の認識：</strong>「治療が必要か」<br>統合失調症では①〜③のいずれか、または全てが損なわれることがある。</p>
+      </div>
+      <div class="crit-card" style="border-top-color:var(--neg);">
+        <h4>アノソグノジア（Anosognosia）</h4>
+        <p>病識欠如の神経学的側面。前頭前野の機能低下により、自己の状態を正確にモニタリングする能力が障害される。「脳卒中後に麻痺を認識できない」ケースと同様の神経学的メカニズム。心理的な否認とは区別されます。（Amador &amp; David, 2004）</p>
+      </div>
+      <div class="crit-card" style="border-top-color:var(--amber);">
+        <h4>服薬アドヒアランスへの影響</h4>
+        <p>「自分は病気ではない」と感じていれば薬を飲む理由がない—これは論理的帰結です。病識の低さは服薬中断の最大リスク因子の一つであり、再発率を大幅に高めます。「なぜ飲まないのか」より「なぜ飲まなくてよいと感じているのか」を理解することが先です。</p>
+      </div>
+      <div class="crit-card" style="border-top-color:var(--cog);">
+        <h4>就労支援での現れ方</h4>
+        <p>「なぜここ（就労移行）に来ているかよくわからない」「特に困っていない」「薬をやめたい」「前の職場はクビにされたが自分は悪くない」。これらは病識の困難の現れである可能性があり、頭ごなしの否定は関係を壊します。</p>
+      </div>
+    </div>
+
+    <div class="key-box fi">
+      <h4>病識に配慮した支援アプローチ（LEAP法）</h4>
+      <p>Amador（2010）のLEAP（Listen・Empathize・Agree・Partner）アプローチは、病識が低い当事者との協働の枠組みです。<strong>L（聴く）：</strong>本人の視点を批判せず聴く。<strong>E（共感）：</strong>「自分が病気だと言われる辛さ」に共感する。<strong>A（同意）：</strong>意見が違っても共通の目標（「困らずに生活したい」など）には同意する。<strong>P（協力）：</strong>病識を変えることではなく、本人の目標に向けた協力者になる。「病気を認めさせること」を支援の目標にしないことが鍵です。</p>
+    </div>
+
+    <div class="note-box fi"><strong>支援者の自己点検：</strong>「病識がないから支援できない」と感じていませんか？ 病識の有無にかかわらず、本人が感じている「困り事」「望んでいること」は必ずあります。そこから始める支援が、長期的には病識の改善にもつながることがあります。病識を「支援の前提条件」にしないことが重要です。</div>
+
+  </div>
+</section>
+
+<!-- SECTION 4: BRAIN -->
+<section id="brain" class="alt">
+  <div class="container">
+    <div class="sec-label fi"><span class="ln"></span>Section 04</div>
+    <h2 class="sec-head fi">脳のなかで何が起きているか<br>—ドーパミンとグルタミン酸の物語</h2>
+    <div class="divider fi"></div>
+    <p class="fi" style="font-size:.9rem;color:var(--text-mid);line-height:1.82;margin-bottom:2rem;">統合失調症の神経科学的メカニズムは完全には解明されていませんが、現在最も有力なのは<strong>ドーパミン仮説</strong>と<strong>グルタミン酸仮説</strong>の組み合わせです。重要なのは「ドーパミンが多い・少ない」という単純な話ではなく、<strong>脳内の場所によって異なる問題が生じている</strong>という点です。</p>
+
+    <div class="brain-wrap fi">
+      <div style="width:100%;max-width:290px;margin:0 auto;">
+        <svg viewBox="0 0 280 310" xmlns="http://www.w3.org/2000/svg" aria-label="ドーパミン経路模式図">
+          <rect width="280" height="310" fill="#f5f0e8" rx="10"/>
+          <text x="140" y="20" text-anchor="middle" font-family="Noto Sans JP,sans-serif" font-size="10" fill="#1a2b4a" font-weight="700">ドーパミン経路の模式図</text>
+          <!-- Brain outline -->
+          <ellipse cx="140" cy="118" rx="100" ry="82" fill="#e8e0d0" stroke="#b0a090" stroke-width="1.5"/>
+          <!-- Cortex folds -->
+          <path d="M75 92 Q95 74 115 92 Q135 74 155 92 Q175 74 195 92" fill="none" stroke="#b0a090" stroke-width="1"/>
+          <path d="M65 118 Q85 100 105 118 Q125 100 145 118 Q165 100 185 118 Q205 100 220 118" fill="none" stroke="#b0a090" stroke-width="1"/>
+          <path d="M75 144 Q95 126 115 144 Q135 126 155 144 Q175 126 195 144" fill="none" stroke="#b0a090" stroke-width="1"/>
+          <!-- Prefrontal cortex highlight -->
+          <rect x="80" y="72" width="78" height="26" rx="6" fill="rgba(44,107,160,0.14)" stroke="#2c6ba0" stroke-width="1"/>
+          <text x="119" y="88" text-anchor="middle" font-size="9" fill="#2c6ba0" font-weight="700" font-family="Noto Sans JP,sans-serif">前頭前野</text>
+          <!-- Limbic system -->
+          <ellipse cx="140" cy="148" rx="33" ry="20" fill="rgba(192,57,43,0.11)" stroke="#c0392b" stroke-width="1" stroke-dasharray="4,2"/>
+          <text x="140" y="152" text-anchor="middle" font-size="8" fill="#c0392b" font-weight="700" font-family="Noto Sans JP,sans-serif">辺縁系</text>
+          <!-- VTA -->
+          <ellipse cx="140" cy="200" rx="22" ry="12" fill="rgba(80,80,80,0.14)" stroke="#666" stroke-width="1"/>
+          <text x="140" y="203" text-anchor="middle" font-size="8" fill="#444" font-family="Noto Sans JP,sans-serif">VTA / 黒質</text>
+          <!-- Mesolimbic pathway (red = overactive) -->
+          <path d="M148 190 Q158 172 148 162" fill="none" stroke="#c0392b" stroke-width="2.5" stroke-dasharray="5,3" marker-end="url(#arR)"/>
+          <!-- Mesocortical pathway (blue = underactive) -->
+          <path d="M132 190 Q115 170 118 100" fill="none" stroke="#2c6ba0" stroke-width="2.5" stroke-dasharray="5,3" marker-end="url(#arB)"/>
+          <!-- Brainstem -->
+          <rect x="108" y="218" width="64" height="36" rx="8" fill="#ddd5c8" stroke="#b0a090" stroke-width="1"/>
+          <text x="140" y="238" text-anchor="middle" font-size="9" fill="#555" font-family="Noto Sans JP,sans-serif">脳幹</text>
+          <!-- Arrow markers -->
+          <defs>
+            <marker id="arR" markerWidth="6" markerHeight="6" refX="3" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 Z" fill="#c0392b"/></marker>
+            <marker id="arB" markerWidth="6" markerHeight="6" refX="3" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 Z" fill="#2c6ba0"/></marker>
+          </defs>
+          <!-- Legend -->
+          <rect x="8" y="268" width="264" height="34" rx="6" fill="white" stroke="#e0d8cc" stroke-width="1"/>
+          <line x1="18" y1="285" x2="40" y2="285" stroke="#c0392b" stroke-width="2" stroke-dasharray="4,2"/>
+          <text x="44" y="288" font-size="8" fill="#333" font-family="Noto Sans JP,sans-serif">中辺縁系（過剰活動→陽性症状）</text>
+          <line x1="148" y1="285" x2="168" y2="285" stroke="#2c6ba0" stroke-width="2" stroke-dasharray="4,2"/>
+          <text x="172" y="288" font-size="8" fill="#333" font-family="Noto Sans JP,sans-serif">中皮質系（低下→陰性症状）</text>
+        </svg>
+      </div>
+      <div class="pway-stack">
+        <div class="pway p1">
+          <h4>① 中辺縁系経路 — 過剰なドーパミン → 陽性症状</h4>
+          <p>脳幹のVTA（腹側被蓋野）から辺縁系（感情・記憶の中枢）へのドーパミン信号が<strong>過剰</strong>になると、意味のない刺激に強い意味を感じてしまう状態が生まれます。これが妄想・幻覚などの陽性症状と関連します。抗精神病薬はこの経路のD2受容体をブロックすることで症状を軽減します。</p>
+        </div>
+        <div class="pway p2">
+          <h4>② 中皮質系経路 — 不足するドーパミン → 陰性・認知症状</h4>
+          <p>VTAから前頭前野（計画・意欲・認知のコントロール塔）へのドーパミン信号が<strong>不足</strong>すると、意欲の低下・感情の平板化・実行機能の障害が生じます。これが陰性症状・認知症状の背景です。皮肉なことに、D2ブロッカーである抗精神病薬はこの経路をさらに抑制し、陰性・認知症状を悪化させる場合もあります。</p>
+        </div>
+        <div class="pway p3">
+          <h4>③ グルタミン酸仮説（NMDA受容体）</h4>
+          <p>グルタミン酸系神経伝達（脳の主要な興奮性経路）のNMDA受容体機能低下が、ドーパミン系の異常を引き起こすと考えられています。PCP（フェンシクリジン）がNMDA受容体を阻害することで統合失調症様症状を誘発するという知見がこの仮説を支持します。（Coyle, 2006）</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="note-box fi"><strong>重要な留保：</strong>上記は現在の有力な仮説ですが、統合失調症の病態は単一のメカニズムでは説明できません。神経炎症、前頭葉の構造的変化（灰白質の減少）、遺伝子・環境相互作用など複数の要因が絡み合っています。「ドーパミン説で完全に説明できる」という過信は禁物であり、現在も研究が進んでいます。</div>
+  </div>
+</section>
+
+<!-- SECTION 5: COURSE & TREATMENT -->
+<section id="course">
+  <div class="container">
+    <div class="sec-label fi"><span class="ln"></span>Section 05</div>
+    <h2 class="sec-head fi">経過と治療<br>—「急性期」だけが統合失調症ではない</h2>
+    <div class="divider fi"></div>
+
+    <h3 class="fi" style="font-family:var(--serif);font-size:1.05rem;color:var(--navy);margin-bottom:1rem;">典型的な経過</h3>
+    <div class="timeline fi">
+      <div class="tl-item">
+        <div class="tl-dot"></div>
+        <div class="tl-body">
+          <div class="tl-phase">Phase 1</div>
+          <div class="tl-ttl">前駆期（プロドローム期）</div>
+          <div class="tl-txt">急性症状が出現する<strong>数ヶ月〜数年前</strong>から始まる段階。睡眠の乱れ、集中困難、社会的引きこもり、不安・抑うつなど、統合失調症に特異的ではない症状が出現します。この段階での早期介入が予後を大きく左右するとされています。就労移行支援のスタッフが「何か変だ」と気づく機会になりうる段階でもあります。</div>
+        </div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-dot rd"></div>
+        <div class="tl-body">
+          <div class="tl-phase rd">Phase 2</div>
+          <div class="tl-ttl">急性期（活動期）</div>
+          <div class="tl-txt">幻覚・妄想・まとまりのない行動など、陽性症状が顕著になる段階。入院治療が必要になることも多い。<strong>抗精神病薬の開始</strong>が主要な介入です。この段階での就労移行支援の直接的な介入は原則として困難であり、医療との連携が最優先になります。</div>
+        </div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-dot am"></div>
+        <div class="tl-body">
+          <div class="tl-phase am">Phase 3</div>
+          <div class="tl-ttl">回復期・残遺期</div>
+          <div class="tl-txt">急性症状が治まり、陰性症状や認知症状が残存する段階。疲弊しやすく、就労に向けた活動を始めるには<strong>丁寧な負荷調整</strong>が必要です。<strong>多くの就労移行支援の利用者はこの段階にあります。</strong>「早く就職させなければ」という焦りが状態を悪化させることがあります。</div>
+        </div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-dot"></div>
+        <div class="tl-body">
+          <div class="tl-phase">Phase 4</div>
+          <div class="tl-ttl">安定期（維持療法期）</div>
+          <div class="tl-txt">症状が安定した状態。再発予防のための維持療法（薬・心理社会的治療）が継続されます。就労・社会参加への取り組みが本格化する段階です。<strong>ストレス管理と早期サインの把握</strong>が鍵になります。「安定している」は「完全に回復した」ではありません。</div>
+        </div>
+      </div>
+    </div>
+
+    <h3 class="fi" style="font-family:var(--serif);font-size:1.05rem;color:var(--navy);margin:2.5rem 0 1rem;">治療のアプローチ</h3>
+    <div class="treat-grid fi">
+      <div class="treat-card">
+        <h4>
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--teal)" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg>
+          薬物療法（抗精神病薬）
+        </h4>
+        <ul>
+          <li><strong>第二世代（非定型）抗精神病薬</strong>が現在の主流。D2受容体ブロックに加えセロトニン系にも作用</li>
+          <li>陽性症状への有効性は高い。陰性症状・認知症状への効果は限定的</li>
+          <li>服薬中断は再発の最大リスク因子。維持療法は長期にわたる</li>
+          <li>主な薬剤：リスペリドン、オランザピン、アリピプラゾール、クエチアピン等（Leucht et al., 2013）</li>
+        </ul>
+      </div>
+      <div class="treat-card">
+        <h4>
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--teal)" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+          心理社会的治療
+        </h4>
+        <ul>
+          <li><strong>認知行動療法（CBTp）</strong>：幻覚・妄想へのアプローチ、ストレス管理</li>
+          <li><strong>社会生活技能訓練（SST）</strong>：コミュニケーション・問題解決スキル</li>
+          <li><strong>家族療法・心理教育</strong>：家族の高感情表出（High EE）の調整</li>
+          <li><strong>認知リハビリテーション</strong>：認知機能の改善・補完的スキル習得</li>
+        </ul>
+      </div>
+    </div>
+
+    <h3 class="fi" style="font-family:var(--serif);font-size:1.05rem;color:var(--navy);margin:2rem 0 1rem;">薬の副作用 — スタッフが必ず知っておくべきこと</h3>
+    <p class="fi" style="font-size:.88rem;color:var(--text-mid);margin-bottom:1rem;line-height:1.7;">抗精神病薬の副作用は就労や日常生活に直接影響します。「やる気がない」「動きが鈍い」「体重が増えた」「朝起きられない」という変化が薬の影響である可能性を常に考慮してください。</p>
+
+    <div class="se-grid fi">
+      <div class="se-chip">
+        <strong>過鎮静・日中の強い眠気</strong>
+        <p>集中力・作業効率の低下。朝の通所困難の要因に。一部の薬剤で特に顕著。</p>
+      </div>
+      <div class="se-chip">
+        <strong>錐体外路症状（EPS）</strong>
+        <p>体のこわばり、手の震え、落ち着きのなさ（アカシジア）。第一世代薬で多い。</p>
+      </div>
+      <div class="se-chip">
+        <strong>体重増加・代謝異常</strong>
+        <p>食欲増加、体重増加、血糖・脂質異常。二型糖尿病リスクの上昇。自己評価にも影響。</p>
+      </div>
+      <div class="se-chip">
+        <strong>認知機能への影響</strong>
+        <p>過鎮静・抗コリン作用により認知機能が悪化する場合がある。特に高齢者や高用量で注意。</p>
+      </div>
+      <div class="se-chip">
+        <strong>高プロラクチン血症</strong>
+        <p>月経不順、性機能障害、骨密度の低下。リスペリドンで比較的多い。</p>
+      </div>
+      <div class="se-chip">
+        <strong>口渇・便秘・起立性低血圧</strong>
+        <p>抗コリン・抗アドレナリン作用による。転倒リスク、集中困難の一因になりうる。</p>
+      </div>
+    </div>
+
+    <div class="note-box fi"><strong>支援者へのメッセージ：</strong>「最近元気がない」「通所が続かない」「作業スピードが落ちた」という状況の背景に、副作用の問題が潜んでいることは珍しくありません。本人が「言いづらい」と感じていることも多いため、安心して話せる関係性と、主治医・看護師への情報共有が支援の質を大きく左右します。</div>
+
+    <h3 class="fi" style="font-family:var(--serif);font-size:1.05rem;color:var(--navy);margin:2.5rem 0 1rem;">家族・High EE（高感情表出）と再発</h3>
+    <p class="fi" style="font-size:.88rem;color:var(--text-mid);line-height:1.8;margin-bottom:1.25rem;">1950年代からの英国の研究（Brown et al.）は、家族の感情表出の質が統合失調症の再発率に大きく影響することを示しました。この知見は現在も再現性が高く、就労支援において家族関係を無視できない理由のひとつです。</p>
+    <div class="crit-grid fi">
+      <div class="crit-card" style="border-top-color:var(--pos);">
+        <h4>High EE（高感情表出）の3要素</h4>
+        <p><strong>批判</strong>（行動や性格への否定的評価）、<strong>敵意</strong>（本人への拒絶・嫌悪）、<strong>感情的過関与</strong>（過保護・自己犠牲的な態度）。これらが重なる家族環境をHigh EEと定義します。</p>
+      </div>
+      <div class="crit-card" style="border-top-color:var(--amber);">
+        <h4>再発率への影響</h4>
+        <p>メタ分析（Butzlaff &amp; Hooley, 1998のメタ分析）では、High EE家族と同居の場合の再発リスクは低EE家族と比較して<strong>2倍以上</strong>（効果量 r＝.31、中程度）。具体的な再発率は研究・状況によって異なります。家族の関わり方が薬と並ぶ再発の規定因子です。</p>
+      </div>
+      <div class="crit-card" style="border-top-color:var(--neg);">
+        <h4>就労支援への影響</h4>
+        <p>「こんな状態で働けるわけがない」という家族の言動が本人の就労意欲・自己効力感を大きく損なうことがある。「心配からの過関与」パターンが特に多い。</p>
+      </div>
+      <div class="crit-card" style="border-top-color:var(--cog);">
+        <h4>スタッフができること</h4>
+        <p>家族への心理教育（疾患の正確な理解・感情表出の調整）。本人の自律を支持する方向への家族へのシフトを促す。必要に応じて家族面談・相談支援との連携を検討する。</p>
+      </div>
+    </div>
+    <div class="note-box fi"><strong>留意点：</strong>High EEを持つ家族を「問題のある家族」と捉えることは支援の誤りです。多くは深い心配と疲労から生まれた対処行動であり、家族自身も支援の対象であるという視点が必要です。</div>
+
+  </div>
+</section>
+
+<!-- SECTION 5b: REMISSION & COGNITIVE RECOVERY -->
+<section id="remission" class="alt">
+  <div class="container">
+    <div class="sec-label fi"><span class="ln"></span>Section 05 補足</div>
+    <h2 class="sec-head fi">寛解と認知機能の回復<br>—「落ち着いた」は「回復した」ではない</h2>
+    <div class="divider fi"></div>
+    <p class="fi" style="font-size:.92rem;color:var(--text-mid);line-height:1.82;margin-bottom:2rem;">就労移行支援において「症状が安定している」利用者を支援する際、「では問題ないはずだ」という誤解が生まれやすい。しかし症状の安定と機能の回復は別の現象です。この区別を理解しないまま支援を設計すると、本人が「できないのは自分のせい」と感じる構造を支援者が作ることになります。</p>
+
+    <h3 class="fi" style="font-family:var(--serif);font-size:1.05rem;color:var(--navy);margin-bottom:1rem;">認知機能は回復するか</h3>
+
+    <div class="key-box fi">
+      <h4>結論：神経学的な意味での「回復」は限定的</h4>
+      <p>統合失調症の認知障害は発症前から存在し（神経発達的側面）、急性期にさらに低下、回復期にある程度戻るものの、健常者水準には通常達しません。現時点では確立した「認知改善薬」は存在せず、NIMHのMATRICSプロジェクトが候補薬を探索中ですが成果は限定的です。ただし「改善しない」は「どうにもならない」ではありません。</p>
+    </div>
+
+    <div class="treat-grid fi">
+      <div class="treat-card">
+        <h4>
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--teal)" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="16"/><line x1="8" y1="12" x2="16" y2="12"/></svg>
+          改善が見込める3つの経路
+        </h4>
+        <ul>
+          <li><strong>副作用の除去：</strong>過鎮静・抗コリン作用が認知を抑圧している場合、薬の調整だけで改善することがある。「本来の認知水準」に気づくきっかけになる</li>
+          <li><strong>認知リハビリテーション：</strong>系統的なトレーニングは中等度の効果が示されている（効果量 ES≈0.3〜0.5）。特に就労と組み合わせた場合に機能改善が大きい</li>
+          <li><strong>有酸素運動：</strong>海馬のBDNF（脳由来神経栄養因子）を介して記憶・認知に良影響を与えるという知見が蓄積されている（Firth et al., 2017, Schizophrenia Bulletin）</li>
+        </ul>
+      </div>
+      <div class="treat-card">
+        <h4>
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--teal)" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg>
+          支援実務への含意
+        </h4>
+        <ul>
+          <li>「認知機能が上がるまで待つ」より「今の認知特性を前提に環境をデザインする」ほうが機能的な改善につながる</li>
+          <li>認知リハビリは就労訓練と統合して行うほうが般化しやすい（Cognitive Remediation Therapy: CRT）</li>
+          <li>運動習慣の形成をプログラムに組み込む意義がある</li>
+          <li>「できないこと」より「どんな環境なら・どんな補助があればできるか」を問う</li>
+        </ul>
+      </div>
+    </div>
+
+    <h3 class="fi" style="font-family:var(--serif);font-size:1.05rem;color:var(--navy);margin:2.5rem 0 1rem;">寛解（Remission）とは何か</h3>
+    <p class="fi" style="font-size:.88rem;color:var(--text-mid);line-height:1.8;margin-bottom:1.25rem;">Andreasen ら（2005）は、統合失調症の寛解を初めて操作的に定義しました。幻覚・妄想・まとまりのなさ・陰性症状に関わる<strong>8つの中核項目が「なし〜軽度」の状態を6ヶ月以上維持すること</strong>を寛解基準としています。この水準の寛解は、研究によって17〜88%と幅が大きく、外来の自然条件下では<strong>約30%前後</strong>に達するとする報告が多い（寛解の定義・対象・期間により異なる）。現実的だが決して容易ではない目標です。</p>
+
+    <div class="crit-grid fi">
+      <div class="crit-card" style="border-top-color:var(--teal);">
+        <h4>症状的寛解（Symptomatic Remission）</h4>
+        <p>幻覚・妄想などの陽性症状および陰性症状の中核項目が「なし〜軽度」の状態が6ヶ月以上持続すること。薬物療法の主要なアウトカム指標。達成率は研究により40〜60%。</p>
+      </div>
+      <div class="crit-card" style="border-top-color:var(--amber);">
+        <h4>機能的回復（Functional Recovery）</h4>
+        <p>就労・対人関係・日常生活が発症前水準に戻ること。症状的寛解とは独立した現象。陰性症状・認知症状が残存するため、症状が落ち着いていても機能が制限されたままのことが多い。</p>
+      </div>
+      <div class="crit-card" style="border-top-color:var(--pos);">
+        <h4>寛解基準に含まれないもの</h4>
+        <p>Andreasenの寛解基準は認知機能の改善を要件としていません。つまり「寛解した」状態でも作業記憶・処理速度・実行機能の障害は残存しうる。寛解≠認知回復。</p>
+      </div>
+      <div class="crit-card" style="border-top-color:var(--cog);">
+        <h4>就労支援への直接的な含意</h4>
+        <p>「症状が落ち着いたから後は本人次第」は誤り。寛解状態の利用者に対しても、認知特性・陰性症状・副作用を前提とした合理的配慮と継続的な環境支援が必要。</p>
+      </div>
+    </div>
+
+    <div class="note-box fi"><strong>重要な視点：</strong>就労移行支援の現場で出会う多くの方は「症状的に寛解に近い」状態にあります。しかしそれは「機能的に問題ない」を意味しません。この乖離を理解せずに「安定しているのになぜできないのか」という視点で支援すると、本人の自己スティグマをさらに強化することになります。「寛解した人を支援する難しさ」を支援者が認識していることが重要です。</div>
+  </div>
+</section>
+
+
+<!-- SECTION 5c: PHYSICAL HEALTH -->
+<section id="physical">
+  <div class="container">
+    <div class="sec-label fi"><span class="ln"></span>Section 05 補足②</div>
+    <h2 class="sec-head fi">身体的健康と平均寿命<br>—精神症状の陰に隠れる身体の問題</h2>
+    <div class="divider fi"></div>
+    <p class="fi" style="font-size:.92rem;color:var(--text-mid);line-height:1.82;margin-bottom:1.5rem;">統合失調症の支援では精神症状に焦点が当たりがちですが、身体的健康の問題は深刻です。複数の大規模研究が示すように、<strong>統合失調症を持つ人の平均寿命は一般人口より約15〜20年短く</strong>、その主因は精神症状ではなく身体疾患です。就労支援の現場でも、身体的健康への気づきは支援の重要な一部です。</p>
+    <div class="key-box fi">
+      <h4>なぜ平均寿命が短いのか</h4>
+      <p>主因は<strong>心血管疾患・糖尿病・喫煙関連疾患</strong>です。抗精神病薬の代謝系副作用（体重増加・血糖上昇・脂質異常）がリスクを高め、精神科医療に来ても身体的健康チェックが不十分であるという医療アクセスの問題もあります。また一般人口の2〜3倍といわれる高い喫煙率がさらにリスクを増大させます。（Walker et al., 2015; Olfson et al., 2015）</p>
+    </div>
+    <div class="se-grid fi">
+      <div class="se-chip"><strong>心血管疾患</strong><p>統合失調症の最大の死因。薬の代謝副作用・喫煙・運動不足・医療アクセス不足が複合する。</p></div>
+      <div class="se-chip"><strong>糖尿病・メタボリックシンドローム</strong><p>第二世代抗精神病薬（特にオランザピン・クエチアピン）との関連が強い。体重増加が一因。</p></div>
+      <div class="se-chip"><strong>高い喫煙率</strong><p>一般人口の2〜3倍。ニコチンがドーパミン系に作用し症状を一時的に和らげるとも言われる。禁煙支援は通常より困難。</p></div>
+      <div class="se-chip"><strong>歯科的問題</strong><p>口渇（副作用）・セルフケアの困難・受診障壁から、齲歯・歯周病が多い。痛みが集中困難の一因になることがある。</p></div>
+      <div class="se-chip"><strong>倦怠感・体力低下</strong><p>就労への影響が直接的。「やる気がない」と見えるが実際には身体的疲労が大きい場合がある。</p></div>
+      <div class="se-chip"><strong>性的健康・高プロラクチン</strong><p>月経不順・性機能障害。当事者が話題にしにくいため安全な聴き取りの環境が必要。</p></div>
+    </div>
+    <div class="note-box fi"><strong>就労支援スタッフへ：</strong>「体調が悪そう」「急に太った・痩せた」「歯が痛そう」という身体的サインに気づき、主治医への情報共有や受診を促すことは支援の一部です。「精神担当だから身体は関係ない」という縦割りの発想が当事者の健康を守れない構造を作ります。</div>
+  </div>
+</section>
+
+<!-- SECTION 6: WORK IMPACT -->
+<section id="work" class="alt">
+  <div class="container">
+    <div class="sec-label fi"><span class="ln"></span>Section 06</div>
+    <h2 class="sec-head fi">就労への影響<br>—「できない」を正確に把握する</h2>
+    <div class="divider fi"></div>
+    <p class="fi" style="font-size:.9rem;color:var(--text-mid);line-height:1.82;margin-bottom:2rem;">就労移行支援において統合失調症を持つ方の「できない」の背景には、陰性症状・認知症状・薬の副作用・スティグマが複雑に絡み合っています。「本人の意欲の問題」ではなく、<strong>神経学的・薬理学的・社会的な多層構造</strong>として理解することが支援の出発点です。</p>
+
+    <h3 class="fi" style="font-family:var(--serif);font-size:1.05rem;color:var(--navy);margin-bottom:1.5rem;">就労に影響する認知機能の障害（概念的な困難の程度）</h3>
+
+    <div class="cog-bars fi">
+      <div class="cog-bar-item">
+        <div class="cog-bar-top"><span class="cog-bar-lbl">作業記憶（ワーキングメモリ）</span><span class="cog-bar-note">多くの研究で有意な低下が示されている</span></div>
+        <div class="cog-track"><div class="cog-fill am" data-w="78"></div></div>
+        <div class="cog-bar-desc">複数の指示を同時に保持して作業することが難しい。「Aをしながら次のBを覚えておく」が困難。複数ステップの作業手順の習得に時間がかかる。</div>
+      </div>
+      <div class="cog-bar-item">
+        <div class="cog-bar-top"><span class="cog-bar-lbl">処理速度</span><span class="cog-bar-note">最も一貫して影響が大きい認知領域の一つ</span></div>
+        <div class="cog-track"><div class="cog-fill am" data-w="82"></div></div>
+        <div class="cog-bar-desc">情報を素早く処理することが難しい。周囲のペースについていけない感覚。「仕事が遅い」と評価されやすく、薬の過鎮静でさらに低下することも。</div>
+      </div>
+      <div class="cog-bar-item">
+        <div class="cog-bar-top"><span class="cog-bar-lbl">持続的注意・選択的注意</span><span class="cog-bar-note">環境の刺激に敏感になりやすい</span></div>
+        <div class="cog-track"><div class="cog-fill" data-w="68"></div></div>
+        <div class="cog-bar-desc">長時間の集中維持が困難。騒がしい環境では注意が散りやすい。関係する情報と関係のない情報を選別することも難しい場合がある。</div>
+      </div>
+      <div class="cog-bar-item">
+        <div class="cog-bar-top"><span class="cog-bar-lbl">実行機能（計画・段取り・問題解決）</span><span class="cog-bar-note">前頭前野機能と密接に関係</span></div>
+        <div class="cog-track"><div class="cog-fill" data-w="72"></div></div>
+        <div class="cog-bar-desc">作業の優先順位付け、段取り、問題が起きたときの柔軟な対応が難しい。「何から始めていいかわからない」「イレギュラーが起きると固まる」。</div>
+      </div>
+      <div class="cog-bar-item">
+        <div class="cog-bar-top"><span class="cog-bar-lbl">言語記憶・新規学習</span><span class="cog-bar-note">新しいことの習得に影響</span></div>
+        <div class="cog-track"><div class="cog-fill" data-w="65"></div></div>
+        <div class="cog-bar-desc">説明を受けてもなかなか定着しない。繰り返しの学習が特に有効。マニュアルや視覚的な補助ツールが助けになる。</div>
+      </div>
+    </div>
+
+    <div class="note-box fi"><strong>バーグラフの読み方について：</strong>上記は概念的な「困難の程度の傾向」を示すもので、個人差が非常に大きいことに注意が必要です。統合失調症の認知機能障害は個人によって大きく異なり、軽度の方もいれば重度の方もいます。一般化は厳禁です。参考：Green, 1996; Reichenberg et al., 2010</div>
+
+    <h3 class="fi" style="font-family:var(--serif);font-size:1.05rem;color:var(--navy);margin:2rem 0 1rem;">就労における多層的な障壁</h3>
+    <div class="step-flow fi">
+      <div class="step-row">
+        <div class="step-l"><div class="step-circ" style="background:var(--pos);">1</div><div class="step-line"></div></div>
+        <div class="step-content"><h5>神経学的障壁（症状・認知）</h5><p>陰性症状による意欲低下、認知症状による作業遂行困難。「できる日とできない日」の差が大きく、体調の波が就労継続を難しくする。症状は見えないため周囲から理解されにくい。</p></div>
+      </div>
+      <div class="step-row">
+        <div class="step-l"><div class="step-circ" style="background:var(--neg);">2</div><div class="step-line"></div></div>
+        <div class="step-content"><h5>薬理学的障壁（副作用）</h5><p>過鎮静による日中の眠気・遅刻。体重増加による身体的不快感と自己評価の低下。EPS（体のこわばり・震え）による作業効率低下と疲労感の増大。</p></div>
+      </div>
+      <div class="step-row">
+        <div class="step-l"><div class="step-circ" style="background:var(--cog);">3</div><div class="step-line"></div></div>
+        <div class="step-content"><h5>心理社会的障壁</h5><p>自己スティグマ（「自分は働けない」「病名を知られたら終わり」）。就労経験のなさや長期ブランクによる自信の喪失。家族・周囲の過保護または無理解。</p></div>
+      </div>
+      <div class="step-row">
+        <div class="step-l"><div class="step-circ" style="background:var(--amber);">4</div></div>
+        <div class="step-content"><h5>環境・制度的障壁</h5><p>精神障害への職場の無理解と偏見。障害開示（クローズ就労）への不安と葛藤。経済的リスク（障害年金との兼ね合い）。就職後のフォローアップ体制の不足。</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SECTION 7: SUPPORT -->
+<section id="support">
+  <div class="container">
+    <div class="sec-label fi"><span class="ln"></span>Section 07</div>
+    <h2 class="sec-head fi">支援の実践<br>—スタッフにできる具体的なこと</h2>
+    <div class="divider fi"></div>
+
+
+    <h3 class="fi" style="font-family:var(--serif);font-size:1.05rem;color:var(--navy);margin:2.5rem 0 1rem;">合理的配慮の具体例</h3>
+
+    <div class="accordion fi">
+      <div class="acc-item" id="acc0">
+        <div class="acc-hd" onclick="toggleAcc(0)">
+          <h4>
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="var(--teal)" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg>
+            認知症状への配慮—情報提示の工夫
+          </h4>
+          <svg class="acc-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+        </div>
+        <div class="acc-body">
+          <p>統合失調症の認知機能障害に対して最も基本的かつ効果的な配慮は「情報の提示方法」の工夫です。</p>
+          <ul>
+            <li>口頭指示だけでなく、書面・図・チェックリストで補う</li>
+            <li>一度に伝える情報は2〜3項目に絞る（ワーキングメモリの制限を前提にする）</li>
+            <li>複雑なタスクをステップごとに分解したマニュアルを作成する</li>
+            <li>作業手順を卓上カード・壁のポスターなどで「見える化」する</li>
+            <li>情報処理の時間的余裕を確保する（急かさない・答えるまで待つ）</li>
+            <li>重要な確認事項はメールやメモで残す（記憶に頼らない設計）</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="acc-item" id="acc1">
+        <div class="acc-hd" onclick="toggleAcc(1)">
+          <h4>
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="var(--teal)" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+            陰性症状への配慮—意欲・エネルギー管理
+          </h4>
+          <svg class="acc-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+        </div>
+        <div class="acc-body">
+          <p>陰性症状による意欲低下・エネルギーの乏しさは疾患の症状です。「頑張れ」「もっとできるはずだ」という励ましは逆効果になることがあります。</p>
+          <ul>
+            <li>短い就労時間から始め、段階的に延長する（ステップアップ方式）</li>
+            <li>一日の中で疲れやすい時間帯を把握し、重要な作業を体調の良い時間に配置する</li>
+            <li>休憩を構造化する（「疲れたら休む」ではなく「○時に必ず休む」）</li>
+            <li>達成感を感じられる小さな目標設定を行う（大きな目標を細かく分解）</li>
+            <li>「今日は5割でいい」という価値観を一緒に作る</li>
+            <li>変化や新しい課題の導入は段階的・事前告知付きで行う</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="acc-item" id="acc2">
+        <div class="acc-hd" onclick="toggleAcc(2)">
+          <h4>
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="var(--teal)" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+            職場環境の調整
+          </h4>
+          <svg class="acc-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+        </div>
+        <div class="acc-body">
+          <p>作業環境そのものが認知負荷・ストレスを大きく左右します。「人が変わったように見えるのに環境が変わっていない」は支援の盲点です。</p>
+          <ul>
+            <li>刺激の少ない静かな作業環境の確保（ノイズキャンセリングイヤホンの活用も）</li>
+            <li>固定した席・決まったルーティンの提供（予測可能性の確保が安心感につながる）</li>
+            <li>突然の変更・イレギュラーへの事前告知（できれば前日まで）</li>
+            <li>相談しやすい担当者を明確にする（「誰に言えばいいかわからない」状態を解消）</li>
+            <li>職場内での障害開示の範囲を本人と協議し、本人が主体的に決める</li>
+            <li>過度な対人コミュニケーションが求められない作業から始める</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="acc-item" id="acc3">
+        <div class="acc-hd" onclick="toggleAcc(3)">
+          <h4>
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="var(--teal)" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+            再発（急性増悪）の前触れサインを知る
+          </h4>
+          <svg class="acc-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+        </div>
+        <div class="acc-body">
+          <p>再発は前触れなく起きるのではなく、多くの場合「前駆症状」があります。スタッフが変化を早期に気づき、本人・医療チームと共有することが再入院の予防につながります。</p>
+          <div class="relapse-grid">
+            <div class="relapse-card">
+              <h5>睡眠の変化</h5>
+              <ul><li>急に眠れなくなる</li><li>逆に過度に眠る</li><li>昼夜逆転の兆候</li><li>夢が多くなると訴える</li></ul>
+            </div>
+            <div class="relapse-card">
+              <h5>言動の変化</h5>
+              <ul><li>話の内容が飛ぶ・脈絡がなくなる</li><li>独語・独笑が増える</li><li>突然の欠席・連絡なし</li><li>急に饒舌になる</li></ul>
+            </div>
+            <div class="relapse-card">
+              <h5>気分・感情の変化</h5>
+              <ul><li>強い興奮または強い抑うつ</li><li>不安・焦りの急増</li><li>疑い深さが増す</li><li>感情の急激な変化</li></ul>
+            </div>
+            <div class="relapse-card">
+              <h5>生活リズムの崩れ</h5>
+              <ul><li>服薬を忘れる・拒否</li><li>食事・身だしなみの乱れ</li><li>通所の遅刻・欠席増加</li><li>急に多忙を訴える</li></ul>
+            </div>
+          </div>
+          <div class="acc-inner"><strong>重要：</strong>「おかしいな」と思ったら、まず本人と穏やかに対話し、主治医・医療チームへの情報共有を検討します。支援者が診断・判断するのではなく「気になる変化を丁寧に伝える」役割に徹することが大切です。緊急性を感じる場合は速やかに医療機関に連絡を。</div>
+        </div>
+      </div>
+
+      <div class="acc-item" id="acc4">
+        <div class="acc-hd" onclick="toggleAcc(4)">
+          <h4>
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="var(--teal)" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+            スティグマと自己スティグマへのアプローチ
+          </h4>
+          <svg class="acc-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+        </div>
+        <div class="acc-body">
+          <p>「統合失調症」という診断名を持つことへの恥の意識（自己スティグマ）は、就労意欲を大きく損ないます。支援者の態度そのものが「こんな私でも働ける」という信念の形成に直接影響します。</p>
+          <ul>
+            <li>診断名ではなく「その人そのもの」に焦点を当てた会話をする</li>
+            <li>「症状がある中で取り組んでいる」という事実を言語化して伝える</li>
+            <li>ピアサポートの機会を活用する（同じ経験を持つ人の存在が大きな支えになる）</li>
+            <li>「病名を言わないと支援できない」という姿勢を持たない</li>
+            <li>支援者自身の偏見・思い込みを定期的に点検する（セルフチェックの習慣化）</li>
+            <li>「無理だ」という言葉を安易に使わない（専門家の言葉の重みを認識する）</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <h3 class="fi" style="font-family:var(--serif);font-size:1.05rem;color:var(--navy);margin:2.5rem 0 1rem;">支援者が陥りやすい罠</h3>
+    <p class="fi" style="font-size:.88rem;color:var(--text-mid);line-height:1.8;margin-bottom:1.25rem;">支援者の態度・思い込みは、当事者のリカバリーに直接影響します。以下は善意から生まれやすいが、実際には支援を妨げるパターンです。定期的な自己点検の参考にしてください。</p>
+    <div class="mf-grid fi">
+      <div class="mf-card">
+        <div class="mf-myth"><span class="mf-tag tag-myth">罠①</span><p>治療的ニヒリズム — 「この人には（就労は）難しい」という先入観を持って関わる</p></div>
+        <div class="mf-fact"><span class="mf-tag tag-fact">問題点</span><p>専門家からの「無理だ」という言葉は自己スティグマを強化する最も強力な要因の一つです。根拠のある目標調整と、根拠のない限界設定は全く別物です。「過去の失敗」は「将来の失敗の証明」ではありません。</p></div>
+      </div>
+      <div class="mf-card">
+        <div class="mf-myth"><span class="mf-tag tag-myth">罠②</span><p>過保護・肩代わり — 「大変だろうから」とできることをやってあげてしまう</p></div>
+        <div class="mf-fact"><span class="mf-tag tag-fact">問題点</span><p>善意の過保護は自律の機会を奪います。支援者が先回りすることで当事者は「自分は一人ではできない」という信念を強化します。「待つ」ことが支援になる場面があります。</p></div>
+      </div>
+      <div class="mf-card">
+        <div class="mf-myth"><span class="mf-tag tag-myth">罠③</span><p>「良い患者」バイアス — 素直で問題を起こさない人を高く評価し、感情を表出する人を問題と捉える</p></div>
+        <div class="mf-fact"><span class="mf-tag tag-fact">問題点</span><p>怒りや抵抗は「自分の意志を持っている」サインでもあります。陰性症状で感情表出が乏しい方が「扱いやすい」として支援が薄くなるリスクにも注意が必要です。</p></div>
+      </div>
+      <div class="mf-card">
+        <div class="mf-myth"><span class="mf-tag tag-myth">罠④</span><p>診断名で人を見る — 「統合失調症だから○○が難しいはず」という先読み</p></div>
+        <div class="mf-fact"><span class="mf-tag tag-fact">問題点</span><p>診断は症状の傾向を示すものであり、その人の可能性を規定しません。「統合失調症の人は接客が無理」などの一般化が個別の可能性を見えなくします。まず「この人はどうか」を問うことが先です。</p></div>
+      </div>
+      <div class="mf-card">
+        <div class="mf-myth"><span class="mf-tag tag-myth">罠⑤</span><p>感情的巻き込まれ — 当事者の苦しさに過度に共鳴し、支援者自身が消耗・判断が鈍る</p></div>
+        <div class="mf-fact"><span class="mf-tag tag-fact">問題点</span><p>共感は支援の核心ですが「もらいすぎる」と支援者のバーンアウト・過剰関与・現実的判断の欠如につながります。スーパービジョン・チームでの事例共有が支援の質と支援者自身を守ります。</p></div>
+      </div>
+    </div>
+    <div class="note-box fi"><strong>定期的な自己点検のために：</strong>「私はこの人が就労できると本当に信じているか」「私がやっていることは本人の自律を支援しているか、それとも依存を生み出しているか」「診断名を外してこの人を見ているか」—これらの問いをケース会議や督視で定期的に立てることが、支援の質を維持します。</div>
+
+    <h3 class="fi" style="font-family:var(--serif);font-size:1.05rem;color:var(--navy);margin:2.5rem 0 1rem;">CBTp（精神病に特化した認知行動療法）とは</h3>
+    <p class="fi" style="font-size:.88rem;color:var(--text-mid);line-height:1.8;margin-bottom:1.25rem;">CBTp（Cognitive Behavioural Therapy for Psychosis）は、幻覚・妄想などの精神病症状に特化した認知行動療法です。通常のCBTと基本構造は共通しますが、<strong>症状を「排除すべきもの」ではなく「理解し折り合いをつける体験」</strong>として扱う点が特徴です。英国NICEガイドラインが統合失調症への推奨治療として位置づけており、複数のRCT・メタ分析で効果が確認されています。</p>
+
+    <div class="brain-wrap fi">
+      <div class="pway-stack" style="flex:1;">
+        <div class="pway p1">
+          <h4>目標：症状の消去ではなく苦痛の軽減</h4>
+          <p>幻聴や妄想を完全になくすことを目指すのではなく、それらが日常生活・就労・対人関係に与える<strong>苦痛と機能障害を減らす</strong>ことを主目標とします。「声がある中でも生活できる」という状態を目指す。</p>
+        </div>
+        <div class="pway p2">
+          <h4>エビデンス</h4>
+          <p>メタ分析での効果量はES≈0.3〜0.4（中程度）。陽性症状への効果が最も研究されており、陰性症状・認知症状への効果は限定的。薬に取って代わるものではなく、<strong>薬物療法と並行して行う補完的治療</strong>として位置づけられます。（NICE, 2014; Jauhar et al., 2014）</p>
+        </div>
+        <div class="pway p3">
+          <h4>就労移行支援スタッフとの関係</h4>
+          <p>CBTpの実施は訓練を受けた臨床家の領域です。ただし「妄想を論破しない」「声について安全に話せる関係を作る」「症状ではなく苦痛に焦点を当てる」という姿勢はCBTpの考え方から来ており、<strong>スタッフの日常的な関わりにも応用できる原則</strong>です。</p>
+        </div>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:.88rem;flex:1;">
+        <div class="treat-card" style="box-shadow:none;border:1px solid var(--cream-dark);">
+          <h4 style="font-size:.9rem;">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--teal)" stroke-width="2" stroke-linecap="round" aria-hidden="true"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+            主な技法（簡略版）
+          </h4>
+          <ul>
+            <li><strong>確信度のスケーリング：</strong>「どのくらい確かだと感じますか？0〜100で」——確信の「揺れ」を探り、白黒の議論を避ける</li>
+            <li><strong>代替説明の探索：</strong>「他に考えられることはありますか？」——否定ではなく別の可能性を一緒に探す</li>
+            <li><strong>証拠の検討：</strong>その考えを支持する・しない証拠を一緒に整理する</li>
+            <li><strong>声の日記：</strong>幻聴が出やすい状況・時間・感情のパターンを記録し、対処法を見つける</li>
+            <li><strong>正常化：</strong>声を聴く体験はストレス下では一般人口にも起きうることを伝え、孤立感を和らげる</li>
+          </ul>
+        </div>
+        <div class="note-box" style="margin:0;">
+          <strong>スタッフへの注意：</strong>「CBTpを知っているから自分でやろう」は危険です。適切なアセスメントなしに確信度を扱うことが症状を強化したり関係を損なったりするリスクがあります。臨床的な手法は主治医・心理士に委ね、スタッフは「安全な関係性の基盤を作ること」に集中することが最大の貢献です。
+        </div>
+      </div>
+    </div>
+
+
+    <h3 class="fi" style="font-family:var(--serif);font-size:1.05rem;color:var(--navy);margin:2.5rem 0 1rem;">妄想への関わり方—場面別の実践ガイド</h3>
+    <p class="fi" style="font-size:.88rem;color:var(--text-mid);line-height:1.8;margin-bottom:1.25rem;">就労移行支援の現場では、面談中や訓練中に妄想的な発言に接する場面があります。「否定も肯定もしない」という原則は知っていても、<strong>実際にどう言葉を返すか</strong>が難しい。以下は場面別の具体的な対応指針です。</p>
+
+    <div class="key-box fi">
+      <h4>3つの基本原則</h4>
+      <p>
+        <strong>① 内容を否定しない</strong>——「そんなことありません」「それは妄想です」は、当事者にとって「自分の現実を否定された」体験になり信頼関係を壊します。<br>
+        <strong>② 内容を肯定・同調しない</strong>——「そうかもしれませんね」「本当に大変でしたね（出来事として）」は、妄想の確信を強化します。<br>
+        <strong>③ 苦痛・感情に焦点を当てる</strong>——内容の真偽ではなく、「その体験がどれだけ辛いか」に共感することが、関係を保ちながら支援を続ける鍵です。
+      </p>
+    </div>
+
+    <h4 class="fi" style="font-family:var(--serif);font-size:.97rem;color:var(--navy);margin:2rem 0 .75rem;">場面別の応答例</h4>
+
+    <div class="mf-grid fi">
+      <div class="mf-card">
+        <div class="mf-myth"><span class="mf-tag tag-myth">場面①</span><p>「職場の人に盗聴器を仕掛けられている。絶対そうだ」</p></div>
+        <div class="mf-fact"><span class="mf-tag tag-fact">応答例</span><p>「それはとても怖いですね。そんな感覚がずっと続いていたら、職場にいること自体つらいと思います。最近いつ頃からその感覚が強くなりましたか？」<br><span style="font-size:.75rem;color:#1a4a38;margin-top:.3rem;display:block;">→ 感情に共感し、時系列を確認する。強まっている場合は主治医への連絡を検討。</span></p></div>
+      </div>
+
+      <div class="mf-card">
+        <div class="mf-myth"><span class="mf-tag tag-myth">場面②</span><p>「前の会社の上司が今でも自分の悪口をばらまいている。新しい職場にも伝わっている」</p></div>
+        <div class="mf-fact"><span class="mf-tag tag-fact">応答例</span><p>「それは本当につらいですね。そのことが気になって、新しい職場に向けることがしにくくなっていますか？」<br><span style="font-size:.75rem;color:#1a4a38;margin-top:.3rem;display:block;">→ 内容の真偽に触れず、就労への影響（機能面）を一緒に確認する方向に転換する。</span></p></div>
+      </div>
+
+      <div class="mf-card">
+        <div class="mf-myth"><span class="mf-tag tag-myth">場面③</span><p>面談中に突然「あなたも私を監視するために送り込まれたんですよね？」</p></div>
+        <div class="mf-fact"><span class="mf-tag tag-fact">応答例</span><p>「私はあなたの就労を一緒に考えたくてここにいます。もし今日の面談を続けるのが難しければ、少し休みましょうか？」<br><span style="font-size:.75rem;color:#1a4a38;margin-top:.3rem;display:block;">→ 強く否定せず自分の立場を穏やかに伝える。感情的な言い合いを避け、本人に選択肢を渡す。</span></p></div>
+      </div>
+
+      <div class="mf-card">
+        <div class="mf-myth"><span class="mf-tag tag-myth">場面④</span><p>「自分は特別な使命を持って選ばれた存在だ。この仕事はそのための試練だ」（誇大妄想）</p></div>
+        <div class="mf-fact"><span class="mf-tag tag-fact">応答例</span><p>「○○さんが大切な目標に向かって動いていることは伝わります。今日の訓練では、その目標に向けてどんなことが役に立ちそうか一緒に考えてみませんか？」<br><span style="font-size:.75rem;color:#1a4a38;margin-top:.3rem;display:block;">→ 誇大妄想の内容に乗らず、現実の行動（訓練）にリダイレクトする。否定すると動機を奪う可能性がある。</span></p></div>
+      </div>
+    </div>
+
+    <div class="treat-grid fi">
+      <div class="treat-card">
+        <h4>
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--teal)" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+          CBTpが妄想に対してすること
+        </h4>
+        <ul>
+          <li><strong>確信度のスケーリング：</strong>「どのくらい確かだと感じますか？0〜100で」——白黒の議論でなく、確信の「揺れ」を探る</li>
+          <li><strong>代替説明の探索：</strong>「他に考えられることはありますか？」——否定ではなく、別の可能性を一緒に探す</li>
+          <li><strong>証拠の検討：</strong>「その考えを支持すること・しないことは何ですか？」——ただし訓練を受けた専門家が行う手法</li>
+          <li>就労移行支援スタッフが完全なCBTpを実施することは通常の役割の範囲外。主治医・心理士との連携が基本。</li>
+        </ul>
+      </div>
+      <div class="treat-card">
+        <h4>
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--teal)" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+          緊急性の判断ポイント
+        </h4>
+        <ul>
+          <li><strong>速やかに医療チームへ連絡すべき妄想：</strong>自傷や他害に関わる内容（「誰かに殺される」「あの人を傷つけなければならない」）</li>
+          <li>妄想の内容が急速に拡大している・確信が著しく強まっている</li>
+          <li>妄想に基づいて具体的な行動を起こそうとしている</li>
+          <li>日常生活・通所が急激に困難になっている</li>
+          <li>「危ないかもしれない」と感じたら、まずスーパーバイザーに相談。一人で抱えない。</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="note-box fi"><strong>やってはいけないこと（まとめ）：</strong>①「そんなことありません」と論理で否定する。②「わかりました、そうですね」と同調する。③妄想の内容を他のスタッフと当事者のいないところで笑って話す。④「それは病気のせいです」と説明する（信頼関係が壊れる）。⑤妄想の内容について根拠を求めて議論する——いずれも関係を損なうか、症状の固着を促す可能性があります。</div>
+
+  </div>
+</section>
+
+<!-- SECTION 8: RECOVERY -->
+<section id="recovery">
+  <div class="container">
+    <div class="sec-label fi"><span class="ln"></span>Section 08</div>
+    <h2 class="sec-head fi">リカバリーの可能性<br>—「治らない病気」という前提を疑え</h2>
+    <div class="divider fi"></div>
+    <p class="sec-sub fi">リカバリー（回復）とは、症状の完全な消失を意味するのではありません。「症状とともに生きながら、意味ある人生を送ること」—これがリカバリー運動の中核にある考え方です。</p>
+
+    <div class="rec-stats fi">
+      <div class="rec-stat">
+        <div class="rec-num">約1/3</div>
+        <div class="rec-lbl">が社会的に良好な<br>回復を示す<br>（長期追跡研究のメタ分析より）</div>
+      </div>
+      <div class="rec-stat">
+        <div class="rec-num">25年</div>
+        <div class="rec-lbl">のVermont縦断研究<br>多くの参加者が<br>社会復帰を果たした<br>（Harding et al., 1987）</div>
+      </div>
+      <div class="rec-stat">
+        <div class="rec-num">≠ゼロ</div>
+        <div class="rec-lbl">「リカバリー」は<br>症状ゼロではない<br>有意義な生を<br>生きること</div>
+      </div>
+    </div>
+
+    <div class="quote-blk fi">
+      「リカバリーは『病気が治ること』ではない。病気と共に生きながら、自分が大切にしていることを実現していくプロセスである。」<br>
+      <span style="font-size:.78rem;color:rgba(255,255,255,.48);margin-top:.5rem;display:block;">— William Anthony, Boston University（リカバリービジョンの定式化、1993）</span>
+    </div>
+
+    <div class="rec-panel fi">
+      <h4>就労移行支援が担うリカバリーへの貢献</h4>
+      <ul>
+        <li>「働く」という経験が自己効力感・自尊心の回復に深く結びつく</li>
+        <li>就労は社会的つながりを生み、孤立の解消に貢献する</li>
+        <li>「あなたには難しい」という専門家からの言葉が夢を奪う—「あなたにはできる」が回復の鍵</li>
+        <li>失敗を「失敗」でなく「学習」と捉えるフレーミングが長期的な就労継続を支える</li>
+        <li>当事者の「なりたい自分」を常に中心に置いた支援であること</li>
+        <li>支援者自身がリカバリーの可能性を信じていること—これが伝わる</li>
+      </ul>
+    </div>
+
+    <div class="rec-note fi">
+      <strong>批判的な視点：</strong>「リカバリー」概念は重要ですが、重篤な症状や強い認知障害を持つ方への「頑張れば回復できる」という過度な楽観論に転化することへの注意も必要です。リカバリーの速度・形は人によって全く異なります。「比べない、急かさない」がリカバリー支援の基本姿勢です。また、リカバリーを「就職できること」だけで測る狭い定義には慎重であるべきです。
+    </div>
+  </div>
+</section>
+
+<!-- SECTION 9: SOURCES -->
+<section id="sources">
+  <div class="container">
+    <div class="sec-label fi"><span class="ln"></span>参考文献</div>
+    <h2 class="sec-head fi">参考文献・一次資料</h2>
+    <div class="divider fi"></div>
+    <p class="fi" style="font-size:.82rem;color:rgba(255,255,255,.6);line-height:1.7;">以下はすべて一次資料または公的統計です。各リンクから原典を確認できます。</p>
+
+    <ul class="src-list fi">
+      <li><span class="src-num">[1]</span>American Psychiatric Association. (2013). <em>Diagnostic and Statistical Manual of Mental Disorders (5th ed.)</em>. APA. <a href="https://www.psychiatry.org/psychiatrists/practice/dsm" target="_blank" rel="noopener">https://www.psychiatry.org/psychiatrists/practice/dsm</a></li>
+      <li><span class="src-num">[2]</span>McGrath, J., Saha, S., Chant, D., &amp; Welham, J. (2008). Schizophrenia: A concise overview of incidence, prevalence, and mortality. <em>Epidemiologic Reviews, 30</em>(1), 67–76. <a href="https://doi.org/10.1093/epirev/mxn001" target="_blank" rel="noopener">https://doi.org/10.1093/epirev/mxn001</a></li>
+      <li><span class="src-num">[3]</span>Fazel, S., Gulati, G., Linsell, L., Geddes, J. R., &amp; Grann, M. (2009). Schizophrenia and violence: Systematic review and meta-analysis. <em>PLOS Medicine, 6</em>(8), e1000120. <a href="https://doi.org/10.1371/journal.pmed.1000120" target="_blank" rel="noopener">https://doi.org/10.1371/journal.pmed.1000120</a></li>
+      <li><span class="src-num">[4]</span>Harding, C. M., Brooks, G. W., Ashikaga, T., Strauss, J. S., &amp; Breier, A. (1987). The Vermont longitudinal study of persons with severe mental illness, I. <em>American Journal of Psychiatry, 144</em>(6), 718–726. <a href="https://doi.org/10.1176/ajp.144.6.718" target="_blank" rel="noopener">https://doi.org/10.1176/ajp.144.6.718</a></li>
+      <li><span class="src-num">[5]</span>Green, M. F. (1996). What are the functional consequences of neurocognitive deficits in schizophrenia? <em>American Journal of Psychiatry, 153</em>(3), 321–330. <a href="https://doi.org/10.1176/ajp.153.3.321" target="_blank" rel="noopener">https://doi.org/10.1176/ajp.153.3.321</a></li>
+      <li><span class="src-num">[6]</span>Reichenberg, A., Caspi, A., Harrington, H., Houts, R., Keefe, R. S., Murray, R. M., … &amp; Moffitt, T. E. (2010). Static and dynamic cognitive deficits in childhood preceding adult schizophrenia. <em>American Journal of Psychiatry, 167</em>(2), 160–169. <a href="https://doi.org/10.1176/appi.ajp.2009.09040574" target="_blank" rel="noopener">https://doi.org/10.1176/appi.ajp.2009.09040574</a></li>
+      <li><span class="src-num">[7]</span>Davis, K. L., Kahn, R. S., Ko, G., &amp; Davidson, M. (1991). Dopamine in schizophrenia: A review and reconceptualization. <em>American Journal of Psychiatry, 148</em>(11), 1474–1486. <a href="https://doi.org/10.1176/ajp.148.11.1474" target="_blank" rel="noopener">https://doi.org/10.1176/ajp.148.11.1474</a></li>
+      <li><span class="src-num">[8]</span>Coyle, J. T. (2006). Glutamate and schizophrenia: Beyond the dopamine hypothesis. <em>Cellular and Molecular Neurobiology, 26</em>(4), 365–384. <a href="https://doi.org/10.1007/s10571-006-9062-8" target="_blank" rel="noopener">https://doi.org/10.1007/s10571-006-9062-8</a></li>
+      <li><span class="src-num">[9]</span>Leucht, S., Cipriani, A., Spineli, L., Mavridis, D., Orey, D., … &amp; Davis, J. M. (2013). Comparative efficacy and tolerability of 15 antipsychotic drugs in schizophrenia. <em>The Lancet, 382</em>(9896), 951–962. <a href="https://doi.org/10.1016/S0140-6736(13)60733-3" target="_blank" rel="noopener">https://doi.org/10.1016/S0140-6736(13)60733-3</a></li>
+      <li><span class="src-num">[10]</span>Kinoshita, Y., Furukawa, T. A., Kinoshita, K., Honyashiki, M., Omori, I. M., Marshall, M., … &amp; Kingdon, D. (2013). Supported employment for adults with severe mental illness. <em>Cochrane Database of Systematic Reviews</em>, (9). <a href="https://doi.org/10.1002/14651858.CD008297.pub2" target="_blank" rel="noopener">https://doi.org/10.1002/14651858.CD008297.pub2</a></li>
+      <li><span class="src-num">[11]</span>Anthony, W. A. (1993). Recovery from mental illness: The guiding vision of the mental health service system in the 1990s. <em>Psychosocial Rehabilitation Journal, 16</em>(4), 11–23. <a href="https://doi.org/10.1037/h0095655" target="_blank" rel="noopener">https://doi.org/10.1037/h0095655</a></li>
+      <li><span class="src-num">[12]</span>厚生労働省 (2021). 令和2年患者調査. <a href="https://www.mhlw.go.jp/toukei/saikin/hw/kanja/20/index.html" target="_blank" rel="noopener">https://www.mhlw.go.jp/toukei/saikin/hw/kanja/20/index.html</a></li>
+      <li><span class="src-num">[13]</span>Andreasen, N. C., Carpenter, W. T., Kane, J. M., Lasser, R. A., Marder, S. R., &amp; Weinberger, D. R. (2005). Remission in schizophrenia: Proposed criteria and rationale for consensus. <em>American Journal of Psychiatry, 162</em>(3), 441–449. <a href="https://doi.org/10.1176/appi.ajp.162.3.441" target="_blank" rel="noopener">https://doi.org/10.1176/appi.ajp.162.3.441</a></li>
+      <li><span class="src-num">[14]</span>Zubin, J., &amp; Spring, B. (1977). Vulnerability—A new view of schizophrenia. <em>Journal of Abnormal Psychology, 86</em>(2), 103–126. <a href="https://doi.org/10.1037/0021-843X.86.2.103" target="_blank" rel="noopener">https://doi.org/10.1037/0021-843X.86.2.103</a></li>
+      <li><span class="src-num">[15]</span>Amador, X. F., &amp; David, A. S. (Eds.). (2004). <em>Insight and Psychosis: Awareness of Illness in Schizophrenia and Related Disorders</em> (2nd ed.). Oxford University Press. <a href="https://doi.org/10.1093/med/9780198525271.001.0001" target="_blank" rel="noopener">https://doi.org/10.1093/med/9780198525271.001.0001</a></li>
+      <li><span class="src-num">[16]</span>Butzlaff, R. L., &amp; Hooley, J. M. (1998). Expressed emotion and psychiatric relapse. <em>Archives of General Psychiatry, 55</em>(6), 547–552. <a href="https://doi.org/10.1001/archpsyc.55.6.547" target="_blank" rel="noopener">https://doi.org/10.1001/archpsyc.55.6.547</a></li>
+      <li><span class="src-num">[17]</span>Walker, E. R., McGee, R. E., &amp; Druss, B. G. (2015). Mortality in mental disorders and global disease burden implications. <em>JAMA Psychiatry, 72</em>(4), 334–341. <a href="https://doi.org/10.1001/jamapsychiatry.2014.2502" target="_blank" rel="noopener">https://doi.org/10.1001/jamapsychiatry.2014.2502</a></li>
+      <li><span class="src-num">[18]</span>Romme, M. A. J., &amp; Escher, A. D. M. A. C. (1989). Hearing voices. <em>Schizophrenia Bulletin, 15</em>(2), 209–216. <a href="https://doi.org/10.1093/schbul/15.2.209" target="_blank" rel="noopener">https://doi.org/10.1093/schbul/15.2.209</a></li>
+      <li><span class="src-num">[19]</span>Jauhar, S., McKenna, P. J., Radua, J., Fung, E., Salvador, R., &amp; Laws, K. R. (2014). Cognitive-behavioural therapy for the symptoms of schizophrenia: Systematic review and meta-analysis. <em>British Journal of Psychiatry, 204</em>(1), 20–29. <a href="https://doi.org/10.1192/bjp.bp.112.116285" target="_blank" rel="noopener">https://doi.org/10.1192/bjp.bp.112.116285</a></li>
+      <li><span class="src-num">[20]</span>Firth, J., Stubbs, B., Rosenbaum, S., Vancampfort, D., Malchow, B., Schuch, F., … &amp; Yung, A. R. (2017). Aerobic exercise improves cognitive functioning in people with schizophrenia: A systematic review and meta-analysis. <em>Schizophrenia Bulletin, 43</em>(3), 546–556. <a href="https://doi.org/10.1093/schbul/sbw115" target="_blank" rel="noopener">https://doi.org/10.1093/schbul/sbw115</a></li>
+      <li><span class="src-num">[21]</span>Lam, Y. C., Wa, C. S., Yu, C. H., &amp; Tsoi, K. K. F. (2020). Prevalence of suicide attempts in individuals with schizophrenia: A meta-analysis of observational studies. <em>Epidemiology and Psychiatric Sciences, 29</em>, e101. <a href="https://doi.org/10.1017/S2045796019000738" target="_blank" rel="noopener">https://doi.org/10.1017/S2045796019000738</a></li>
+    </ul>
+  </div>
+</section>
+
+<footer>
+  <p>岡村雄一郎</p>
+</footer>
+
+<script>
+(function() {
+  'use strict';
+
+  // Progress bar
+  function updateProg() {
+    var el = document.getElementById('prog');
+    if (!el) return;
+    var st = window.scrollY || document.documentElement.scrollTop;
+    var dh = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+    el.style.width = (dh > 0 ? (st / dh) * 100 : 0) + '%';
+  }
+
+  // Scroll to section (avoids shadowing native scrollTo)
+  function scrollToSection(id) {
+    var el = document.getElementById(id);
+    if (!el) return;
+    var nav = document.getElementById('nav');
+    var offset = nav ? nav.offsetHeight : 0;
+    var y = el.getBoundingClientRect().top + window.scrollY - offset - 14;
+    window.scrollTo({ top: y, behavior: 'smooth' });
+  }
+
+  // Attach nav link handlers
+  function initNav() {
+    var links = document.querySelectorAll('.nav-wrap a');
+    links.forEach(function(a) {
+      a.addEventListener('click', function(e) {
+        e.preventDefault();
+        var href = a.getAttribute('href');
+        if (href && href.charAt(0) === '#') {
+          scrollToSection(href.slice(1));
+        }
+      });
+    });
+  }
+
+  // Active nav on scroll
+  var sections = ['stigma','diagnosis','symptoms','experience','brain','course','remission','physical','work','support','recovery','sources'];
+  function updateActiveNav() {
+    var nav = document.getElementById('nav');
+    var offset = nav ? nav.offsetHeight + 80 : 80;
+    var pos = window.scrollY + offset;
+    var current = '';
+    for (var i = sections.length - 1; i >= 0; i--) {
+      var sec = document.getElementById(sections[i]);
+      if (sec && sec.offsetTop <= pos) { current = sections[i]; break; }
+    }
+    var links = document.querySelectorAll('.nav-wrap a');
+    links.forEach(function(a) {
+      a.classList.toggle('active', a.getAttribute('href') === '#' + current);
+    });
+  }
+
+  // Fade-in with IntersectionObserver
+  function initFadeIn() {
+    if (!window.IntersectionObserver) {
+      document.querySelectorAll('.fi').forEach(function(el) { el.classList.add('visible'); });
+      return;
+    }
+    var obs = new IntersectionObserver(function(entries) {
+      entries.forEach(function(e) {
+        if (e.isIntersecting) { e.target.classList.add('visible'); }
+      });
+    }, { threshold: 0.08, rootMargin: '0px 0px -50px 0px' });
+    document.querySelectorAll('.fi').forEach(function(el) { obs.observe(el); });
+  }
+
+  // Cognitive bars animation
+  function initCogBars() {
+    var bars = document.querySelectorAll('.cog-fill');
+    if (!bars.length) return;
+    bars.forEach(function(bar) {
+      var w = bar.getAttribute('data-w');
+      if (w) { bar.style.width = '0%'; }
+    });
+    if (!window.IntersectionObserver) {
+      bars.forEach(function(bar) { var w = bar.getAttribute('data-w'); if (w) bar.style.width = w + '%'; });
+      return;
+    }
+    var obs = new IntersectionObserver(function(entries) {
+      entries.forEach(function(e) {
+        if (e.isIntersecting) {
+          var w = e.target.getAttribute('data-w');
+          if (w) {
+            setTimeout(function() { e.target.style.width = w + '%'; }, 200);
+          }
+          obs.unobserve(e.target);
+        }
+      });
+    }, { threshold: 0.5 });
+    bars.forEach(function(bar) { if (bar.getAttribute('data-w')) obs.observe(bar); });
+  }
+
+  // Accordion toggle
+  window.toggleAcc = function(idx) {
+    var items = document.querySelectorAll('.acc-item');
+    var target = items[idx];
+    if (!target) return;
+    var isOpen = target.classList.contains('open');
+    items.forEach(function(it) { it.classList.remove('open'); });
+    if (!isOpen) { target.classList.add('open'); }
+  };
+
+  // Init on DOM ready
+  function init() {
+    initNav();
+    initFadeIn();
+    initCogBars();
+    updateProg();
+    updateActiveNav();
+  }
+
+  window.addEventListener('scroll', function() {
+    updateProg();
+    updateActiveNav();
+  }, { passive: true });
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', init);
+  } else {
+    init();
+  }
+}());
+</script>
+<p style="margin:0;padding:20px 24px;background:#eff1f1;color:#2c3235;font:15px/1.9 'Hiragino Sans','Noto Sans JP',sans-serif;text-align:center;position:relative;z-index:1"><a href="/zukai/" style="color:#2f5d73;text-decoration:underline;text-underline-offset:4px">図解の一覧へ戻る</a></p></body>
+</html>

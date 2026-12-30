@@ -1,0 +1,1190 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ポリヴェーガル理論 ― 体が先に反応する仕組みを知る</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@400;500;600;700&family=Noto+Sans+JP:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* ==========================================================================
+   トークン
+   ========================================================================== */
+:root{
+  --navy:#1B2A38;
+  --navy-2:#28394A;
+  --navy-soft:#4A5C6E;
+  --teal:#1E6E66;
+  --teal-2:#2C8B7E;
+  --teal-soft:#DCEAE7;
+  --amber:#B97D33;
+  --amber-2:#D0973F;
+  --amber-soft:#F3E4CE;
+  --rust:#9C4A3C;
+  --rust-soft:#EFDAD5;
+  --cream:#F6F1E7;
+  --cream-2:#EFE7D8;
+  --paper:#FFFFFF;
+  --ink:#22303D;
+  --ink-soft:#5A6B78;
+  --line:#DCD3C0;
+  --serif:'Noto Serif JP', serif;
+  --sans:'Noto Sans JP', sans-serif;
+  --maxw:760px;
+}
+*{box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{
+  margin:0;
+  background:var(--cream);
+  color:var(--ink);
+  font-family:var(--sans);
+  line-height:1.9;
+  -webkit-font-smoothing:antialiased;
+  overflow-x:hidden;
+}
+h1,h2,h3,h4{font-family:var(--serif); color:var(--navy); margin:0; line-height:1.5;}
+p{margin:0 0 1em 0;}
+a{color:var(--teal);}
+img,svg{display:block;}
+.wrap{max-width:var(--maxw); margin:0 auto; padding:0 24px;}
+.section{padding:88px 0; position:relative; scroll-margin-top:70px;}
+.section-inner{max-width:var(--maxw); margin:0 auto; padding:0 24px;}
+.reveal{opacity:0; transform:translateY(24px); transition:opacity .8s ease, transform .8s ease;}
+.reveal.is-visible{opacity:1; transform:translateY(0);}
+.reveal-delay1{transition-delay:.08s;}
+.reveal-delay2{transition-delay:.16s;}
+.reveal-delay3{transition-delay:.24s;}
+
+/* ==========================================================================
+   ナビゲーション
+   ========================================================================== */
+#progressBar{
+  position:fixed; top:0; left:0; height:3px; width:0%;
+  background:linear-gradient(90deg, var(--teal), var(--amber));
+  z-index:1000; transition:width .1s linear;
+}
+.topnav{
+  position:fixed; top:0; left:0; right:0; z-index:900;
+  background:rgba(246,241,231,.92); backdrop-filter:blur(6px);
+  border-bottom:1px solid var(--line);
+  padding-top:3px;
+}
+.topnav-row{
+  max-width:var(--maxw); margin:0 auto; padding:14px 24px;
+  display:flex; align-items:center; justify-content:space-between;
+}
+.brand{
+  font-family:var(--serif); font-weight:600; font-size:15px; color:var(--navy);
+  display:flex; align-items:center; gap:8px;
+}
+.brand .dot{width:8px;height:8px;border-radius:50%;background:var(--teal);}
+.menu-btn{
+  background:none; border:1px solid var(--navy); border-radius:6px;
+  width:38px; height:38px; display:flex; align-items:center; justify-content:center;
+  cursor:pointer;
+}
+.menu-btn svg{width:18px;height:18px;stroke:var(--navy);}
+
+.drawer{
+  position:fixed; top:0; right:0; height:100%; width:min(300px, 84vw);
+  background:var(--navy); color:var(--cream); z-index:1100;
+  transform:translateX(100%); transition:transform .35s ease;
+  padding:28px 24px; overflow-y:auto;
+}
+.drawer.open{transform:translateX(0);}
+.drawer-close{
+  background:none;border:1px solid rgba(246,241,231,.4); border-radius:6px;
+  width:34px;height:34px; display:flex; align-items:center;justify-content:center;
+  cursor:pointer; margin-left:auto;
+}
+.drawer-close svg{width:16px;height:16px;stroke:var(--cream);}
+.drawer nav{margin-top:32px; display:flex; flex-direction:column; gap:4px;}
+.drawer nav a{
+  color:var(--cream); text-decoration:none; font-size:14.5px;
+  padding:11px 6px; border-bottom:1px solid rgba(246,241,231,.14);
+  display:flex; gap:10px; align-items:baseline;
+}
+.drawer nav a span.no{font-family:var(--serif); color:var(--amber-2); font-size:12px;}
+.drawer nav button.nav-link{
+  color:var(--cream); text-decoration:none; font-size:14.5px;
+  padding:11px 6px; border-bottom:1px solid rgba(246,241,231,.14);
+  display:flex; gap:10px; align-items:baseline;
+  background:none; border-left:none; border-right:none; border-top:none;
+  width:100%; text-align:left; cursor:pointer; font-family:var(--sans);
+}
+.drawer nav button.nav-link span.no{font-family:var(--serif); color:var(--amber-2); font-size:12px;}
+.scrim{
+  position:fixed; inset:0; background:rgba(27,42,56,.4); z-index:1050;
+  opacity:0; pointer-events:none; transition:opacity .3s ease;
+}
+.scrim.open{opacity:1; pointer-events:auto;}
+
+/* ==========================================================================
+   汎用パーツ
+   ========================================================================== */
+.eyebrow{
+  font-size:12.5px; letter-spacing:.14em; color:var(--teal); font-weight:600;
+  text-transform:uppercase; margin-bottom:10px; display:flex; align-items:center; gap:8px;
+}
+.eyebrow .bar{width:22px;height:2px;background:var(--amber);}
+h2.section-title{font-size:26px; margin-bottom:20px; font-weight:600;}
+h3.sub-title{font-size:19px; margin:28px 0 12px 0; font-weight:600; color:var(--navy-2);}
+.lead{font-size:16px; color:var(--ink-soft);}
+.card{
+  background:var(--paper); border:1px solid var(--line); border-radius:14px;
+  padding:22px 22px; box-shadow:0 2px 10px rgba(27,42,56,.04);
+}
+.icon{width:22px;height:22px; stroke:currentColor; fill:none; stroke-width:1.6; stroke-linecap:round; stroke-linejoin:round; flex-shrink:0;}
+
+/* 用語置き換え注記 */
+.term-note{
+  font-size:12.5px; color:var(--ink-soft); font-weight:400;
+  border-left:2px solid var(--line); padding-left:8px; margin-left:2px;
+}
+
+/* 確信度バッジ */
+.badge{
+  display:inline-flex; align-items:center; gap:6px;
+  font-size:11.5px; font-weight:700; letter-spacing:.03em;
+  padding:4px 10px 4px 8px; border-radius:20px; white-space:nowrap;
+}
+.badge .dot{width:7px;height:7px;border-radius:50%;}
+.badge.high{background:var(--teal-soft); color:var(--teal);}
+.badge.high .dot{background:var(--teal);}
+.badge.mid{background:var(--amber-soft); color:#8a5c22;}
+.badge.mid .dot{background:var(--amber);}
+.badge.low{background:var(--rust-soft); color:var(--rust);}
+.badge.low .dot{background:var(--rust);}
+
+.callout{
+  border-radius:14px; padding:20px 22px; margin:18px 0;
+  border:1px solid var(--line);
+}
+.callout.amber{background:var(--amber-soft); border-color:#e3c795;}
+.callout.teal{background:var(--teal-soft); border-color:#b7d7d0;}
+.callout.rust{background:var(--rust-soft); border-color:#dcb3ab;}
+.callout.navy{background:var(--navy); color:var(--cream); border-color:var(--navy);}
+.callout.navy h4, .callout.navy strong{color:var(--cream);}
+.callout h4{display:flex; align-items:center; gap:9px; font-size:15px; margin-bottom:8px; font-weight:600;}
+.callout p:last-child{margin-bottom:0;}
+
+/* アコーディオン */
+.accordion-item{border:1px solid var(--line); border-radius:12px; margin-bottom:10px; overflow:hidden; background:var(--paper);}
+.accordion-head{
+  width:100%; text-align:left; background:none; border:none; cursor:pointer;
+  padding:16px 18px; display:flex; align-items:center; justify-content:space-between; gap:14px;
+  font-family:var(--sans); font-size:15px; font-weight:600; color:var(--navy);
+}
+.accordion-head .plus{width:20px;height:20px; flex-shrink:0; position:relative;}
+.accordion-head .plus::before,.accordion-head .plus::after{
+  content:''; position:absolute; background:var(--navy); transition:transform .3s ease;
+}
+.accordion-head .plus::before{left:0;top:9px;width:20px;height:2px;}
+.accordion-head .plus::after{left:9px;top:0;width:2px;height:20px;}
+.accordion-item.open .accordion-head .plus::after{transform:rotate(90deg); opacity:0;}
+.accordion-body{max-height:0; overflow:hidden; transition:max-height .4s ease;}
+.accordion-body-inner{padding:0 18px 18px 18px; font-size:14.5px; color:var(--ink-soft);}
+
+/* タブ */
+.tabs{display:flex; gap:8px; margin-bottom:16px; flex-wrap:wrap;}
+.tab-btn{
+  border:1px solid var(--line); background:var(--paper); border-radius:24px;
+  padding:9px 16px; font-size:13.5px; font-weight:600; color:var(--ink-soft); cursor:pointer;
+  font-family:var(--sans);
+}
+.tab-btn.active{background:var(--navy); color:var(--cream); border-color:var(--navy);}
+.tab-panel{display:none;}
+.tab-panel.active{display:block;}
+
+/* 状態観察チェックリスト */
+.checklist-grid{display:grid; grid-template-columns:1fr; gap:14px; margin:18px 0;}
+.checklist-col{border-radius:14px; padding:18px 18px; border:1.5px solid var(--line);}
+.checklist-col.c1{background:var(--teal-soft); border-color:#b7d7d0;}
+.checklist-col.c2{background:var(--amber-soft); border-color:#e3c795;}
+.checklist-col.c3{background:var(--cream-2); border-color:var(--navy-soft);}
+.checklist-col h4{font-size:14.5px; margin-bottom:10px; display:flex; align-items:center; gap:8px;}
+.checklist-col.c1 h4{color:var(--teal);}
+.checklist-col.c2 h4{color:#8a5c22;}
+.checklist-col.c3 h4{color:var(--navy);}
+.checklist-col .dot-sm{width:9px;height:9px;border-radius:50%; flex-shrink:0;}
+.checklist-col.c1 .dot-sm{background:var(--teal);}
+.checklist-col.c2 .dot-sm{background:var(--amber);}
+.checklist-col.c3 .dot-sm{background:var(--navy);}
+.check-item{
+  display:flex; align-items:flex-start; gap:9px; padding:7px 0; cursor:pointer;
+  font-size:13.5px; color:var(--ink); user-select:none;
+}
+.check-item .box{
+  width:17px;height:17px; border-radius:5px; border:1.5px solid var(--navy-soft);
+  flex-shrink:0; margin-top:2px; position:relative; background:var(--paper);
+}
+.check-item.checked .box{background:var(--navy); border-color:var(--navy);}
+.check-item.checked .box::after{
+  content:''; position:absolute; left:5px; top:1px; width:4px;height:9px;
+  border:solid #fff; border-width:0 2px 2px 0; transform:rotate(45deg);
+}
+.check-item.checked span.label{text-decoration:line-through; opacity:.55;}
+.checklist-reset{
+  margin-top:4px; background:none; border:1px solid var(--ink-soft); color:var(--ink-soft);
+  border-radius:20px; padding:7px 16px; font-size:12.5px; cursor:pointer; font-family:var(--sans);
+}
+
+/* ==========================================================================
+   ヒーロー
+   ========================================================================== */
+.hero{
+  min-height:92vh; display:flex; flex-direction:column; justify-content:center;
+  padding:140px 24px 60px 24px; background:
+    radial-gradient(circle at 18% 12%, rgba(30,110,102,.13), transparent 45%),
+    radial-gradient(circle at 85% 82%, rgba(185,125,51,.16), transparent 45%),
+    var(--cream);
+  position:relative;
+}
+.hero-inner{max-width:var(--maxw); margin:0 auto; width:100%;}
+.hero .eyebrow{color:var(--amber);}
+.hero .eyebrow .bar{background:var(--teal);}
+.hero h1{
+  font-size:clamp(32px,7vw,46px); font-weight:700; letter-spacing:.01em;
+  margin-bottom:20px;
+}
+.hero h1 em{font-style:normal; color:var(--teal); display:block; font-size:.62em; font-weight:500; margin-top:8px;}
+.hero p.lead{font-size:17px; max-width:52ch; margin-bottom:28px;}
+.hero-audience{
+  display:flex; gap:10px; align-items:flex-start; font-size:13.5px; color:var(--ink-soft);
+  border-top:1px solid var(--line); padding-top:20px; margin-top:10px;
+}
+.hero-audience svg{margin-top:2px;}
+.scroll-cue{
+  position:absolute; bottom:28px; left:50%; transform:translateX(-50%);
+  display:flex; flex-direction:column; align-items:center; gap:6px;
+  color:var(--ink-soft); font-size:11.5px; letter-spacing:.1em;
+}
+.scroll-cue .line{width:1px; height:34px; background:var(--ink-soft); animation:scrollpulse 1.8s infinite;}
+@keyframes scrollpulse{0%{opacity:.15; transform:scaleY(.3); transform-origin:top;}50%{opacity:1; transform:scaleY(1); transform-origin:top;}100%{opacity:.15; transform:scaleY(.3); transform-origin:top;}}
+
+/* ==========================================================================
+   シーン（フック）
+   ========================================================================== */
+.scene-card{
+  display:flex; gap:16px; padding:20px; border:1px solid var(--line);
+  border-radius:14px; background:var(--paper); margin-bottom:14px; align-items:flex-start;
+}
+.scene-card .icon-wrap{
+  width:44px;height:44px; border-radius:10px; background:var(--cream-2);
+  display:flex; align-items:center; justify-content:center; flex-shrink:0;
+}
+.scene-card .icon-wrap svg{stroke:var(--navy-2); width:22px;height:22px;}
+.scene-card p{margin:0; font-size:15px; color:var(--ink);}
+.scene-quote{font-size:15px; color:var(--navy); font-weight:500;}
+
+/* ==========================================================================
+   従来モデル図
+   ========================================================================== */
+.seesaw{
+  display:flex; align-items:center; justify-content:space-between; gap:16px;
+  padding:26px 20px; background:var(--paper); border:1px solid var(--line); border-radius:14px; margin:18px 0;
+}
+.seesaw .pole{flex:1; text-align:center;}
+.seesaw .pole .circle{
+  width:84px;height:84px;border-radius:50%; margin:0 auto 10px auto;
+  display:flex; align-items:center; justify-content:center; color:#fff;
+}
+.seesaw .pole.sym .circle{background:var(--amber);}
+.seesaw .pole.para .circle{background:var(--teal);}
+.seesaw .pole .circle svg{width:34px;height:34px; stroke:#fff;}
+.seesaw .pole .cap{font-size:13px; font-weight:700; color:var(--navy);}
+.seesaw .pole .sub{font-size:12px; color:var(--ink-soft);}
+.seesaw .arrows{font-size:22px; color:var(--ink-soft); flex-shrink:0;}
+
+/* ==========================================================================
+   タイムライン（発見の歴史）
+   ========================================================================== */
+.timeline{position:relative; padding-left:26px; margin-top:18px;}
+.timeline::before{content:''; position:absolute; left:6px; top:6px; bottom:6px; width:2px; background:var(--line);}
+.tl-item{position:relative; padding-bottom:26px;}
+.tl-item:last-child{padding-bottom:0;}
+.tl-item::before{
+  content:''; position:absolute; left:-26px; top:4px; width:13px;height:13px;
+  border-radius:50%; background:var(--teal); border:3px solid var(--cream);
+}
+.tl-year{font-family:var(--serif); font-weight:700; color:var(--teal); font-size:14px; margin-bottom:4px;}
+.tl-text{font-size:14.5px; color:var(--ink-soft);}
+
+/* ==========================================================================
+   3層構造 ラダー（シグネチャー・ビジュアル）
+   ========================================================================== */
+.ladder{margin:24px 0;}
+.rung{
+  border-radius:16px; padding:22px; margin-bottom:14px; cursor:pointer;
+  border:1px solid transparent; transition:box-shadow .25s ease, transform .25s ease;
+  position:relative; color:#fff;
+}
+.rung:hover{transform:translateY(-2px);}
+.rung.r1{background:linear-gradient(135deg, var(--teal-2), var(--teal));}
+.rung.r2{background:linear-gradient(135deg, var(--amber-2), var(--amber));}
+.rung.r3{background:linear-gradient(135deg, var(--navy-2), var(--navy));}
+.rung-head{display:flex; align-items:center; gap:14px;}
+.rung-num{
+  width:38px;height:38px; border-radius:50%; background:rgba(255,255,255,.18);
+  display:flex; align-items:center; justify-content:center; font-family:var(--serif); font-weight:700; font-size:15px;
+  flex-shrink:0;
+}
+.rung-icon{width:26px;height:26px; stroke:#fff; flex-shrink:0;}
+.rung-titles{flex:1;}
+.rung-title{font-family:var(--serif); font-size:17px; font-weight:600;}
+.rung-sub{font-size:12.5px; opacity:.85; margin-top:2px;}
+.rung-chevron{width:18px;height:18px; stroke:#fff; transition:transform .3s ease; flex-shrink:0;}
+.rung.open .rung-chevron{transform:rotate(180deg);}
+.rung-detail{max-height:0; overflow:hidden; transition:max-height .45s ease;}
+.rung-detail-inner{padding-top:18px; font-size:14px; line-height:1.85;}
+.rung-detail-inner .grid2{display:grid; grid-template-columns:1fr 1fr; gap:14px; margin-top:12px;}
+.rung-detail-inner .mini-label{font-size:11.5px; text-transform:uppercase; letter-spacing:.06em; opacity:.75; margin-bottom:6px; font-weight:700;}
+.rung-detail-inner ul{margin:0; padding-left:18px;}
+.rung-detail-inner li{margin-bottom:4px;}
+.rung-note{
+  margin-top:14px; padding-top:14px; border-top:1px solid rgba(255,255,255,.25);
+  font-size:13px; opacity:.92;
+}
+@media (max-width:520px){ .rung-detail-inner .grid2{grid-template-columns:1fr;} }
+
+.ladder-connector{
+  height:14px; width:2px; background:rgba(90,107,120,.35); margin:0 auto -4px 45px;
+}
+
+/* ==========================================================================
+   ニューロセプション図
+   ========================================================================== */
+.sensor-diagram{
+  display:flex; flex-direction:column; align-items:center; gap:0;
+  padding:28px 18px; background:var(--paper); border:1px solid var(--line); border-radius:16px; margin:20px 0;
+}
+.sensor-row{display:flex; gap:22px; justify-content:center; flex-wrap:wrap;}
+.sensor-node{text-align:center; width:96px;}
+.sensor-node .circle{
+  width:60px;height:60px;border-radius:50%; background:var(--cream-2); margin:0 auto 8px auto;
+  display:flex; align-items:center; justify-content:center; border:1.5px solid var(--line);
+}
+.sensor-node .circle svg{width:26px;height:26px; stroke:var(--navy-2);}
+.sensor-node .cap{font-size:11.5px; color:var(--ink-soft); line-height:1.4;}
+.sensor-arrow{font-size:22px; color:var(--amber); margin:10px 0;}
+.sensor-result{
+  background:var(--navy); color:var(--cream); border-radius:12px; padding:14px 22px;
+  text-align:center; font-size:13.5px; max-width:340px;
+}
+
+/* ==========================================================================
+   状態遷移図
+   ========================================================================== */
+.flow-diagram{
+  display:flex; flex-direction:column; gap:0; margin:20px 0;
+}
+.flow-step{
+  display:flex; align-items:center; gap:14px; padding:14px 16px; border-radius:12px;
+  border:1px solid var(--line); background:var(--paper);
+}
+.flow-step .chip{
+  width:34px;height:34px;border-radius:8px; flex-shrink:0; display:flex; align-items:center; justify-content:center;
+}
+.flow-step .chip svg{width:18px;height:18px; stroke:#fff;}
+.flow-step.s1 .chip{background:var(--teal);}
+.flow-step.s2 .chip{background:var(--amber);}
+.flow-step.s3 .chip{background:var(--navy);}
+.flow-step .txt{font-size:13.5px; color:var(--ink);}
+.flow-step .txt b{color:var(--navy); font-weight:700;}
+.flow-arrow-v{
+  display:flex; justify-content:center; padding:4px 0; color:var(--ink-soft); font-size:16px;
+}
+
+/* ==========================================================================
+   実践セクション（安全の合図カード）
+   ========================================================================== */
+.practice-grid{display:grid; grid-template-columns:1fr; gap:12px; margin:18px 0;}
+.practice-card{
+  display:flex; gap:14px; padding:16px 18px; border:1px solid var(--line); border-radius:12px; background:var(--paper);
+}
+.practice-card .icon-wrap{
+  width:40px;height:40px; border-radius:9px; background:var(--teal-soft); flex-shrink:0;
+  display:flex; align-items:center; justify-content:center;
+}
+.practice-card .icon-wrap svg{width:20px;height:20px; stroke:var(--teal);}
+.practice-card h4{font-size:14.5px; color:var(--navy); margin-bottom:4px; font-weight:600;}
+.practice-card p{font-size:13.5px; color:var(--ink-soft); margin:0;}
+
+.boundary-table{width:100%; border-collapse:collapse; font-size:13.5px; margin-top:8px;}
+.boundary-table th{
+  text-align:left; font-family:var(--serif); font-size:13.5px; color:var(--navy);
+  padding:10px 10px; border-bottom:2px solid var(--navy); width:50%;
+}
+.boundary-table td{padding:12px 10px; border-bottom:1px solid var(--line); vertical-align:top; color:var(--ink-soft);}
+.boundary-table tr td:first-child{color:var(--teal); font-weight:600;}
+
+/* ==========================================================================
+   批判的検討
+   ========================================================================== */
+.evidence-row{
+  display:flex; gap:14px; padding:16px 0; border-bottom:1px solid var(--line);
+}
+.evidence-row:last-child{border-bottom:none;}
+.evidence-row .badge{margin-top:2px; flex-shrink:0;}
+.evidence-row p{font-size:14px; color:var(--ink-soft); margin:0;}
+.evidence-row strong{color:var(--ink);}
+
+.debate-box{
+  border:1.5px solid var(--rust); border-radius:16px; padding:24px 22px; margin:22px 0;
+  background:var(--paper);
+}
+.debate-box .debate-flag{
+  display:inline-flex; align-items:center; gap:8px; background:var(--rust); color:#fff;
+  font-size:11.5px; font-weight:700; padding:5px 12px; border-radius:20px; margin-bottom:14px;
+}
+.debate-versus{display:flex; gap:14px; margin:16px 0; flex-wrap:wrap;}
+.debate-side{flex:1; min-width:230px; background:var(--cream); border-radius:12px; padding:14px 16px;}
+.debate-side h5{font-size:13px; color:var(--navy); margin-bottom:6px; font-weight:700;}
+.debate-side p{font-size:13px; color:var(--ink-soft); margin:0;}
+
+/* ==========================================================================
+   まとめ
+   ========================================================================== */
+.summary-card{
+  background:var(--navy); color:var(--cream); border-radius:18px; padding:32px 26px; margin-top:10px;
+}
+.summary-card .eyebrow{color:var(--amber-2);}
+.summary-card .eyebrow .bar{background:var(--teal-2);}
+.summary-item{display:flex; gap:14px; padding:16px 0; border-bottom:1px solid rgba(246,241,231,.16);}
+.summary-item:last-child{border-bottom:none;}
+.summary-item .num{font-family:var(--serif); font-size:22px; font-weight:700; color:var(--amber-2); flex-shrink:0; width:34px;}
+.summary-item p{margin:0; font-size:14.5px; color:rgba(246,241,231,.92);}
+.summary-item strong{color:#fff;}
+
+/* ==========================================================================
+   出典
+   ========================================================================== */
+.source-list{list-style:none; margin:0; padding:0;}
+.source-list li{
+  padding:14px 0; border-bottom:1px solid var(--line); font-size:13.5px;
+}
+.source-list a{color:var(--navy); font-weight:600; text-decoration:none;}
+.source-list a:hover{text-decoration:underline;}
+.source-list .src-meta{color:var(--ink-soft); font-size:12.5px; margin-top:3px;}
+.source-tag{
+  display:inline-block; font-size:10.5px; font-weight:700; padding:2px 8px; border-radius:10px;
+  background:var(--cream-2); color:var(--ink-soft); margin-right:6px;
+}
+
+/* ==========================================================================
+   フッター
+   ========================================================================== */
+footer{padding:44px 24px 60px 24px; text-align:center;}
+footer .name{font-family:var(--serif); font-size:14px; color:var(--ink-soft);}
+
+/* レスポンシブ微調整 */
+@media (max-width:600px){
+  .section{padding:64px 0;}
+  h2.section-title{font-size:22px;}
+  .hero{padding-top:120px;}
+}
+</style>
+</head>
+<body>
+
+<div id="progressBar"></div>
+
+<div class="topnav">
+  <div class="topnav-row">
+    <div class="brand"><span class="dot"></span>ポリヴェーガル理論</div>
+    <button class="menu-btn" id="menuBtn" aria-label="メニューを開く">
+      <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+    </button>
+  </div>
+</div>
+
+<div class="scrim" id="scrim"></div>
+<div class="drawer" id="drawer">
+  <button class="drawer-close" id="drawerClose" aria-label="閉じる">
+    <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round"><line x1="4" y1="4" x2="20" y2="20"/><line x1="20" y1="4" x2="4" y2="20"/></svg>
+  </button>
+  <nav>
+    <button class="nav-link" data-target="scene"><span class="no">01</span>現場のワンシーン</button>
+    <button class="nav-link" data-target="traditional"><span class="no">02</span>従来の理解と限界</button>
+    <button class="nav-link" data-target="discovery"><span class="no">03</span>発見の経緯</button>
+    <button class="nav-link" data-target="layers"><span class="no">04</span>3つの神経回路</button>
+    <button class="nav-link" data-target="neuroception"><span class="no">05</span>無意識の安全センサー</button>
+    <button class="nav-link" data-target="dynamics"><span class="no">06</span>状態は行き来する</button>
+    <button class="nav-link" data-target="practice"><span class="no">07</span>現場での関わり方</button>
+    <button class="nav-link" data-target="critique"><span class="no">08</span>批判的検討</button>
+    <button class="nav-link" data-target="summary"><span class="no">09</span>まとめ</button>
+    <button class="nav-link" data-target="sources"><span class="no">10</span>出典・参考文献</button>
+  </nav>
+</div>
+
+<!-- ============================== HERO ============================== -->
+<section class="hero">
+  <div class="hero-inner">
+    <div class="eyebrow"><span class="bar"></span>図解</div>
+    <h1>ポリヴェーガル理論<em>なぜ「頭では分かっているのに、体が動かない」のか</em></h1>
+    <p class="lead">安全・危険を無意識のうちに判定し続ける、体の中の自律神経システム。その実際の仕組みと、支援現場での関わり方、そして現在進行中の科学的な論争までを、順を追って理解します。</p>
+    <div class="hero-audience">
+      <svg class="icon" viewBox="0 0 24 24"><path d="M12 2 3 7l9 5 9-5-9-5Z"/><path d="M3 12l9 5 9-5"/><path d="M3 17l9 5 9-5"/></svg>
+      <div>専門知識がなくても読み進められるように、専門用語はすべて機能に即した言葉に置き換えています。ただし仕組みの説明は省略していません。</div>
+    </div>
+  </div>
+  <div class="scroll-cue"><div>SCROLL</div><div class="line"></div></div>
+</section>
+
+<!-- ============================== 01 シーン ============================== -->
+<section class="section" id="scene">
+  <div class="section-inner">
+    <div class="eyebrow reveal"><span class="bar"></span>01 ― 現場のワンシーン</div>
+    <h2 class="section-title reveal">その反応は、「やる気」の問題だろうか</h2>
+    <p class="lead reveal">就労移行支援の現場では、次のような場面に出会うことがあります。</p>
+
+    <div class="scene-card reveal">
+      <div class="icon-wrap"><svg class="icon" viewBox="0 0 24 24"><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="2.4"/><line x1="4" y1="4" x2="20" y2="20"/></svg></div>
+      <p>昨日まで普通に会話できていた利用者が、今日は目を合わせず、声をかけても反応が返ってこない。</p>
+    </div>
+    <div class="scene-card reveal reveal-delay1">
+      <div class="icon-wrap"><svg class="icon" viewBox="0 0 24 24"><path d="M13 2 3 14h7l-1 8 11-14h-7l1-6Z"/></svg></div>
+      <p>進捗を軽く尋ねただけなのに、急に声を荒げて席を立ち、部屋を出て行ってしまった。</p>
+    </div>
+    <div class="scene-card reveal reveal-delay2">
+      <div class="icon-wrap"><svg class="icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9 10c.5-1 1.5-1.5 3-1.5s2.5.5 3 1.5"/><line x1="9" y1="15.5" x2="9" y2="15.5"/><line x1="15" y1="15.5" x2="15" y2="15.5"/></svg></div>
+      <p>「大丈夫です」と繰り返すが、顔はこわばり、手が小さく震えている。</p>
+    </div>
+
+    <div class="callout amber reveal">
+      <h4><svg class="icon" viewBox="0 0 24 24" stroke="#8a5c22"><circle cx="12" cy="12" r="9"/><line x1="12" y1="8" x2="12" y2="13"/><line x1="12" y1="16.2" x2="12" y2="16.2"/></svg>問い</h4>
+      <p>これらは「わがまま」「反抗的な態度」「やる気のなさ」なのでしょうか。ポリヴェーガル理論は、こうした反応の少なくとも一部が、本人が選んだ態度ではなく、<strong>体の中で自動的に切り替わる神経系のスイッチ</strong>によって起きている、という見方を提供します。この図解では、その仕組みを一つずつ確認していきます。</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============================== 02 従来モデル ============================== -->
+<section class="section" id="traditional" style="background:var(--cream-2);">
+  <div class="section-inner">
+    <div class="eyebrow reveal"><span class="bar"></span>02 ― 土台となる知識</div>
+    <h2 class="section-title reveal">従来の理解：アクセルとブレーキの綱引き</h2>
+    <p class="reveal">体には、意識せずとも心臓・呼吸・消化・体温などを自動で調整し続けている神経のネットワークがあります。これを<strong>自律神経系</strong>（体の「自動運転」を担うシステム）と呼びます。ポリヴェーガル理論が登場する以前、自律神経系は長らく次の2つの綱引きとして説明されてきました。</p>
+
+    <div class="seesaw reveal">
+      <div class="pole sym">
+        <div class="circle"><svg viewBox="0 0 24 24" stroke-width="1.8"><path d="M13 2 3 14h7l-1 8 11-14h-7l1-6Z"/></svg></div>
+        <div class="cap">交感神経系</div>
+        <div class="sub">活動・興奮のモード<br>（アクセル役）</div>
+      </div>
+      <div class="arrows">⇄</div>
+      <div class="pole para">
+        <div class="circle"><svg viewBox="0 0 24 24" stroke-width="1.8"><path d="M12 21s-7-4.35-9.5-9C.5 7.5 3 3 7 3c2 0 4 1.5 5 3.5C13 4.5 15 3 17 3c4 0 6.5 4.5 4.5 9-2.5 4.65-9.5 9-9.5 9Z"/></svg></div>
+        <div class="cap">副交感神経系</div>
+        <div class="sub">休息・回復のモード<br>（ブレーキ役）</div>
+      </div>
+    </div>
+
+    <p class="reveal">片方が優位になればもう片方は抑えられる、というシンプルな一対一のモデルです。しかし、このモデルには限界がありました。<strong>「恐怖で体が固まって動けなくなる」現象</strong>や、<strong>「ただ穏やかに話しかけられただけで、緊張していた人が急速に落ち着く」現象</strong>を、うまく説明できなかったのです。</p>
+    <div class="callout teal reveal">
+      <h4><svg class="icon" viewBox="0 0 24 24" stroke="var(--teal)"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.6" y2="16.6"/></svg>ここで生まれた疑問</h4>
+      <p>「ブレーキ役」とされる副交感神経は、本当にひとつの単純な仕組みなのだろうか。この疑問が、次章で紹介する発見につながります。</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============================== 03 発見の経緯 ============================== -->
+<section class="section" id="discovery">
+  <div class="section-inner">
+    <div class="eyebrow reveal"><span class="bar"></span>03 ― 発見の経緯</div>
+    <h2 class="section-title reveal">1994年、ひとつの神経に2つの経路が見つかった</h2>
+    <p class="reveal">ポリヴェーガル理論は、米国の神経生理学者<strong>スティーブン・ポージェス博士</strong>が、新生児の心拍変動の研究を通じて自律神経の働きを長年観察する中から築き上げた理論です。</p>
+
+    <div class="timeline reveal">
+      <div class="tl-item">
+        <div class="tl-year">背景</div>
+        <div class="tl-text">副交感神経の約8割を占めるのが<strong>迷走神経</strong>（脳と内臓――心臓・肺・消化管など――をつなぐ、体で最も長い神経ケーブル）です。ポージェス博士は、この迷走神経が解剖学的に、進化の過程が異なる<strong>2つの経路</strong>に分かれていることに着目しました。</div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-year">1994年10月8日</div>
+        <div class="tl-text">米国アトランタで開催された精神生理学研究会（Society for Psychophysiological Research）の会長講演で、この理論を発表。「ポリ（Poly＝複数）」＋「ヴェーガル（Vagal＝迷走神経の）」＝<strong>多重迷走神経理論</strong>と名付けられました。</div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-year">提唱の骨子</div>
+        <div class="tl-text">「1つの臓器を交感神経と副交感神経がシーソーのように制御する」という従来の2分法ではなく、<strong>3系統の自律神経が、進化的に古いものから新しいものへと積み重なった階層構造</strong>を成し、周囲の状況に応じて切り替わる、という仮説を提示しました。</div>
+      </div>
+    </div>
+
+    <p class="reveal" style="margin-top:20px;">その後、この理論は児童期のトラウマ臨床（ベッセル・ヴァン・デア・コーク、ピーター・レヴィンら）を中心に急速に広まり、現在は心理療法・トラウマケアだけでなく、産業保健や福祉、教育の現場でも参照されるようになっています。</p>
+  </div>
+</section>
+
+<!-- ============================== 04 3層構造 ============================== -->
+<section class="section" id="layers" style="background:var(--navy); color:var(--cream);">
+  <div class="section-inner">
+    <div class="eyebrow reveal" style="color:var(--amber-2);"><span class="bar" style="background:var(--teal-2);"></span>04 ― 理論の核心</div>
+    <h2 class="section-title reveal" style="color:#fff;">3つの神経回路 ― 警戒レベルのはしご</h2>
+    <p class="reveal" style="color:rgba(246,241,231,.85);">ポリヴェーガル理論の中心は、自律神経系を<strong style="color:#fff;">3つの階層</strong>として捉える点にあります。進化的に新しい回路が土台となり、それが機能しなくなったときに初めて、より原始的な回路が代わりに作動する――という順序性が想定されています。それぞれタップして詳しく見てみましょう。<span class="term-note" style="color:rgba(246,241,231,.6); border-color:rgba(246,241,231,.3);">（専門用語：自律神経の階層性 / ハイアラーキー）</span></p>
+
+    <div class="ladder reveal">
+      <div class="rung r1" data-rung="1">
+        <div class="rung-head">
+          <div class="rung-num">1</div>
+          <svg class="rung-icon" viewBox="0 0 24 24" stroke-width="1.6"><circle cx="9" cy="9" r="3"/><circle cx="17" cy="15" r="3"/><path d="M11.2 10.8 14.8 13.2"/></svg>
+          <div class="rung-titles">
+            <div class="rung-title">つながりの神経</div>
+            <div class="rung-sub">腹側迷走神経複合体 ｜ 安全を感じているとき</div>
+          </div>
+          <svg class="rung-chevron" viewBox="0 0 24 24" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+        </div>
+        <div class="rung-detail">
+          <div class="rung-detail-inner">
+            <p>哺乳類になってから新しく獲得された、進化的に最も新しい神経回路です。顔の表情・まぶた・声・中耳（人の声を拾う）・首の動きを司る神経群と一体になって働き、他者と安全に関わり合うための土台をつくります（「社会的関与システム」と呼ばれます）。</p>
+            <div class="grid2">
+              <div>
+                <div class="mini-label">体に起きること</div>
+                <ul><li>心拍が落ち着く</li><li>目もとが緩み、柔らかい表情になる</li><li>声のトーンに抑揚が戻る</li><li>相手の声や表情を拾いやすくなる</li></ul>
+              </div>
+              <div>
+                <div class="mini-label">できるようになること</div>
+                <ul><li>他者と目を合わせ、会話ができる</li><li>好奇心・学習・遊び・創造性が働く</li><li>落ち着いて考え、判断できる</li></ul>
+              </div>
+            </div>
+            <div class="rung-note">この回路が土台としてしっかり働いているときにだけ、人は他者と安心して関わり、力を発揮できるとされます。また、この回路が働いているときは<strong>表情と心拍のリズムが神経レベルで連動している</strong>ともされ（顔ー心臓のつながり）、心拍と同期した自然な表情のほうが、作り笑いよりも相手に安心感を伝えやすいと考えられています。「言葉よりも声のトーンや表情のほうが本心を隠しにくい」と言われる背景の一つです。</div>
+          </div>
+        </div>
+      </div>
+      <div class="ladder-connector"></div>
+
+      <div class="rung r2" data-rung="2">
+        <div class="rung-head">
+          <div class="rung-num">2</div>
+          <svg class="rung-icon" viewBox="0 0 24 24" stroke-width="1.6"><path d="M13 2 3 14h7l-1 8 11-14h-7l1-6Z"/></svg>
+          <div class="rung-titles">
+            <div class="rung-title">闘うか逃げるかの神経</div>
+            <div class="rung-sub">交感神経系 ｜ 危険・脅威を感じたとき</div>
+          </div>
+          <svg class="rung-chevron" viewBox="0 0 24 24" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+        </div>
+        <div class="rung-detail">
+          <div class="rung-detail-inner">
+            <p>爬虫類の時代から存在する、より古い回路です。「1のつながりの神経」だけでは安全を感じられなくなったとき、体を実際に動かして危機に対処するために働き始めます。</p>
+            <div class="grid2">
+              <div>
+                <div class="mini-label">体に起きること</div>
+                <ul><li>心拍・血圧が上がる</li><li>瞳孔が開く</li><li>消化機能が抑えられる</li><li>筋肉に血流が集中する</li></ul>
+              </div>
+              <div>
+                <div class="mini-label">行動として現れること</div>
+                <ul><li>そわそわ動き回る、落ち着かない</li><li>声が大きくなる、苛立つ</li><li>その場を離れようとする</li><li>過度に急いだり、焦ったりする</li></ul>
+              </div>
+            </div>
+            <div class="rung-note">「動いて」危機に対処するためのモードです。本人の性格ではなく、体が招集した非常時の動員態勢と捉えます。</div>
+          </div>
+        </div>
+      </div>
+      <div class="ladder-connector"></div>
+
+      <div class="rung r3" data-rung="3">
+        <div class="rung-head">
+          <div class="rung-num">3</div>
+          <svg class="rung-icon" viewBox="0 0 24 24" stroke-width="1.6"><path d="M12 2v20M4.5 5.5l15 13M19.5 5.5l-15 13M2 12h20"/></svg>
+          <div class="rung-titles">
+            <div class="rung-title">シャットダウンの神経</div>
+            <div class="rung-sub">背側迷走神経複合体 ｜ 逃げ場がないと感じたとき</div>
+          </div>
+          <svg class="rung-chevron" viewBox="0 0 24 24" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+        </div>
+        <div class="rung-detail">
+          <div class="rung-detail-inner">
+            <p>進化的に最も古く、多くの脊椎動物に共通する回路です。「動いても」「戦っても」危機を回避できない――逃げ場のない絶望的な状況だと体が判断したとき、代謝を落として最小限のエネルギーで生き延びようとする最終手段として働きます。</p>
+            <div class="grid2">
+              <div>
+                <div class="mini-label">体に起きること</div>
+                <ul><li>心拍・血圧が急激に下がる</li><li>表情が消える、放心したような顔</li><li>声が出づらくなる</li><li>体が動かせなくなる</li></ul>
+              </div>
+              <div>
+                <div class="mini-label">行動として現れること</div>
+                <ul><li>反応が乏しくなる、固まる</li><li>解離したようにぼんやりする</li><li>「大丈夫です」と言いつつ動けない</li></ul>
+              </div>
+            </div>
+            <div class="rung-note">重要な区別：くつろいで「動かない」ことと、危険を感じて「動けない」ことは、見た目が似ていても体の中ではまったく別の状態です。またこの状態からは、自力で抜け出す経路が乏しいとされ、安全の合図を外から根気強く送り続けることが助けになるとされています。</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="callout" style="background:rgba(246,241,231,.08); border:1px solid rgba(246,241,231,.2); margin-top:22px;">
+      <h4 style="color:#fff;"><svg class="icon" viewBox="0 0 24 24" stroke="var(--amber-2)"><path d="M12 2v3M12 19v3M4.2 4.2l2.1 2.1M17.7 17.7l2.1 2.1M2 12h3M19 12h3M4.2 19.8l2.1-2.1M17.7 6.3l2.1-2.1"/></svg>階層のルール</h4>
+      <p style="color:rgba(246,241,231,.85);">1（つながり）で対応しきれない → 2（闘争・逃走）が作動 → それでも解決しない、逃げ場がないと感じる → 3（シャットダウン）が最終手段として作動、という順序が理論の骨格です。安全の合図が十分に戻れば、理論上ははしごを再び昇ることもできるとされます。<span class="term-note" style="color:rgba(246,241,231,.6); border-color:rgba(246,241,231,.35);">（専門用語：ポリヴェーガル・ラダー）</span></p>
+    </div>
+
+    <div class="callout reveal" style="background:rgba(246,241,231,.06); border:1px dashed rgba(246,241,231,.3); margin-top:16px;">
+      <h4 style="color:#fff;"><svg class="icon" viewBox="0 0 24 24" stroke="var(--teal-2)"><path d="M3 12h4l2-7 4 14 2-7h6"/></svg>もう少し詳しく：どうやって測るのか</h4>
+      <p style="color:rgba(246,241,231,.85);">「つながりの神経」の働きの強さは、研究では主に心拍のリズムから推測されてきました。呼吸をするたびに、心拍のテンポがわずかに速くなったり遅くなったりする現象を<strong style="color:#fff;">呼吸性洞性不整脈（RSA）</strong>と呼び、その波の大きさが<strong style="color:#fff;">迷走神経緊張（バーガル・トーン）</strong>――つながりの神経がどれだけ働いているかの目安として長らく使われてきました。ただしこの測定方法が、本当につながりの神経の働きだけを正確に反映しているのかどうかは、後述するように専門家の間で意見が分かれています。</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============================== 05 ニューロセプション ============================== -->
+<section class="section" id="neuroception">
+  <div class="section-inner">
+    <div class="eyebrow reveal"><span class="bar"></span>05 ― もうひとつの核心</div>
+    <h2 class="section-title reveal">無意識の安全センサー「ニューロセプション」</h2>
+    <p class="reveal">では、体はどうやって「今は安全か、危険か、生命の危機か」を判定しているのでしょうか。ポージェス博士はこのプロセスを<strong>ニューロセプション</strong>（neuro＝神経＋perception＝知覚 の造語）と名付けました。<span class="term-note">（意識的な「知覚」とは区別される、無意識レベルの評価プロセス）</span></p>
+
+    <div class="sensor-diagram reveal">
+      <div class="sensor-row">
+        <div class="sensor-node">
+          <div class="circle"><svg class="icon" viewBox="0 0 24 24"><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="2.4"/></svg></div>
+          <div class="cap">相手の表情・視線・動き</div>
+        </div>
+        <div class="sensor-node">
+          <div class="circle"><svg class="icon" viewBox="0 0 24 24"><path d="M4 10v4a2 2 0 0 0 2 2h2l4 4V4L8 8H6a2 2 0 0 0-2 2Z"/><path d="M16 8a5 5 0 0 1 0 8"/></svg></div>
+          <div class="cap">声のトーン・抑揚・リズム</div>
+        </div>
+        <div class="sensor-node">
+          <div class="circle"><svg class="icon" viewBox="0 0 24 24"><path d="M12 3a5 5 0 0 0-5 5c0 3 2 4 2 7a3 3 0 0 0 6 0c0-3 2-4 2-7a5 5 0 0 0-5-5Z"/><line x1="9" y1="21" x2="15" y2="21"/></svg></div>
+          <div class="cap">体の内側の感覚（心拍・呼吸など）</div>
+        </div>
+      </div>
+      <div class="sensor-arrow">↓ 意識より速く、休みなく評価</div>
+      <div class="sensor-result">
+        <strong>安全 ／ 危険 ／ 生命の危機</strong><br>
+        いずれかの判定が下り、対応する神経回路のスイッチが自動的に入る
+      </div>
+    </div>
+
+    <h3 class="sub-title reveal">支援現場での重要な含意</h3>
+    <p class="reveal">言葉で「大丈夫ですよ」「落ち着いて」と伝えても、声のトーンが硬かったり、表情がこわばっていたりすると、相手のニューロセプションは"危険"のシグナルとして拾ってしまう可能性があります。<strong>安心は言葉の内容だけでなく、声・表情・姿勢・間合いといった体全体のシグナルから伝わる</strong>、という点がこの理論の重要な示唆です。</p>
+    <p class="reveal">また、過去につらい体験のある人では、現在は安全な状況であっても、当時の記憶と結びついた刺激（似た声のトーン、特定の言葉、部屋の雰囲気など）に対して、ニューロセプションが誤って"危険"と判定してしまうことがあると考えられています。これは本人の意志の弱さではなく、神経系が過去の経験から学習した結果と捉えられます。</p>
+
+    <h3 class="sub-title reveal">発達特性とニューロセプションの感度差</h3>
+    <div class="card reveal">
+      <div style="margin-bottom:12px;"><span class="badge mid"><span class="dot"></span>中〜低</span></div>
+      <p>支援の現場では、自閉スペクトラム症（ASD）や注意欠如・多動症（ADHD）といった発達特性のある人に、聴覚や触覚などの感覚過敏が重なっているケースがしばしば見られます。ポリヴェーガル理論を発達特性の理解に応用する立場（例：モナ・デラフーク氏の著作など）では、こうした感覚過敏を<strong>「ニューロセプションの感度が高く、通常なら気にならない刺激（雑音・光・接触など）まで"危険"の候補として拾いやすい状態」</strong>として捉える見方が提唱されています。この見方に立つと、大きな音や予定変更への強い反応は、わがままや過剰反応ではなく、神経系が常に周囲を警戒し続けていることの表れという理解につながります。</p>
+      <p style="margin-bottom:0;">ただし、この応用はポリヴェーガル理論そのものの延長線上にあるものであり、理論本体と同様に検証の途上にあります。感覚過敏の背景には、脳の興奮・抑制のバランスなど、ポリヴェーガル理論とは別の神経科学的な説明も提唱されており、単一の理論だけで説明しきれるものではない点には留意が必要です。</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============================== 06 状態遷移 ============================== -->
+<section class="section" id="dynamics" style="background:var(--cream-2);">
+  <div class="section-inner">
+    <div class="eyebrow reveal"><span class="bar"></span>06 ― 動きのあるモデル</div>
+    <h2 class="section-title reveal">状態は固定ではなく、行き来する</h2>
+    <p class="reveal">3つの回路は、一度どれかに決まったら固定されるわけではありません。状況の変化に応じて、はしごを昇り降りするように移り変わります。</p>
+
+    <div class="flow-diagram reveal">
+      <div class="flow-step s1"><div class="chip"><svg viewBox="0 0 24 24" stroke-width="1.8"><circle cx="9" cy="9" r="3"/><circle cx="17" cy="15" r="3"/></svg></div><div class="txt"><b>安全</b>を感じている ｜ つながりの神経が優位</div></div>
+      <div class="flow-arrow-v">↓ 危険のニューロセプションが生じる</div>
+      <div class="flow-step s2"><div class="chip"><svg viewBox="0 0 24 24" stroke-width="1.8"><path d="M13 2 3 14h7l-1 8 11-14h-7l1-6Z"/></svg></div><div class="txt"><b>危険</b>を感じ、動いて対処しようとする ｜ 闘争・逃走の神経が優位</div></div>
+      <div class="flow-arrow-v">↓ それでも解決せず、逃げ場がないと感じる</div>
+      <div class="flow-step s3"><div class="chip"><svg viewBox="0 0 24 24" stroke-width="1.8"><path d="M12 2v20M4.5 5.5l15 13M19.5 5.5l-15 13M2 12h20"/></svg></div><div class="txt"><b>生命の危機</b>を感じ、動けなくなる ｜ シャットダウンの神経が優位</div></div>
+    </div>
+    <p class="reveal" style="margin-top:14px; font-size:13.5px; color:var(--ink-soft);">※ 安全の合図が十分に戻れば、逆方向（3→2→1）へ移行することも理論上は想定されています。ただし3の状態からは自力で抜け出しにくいとされ、外部からの根気強い働きかけが助けになるとされています。</p>
+
+    <h3 class="sub-title reveal">単純な3段階だけではない ―「ブレンド状態」</h3>
+    <p class="reveal">ポージェス博士は後の著作で、つながりの神経が土台として働きながら、闘争・逃走やシャットダウンの回路と部分的に混ざり合う「ブレンド状態」も存在すると説明しています。つながりの神経と闘争・逃走の神経が混ざる状態、つながりの神経とシャットダウンの神経が混ざる状態を加えると、理論上は<strong>5つの生理心理的な状態</strong>が想定されることになります。例えば、安全を感じながら興奮するスポーツや遊び、安心できる相手との身体接触などがブレンド状態の例とされ、単純な3状態モデルよりも幅のある理解が提案されています。</p>
+
+    <h3 class="sub-title reveal">「耐性の窓」との関係</h3>
+    <div class="card reveal">
+      <p>臨床現場では、ポリヴェーガル理論と並んでよく参照される概念に<strong>「耐性の窓」（Window of Tolerance）</strong>があります。これは精神科医ダニエル・シーゲル氏が提唱した、<em>ポリヴェーガル理論とは別の研究者による独立した概念</em>で、「過覚醒（闘争・逃走寄り）」と「低覚醒（シャットダウン寄り）」の間にある、落ち着いて機能できる幅を指します。両者は起源の異なる概念ですが、支援実務では組み合わせて使われることが多いため、混同しないよう区別して押さえておくとよいでしょう。</p>
+      <p style="margin-bottom:0;">この幅の広さは人によって異なり、体験によって狭くなったり広がったりすると考えられています。特に、乳幼児期から養育者との間で繰り返される「共同調整」の積み重ねが、この幅の土台を形づくるという見方があります。周囲の大人が落ち着いた自律神経の状態を保ちながら関わってくれる経験を重ねることで、子ども自身の神経系にも回復力が育まれていく一方、養育者自身に余裕のない状態が続いた場合には、子どもが自力でストレスに強い神経系を発達させることが難しくなる、とも指摘されています。就労移行支援の利用者の中には、成育歴などの影響でこの耐性の窓が元々狭い状態にある方も想定されるため、「なぜ我慢できないのか」ではなく「この人の耐性の窓の幅はどれくらいか」という視点を持つことが助けになります。</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============================== 07 現場での関わり方 ============================== -->
+<section class="section" id="practice">
+  <div class="section-inner">
+    <div class="eyebrow reveal"><span class="bar"></span>07 ― 現場での応用</div>
+    <h2 class="section-title reveal">支援の現場でどう活かすか</h2>
+
+    <h3 class="sub-title reveal">見方の転換：「態度」ではなく「状態」のサイン</h3>
+    <p class="reveal">「やる気がない」「反抗的」「わがまま」と個人の資質や意志の問題として捉えるのではなく、<strong>「今、この人の神経系が闘争・逃走やシャットダウンのモードに入っている」</strong>という状態の問題として捉え直す視点です。これは、行動として現れている事実（事例性）と、その背後にある障害・疾患そのもの（疾病性）を混同しない、という支援における既存の原則とも重なります。神経系の反応は診断ではなく、あくまで一つの「サイン」として受け止める姿勢が大切です。</p>
+
+    <h3 class="sub-title reveal">スタッフが出せる「安全の合図」</h3>
+    <div class="practice-grid reveal">
+      <div class="practice-card">
+        <div class="icon-wrap"><svg class="icon" viewBox="0 0 24 24" stroke="var(--teal)"><path d="M4 10v4a2 2 0 0 0 2 2h2l4 4V4L8 8H6a2 2 0 0 0-2 2Z"/><path d="M16 8a5 5 0 0 1 0 8"/></svg></div>
+        <div><h4>声のトーン</h4><p>抑揚のある柔らかい声（プロソディ）は、社会的関与システムに直接届く安全のシグナルとされます。単調で硬い声は避ける。</p></div>
+      </div>
+      <div class="practice-card">
+        <div class="icon-wrap"><svg class="icon" viewBox="0 0 24 24" stroke="var(--teal)"><circle cx="12" cy="12" r="9"/><path d="M9 10c.5-1 1.5-1.5 3-1.5s2.5.5 3 1.5"/></svg></div>
+        <div><h4>表情・視線</h4><p>柔らかい表情を心がけ、正面から圧をかけるように見つめ続けない。視線の角度を少しずらすだけでも圧迫感は減ります。</p></div>
+      </div>
+      <div class="practice-card">
+        <div class="icon-wrap"><svg class="icon" viewBox="0 0 24 24" stroke="var(--teal)"><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15 15"/></svg></div>
+        <div><h4>間合い・タイミング</h4><p>急かさない、沈黙を待つ。物理的な距離を詰めすぎない。返答までの時間を十分に確保する。</p></div>
+      </div>
+      <div class="practice-card">
+        <div class="icon-wrap"><svg class="icon" viewBox="0 0 24 24" stroke="var(--teal)"><rect x="3" y="4" width="18" height="16" rx="2"/><line x1="3" y1="9" x2="21" y2="9"/><line x1="8" y1="14" x2="8" y2="14"/></svg></div>
+        <div><h4>見通しを伝える</h4><p>「次に何が起きるか」を先に伝えることで、予測不能な状況への警戒を和らげる。</p></div>
+      </div>
+      <div class="practice-card">
+        <div class="icon-wrap"><svg class="icon" viewBox="0 0 24 24" stroke="var(--teal)"><path d="M6 12c0-4 2.5-8 6-8s6 4 6 8-2.5 8-6 8-6-4-6-8Z"/><path d="M3 12h3M18 12h3"/></svg></div>
+        <div><h4>支援者自身の落ち着き</h4><p>神経系は互いに影響し合うとされ（共同調整）、支援者自身が落ち着いた呼吸・状態を保つこと自体が支援の一部になります。</p></div>
+      </div>
+    </div>
+
+    <h3 class="sub-title reveal">やってみる：状態観察チェックリスト</h3>
+    <p class="reveal" style="font-size:14px; color:var(--ink-soft);">面談やグループワークの最中に、気づいたサインがあればタップしてみてください（記録は保存されず、ページを離れると消えます。あくまで「気づきの練習」用のツールです）。</p>
+    <div class="checklist-grid reveal">
+      <div class="checklist-col c1">
+        <h4><span class="dot-sm"></span>1 ｜ つながりの神経のサイン</h4>
+        <div class="check-item"><div class="box"></div><span class="label">目が合う、表情が柔らかい</span></div>
+        <div class="check-item"><div class="box"></div><span class="label">声のトーンに抑揚がある</span></div>
+        <div class="check-item"><div class="box"></div><span class="label">質問に対して自分の言葉で答えられる</span></div>
+        <div class="check-item"><div class="box"></div><span class="label">冗談や軽い雑談が成立する</span></div>
+      </div>
+      <div class="checklist-col c2">
+        <h4><span class="dot-sm"></span>2 ｜ 闘争・逃走の神経のサイン</h4>
+        <div class="check-item"><div class="box"></div><span class="label">貧乏ゆすり、そわそわした動き</span></div>
+        <div class="check-item"><div class="box"></div><span class="label">早口になる、声が大きくなる</span></div>
+        <div class="check-item"><div class="box"></div><span class="label">話を遮る、苛立った様子を見せる</span></div>
+        <div class="check-item"><div class="box"></div><span class="label">その場から離れようとする</span></div>
+      </div>
+      <div class="checklist-col c3">
+        <h4><span class="dot-sm"></span>3 ｜ シャットダウンの神経のサイン</h4>
+        <div class="check-item"><div class="box"></div><span class="label">反応が遅い、返答が一言になる</span></div>
+        <div class="check-item"><div class="box"></div><span class="label">表情が乏しい、視線が下がったまま</span></div>
+        <div class="check-item"><div class="box"></div><span class="label">声が小さい、聞き取りにくい</span></div>
+        <div class="check-item"><div class="box"></div><span class="label">「大丈夫です」を繰り返すが動きが硬い</span></div>
+      </div>
+    </div>
+    <button class="checklist-reset reveal" id="checklistReset">チェックをリセット</button>
+
+    <h3 class="sub-title reveal" style="margin-top:36px;">場面別に見てみる</h3>
+    <p class="reveal" style="font-size:14px; color:var(--ink-soft);">就労移行支援でよくある3つの場面を例に、見立てと対応のヒントを挙げます。いずれも一つの解釈の視点であり、断定はできません。</p>
+    <div class="reveal">
+      <div class="tabs">
+        <button class="tab-btn active" data-tab="scn1">面談場面</button>
+        <button class="tab-btn" data-tab="scn2">実習場面</button>
+        <button class="tab-btn" data-tab="scn3">グループワーク場面</button>
+      </div>
+      <div class="tab-panel active" id="scn1">
+        <div class="card">
+          <p><strong>観察されるサイン：</strong>声が次第に小さくなる、視線が下がる、返答までの間が長くなる。</p>
+          <p><strong>見立ての一例：</strong>闘争・逃走からシャットダウン方向へ移行しているサインかもしれません。</p>
+          <p style="margin-bottom:0;"><strong>対応のヒント：</strong>質問は一度に一つだけにする、沈黙を急かさずに待つ、「はい／いいえ」や選択肢で答えられる聞き方に変えて負担を減らす。</p>
+        </div>
+      </div>
+      <div class="tab-panel" id="scn2">
+        <div class="card">
+          <p><strong>観察されるサイン：</strong>手順を説明している最中に落ち着きがなくなる、確認の質問が増える、普段しないミスが続く。</p>
+          <p><strong>見立ての一例：</strong>闘争・逃走寄りの過覚醒状態にあるサインかもしれません。</p>
+          <p style="margin-bottom:0;"><strong>対応のヒント：</strong>作業を小さなステップに分割する、見通し（この作業がいつ終わるか）を先に共有する、周囲の音や照明など刺激源に心当たりがないか確認する。</p>
+        </div>
+      </div>
+      <div class="tab-panel" id="scn3">
+        <div class="card">
+          <p><strong>観察されるサイン：</strong>それまで発言していたのに急に黙る、輪から少し体の向きや距離を離す、表情が消える。</p>
+          <p><strong>見立ての一例：</strong>集団の中で安全のニューロセプションが働きにくくなっているサインかもしれません。</p>
+          <p style="margin-bottom:0;"><strong>対応のヒント：</strong>発言を強要しない、役割（書記・タイムキーパーなど）を明確にして見通しを持たせる、後ほど個別にフォローする時間を設ける。</p>
+        </div>
+      </div>
+    </div>
+
+    <h3 class="sub-title reveal">やってはいけないこと・役割の境界</h3>
+    <div class="card reveal">
+      <table class="boundary-table">
+        <tr><th>スタッフができること</th><th>専門職につなぐべきこと</th></tr>
+        <tr><td>安全な環境・関係性を提供する</td><td>トラウマの治療的処理（専門的な心理療法）</td></tr>
+        <tr><td>相手の状態の変化に気づき、無理に急かさない</td><td>症状としての強い解離・フラッシュバックへの対応</td></tr>
+        <tr><td>見通しを伝え、選べる余地を残す</td><td>医学的な診断・投薬に関する判断</td></tr>
+        <tr><td>必要に応じて医療機関・相談機関につなぐ</td><td>身体志向のトラウマ療法（SEなど）の実施</td></tr>
+      </table>
+    </div>
+    <div class="callout amber reveal">
+      <h4><svg class="icon" viewBox="0 0 24 24" stroke="#8a5c22"><path d="M10.3 3.9 2.7 17a2 2 0 0 0 1.7 3h15.2a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0Z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="16.3" x2="12" y2="16.3"/></svg>注意</h4>
+      <p>シャットダウンしている人に「早く話して」「ちゃんと聞いていますか」と圧をかけることは、危険のニューロセプションをさらに強めてしまう可能性があります。反応が乏しいことを「無視された」と受け取らず、まず安全の合図を送り続けることが優先されます。</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============================== 08 批判的検討 ============================== -->
+<section class="section" id="critique" style="background:var(--cream-2);">
+  <div class="section-inner">
+    <div class="eyebrow reveal"><span class="bar"></span>08 ― 批判的検討</div>
+    <h2 class="section-title reveal">エビデンスの現在地</h2>
+    <p class="reveal">ポリヴェーガル理論はトラウマ臨床や対人援助の現場で広く参照される一方、<strong>神経科学の分野では長年にわたり活発な論争が続いており、2026年には特に大きな学術的対立が公になりました。</strong>現場で活用する上では、この評価の分かれ方を正しく理解しておくことが欠かせません。</p>
+
+    <h3 class="sub-title reveal">比較的支持されている点・議論が続く点・強く争われている点</h3>
+    <div class="card reveal">
+      <div class="evidence-row">
+        <span class="badge high"><span class="dot"></span>高</span>
+        <p><strong>迷走神経が心拍のリズムに抑制的な影響（ブレーキ的な働き）を持つこと</strong>自体は、確立された生理学的知見です。また「安全と感じられる関係性が、学習や社会的なつながりを促す」という大局的な臨床的理解は、愛着理論など他の心理学的知見とも整合しています。</p>
+      </div>
+      <div class="evidence-row">
+        <span class="badge mid"><span class="dot"></span>中</span>
+        <p><strong>「社会的関与システム」という機能的なまとまりの概念</strong>や、耐性の窓など関連理論との統合的な理解については、臨床的な有用性は指摘されつつも、操作的な定義や測定方法については研究者間で見解が分かれています。</p>
+      </div>
+      <div class="evidence-row">
+        <span class="badge low"><span class="dot"></span>低</span>
+        <p><strong>背側迷走神経と腹側迷走神経が機能的に明確に分離し、順序立てて作動する（「はしご」のように段階的に切り替わる）という階層仮説そのもの</strong>、および<strong>RSA（呼吸性洞性不整脈）を心臓迷走神経の緊張の指標として用いること、爬虫類の凍りつき反応の進化的解釈</strong>は、神経生理学の専門家から強く異議が唱えられている領域です。</p>
+      </div>
+      <div class="evidence-row">
+        <span class="badge low"><span class="dot"></span>低</span>
+        <p><strong>「爬虫類脳・哺乳類脳・人間脳」という3層で脳の進化を説明する「三位一体脳理論」</strong>は、背側迷走神経＝爬虫類由来、腹側迷走神経＝哺乳類由来という、ポリヴェーガル理論の進化的な枠組みの前提の一つになっています。しかし三位一体脳理論そのものが、近年の神経科学・分子遺伝学の進展により、脳の進化を正確に描写するモデルではないと否定的に評価されるようになっています。ポリヴェーガル理論のうち、この前提に依拠している部分は、その分だけ土台が揺らいでいることになります。</p>
+      </div>
+    </div>
+
+    <div class="debate-box reveal">
+      <div class="debate-flag"><svg class="icon" viewBox="0 0 24 24" stroke="#fff" style="width:14px;height:14px;"><path d="M10.3 3.9 2.7 17a2 2 0 0 0 1.7 3h15.2a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0Z"/><line x1="12" y1="9" x2="12" y2="13"/></svg>2026年の大論争</div>
+      <h4 style="font-size:17px; margin-bottom:10px;">「ポリヴェーガル理論は支持できない」論文と、それへの反論</h4>
+      <p style="font-size:14px; color:var(--ink-soft);">2026年2月、自律神経系の生理学・進化生物学を専門とする研究者<strong>39名</strong>（筆頭著者：ポール・グロスマン氏、バーゼル大学病院）が、学術誌<em>Clinical Neuropsychiatry</em>に「Why the Polyvagal Theory is Untenable（ポリヴェーガル理論は支持できない）」という論文を発表し、大きな注目を集めました。主な論点は次の通りです。</p>
+      <ul style="font-size:14px; color:var(--ink-soft); padding-left:20px;">
+        <li>RSAは呼吸パターンなど他の要因の影響を強く受けるため、心臓迷走神経の緊張を示す純粋な指標としては使えないのではないか</li>
+        <li>背側・腹側の迷走神経経路が、機能的に明確に分かれ、順序立てて活性化するという主張は、解剖学的・生理学的な証拠によって十分に裏付けられていないのではないか</li>
+        <li>爬虫類の凍りつき反応や自律神経の進化に関する理論の前提そのものにも疑問が残るのではないか</li>
+      </ul>
+      <div class="debate-versus">
+        <div class="debate-side">
+          <h5>グロスマン氏ら（批判側）</h5>
+          <p>これらは単なる周辺的な瑕疵ではなく、理論の中核的な前提に関わる問題であり、現状の神経生理学的知見とは整合しないと主張。実はこの対立は2007年から続く長期的な学術論争の最新局面である。</p>
+        </div>
+        <div class="debate-side">
+          <h5>ポージェス氏（提唱者・反論側）</h5>
+          <p>同じ号で反論を発表。批判は理論の実際の記述ではなく、簡略化・単純化された「代替物」を対象にしていると主張し、過去の反論（2007年・2021年など）と同様の行き違いが繰り返されていると指摘。</p>
+        </div>
+      </div>
+      <p style="font-size:14px; color:var(--ink-soft); margin-bottom:0;">重要な点として、複数の専門家が指摘するように、<strong>この論争は主に理論の神経生理学的・進化的な「説明のメカニズム」に向けられたもの</strong>であり、「安全な関係性が人を落ち着かせる」「威圧的な態度は人を萎縮させる」といった、支援現場で使われている実践知そのものを直接否定するものではありません。ある学術論文（Frontiers in Psychology, 2024）は、ポリヴェーガル理論を「ストレス系で起きていることを理解するための、少なくとも一つの<em>メタファー（比喩的な枠組み）</em>を提供するもの」と位置づけています。</p>
+    </div>
+
+    <h3 class="sub-title reveal">一般社会での広がり方への懸念</h3>
+    <p class="reveal">科学的な論争とは別の軸として、ポリヴェーガル理論が心理療法・トラウマケアの専門領域を超えて一般に広まる中で、十分な訓練を受けていない自称「トラウマインフォームド」のコーチやインフルエンサーが、専門的な裏付けのないまま理論を独自に解釈して発信しているという懸念も、科学ジャーナリズムの分野（例：Skeptoid誌の特集記事）から指摘されています。理論そのものの当否とは別に、こうした形で普及した情報が、断定的・診断的な語られ方をしていないか、情報の出所を確認する姿勢も大切です。</p>
+
+    <h3 class="sub-title reveal">科学的な位置づけに関するもう一つの留保</h3>
+    <p class="reveal">ポージェス博士自身も2021年の著作の中で、この理論は証明することも反証することも目的として提案されたものではない、という趣旨の発言をしています。ある仮説が誤りだと示せる可能性（反証可能性）は、科学的方法における重要な要件の一つとされているため、この点は理論の科学的な位置づけを考える上で押さえておくべき留保点です。</p>
+
+    <h3 class="sub-title reveal">現場で使う上での注意点</h3>
+    <div class="callout rust reveal">
+      <h4 style="color:var(--rust);"><svg class="icon" viewBox="0 0 24 24" stroke="var(--rust)"><circle cx="12" cy="12" r="9"/><line x1="12" y1="8" x2="12" y2="13"/><line x1="12" y1="16.2" x2="12" y2="16.2"/></svg>この図解の限界として意識したいこと</h4>
+      <p>①「3層のはしご」という単純化された図式を、個々の利用者の複雑な状態に機械的に当てはめすぎないこと。②「トラウマ」「フリーズ」「凍りつき」といった専門用語を、スタッフが利用者に対して安易に診断的に用いないこと（役割の逸脱や、過剰な病理化につながるリスクがあります）。③この理論を、体の反応には理由があるという構造的な理解を助ける「補助線」として使い、唯一の正解として権威化しないこと。</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============================== 09 まとめ ============================== -->
+<section class="section" id="summary">
+  <div class="section-inner">
+    <div class="eyebrow reveal"><span class="bar"></span>09 ― まとめ</div>
+    <h2 class="section-title reveal">現場で持ち帰りたい3つの姿勢</h2>
+    <div class="summary-card reveal">
+      <div class="summary-item">
+        <div class="num">01</div>
+        <p><strong>反応は「態度」ではなく「状態」のサインとして捉え直す。</strong>固まる・声を荒げるといった反応の背後には、無意識に働く神経系の切り替えがあるかもしれない、という視点を持つ。</p>
+      </div>
+      <div class="summary-item">
+        <div class="num">02</div>
+        <p><strong>支援者自身の落ち着きが、関わりの質に影響する。</strong>声のトーン・表情・間合いを通じて、安全の合図を送り続けることが、専門的な治療とは別の形で支援になり得る。</p>
+      </div>
+      <div class="summary-item">
+        <div class="num">03</div>
+        <p><strong>理論はあくまで「地図」であり、検証はまだ続いている。</strong>2026年の論争が示すように、神経生理学的な説明の部分には強い異論がある。唯一の答えとして権威化せず、一つの補助的な視点として活用する。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================== 10 出典 ============================== -->
+<section class="section" id="sources" style="background:var(--cream-2);">
+  <div class="section-inner">
+    <div class="eyebrow reveal"><span class="bar"></span>10 ― 出典・参考文献</div>
+    <h2 class="section-title reveal">クリックして原典を確認できます</h2>
+    <ul class="source-list reveal">
+      <li>
+        <span class="source-tag">批判 2026</span>
+        <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC12937496" target="_blank" rel="noopener">Porges, S.W. (2026). When a Critique Becomes Untenable: A Scholarly Response to Grossman et al.'s Evaluation of Polyvagal Theory. <em>Clinical Neuropsychiatry, 23</em>(1), 113–128.</a>
+        <div class="src-meta">ポージェス氏本人による、グロスマン氏らの批判への反論論文（PMC）</div>
+      </li>
+      <li>
+        <span class="source-tag">批判 2026</span>
+        <a href="https://www.researchgate.net/profile/Paul-Grossman/publication/400718181" target="_blank" rel="noopener">Grossman, P. et al. (2026). The Polyvagal Theory is Untenable: An International Expert Evaluation of the Polyvagal Theory. <em>Clinical Neuropsychiatry, 23</em>(1), 100–112.</a>
+        <div class="src-meta">39名の研究者による批判論文本体（ResearchGate掲載PDF）</div>
+      </li>
+      <li>
+        <span class="source-tag">解説</span>
+        <a href="https://www.psychologytoday.com/us/blog/the-hope-circuit/202604/polyvagal-theory-has-not-been-debunked" target="_blank" rel="noopener">Psychology Today (2026). "Polyvagal Theory Has Not Been 'Debunked'"</a>
+        <div class="src-meta">2026年の論争を、メカニズムの議論と臨床応用の区別という観点から整理した解説記事</div>
+      </li>
+      <li>
+        <span class="source-tag">基礎</span>
+        <a href="https://ja.wikipedia.org/wiki/ポリヴェーガル理論" target="_blank" rel="noopener">ポリヴェーガル理論 - Wikipedia日本語版</a>
+        <div class="src-meta">理論の概要、組織原則（階層・ニューロセプション・共同調整）、批判点の要約</div>
+      </li>
+      <li>
+        <span class="source-tag">臨床</span>
+        <a href="https://opac.ll.chiba-u.jp/da/curator/106084/S13482084-67-P329.pdf" target="_blank" rel="noopener">花澤寿 (2019).「ポリヴェーガル理論からみた精神療法について」千葉大学教育学部研究紀要, 67, 329-337.</a>
+        <div class="src-meta">ニューロセプション・耐性の窓との関連を含む、国内の精神療法領域での整理</div>
+      </li>
+      <li>
+        <span class="source-tag">産業保健</span>
+        <a href="https://database.medica.co.jp/floor/article.php?article_id=102" target="_blank" rel="noopener">「産業保健活動にポリヴェーガル理論を活用しよう」第1回：ポリヴェーガル理論って何？ ｜ 産業保健と看護</a>
+        <div class="src-meta">3層構造の基礎解説</div>
+      </li>
+      <li>
+        <span class="source-tag">産業保健</span>
+        <a href="https://database.medica.co.jp/floor/article.php?article_id=124" target="_blank" rel="noopener">同連載 第2回：職場の心理的安全性とポリヴェーガル理論はどう関連する？</a>
+        <div class="src-meta">ブレンド状態（5つの生理心理的状態）の解説</div>
+      </li>
+      <li>
+        <span class="source-tag">産業保健</span>
+        <a href="https://database.medica.co.jp/floor/article.php?article_id=183" target="_blank" rel="noopener">同連載 第3回：産業保健の現場にポリヴェーガル理論をどう役立てる？</a>
+        <div class="src-meta">現場での実践的な応用方法</div>
+      </li>
+      <li>
+        <span class="source-tag">産業保健</span>
+        <a href="https://www.jstage.jst.go.jp/article/jjomh/34/1/34_22/_article/-char/ja/" target="_blank" rel="noopener">上谷実礼 (2026).「産業保健職のためのポリヴェーガル理論」日本産業精神保健学会 教育講演. J-STAGE.</a>
+        <div class="src-meta">支援者のセルフケアと神経系の視点からの実践提言</div>
+      </li>
+      <li>
+        <span class="source-tag">用語</span>
+        <a href="http://natural-clinic.jp/blog/2019/04/08/" target="_blank" rel="noopener">「無意識下の危険察知システム ～ニューロセプション～」ナチュラル心療内科ブログ (2019)</a>
+        <div class="src-meta">ニューロセプションの定義と、トラウマ臨床における意味合いの解説</div>
+      </li>
+      <li>
+        <span class="source-tag">応用</span>
+        <a href="https://www.amazon.co.jp/dp/4393365682" target="_blank" rel="noopener">モナ・デラフーク（花丘ちぐさ訳）『発達障害からニューロダイバーシティへ：ポリヴェーガル理論で解き明かす子どもの心と行動』春秋社.</a>
+        <div class="src-meta">発達特性・感覚過敏とニューロセプションを結びつける臨床的な応用の一例</div>
+      </li>
+      <li>
+        <span class="source-tag">用語</span>
+        <a href="https://it-counselor.net/psychology-terms/polyvagal-theory" target="_blank" rel="noopener">「ポリヴェーガル理論（多重迷走神経理論）」ITカウンセリングLab</a>
+        <div class="src-meta">迷走神経緊張・RSA・顔ー心臓コネクションなど、周辺用語の整理</div>
+      </li>
+      <li>
+        <span class="source-tag">批判</span>
+        <a href="https://skeptoid.com/episodes/816" target="_blank" rel="noopener">Dunning, B. (2022). "The Dark Side of Polyvagal Theory." Skeptoid, Episode 816.</a>
+        <div class="src-meta">理論の一般社会への広がり方・商業化への懸念を扱う科学ジャーナリズム記事</div>
+      </li>
+      <li>
+        <span class="source-tag">解説 2024</span>
+        <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC11150850" target="_blank" rel="noopener">Haeyen, S. (2024). A Theoretical Exploration of Polyvagal Theory in Creative Arts and Psychomotor Therapies for Emotion Regulation in Stress and Trauma. <em>Frontiers in Psychology, 15</em>, 1382007.</a>
+        <div class="src-meta">理論を「ストレス系を理解するためのメタファー」と位置づけた学術論文（PMC）。批判的検討の章で引用</div>
+      </li>
+      <li>
+        <span class="source-tag">背景知識</span>
+        <a href="https://ja.wikipedia.org/wiki/脳の三位一体論" target="_blank" rel="noopener">脳の三位一体論 - Wikipedia日本語版</a>
+        <div class="src-meta">ポリヴェーガル理論が前提とする進化モデルの一つで、現在は否定的に評価されている点の確認</div>
+      </li>
+    </ul>
+    <p style="font-size:12.5px; color:var(--ink-soft); margin-top:18px;">※ この図解は上記の一次・準一次情報をもとに作成していますが、理論の解釈には研究者間で相違があります。最新の議論の推移については、各リンク先で直接ご確認ください。</p>
+  </div>
+</section>
+
+<footer>
+  <div class="name">岡村雄一郎</div>
+</footer>
+
+<script>
+(function(){
+  // 進捗バー
+  var progressBar = document.getElementById('progressBar');
+  function updateProgress(){
+    var h = document.documentElement;
+    var scrolled = h.scrollTop;
+    var height = h.scrollHeight - h.clientHeight;
+    var pct = height > 0 ? (scrolled/height)*100 : 0;
+    progressBar.style.width = pct + '%';
+  }
+  document.addEventListener('scroll', updateProgress, {passive:true});
+  updateProgress();
+
+  // ドロワーメニュー
+  var menuBtn = document.getElementById('menuBtn');
+  var drawer = document.getElementById('drawer');
+  var drawerClose = document.getElementById('drawerClose');
+  var scrim = document.getElementById('scrim');
+  function openDrawer(){ drawer.classList.add('open'); scrim.classList.add('open'); }
+  function closeDrawer(){ drawer.classList.remove('open'); scrim.classList.remove('open'); }
+  menuBtn.addEventListener('click', openDrawer);
+  drawerClose.addEventListener('click', closeDrawer);
+  scrim.addEventListener('click', closeDrawer);
+  document.querySelectorAll('.nav-link').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      closeDrawer();
+      var id = btn.getAttribute('data-target');
+      var target = document.getElementById(id);
+      if(target){
+        // ドロワーの閉じるアニメーションと競合しないよう少し待ってからスクロール
+        setTimeout(function(){
+          target.scrollIntoView({behavior:'smooth', block:'start'});
+        }, 60);
+      }
+    });
+  });
+
+  // フェードイン
+  var io = new IntersectionObserver(function(entries){
+    entries.forEach(function(entry){
+      if(entry.isIntersecting){
+        entry.target.classList.add('is-visible');
+        io.unobserve(entry.target);
+      }
+    });
+  }, {threshold:0.12, rootMargin:'0px 0px -40px 0px'});
+  document.querySelectorAll('.reveal').forEach(function(el){ io.observe(el); });
+
+  // はしご（3層アコーディオン）
+  document.querySelectorAll('.rung').forEach(function(rung){
+    var head = rung.querySelector('.rung-head');
+    var detail = rung.querySelector('.rung-detail');
+    head.addEventListener('click', function(){
+      var isOpen = rung.classList.contains('open');
+      if(isOpen){
+        detail.style.maxHeight = null;
+        rung.classList.remove('open');
+      } else {
+        rung.classList.add('open');
+        detail.style.maxHeight = detail.scrollHeight + 'px';
+      }
+    });
+  });
+
+  // 汎用アコーディオン（存在すれば）
+  document.querySelectorAll('.accordion-item').forEach(function(item){
+    var head = item.querySelector('.accordion-head');
+    var body = item.querySelector('.accordion-body');
+    if(!head||!body) return;
+    head.addEventListener('click', function(){
+      var isOpen = item.classList.contains('open');
+      if(isOpen){
+        body.style.maxHeight = null;
+        item.classList.remove('open');
+      } else {
+        item.classList.add('open');
+        body.style.maxHeight = body.scrollHeight + 'px';
+      }
+    });
+  });
+
+  // 状態観察チェックリスト
+  document.querySelectorAll('.check-item').forEach(function(item){
+    item.addEventListener('click', function(){
+      item.classList.toggle('checked');
+    });
+  });
+  var resetBtn = document.getElementById('checklistReset');
+  if(resetBtn){
+    resetBtn.addEventListener('click', function(){
+      document.querySelectorAll('.check-item.checked').forEach(function(item){
+        item.classList.remove('checked');
+      });
+    });
+  }
+
+  // 場面別タブ
+  document.querySelectorAll('.tab-btn').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var group = btn.closest('div');
+      group.querySelectorAll('.tab-btn').forEach(function(b){ b.classList.remove('active'); });
+      btn.classList.add('active');
+      var targetId = btn.getAttribute('data-tab');
+      var panelsContainer = group.parentElement;
+      panelsContainer.querySelectorAll('.tab-panel').forEach(function(p){ p.classList.remove('active'); });
+      var panel = document.getElementById(targetId);
+      if(panel){ panel.classList.add('active'); }
+    });
+  });
+})();
+</script>
+<p style="margin:0;padding:20px 24px;background:#eff1f1;color:#2c3235;font:15px/1.9 'Hiragino Sans','Noto Sans JP',sans-serif;text-align:center;position:relative;z-index:1"><a href="/zukai/" style="color:#2f5d73;text-decoration:underline;text-underline-offset:4px">図解の一覧へ戻る</a></p></body>
+</html>

@@ -1,0 +1,2265 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>休職・傷病手当金・リワーク — 完全ガイド</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@400;600;700&family=Noto+Sans+JP:wght@300;400;500;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --navy: #1a2744;
+  --navy-mid: #2d3f6b;
+  --navy-light: #3d5494;
+  --amber: #e8a020;
+  --amber-light: #f5c050;
+  --amber-pale: #fef3d8;
+  --teal: #2a8080;
+  --teal-light: #e6f4f4;
+  --red: #c0392b;
+  --red-light: #fdecea;
+  --green: #2e7d52;
+  --green-light: #e8f5ee;
+  --gray-100: #f7f8fa;
+  --gray-200: #e8eaf0;
+  --gray-400: #9aa0b4;
+  --gray-700: #4a5068;
+  --white: #ffffff;
+  --text: #1e2240;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: 'Noto Sans JP', sans-serif;
+  background: #f4f5f8;
+  color: var(--text);
+  line-height: 1.7;
+  font-size: 15px;
+}
+
+/* ─── Header ─── */
+.page-header {
+  background: var(--navy);
+  color: var(--white);
+  padding: 64px 24px 56px;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+.page-header::before {
+  content: '';
+  position: absolute; inset: 0;
+  background: radial-gradient(ellipse at 70% 30%, rgba(232,160,32,0.15) 0%, transparent 60%),
+              radial-gradient(ellipse at 20% 80%, rgba(45,63,107,0.6) 0%, transparent 50%);
+}
+.header-tag {
+  display: inline-block;
+  background: rgba(232,160,32,0.25);
+  color: var(--amber-light);
+  border: 1px solid rgba(232,160,32,0.4);
+  padding: 4px 14px;
+  border-radius: 20px;
+  font-size: 11px;
+  letter-spacing: 0.12em;
+  margin-bottom: 20px;
+  font-weight: 500;
+  position: relative;
+}
+.page-header h1 {
+  font-family: 'Noto Serif JP', serif;
+  font-size: clamp(26px, 5vw, 42px);
+  font-weight: 700;
+  line-height: 1.35;
+  position: relative;
+  margin-bottom: 16px;
+}
+.page-header h1 span {
+  color: var(--amber-light);
+}
+.header-sub {
+  color: rgba(255,255,255,0.7);
+  font-size: 14px;
+  position: relative;
+  max-width: 500px;
+  margin: 0 auto 32px;
+}
+.header-pills {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  position: relative;
+}
+.header-pills span {
+  background: rgba(255,255,255,0.1);
+  border: 1px solid rgba(255,255,255,0.2);
+  color: rgba(255,255,255,0.85);
+  padding: 5px 14px;
+  border-radius: 20px;
+  font-size: 12px;
+}
+
+/* ─── TOC ─── */
+.toc {
+  background: var(--white);
+  border-left: 4px solid var(--amber);
+  margin: 32px auto;
+  max-width: 780px;
+  padding: 24px 28px;
+  border-radius: 0 8px 8px 0;
+}
+.toc h3 {
+  color: var(--navy);
+  font-size: 13px;
+  letter-spacing: 0.08em;
+  margin-bottom: 14px;
+  font-weight: 700;
+}
+.toc ol {
+  list-style: none;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px 16px;
+}
+.toc li { font-size: 13px; }
+.toc a {
+  color: var(--navy-light);
+  text-decoration: none;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.toc a:hover { color: var(--amber); }
+.toc-num {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 20px; height: 20px;
+  background: var(--navy);
+  color: var(--white);
+  border-radius: 50%;
+  font-size: 11px;
+  flex-shrink: 0;
+}
+
+/* ─── Sections ─── */
+.section {
+  max-width: 780px;
+  margin: 0 auto 40px;
+  padding: 0 20px;
+}
+.section-label {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 20px;
+}
+.section-num {
+  width: 36px; height: 36px;
+  background: var(--navy);
+  color: var(--white);
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 14px;
+  font-weight: 700;
+  flex-shrink: 0;
+}
+.section-title {
+  font-family: 'Noto Serif JP', serif;
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--navy);
+}
+
+/* ─── Cards ─── */
+.card {
+  background: var(--white);
+  border-radius: 12px;
+  padding: 24px;
+  margin-bottom: 16px;
+  box-shadow: 0 1px 6px rgba(26,39,68,0.07);
+}
+.card-amber {
+  border-top: 3px solid var(--amber);
+}
+.card-navy {
+  border-top: 3px solid var(--navy);
+}
+.card-teal {
+  border-top: 3px solid var(--teal);
+}
+.card-red {
+  border-left: 4px solid var(--red);
+  background: var(--red-light);
+}
+.card-green {
+  border-left: 4px solid var(--green);
+  background: var(--green-light);
+}
+
+/* ─── Alert / Info box ─── */
+.alert {
+  padding: 16px 20px;
+  border-radius: 8px;
+  margin-bottom: 16px;
+  font-size: 14px;
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+}
+.alert-icon {
+  width: 22px;
+  flex-shrink: 0;
+  margin-top: 1px;
+}
+.alert-warn {
+  background: var(--red-light);
+  border: 1px solid rgba(192,57,43,0.25);
+  color: #8b1a12;
+}
+.alert-info {
+  background: var(--teal-light);
+  border: 1px solid rgba(42,128,128,0.25);
+  color: #1a5555;
+}
+.alert-tip {
+  background: var(--amber-pale);
+  border: 1px solid rgba(232,160,32,0.3);
+  color: #7a4e00;
+}
+
+/* ─── Flow Chart ─── */
+.flow {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}
+.flow-step {
+  display: flex;
+  align-items: flex-start;
+  gap: 16px;
+}
+.flow-left {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  flex-shrink: 0;
+  width: 44px;
+}
+.flow-dot {
+  width: 44px; height: 44px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  font-size: 15px;
+  color: var(--white);
+  flex-shrink: 0;
+  z-index: 1;
+}
+.flow-line {
+  width: 2px;
+  flex: 1;
+  min-height: 24px;
+  background: var(--gray-200);
+  margin: 0;
+}
+.flow-content {
+  flex: 1;
+  padding-bottom: 28px;
+}
+.flow-content h4 {
+  font-weight: 700;
+  color: var(--navy);
+  margin-bottom: 4px;
+  font-size: 15px;
+}
+.flow-content p, .flow-content ul {
+  color: var(--gray-700);
+  font-size: 13.5px;
+}
+.flow-content ul { padding-left: 16px; }
+.flow-badge {
+  display: inline-block;
+  font-size: 11px;
+  padding: 2px 8px;
+  border-radius: 10px;
+  margin-bottom: 6px;
+  font-weight: 500;
+}
+
+/* ─── Comparison Grid ─── */
+.compare-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+.compare-col {
+  background: var(--white);
+  border-radius: 10px;
+  padding: 20px;
+  box-shadow: 0 1px 4px rgba(26,39,68,0.07);
+}
+.compare-col h4 {
+  font-size: 13px;
+  font-weight: 700;
+  margin-bottom: 12px;
+  padding-bottom: 10px;
+  border-bottom: 2px solid;
+}
+.compare-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  margin-bottom: 10px;
+  font-size: 13px;
+}
+.compare-label {
+  color: var(--gray-400);
+  font-size: 11px;
+  min-width: 52px;
+  flex-shrink: 0;
+  line-height: 1.5;
+}
+.compare-val {
+  color: var(--text);
+  font-weight: 500;
+  line-height: 1.5;
+}
+
+/* ─── Calculator ─── */
+.calc-box {
+  background: var(--navy);
+  color: var(--white);
+  border-radius: 12px;
+  padding: 28px;
+}
+.calc-box h4 {
+  font-family: 'Noto Serif JP', serif;
+  font-size: 17px;
+  margin-bottom: 20px;
+  color: var(--amber-light);
+}
+.calc-input-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 16px;
+  flex-wrap: wrap;
+}
+.calc-input-row label {
+  font-size: 13px;
+  color: rgba(255,255,255,0.8);
+  min-width: 170px;
+}
+.calc-input-row input {
+  background: rgba(255,255,255,0.12);
+  border: 1px solid rgba(255,255,255,0.2);
+  border-radius: 6px;
+  color: var(--white);
+  padding: 8px 12px;
+  font-size: 15px;
+  width: 140px;
+  font-family: inherit;
+}
+.calc-input-row input:focus {
+  outline: none;
+  border-color: var(--amber);
+}
+.calc-result {
+  background: rgba(232,160,32,0.15);
+  border: 1px solid rgba(232,160,32,0.35);
+  border-radius: 8px;
+  padding: 16px 20px;
+  margin-top: 20px;
+}
+.calc-result-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 8px;
+  font-size: 14px;
+  color: rgba(255,255,255,0.85);
+}
+.calc-result-row.total {
+  border-top: 1px solid rgba(232,160,32,0.3);
+  padding-top: 10px;
+  margin-top: 6px;
+  font-size: 16px;
+  color: var(--amber-light);
+  font-weight: 700;
+}
+.calc-result-val {
+  font-weight: 700;
+}
+.calc-formula {
+  background: rgba(255,255,255,0.08);
+  border-radius: 6px;
+  padding: 12px 16px;
+  font-size: 13px;
+  color: rgba(255,255,255,0.7);
+  margin-bottom: 20px;
+  font-family: monospace;
+  line-height: 2;
+}
+
+/* ─── Timeline ─── */
+.timeline {
+  position: relative;
+  padding-left: 0;
+}
+.timeline-track {
+  position: relative;
+  height: 60px;
+  background: var(--gray-100);
+  border-radius: 30px;
+  border: 2px solid var(--gray-200);
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+  margin-bottom: 8px;
+}
+.timeline-seg {
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--white);
+}
+.tl-paid { background: var(--teal); width: 15%; }
+.tl-unpaid { background: var(--red); width: 10%; }
+.tl-kyushoku { background: var(--navy-mid); width: 35%; }
+.tl-hatanki { background: var(--amber); width: 40%; }
+.timeline-labels {
+  display: grid;
+  grid-template-columns: 15% 10% 75%;
+  font-size: 11px;
+  color: var(--gray-700);
+  gap: 4px;
+}
+.timeline-legend {
+  display: flex;
+  gap: 16px;
+  flex-wrap: wrap;
+  margin-top: 12px;
+}
+.tl-legend-item {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  color: var(--gray-700);
+}
+.tl-dot {
+  width: 12px; height: 12px;
+  border-radius: 2px;
+  flex-shrink: 0;
+}
+
+/* ─── Stat Cards ─── */
+.stat-row {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+  margin-bottom: 16px;
+}
+.stat-card {
+  background: var(--white);
+  border-radius: 10px;
+  padding: 20px 16px;
+  text-align: center;
+  box-shadow: 0 1px 4px rgba(26,39,68,0.07);
+}
+.stat-num {
+  font-family: 'Noto Serif JP', serif;
+  font-size: 28px;
+  font-weight: 700;
+  color: var(--navy);
+  display: block;
+  margin-bottom: 4px;
+  line-height: 1;
+}
+.stat-unit { font-size: 14px; }
+.stat-label {
+  font-size: 11px;
+  color: var(--gray-400);
+  margin-top: 4px;
+}
+
+/* ─── Condition List ─── */
+.condition-list {
+  counter-reset: cond;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.condition-list li {
+  counter-increment: cond;
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  background: var(--white);
+  border-radius: 8px;
+  padding: 14px 16px;
+  box-shadow: 0 1px 4px rgba(26,39,68,0.06);
+}
+.condition-list li::before {
+  content: counter(cond);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px; height: 28px;
+  border-radius: 50%;
+  background: var(--navy);
+  color: var(--white);
+  font-size: 13px;
+  font-weight: 700;
+  flex-shrink: 0;
+}
+.cond-title {
+  font-weight: 700;
+  color: var(--navy);
+  font-size: 14px;
+  margin-bottom: 2px;
+}
+.cond-detail { font-size: 13px; color: var(--gray-700); }
+
+/* ─── SVG Icons ─── */
+.icon {
+  display: inline-block;
+  vertical-align: middle;
+}
+
+/* ─── Divider ─── */
+.divider {
+  max-width: 780px;
+  margin: 0 auto 40px;
+  padding: 0 20px;
+}
+.divider-line {
+  border: none;
+  border-top: 1px solid var(--gray-200);
+  margin-bottom: 0;
+}
+
+/* ─── Section Header Band ─── */
+.section-band {
+  background: var(--navy);
+  color: var(--white);
+  padding: 20px 28px;
+  border-radius: 10px;
+  margin-bottom: 20px;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+.section-band-icon {
+  width: 44px; height: 44px;
+  background: rgba(232,160,32,0.2);
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+.section-band-text h3 {
+  font-family: 'Noto Serif JP', serif;
+  font-size: 18px;
+  margin-bottom: 2px;
+}
+.section-band-text p {
+  font-size: 12px;
+  color: rgba(255,255,255,0.65);
+}
+
+/* ─── Trap list (pitfalls) ─── */
+.trap-list {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+.trap-item {
+  background: var(--white);
+  border-radius: 10px;
+  padding: 18px 20px;
+  box-shadow: 0 1px 4px rgba(26,39,68,0.07);
+  border-left: 4px solid;
+  display: flex;
+  gap: 14px;
+  align-items: flex-start;
+}
+.trap-badge {
+  font-size: 11px;
+  font-weight: 700;
+  padding: 2px 8px;
+  border-radius: 10px;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+.trap-body h5 {
+  font-weight: 700;
+  color: var(--navy);
+  margin-bottom: 4px;
+  font-size: 14px;
+}
+.trap-body p { font-size: 13px; color: var(--gray-700); }
+
+/* ─── Staff Note ─── */
+.staff-note {
+  background: var(--navy);
+  color: var(--white);
+  border-radius: 12px;
+  padding: 28px;
+  margin-top: 8px;
+}
+.staff-note h4 {
+  font-family: 'Noto Serif JP', serif;
+  color: var(--amber-light);
+  margin-bottom: 16px;
+  font-size: 16px;
+}
+.staff-note ul {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.staff-note li {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  font-size: 13.5px;
+  color: rgba(255,255,255,0.85);
+}
+.staff-note li::before {
+  content: '→';
+  color: var(--amber);
+  font-weight: 700;
+  flex-shrink: 0;
+}
+
+/* ─── Sources ─── */
+.sources {
+  max-width: 780px;
+  margin: 0 auto 60px;
+  padding: 0 20px;
+}
+.sources-inner {
+  background: var(--gray-100);
+  border-radius: 10px;
+  padding: 24px;
+  border: 1px solid var(--gray-200);
+}
+.sources-inner h4 {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--gray-400);
+  letter-spacing: 0.08em;
+  margin-bottom: 14px;
+}
+.sources-inner ul {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.sources-inner li { font-size: 13px; }
+.sources-inner a {
+  color: var(--navy-light);
+  word-break: break-all;
+}
+.sources-inner a:hover { color: var(--amber); }
+
+/* ─── Footer ─── */
+.page-footer {
+  background: var(--navy);
+  color: rgba(255,255,255,0.5);
+  text-align: center;
+  padding: 24px;
+  font-size: 12px;
+}
+
+/* ─── Utility ─── */
+.mb-8 { margin-bottom: 8px; }
+.mb-12 { margin-bottom: 12px; }
+.mb-16 { margin-bottom: 16px; }
+.mb-20 { margin-bottom: 20px; }
+.text-small { font-size: 12px; }
+.text-muted { color: var(--gray-400); }
+.fw-700 { font-weight: 700; }
+.highlight { background: var(--amber-pale); border-radius: 4px; padding: 0 4px; font-weight: 700; color: #7a4e00; }
+
+/* ─── Scroll animation ─── */
+.fade-in {
+  opacity: 0;
+  transform: translateY(20px);
+  transition: opacity 0.55s ease, transform 0.55s ease;
+}
+.fade-in.visible {
+  opacity: 1;
+  transform: none;
+}
+
+@media (max-width: 600px) {
+  .toc ol { grid-template-columns: 1fr; }
+  .compare-grid { grid-template-columns: 1fr; }
+  .stat-row { grid-template-columns: 1fr; }
+  .calc-input-row { flex-direction: column; align-items: flex-start; }
+  .calc-input-row input { width: 100%; }
+}
+</style>
+</head>
+<body>
+
+<!-- ===== HEADER ===== -->
+<div class="page-header">
+  <div class="header-tag">制度解説</div>
+  <h1>休職・<span>傷病手当金</span>・<br><span>リワーク</span><br>完全ガイド</h1>
+  <p class="header-sub">働けなくなったとき、雇用と生計はどう守られるのか。そして、どう職場に戻るのか。制度の全体構造を理解する。</p>
+  <div class="header-pills">
+    <span>健康保険法 第99条</span>
+    <span>2022年法改正対応</span>
+    <span>私傷病休職</span>
+    <span>リワーク4種類</span>
+    <span>福祉サービス費用</span>
+  </div>
+</div>
+
+<!-- ===== TOC ===== -->
+<div class="toc fade-in">
+  <h3>▶ このページの構成</h3>
+  <ol>
+    <li><a href="javascript:void(0)" data-target="s0"><span class="toc-num">0</span> そもそもなぜ制度が必要か</a></li>
+    <li><a href="javascript:void(0)" data-target="s1"><span class="toc-num">1</span> 休職とは何か：全体マップ</a></li>
+    <li><a href="javascript:void(0)" data-target="s2"><span class="toc-num">2</span> 休職制度の流れ</a></li>
+    <li><a href="javascript:void(0)" data-target="s2b"><span class="toc-num" style="background:var(--gray-700);">+</span> 復職・退職・再休職の統計</a></li>
+    <li><a href="javascript:void(0)" data-target="s3"><span class="toc-num">3</span> 傷病手当金の仕組み</a></li>
+    <li><a href="javascript:void(0)" data-target="s4"><span class="toc-num">4</span> 金額の計算方法</a></li>
+    <li><a href="javascript:void(0)" data-target="s5"><span class="toc-num">5</span> 申請の流れ</a></li>
+    <li><a href="javascript:void(0)" data-target="s6"><span class="toc-num">6</span> 落とし穴と注意点</a></li>
+    <li><a href="javascript:void(0)" data-target="s7"><span class="toc-num">7</span> スタッフが知るべきポイント</a></li>
+    <li><a href="javascript:void(0)" data-target="s8"><span class="toc-num">8</span> リワーク支援：4つの選択肢</a></li>
+    <li><a href="javascript:void(0)" data-target="s9"><span class="toc-num">9</span> 通常支援 vs リワーク支援の違い</a></li>
+    <li><a href="javascript:void(0)" data-target="s10"><span class="toc-num">10</span> 復職だけがゴールではない</a></li>
+  </ol>
+</div>
+
+<!-- ===== SECTION 0: なぜ必要か ===== -->
+<div class="section fade-in" id="s0">
+  <div class="section-label">
+    <div class="section-num">0</div>
+    <div class="section-title">そもそも、なぜこの制度が必要か</div>
+  </div>
+
+  <div class="card card-amber mb-16">
+    <p style="font-size:15px; line-height:1.9;">
+      病気やメンタル不調で突然働けなくなったとき、<strong>「解雇」と「収入ゼロ」</strong>という2つのリスクが同時に発生します。<br>
+      日本の制度は、この2つに対してそれぞれ別の仕組みで対応しています。
+    </p>
+  </div>
+
+  <div class="compare-grid">
+    <div class="compare-col">
+      <h4 style="color: var(--navy); border-color: var(--navy);">
+        <svg class="icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="margin-right:6px;"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"/></svg>
+        リスク① 解雇される
+      </h4>
+      <div class="compare-row">
+        <div class="compare-label">問題</div>
+        <div class="compare-val">病気での欠勤が続くと、理論上は「労務不提供」として解雇の対象になりうる</div>
+      </div>
+      <div class="compare-row">
+        <div class="compare-label">対策</div>
+        <div class="compare-val">就業規則に定める<strong>休職制度</strong><br>→ 雇用を維持したまま休める期間を確保</div>
+      </div>
+    </div>
+    <div class="compare-col">
+      <h4 style="color: var(--red); border-color: var(--red);">
+        <svg class="icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="margin-right:6px;"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+        リスク② 収入がなくなる
+      </h4>
+      <div class="compare-row">
+        <div class="compare-label">問題</div>
+        <div class="compare-val">休職中は原則として給与が支払われない（ノーワーク・ノーペイ原則）</div>
+      </div>
+      <div class="compare-row">
+        <div class="compare-label">対策</div>
+        <div class="compare-val">健康保険の<strong>傷病手当金</strong><br>→ 給与の約2/3を最長1年6ヵ月支給</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="alert alert-info mt-16" style="margin-top:16px;">
+    <svg class="alert-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
+    <div><strong>就労移行支援の文脈で重要：</strong> 精神・発達障害のある方が病気を理由に休職する場合、この2つの制度が「安全に休んで回復する」ことを支える基盤になります。スタッフはその仕組みを正確に理解しておく必要があります。</div>
+  </div>
+</div>
+
+<hr class="divider-line" style="max-width:780px; margin: 0 auto 40px; padding: 0 20px;">
+
+<!-- ===== SECTION 1: 全体マップ ===== -->
+<div class="section fade-in" id="s1">
+  <div class="section-label">
+    <div class="section-num">1</div>
+    <div class="section-title">休職とは何か：制度の全体マップ</div>
+  </div>
+
+  <div class="card card-navy mb-16">
+    <p class="mb-12"><strong style="color:var(--navy);">休職とは？</strong></p>
+    <p style="font-size:14px; line-height:1.9;">
+      会社が従業員に対して「労働契約を維持したまま、一定期間の就業を免除する」ことです。<br>
+      重要なのは、<span class="highlight">法律で義務付けられた制度ではない</span>という点。あくまでも<strong>会社が就業規則に定めることで初めて存在する制度</strong>です。
+    </p>
+  </div>
+
+  <div class="stat-row">
+    <div class="stat-card">
+      <span class="stat-num">3<span class="stat-unit">ヵ月〜</span></span>
+      <div class="stat-label">一般的な休職期間の下限<br>（勤続年数により異なる）</div>
+    </div>
+    <div class="stat-card">
+      <span class="stat-num">2<span class="stat-unit">年</span></span>
+      <div class="stat-label">大企業での休職期間の上限<br>（就業規則による）</div>
+    </div>
+    <div class="stat-card">
+      <span class="stat-num">無給</span>
+      <div class="stat-label">休職中の給与<br>（大多数の企業）</div>
+    </div>
+  </div>
+
+  <!-- Timeline bar -->
+  <div class="card mt-16" style="margin-top:16px;">
+    <p class="mb-12 fw-700" style="font-size:14px; color:var(--navy);">休職に至るまでの典型的な流れ（収入の変化）</p>
+    <div class="timeline-track">
+      <div class="timeline-seg tl-paid" style="font-size:10px; padding:4px;">有給休暇</div>
+      <div class="timeline-seg tl-unpaid" style="font-size:10px; padding:4px; white-space:nowrap;">欠勤<br>（無給）</div>
+      <div class="timeline-seg tl-kyushoku" style="font-size:10px; padding:4px; position:relative;">
+        休職期間（無給）
+        <div style="position:absolute; top:0; right:0; bottom:0; left:0; display:flex; align-items:center; justify-content:center; background:rgba(232,160,32,0.25); border-left:2px dashed var(--amber);">
+          <span style="font-size:10px; color:var(--amber-light); font-weight:700;">傷病手当金が支給される期間</span>
+        </div>
+      </div>
+      <div class="timeline-seg" style="width:0;"></div>
+    </div>
+    <div style="margin-top:10px;">
+      <div class="alert alert-tip" style="margin-bottom:8px; padding:10px 14px; font-size:12.5px;">
+        <svg class="alert-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width:18px;"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87L18.18 21 12 17.77 5.82 21 7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+        <div><strong>ポイント：</strong> 傷病手当金は「有給消化期間」ではなく「労務不能状態」が3日続いた後の4日目から始まります。有給中でも待機期間（3日）は成立します。</div>
+      </div>
+    </div>
+    <div class="timeline-legend">
+      <div class="tl-legend-item"><div class="tl-dot" style="background:var(--teal);"></div>有給休暇（給与満額）</div>
+      <div class="tl-legend-item"><div class="tl-dot" style="background:var(--red);"></div>欠勤（無給）</div>
+      <div class="tl-legend-item"><div class="tl-dot" style="background:var(--navy-mid);"></div>休職（無給）</div>
+      <div class="tl-legend-item"><div class="tl-dot" style="background:var(--amber);"></div>傷病手当金の対象</div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== SECTION 2: 休職の流れ ===== -->
+<div class="section fade-in" id="s2">
+  <div class="section-label">
+    <div class="section-num">2</div>
+    <div class="section-title">休職制度の流れ：発症から復職まで</div>
+  </div>
+
+  <div class="card mb-16">
+    <div class="flow">
+
+      <div class="flow-step">
+        <div class="flow-left">
+          <div class="flow-dot" style="background:var(--teal);">1</div>
+          <div class="flow-line"></div>
+        </div>
+        <div class="flow-content">
+          <div class="flow-badge" style="background:var(--teal-light); color:var(--teal);">発症・欠勤開始</div>
+          <h4>体調不良による欠勤</h4>
+          <p>まず有給休暇を使う。有給が尽きると「欠勤」扱いになり、原則として無給になる。</p>
+        </div>
+      </div>
+
+      <div class="flow-step">
+        <div class="flow-left">
+          <div class="flow-dot" style="background:var(--navy-light);">2</div>
+          <div class="flow-line"></div>
+        </div>
+        <div class="flow-content">
+          <div class="flow-badge" style="background:var(--amber-pale); color:#7a4e00;">必須書類</div>
+          <h4>医師の診断書を取得</h4>
+          <p>主治医から「療養のため就業不可」という内容の診断書を取得する。病名のみでなく<strong>就業の可否</strong>が明記されていることが重要。</p>
+        </div>
+      </div>
+
+      <div class="flow-step">
+        <div class="flow-left">
+          <div class="flow-dot" style="background:var(--navy);">3</div>
+          <div class="flow-line"></div>
+        </div>
+        <div class="flow-content">
+          <div class="flow-badge" style="background:var(--gray-100); color:var(--gray-700);">会社判断</div>
+          <h4>会社が休職を命じる（休職辞令）</h4>
+          <p>就業規則の要件に該当するか確認した上で、会社が「休職命令書」を発行。<br>
+          <span class="text-small text-muted">※ 労働者が「申し出る」のではなく、会社が「命じる」形が法的に正確。ただし申請制を設ける企業もある。</span></p>
+        </div>
+      </div>
+
+      <div class="flow-step">
+        <div class="flow-left">
+          <div class="flow-dot" style="background:var(--amber);">4</div>
+          <div class="flow-line"></div>
+        </div>
+        <div class="flow-content">
+          <div class="flow-badge" style="background:var(--amber-pale); color:#7a4e00;">休職期間中</div>
+          <h4>療養専念・月1回の状況報告</h4>
+          <p>休職中は療養に専念する義務がある。会社は月1回程度の状況確認を求めることが多い。<strong>傷病手当金の申請も並行して行う。</strong></p>
+        </div>
+      </div>
+
+      <div class="flow-step">
+        <div class="flow-left">
+          <div class="flow-dot" style="background:var(--green);">5</div>
+          <div class="flow-line"></div>
+        </div>
+        <div class="flow-content">
+          <div class="flow-badge" style="background:var(--green-light); color:var(--green);">判定</div>
+          <h4>復職可否の判断</h4>
+          <p>主治医の診断書＋産業医の意見書＋会社の判断により復職可否を決定。<br>
+          「通常業務を支障なく遂行できる」状態が復職の目安。</p>
+        </div>
+      </div>
+
+      <div class="flow-step">
+        <div class="flow-left">
+          <div class="flow-dot" style="background:var(--teal);">6a</div>
+        </div>
+        <div class="flow-content" style="padding-bottom:0;">
+          <div class="flow-badge" style="background:var(--teal-light); color:var(--teal);">復職</div>
+          <h4>段階的復職</h4>
+          <p>時短勤務や軽作業から開始するリハビリ勤務が推奨される。</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- 元の職場への復帰 -->
+    <div style="margin-top:20px; padding-top:20px; border-top:1px solid var(--gray-200);">
+      <p style="font-size:13px; font-weight:700; color:var(--navy); margin-bottom:12px;">復職先はどこか：元の部署に戻るのが原則</p>
+      <div style="background:var(--gray-100); border-radius:10px; padding:16px 18px; margin-bottom:12px; font-size:13.5px; line-height:1.9; color:var(--text);">
+        復職は原則として<strong>「休職前と同一または同等の業務・職場への復帰」</strong>が基本とされています（厚労省 職場復帰支援の手引き）。会社側が一方的に降格・配置転換することは原則できません。
+      </div>
+      <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-bottom:12px;">
+        <div style="background:var(--navy); border-radius:8px; padding:14px; text-align:center;">
+          <div style="font-size:11px; color:rgba(255,255,255,0.65); margin-bottom:4px;">メンタル不調による休職後<br>「元の職場に復帰する者が多い」</div>
+          <div style="font-family:'Noto Serif JP', serif; font-size:30px; font-weight:700; color:var(--amber-light); line-height:1;">74.1<span style="font-size:16px;">%</span></div>
+          <div style="font-size:10px; color:rgba(255,255,255,0.5); margin-top:4px;">JILPT 2012年調査</div>
+        </div>
+        <div style="background:var(--gray-100); border-radius:8px; padding:14px; text-align:center; border:1px solid var(--gray-200);">
+          <div style="font-size:11px; color:var(--gray-400); margin-bottom:4px;">身体疾患による休職後<br>「元の職場に復帰する者が多い」</div>
+          <div style="font-family:'Noto Serif JP', serif; font-size:30px; font-weight:700; color:var(--navy); line-height:1;">91.7<span style="font-size:16px;">%</span></div>
+          <div style="font-size:10px; color:var(--gray-400); margin-top:4px;">JILPT 2012年調査</div>
+        </div>
+      </div>
+      <div style="background:var(--amber-pale); border-radius:8px; padding:12px 14px; font-size:12.5px; margin-bottom:12px;">
+        <strong style="color:#7a4e00;">配置転換の難しさ：</strong>
+        <span style="color:var(--text);">「負担軽減のための異動」が「窓際・降格人事」と受け取られて勤労意欲の低下を招いた経験が精神科医等の調査で41.1%。一方で、発症要因となった職場環境のまま戻ることは再発リスクを高める。どちらも一長一短があり、本人・主治医・産業医・会社の十分な協議が必要。</span>
+      </div>
+      <div class="alert alert-info" style="margin-bottom:12px;">
+        <svg class="alert-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+        <div><strong>再発を繰り返すほど配置転換が増える：</strong> 再発回数が増えるほど「別の職場に異動する者がいる」割合が高くなるというデータもある。つまり環境調整は再発後の対応として後手に回りやすく、最初の復職時から環境と本人の両面を整えることが重要。</div>
+      </div>
+    </div>
+
+    <div style="padding-top:12px; border-top:1px solid var(--gray-200);">
+      <div class="alert alert-warn" style="margin-bottom:0;">
+        <svg class="alert-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+        <div><strong>休職期間が満了しても回復しない場合：</strong> 多くの就業規則では「休職期間満了＝自動退職（自然退職）」と定められています。解雇ではありませんが、雇用が終了します。これは会社の"解雇猶予"期間が終わったことを意味します。</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== SECTION 2.5: 予後データ ===== -->
+<div class="section fade-in" id="s2b">
+  <div class="section-band" style="background: #3d2a5a;">
+    <div class="section-band-icon" style="background:rgba(255,255,255,0.15);">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#f5c050" stroke-width="2"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+    </div>
+    <div class="section-band-text">
+      <h3>休職後の現実：復職・退職・再休職の統計</h3>
+      <p>「復職できればゴール」ではない。データが示す厳しい実態を知る。</p>
+    </div>
+  </div>
+
+  <!-- 冒頭の注意書き -->
+  <div class="alert alert-tip mb-16">
+    <svg class="alert-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+    <div>以下のデータはメンタルヘルス不調による休職を対象としたもので、対象企業・調査方法により数値は異なります。傾向として把握することが重要です。</div>
+  </div>
+
+  <!-- 3つのフェーズの統計 -->
+  <p class="mb-12 fw-700" style="color:var(--navy);">フェーズ別で見る休職後の行方</p>
+
+  <!-- フェーズ①：休職中 -->
+  <div style="background:var(--white); border-radius:12px; margin-bottom:12px; box-shadow:0 1px 6px rgba(26,39,68,0.08); overflow:hidden;">
+    <div style="background:#3d2a5a; padding:12px 20px; display:flex; align-items:center; gap:10px;">
+      <div style="background:rgba(255,255,255,0.2); border-radius:6px; padding:4px 10px; font-size:11px; font-weight:700; color:rgba(255,255,255,0.9);">フェーズ①</div>
+      <div style="color:var(--white); font-size:14px; font-weight:700;">休職期間中の実態</div>
+    </div>
+    <div style="padding:18px 20px;">
+      <div style="display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-bottom:14px;">
+        <div style="text-align:center; background:var(--gray-100); border-radius:8px; padding:16px 12px;">
+          <div style="font-family:'Noto Serif JP', serif; font-size:32px; font-weight:700; color:#3d2a5a; line-height:1;">約51.9<span style="font-size:16px;">%</span></div>
+          <div style="font-size:12px; color:var(--gray-700); margin-top:6px; line-height:1.5;">復職できた<br>（過去3年間の平均）</div>
+        </div>
+        <div style="text-align:center; background:var(--red-light); border-radius:8px; padding:16px 12px;">
+          <div style="font-family:'Noto Serif JP', serif; font-size:32px; font-weight:700; color:var(--red); line-height:1;">約42.3<span style="font-size:16px;">%</span></div>
+          <div style="font-size:12px; color:var(--gray-700); margin-top:6px; line-height:1.5;">休職中または<br>復職後に退職</div>
+        </div>
+      </div>
+      <div style="background:var(--gray-100); border-radius:8px; padding:12px 14px; font-size:12.5px;">
+        <div style="font-weight:700; color:var(--navy); margin-bottom:4px;">注目：休職期間の上限と退職率の関係</div>
+        <div style="color:var(--gray-700); line-height:1.9;">
+          上限3ヵ月以内の企業では退職率 <strong style="color:var(--red);">59.3%</strong><br>
+          上限2年6ヵ月超〜3年の企業では退職率 <strong style="color:var(--green);">29.8%</strong><br>
+          <span style="color:var(--gray-400); font-size:11px;">→ 休職期間が長く確保されているほど、復職の可能性が高まる</span>
+        </div>
+      </div>
+      <div style="margin-top:8px; font-size:11px; color:var(--gray-400);">出典：労働政策研究・研修機構（JILPT）2012年調査・5,904社回答</div>
+    </div>
+  </div>
+
+  <!-- フェーズ②：復職後 -->
+  <div style="background:var(--white); border-radius:12px; margin-bottom:12px; box-shadow:0 1px 6px rgba(26,39,68,0.08); overflow:hidden;">
+    <div style="background:var(--navy-mid); padding:12px 20px; display:flex; align-items:center; gap:10px;">
+      <div style="background:rgba(255,255,255,0.2); border-radius:6px; padding:4px 10px; font-size:11px; font-weight:700; color:rgba(255,255,255,0.9);">フェーズ②</div>
+      <div style="color:var(--white); font-size:14px; font-weight:700;">復職後の再休職リスク</div>
+    </div>
+    <div style="padding:18px 20px;">
+      <div style="display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-bottom:14px;">
+        <div style="text-align:center; background:var(--amber-pale); border-radius:8px; padding:16px 12px;">
+          <div style="font-size:11px; color:var(--gray-400); margin-bottom:4px;">復職しても</div>
+          <div style="font-family:'Noto Serif JP', serif; font-size:32px; font-weight:700; color:#7a4e00; line-height:1;">約5割</div>
+          <div style="font-size:12px; color:var(--gray-700); margin-top:6px; line-height:1.5;">5年以内に<br>再発・再休職</div>
+        </div>
+        <div style="background:var(--red-light); border-radius:8px; padding:16px 12px; display:flex; align-items:center; justify-content:center;">
+          <div style="font-size:13px; color:#8b1a12; line-height:1.8; text-align:center;">
+            再休職を繰り返すほど<br>休業期間が<strong>長期化</strong>する傾向があり、<br>回復に要するコストも増大する
+          </div>
+        </div>
+      </div>
+      <div style="background:var(--red-light); border-radius:8px; padding:12px 14px; font-size:12.5px; color:#8b1a12;">
+        復職しても<strong>過半数が1年未満で再び休職</strong>している。「いったん復帰」しても短期で再び倒れるケースが多く、復職直後の環境調整と継続支援の重要性を示している。
+      </div>
+      <div style="margin-top:8px; font-size:11px; color:var(--gray-400);">出典：平成28年度「主治医と産業医の連携に関する有効な手法の提案に関する研究」（厚労省）</div>
+    </div>
+  </div>
+
+  <!-- フェーズ③：退職後の進路 -->
+  <div style="background:var(--white); border-radius:12px; margin-bottom:16px; box-shadow:0 1px 6px rgba(26,39,68,0.08); overflow:hidden;">
+    <div style="background:var(--gray-700); padding:12px 20px; display:flex; align-items:center; gap:10px;">
+      <div style="background:rgba(255,255,255,0.2); border-radius:6px; padding:4px 10px; font-size:11px; font-weight:700; color:rgba(255,255,255,0.9);">フェーズ③</div>
+      <div style="color:var(--white); font-size:14px; font-weight:700;">退職後の進路：キャリアへの長期的影響</div>
+    </div>
+    <div style="padding:18px 20px;">
+      <div style="display:grid; grid-template-columns:1fr 1fr 1fr; gap:10px; margin-bottom:14px;">
+        <div style="text-align:center; background:var(--gray-100); border-radius:8px; padding:14px 8px;">
+          <div style="font-size:11px; color:var(--gray-400); margin-bottom:4px;">休職後に退職した人のうち</div>
+          <div style="font-family:'Noto Serif JP', serif; font-size:24px; font-weight:700; color:var(--navy);">約3割</div>
+          <div style="font-size:11px; color:var(--gray-700); margin-top:4px; line-height:1.5;">精神障害者<br>保健福祉手帳を取得</div>
+        </div>
+        <div style="text-align:center; background:var(--gray-100); border-radius:8px; padding:14px 8px;">
+          <div style="font-size:11px; color:var(--gray-400); margin-bottom:4px;">復職・転職者の</div>
+          <div style="font-family:'Noto Serif JP', serif; font-size:24px; font-weight:700; color:var(--navy);">約1割</div>
+          <div style="font-size:11px; color:var(--gray-700); margin-top:4px; line-height:1.5;">雇用形態が<br>非正規に変化</div>
+        </div>
+        <div style="text-align:center; background:var(--amber-pale); border-radius:8px; padding:14px 8px;">
+          <div style="font-size:11px; color:var(--gray-400); margin-bottom:4px;">20代では</div>
+          <div style="font-family:'Noto Serif JP', serif; font-size:24px; font-weight:700; color:#7a4e00;">約7割</div>
+          <div style="font-size:11px; color:var(--gray-700); margin-top:4px; line-height:1.5;">休職後に<br>退職（全年代は約5割）</div>
+        </div>
+      </div>
+      <div style="background:var(--gray-100); border-radius:8px; padding:12px 14px; font-size:12.5px; color:var(--gray-700);">
+        手帳取得後の就労パターンは多様化しており、約10人に1人が障害者雇用枠、約6人に1人が障害を開示せずに一般枠で就労（クローズ就労）という実態もある。
+      </div>
+      <div style="margin-top:8px; font-size:11px; color:var(--gray-400);">出典：レバレジーズ調査2025（n=329、民間自社調査）※自社調査のため参考値</div>
+    </div>
+  </div>
+
+  <!-- だからリワークが必要・社会的価値 -->
+  <div style="background:var(--white); border-radius:12px; margin-bottom:16px; box-shadow:0 1px 6px rgba(26,39,68,0.08); overflow:hidden;">
+    <div style="background:linear-gradient(135deg, #1a2744 0%, #3d2a5a 100%); padding:18px 22px;">
+      <div style="font-family:'Noto Serif JP', serif; font-size:17px; font-weight:700; color:var(--white); margin-bottom:4px;">
+        だから、リワーク支援が必要
+      </div>
+      <div style="font-size:12px; color:rgba(255,255,255,0.65);">個人・企業・社会の三層で見る「復職支援の価値」</div>
+    </div>
+    <div style="padding:20px;">
+
+      <!-- 論理接続文 -->
+      <div style="background:var(--amber-pale); border-left:4px solid var(--amber); border-radius:0 8px 8px 0; padding:14px 16px; margin-bottom:20px; font-size:14px; line-height:1.9; color:var(--text);">
+        ここまでのデータが示すのは「<strong>休職してもほぼ半数が退職し、復職しても半数が再休職する</strong>」という厳しい現実。では、なぜ支援なしにそれが起きるのか。そして、適切な支援があれば何が変わるのか。
+      </div>
+
+      <!-- なぜ支援なしでは失敗するか -->
+      <p style="font-size:13px; font-weight:700; color:var(--navy); margin-bottom:10px;">支援なし復職が失敗する3つの理由</p>
+      <div style="display:flex; flex-direction:column; gap:8px; margin-bottom:20px;">
+        <div style="display:flex; gap:12px; align-items:flex-start; background:var(--red-light); border-radius:8px; padding:12px 14px; font-size:13px;">
+          <div style="font-weight:700; color:var(--red); min-width:20px;">①</div>
+          <div style="color:var(--text);"><strong>「日常生活が送れる」≠「職場で働き続けられる」</strong>　主治医の復職可判断は医学的回復の証明であり、職業的適応能力の回復は別問題。静養で回復した体が、通勤・締め切り・対人関係に耐えられるかは試されていない。</div>
+        </div>
+        <div style="display:flex; gap:12px; align-items:flex-start; background:var(--red-light); border-radius:8px; padding:12px 14px; font-size:13px;">
+          <div style="font-weight:700; color:var(--red); min-width:20px;">②</div>
+          <div style="color:var(--text);"><strong>経済的・心理的プレッシャーによる「早すぎる復帰」</strong>　傷病手当金の上限が近づく不安や職場への申し訳なさが、本人を十分回復していない段階で職場に向かわせる。</div>
+        </div>
+        <div style="display:flex; gap:12px; align-items:flex-start; background:var(--red-light); border-radius:8px; padding:12px 14px; font-size:13px;">
+          <div style="font-weight:700; color:var(--red); min-width:20px;">③</div>
+          <div style="color:var(--text);"><strong>休職要因が未解決のまま、同じ環境に戻る</strong>　メンタル不調による休職後、約74%が元の職場に復帰する（JILPT）。思考パターン・ストレス対処・コミュニケーションスタイルを変えないまま、発症した環境に戻れば再発は時間の問題。配置転換も一長一短があり（→詳細はセクション2）、環境と本人の両面を整える支援が不可欠。</div>
+        </div>
+      </div>
+
+      <!-- リワークで変わること -->
+      <p style="font-size:13px; font-weight:700; color:var(--navy); margin-bottom:10px;">リワーク支援があると何が変わるか</p>
+      <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-bottom:20px;">
+        <div style="background:var(--green-light); border-radius:8px; padding:14px; font-size:13px; text-align:center;">
+          <div style="font-size:11px; color:var(--gray-400); margin-bottom:4px;">リワーク利用後<br>1年就労継続率</div>
+          <div style="font-family:'Noto Serif JP', serif; font-size:32px; font-weight:700; color:var(--green); line-height:1;">83.2<span style="font-size:16px;">%</span></div>
+          <div style="font-size:11px; color:var(--gray-700); margin-top:4px;">日本うつ病リワーク協会<br>85施設・5,014人調査</div>
+        </div>
+        <div style="background:var(--red-light); border-radius:8px; padding:14px; font-size:13px; text-align:center; display:flex; flex-direction:column; justify-content:center;">
+          <div style="font-size:12px; color:#8b1a12; font-weight:700; margin-bottom:8px;">リワーク非利用者との比較</div>
+          <div style="font-size:12.5px; color:#8b1a12; line-height:1.8;">傾向スコアマッチングで比較した結果、リワーク非利用の場合の再休職リスクは<strong>2.3倍</strong>（ハザード比2.343、p=0.001）</div>
+          <div style="font-size:10px; color:var(--gray-400); margin-top:6px;">日本うつ病リワーク協会調査Ⅱ（446人対照比較）</div>
+        </div>
+      </div>
+      <div style="background:var(--gray-100); border-radius:8px; padding:12px 14px; font-size:12.5px; color:var(--gray-700); margin-bottom:20px;">
+        リワークを経た場合と経ていない場合では、その後の就労継続性に統計的に有意な差が生じる。ただし対象・条件が異なるため、数値は傾向として把握することが重要。
+      </div>
+
+      <!-- 企業・社会コスト -->
+      <p style="font-size:13px; font-weight:700; color:var(--navy); margin-bottom:10px;">企業と社会が負う損失の規模</p>
+      <div style="display:grid; grid-template-columns:1fr 1fr 1fr; gap:10px; margin-bottom:14px;">
+        <div style="background:var(--gray-100); border-radius:8px; padding:14px 10px; text-align:center;">
+          <div style="font-size:11px; color:var(--gray-400); margin-bottom:4px;">休職者1人あたりの<br>企業負担損失</div>
+          <div style="font-family:'Noto Serif JP', serif; font-size:20px; font-weight:700; color:var(--navy); line-height:1.2;">約422万円</div>
+          <div style="font-size:10px; color:var(--gray-400); margin-top:4px;">内閣府試算<br>（年収600万・6ヵ月休職）</div>
+        </div>
+        <div style="background:var(--gray-100); border-radius:8px; padding:14px 10px; text-align:center;">
+          <div style="font-size:11px; color:var(--gray-400); margin-bottom:4px;">うつ病による<br>社会全体の経済損失</div>
+          <div style="font-family:'Noto Serif JP', serif; font-size:20px; font-weight:700; color:var(--navy); line-height:1.2;">約7,700億円</div>
+          <div style="font-size:10px; color:var(--gray-400); margin-top:4px;">厚労省2010年試算<br>（自殺含む2.7兆円）</div>
+        </div>
+        <div style="background:#fff3e0; border-radius:8px; padding:14px 10px; text-align:center;">
+          <div style="font-size:11px; color:var(--gray-400); margin-bottom:4px;">2030年の<br>推計人手不足</div>
+          <div style="font-family:'Noto Serif JP', serif; font-size:20px; font-weight:700; color:#e65100; line-height:1.2;">約644万人</div>
+          <div style="font-size:10px; color:var(--gray-400); margin-top:4px;">パーソル総合研究所<br>・中央大学（2018）</div>
+        </div>
+      </div>
+
+      <!-- 労働力不足との接続 -->
+      <div style="background:linear-gradient(135deg, #1a2744 0%, #2d3f6b 100%); border-radius:10px; padding:18px 20px; color:var(--white);">
+        <div style="font-weight:700; color:var(--amber-light); margin-bottom:10px; font-size:14px;">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="margin-right:6px; vertical-align:middle;"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+          労働力不足の時代における復職支援の社会的意義
+        </div>
+        <div style="font-size:13px; color:rgba(255,255,255,0.85); line-height:2;">
+          2030年に約644万人の人手不足が見込まれる日本において、<strong style="color:var(--amber-light);">休職者の復職支援は新規採用と同等かそれ以上の労働力確保策</strong>といえる。<br>
+          採用コスト・育成コスト・定着コストを考えれば、すでに職場経験・スキル・人間関係を持つ在籍社員を職場に戻すことは、社会・企業・個人の三方に利をもたらす。<br>
+          一方で、復職支援プログラムを<strong style="color:var(--amber-light);">策定・整備している企業はまだ少数</strong>にとどまる（厚労省調査）。制度と実態の間には依然として大きなギャップがある。
+        </div>
+        <div style="margin-top:12px; font-size:12px; color:rgba(255,255,255,0.65); line-height:1.9;">
+          就労移行支援事業所が果たす役割は、<strong style="color:rgba(255,255,255,0.85);">この「ギャップを埋める社会インフラ」</strong>の一つ。<br>
+          復職という選択肢だけでなく、障害者雇用・転職・キャリア再構築という複数の出口を持ちながら、「働くことへの接続」を支える機能を担っている。
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- スタッフへの示唆 -->
+  <div class="staff-note" style="background:#3d2a5a;">
+    <h4>
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="margin-right:8px; vertical-align:middle;"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+      このデータが示す支援上の示唆
+    </h4>
+    <ul>
+      <li>復職できたとしても「約半数が5年以内に再休職」というデータは、<strong>復職後の継続支援の重要性</strong>を示す。「復職＝支援終了」ではない。</li>
+      <li>休職期間が短い企業ほど退職率が高い。<strong>利用者が在籍する会社の休職規定の上限を早期に確認</strong>し、期間内での回復見通しを立てることが重要。</li>
+      <li>退職に至ったとしても、手帳取得・障害者雇用・就労移行支援の利用といった<strong>新たなキャリアパスへの接続</strong>が次の支援課題となる。就労移行はまさにその入口。</li>
+      <li>20代の退職率が特に高い（約7割）という点は、<strong>若年層への早期介入と長期的なキャリア支援</strong>の必要性を示している。</li>
+    </ul>
+  </div>
+</div>
+
+<!-- ===== SECTION 3: 傷病手当金 ===== -->
+<div class="section fade-in" id="s3">
+  <div class="section-band">
+    <div class="section-band-icon">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#e8a020" stroke-width="2"><path d="M12 2a10 10 0 1 0 0 20A10 10 0 0 0 12 2z"/><path d="M12 6v6l4 2"/></svg>
+    </div>
+    <div class="section-band-text">
+      <h3>傷病手当金の仕組み</h3>
+      <p>休職中の「収入ゼロ」を補う、健康保険の所得補償制度</p>
+    </div>
+  </div>
+  <div class="section-label" id="s3inner" style="display:none;"></div>
+
+  <!-- 4条件 -->
+  <p class="mb-12 fw-700" style="color:var(--navy);">支給される4つの条件（すべて満たす必要あり）</p>
+  <ul class="condition-list mb-16">
+    <li>
+      <div>
+        <div class="cond-title">健康保険の被保険者であること</div>
+        <div class="cond-detail">会社員・公務員が対象。<strong>国民健康保険（自営業者）には原則なし。</strong>パート・アルバイトでも社会保険加入なら対象。</div>
+      </div>
+    </li>
+    <li>
+      <div>
+        <div class="cond-title">業務外の病気・ケガによる療養であること</div>
+        <div class="cond-detail">業務上の事故や通勤災害は<strong>労災保険</strong>が対象。精神疾患（うつ病・適応障害等）も対象に含まれる。</div>
+      </div>
+    </li>
+    <li>
+      <div>
+        <div class="cond-title">労務不能であること（医師が証明）</div>
+        <div class="cond-detail">入院に限らず自宅療養でも可。主治医が「就業不可」と判断していることが必要。医師の署名が申請書に必要。</div>
+      </div>
+    </li>
+    <li>
+      <div>
+        <div class="cond-title">3日間連続して休み、4日目以降も休んでいること</div>
+        <div class="cond-detail">最初の3日間は「待期期間」として支給されない。この3日間には土日・祝日・有給も含まれる。</div>
+      </div>
+    </li>
+  </ul>
+
+  <!-- 待期期間図解 -->
+  <div class="card mb-16">
+    <p class="mb-12 fw-700" style="font-size:14px; color:var(--navy);">待期期間（3日）のしくみ</p>
+    <div style="display:flex; gap:4px; margin-bottom:12px; align-items:center;">
+      <div style="background:var(--red-light); border:1px solid rgba(192,57,43,0.3); border-radius:6px; padding:12px 8px; text-align:center; flex:1; font-size:12px;">
+        <div style="font-weight:700; color:var(--red); font-size:16px;">1日目</div>
+        <div style="color:var(--gray-700); font-size:11px; margin-top:4px;">待期</div>
+      </div>
+      <div style="background:var(--red-light); border:1px solid rgba(192,57,43,0.3); border-radius:6px; padding:12px 8px; text-align:center; flex:1; font-size:12px;">
+        <div style="font-weight:700; color:var(--red); font-size:16px;">2日目</div>
+        <div style="color:var(--gray-700); font-size:11px; margin-top:4px;">待期</div>
+      </div>
+      <div style="background:var(--red-light); border:1px solid rgba(192,57,43,0.3); border-radius:6px; padding:12px 8px; text-align:center; flex:1; font-size:12px;">
+        <div style="font-weight:700; color:var(--red); font-size:16px;">3日目</div>
+        <div style="color:var(--gray-700); font-size:11px; margin-top:4px;">待期完成</div>
+      </div>
+      <div style="font-size:18px; color:var(--amber);">→</div>
+      <div style="background:var(--green-light); border:1px solid rgba(46,125,82,0.3); border-radius:6px; padding:12px 8px; text-align:center; flex:1; font-size:12px;">
+        <div style="font-weight:700; color:var(--green); font-size:16px;">4日目〜</div>
+        <div style="color:var(--gray-700); font-size:11px; margin-top:4px;">支給開始</div>
+      </div>
+    </div>
+    <div class="alert alert-tip" style="margin-bottom:0; padding:10px 14px; font-size:12.5px;">
+      <svg class="alert-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width:18px;"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87L18.18 21 12 17.77 5.82 21 7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+      <div>待期中（1〜3日目）に有給を使っていても、待期は有効。土日が含まれていても連続とみなされる。</div>
+    </div>
+  </div>
+
+  <!-- 支給期間 -->
+  <div class="card card-teal mb-16">
+    <p class="mb-12 fw-700" style="color:var(--navy);">支給期間：最長1年6ヵ月（通算）</p>
+    <p style="font-size:14px; line-height:1.9; margin-bottom:12px;">
+      2022年（令和4年）の法改正で、「支給開始日から通算1年6ヵ月」の計算方式に変更されました。<br>
+      これにより、<strong>途中で職場復帰して支給が止まっても、残りの日数を後で使えます。</strong>
+    </p>
+    <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px;">
+      <div style="background:var(--teal-light); border-radius:8px; padding:14px; font-size:13px;">
+        <div style="font-weight:700; color:var(--teal); margin-bottom:6px;">改正前（〜2021年）</div>
+        <div>支給開始日から<strong>暦の1年6ヵ月後</strong>に終了。復職しても期間は消費される。</div>
+      </div>
+      <div style="background:var(--green-light); border-radius:8px; padding:14px; font-size:13px;">
+        <div style="font-weight:700; color:var(--green); margin-bottom:6px;">改正後（2022年〜）</div>
+        <div><strong>実際に受給した日数を通算</strong>して1年6ヵ月。復職中は日数が止まる。</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== SECTION 4: 金額計算 ===== -->
+<div class="section fade-in" id="s4">
+  <div class="section-label">
+    <div class="section-num">4</div>
+    <div class="section-title">傷病手当金の金額：計算方法</div>
+  </div>
+
+  <div class="calc-box mb-16">
+    <h4>
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="margin-right:8px; vertical-align:middle;"><rect x="4" y="2" width="16" height="20" rx="2"/><line x1="8" y1="9" x2="16" y2="9"/><line x1="8" y1="13" x2="16" y2="13"/><line x1="8" y1="17" x2="12" y2="17"/></svg>
+      傷病手当金シミュレーター
+    </h4>
+    <div class="calc-formula">
+      1日あたりの支給額 ＝<br>
+      　（支給開始前12ヵ月の標準報酬月額の平均） ÷ 30 × <strong style="color:var(--amber-light);">2/3</strong>
+    </div>
+    <div class="calc-input-row">
+      <label>月収（総支給額）の目安</label>
+      <input type="number" id="salary" value="300000" step="10000" oninput="calcSickLeave()">
+      <span style="color:rgba(255,255,255,0.7); font-size:13px;">円</span>
+    </div>
+    <div class="calc-input-row">
+      <label>想定休業日数（カレンダー日）</label>
+      <input type="number" id="days" value="90" step="1" oninput="calcSickLeave()">
+      <span style="color:rgba(255,255,255,0.7); font-size:13px;">日</span>
+    </div>
+    <div class="calc-result" id="calcResult">
+      <div class="calc-result-row">
+        <span>標準報酬月額（目安）</span>
+        <span class="calc-result-val" id="hyojun">300,000 円</span>
+      </div>
+      <div class="calc-result-row">
+        <span>1日あたりの支給額</span>
+        <span class="calc-result-val" id="daily">6,667 円</span>
+      </div>
+      <div class="calc-result-row">
+        <span>待期期間（3日分）を除く支給日数</span>
+        <span class="calc-result-val" id="paydays">87 日</span>
+      </div>
+      <div class="calc-result-row total">
+        <span>支給総額（概算）</span>
+        <span class="calc-result-val" id="total">580,029 円</span>
+      </div>
+    </div>
+    <p style="color:rgba(255,255,255,0.45); font-size:11px; margin-top:12px;">※ 概算です。実際の金額は標準報酬月額の等級・給与支払いの有無・加入期間等によって異なります。</p>
+  </div>
+
+  <!-- 所得水準別早見 -->
+  <div class="card">
+    <p class="mb-12 fw-700" style="color:var(--navy);">月収別・1日あたりの支給額（目安）</p>
+    <div style="overflow-x:auto;">
+      <table style="width:100%; border-collapse:collapse; font-size:13px;">
+        <thead>
+          <tr style="background:var(--navy); color:var(--white);">
+            <th style="padding:10px 12px; text-align:left; border-radius:6px 0 0 0;">月収（目安）</th>
+            <th style="padding:10px 12px; text-align:right;">1日あたり</th>
+            <th style="padding:10px 12px; text-align:right; border-radius:0 6px 0 0;">月あたり（30日換算）</th>
+          </tr>
+        </thead>
+        <tbody id="tableBody">
+        </tbody>
+      </table>
+    </div>
+    <div class="alert alert-tip" style="margin-top:12px; padding:10px 14px; font-size:12.5px;">
+      <svg class="alert-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width:18px;"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+      <div>傷病手当金は<strong>非課税</strong>です（所得税・住民税の課税対象外）。ただし休業前年の収入に対する住民税の支払い義務は残ります。</div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== SECTION 5: 申請の流れ ===== -->
+<div class="section fade-in" id="s5">
+  <div class="section-label">
+    <div class="section-num">5</div>
+    <div class="section-title">申請の流れ：誰が何をするか</div>
+  </div>
+
+  <div class="card mb-16">
+    <p class="mb-16 fw-700" style="color:var(--navy); font-size:14px;">傷病手当金申請書は3者が記入する</p>
+
+    <div style="display:grid; grid-template-columns:1fr 1fr 1fr; gap:10px; margin-bottom:16px;">
+      <div style="background:var(--gray-100); border-radius:8px; padding:14px; text-align:center; font-size:12px;">
+        <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="var(--navy)" stroke-width="1.5" style="margin-bottom:8px;"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+        <div style="font-weight:700; color:var(--navy);">① 本人</div>
+        <div style="color:var(--gray-700); margin-top:4px;">休業の事実・期間を自署</div>
+      </div>
+      <div style="background:var(--gray-100); border-radius:8px; padding:14px; text-align:center; font-size:12px;">
+        <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="var(--teal)" stroke-width="1.5" style="margin-bottom:8px;"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"/></svg>
+        <div style="font-weight:700; color:var(--teal);">② 会社（事業主）</div>
+        <div style="color:var(--gray-700); margin-top:4px;">欠勤・給与不支給の事実を証明</div>
+      </div>
+      <div style="background:var(--gray-100); border-radius:8px; padding:14px; text-align:center; font-size:12px;">
+        <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="var(--amber);" stroke-width="1.5" style="margin-bottom:8px;"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>
+        <div style="font-weight:700; color:#7a4e00;">③ 主治医</div>
+        <div style="color:var(--gray-700); margin-top:4px;">療養期間・労務不能を証明</div>
+      </div>
+    </div>
+
+    <div class="flow">
+      <div class="flow-step">
+        <div class="flow-left">
+          <div class="flow-dot" style="background:var(--navy); font-size:12px;">S1</div>
+          <div class="flow-line"></div>
+        </div>
+        <div class="flow-content">
+          <h4>申請書を入手</h4>
+          <p>協会けんぽや健康保険組合のウェブサイトからダウンロード、または窓口で取得。</p>
+        </div>
+      </div>
+      <div class="flow-step">
+        <div class="flow-left">
+          <div class="flow-dot" style="background:var(--navy-light); font-size:12px;">S2</div>
+          <div class="flow-line"></div>
+        </div>
+        <div class="flow-content">
+          <h4>本人記入欄・医師記入欄を記入</h4>
+          <p>主治医に「療養担当者記入欄」の記載を依頼。診察のたびに申請する場合、受診日ごとに1枚必要になることがある。</p>
+        </div>
+      </div>
+      <div class="flow-step">
+        <div class="flow-left">
+          <div class="flow-dot" style="background:var(--teal); font-size:12px;">S3</div>
+          <div class="flow-line"></div>
+        </div>
+        <div class="flow-content">
+          <h4>会社（人事）に提出して証明してもらう</h4>
+          <p>会社の担当部署が「事業主記入欄」に証明を記入。月1回申請が多い。</p>
+        </div>
+      </div>
+      <div class="flow-step">
+        <div class="flow-left">
+          <div class="flow-dot" style="background:var(--amber); font-size:12px;">S4</div>
+          <div class="flow-line"></div>
+        </div>
+        <div class="flow-content">
+          <h4>健康保険組合（または協会けんぽ）に提出</h4>
+          <p>申請後、入金まで<strong>約2〜4週間</strong>かかる。毎月または一定期間ごとに申請を繰り返す。</p>
+        </div>
+      </div>
+      <div class="flow-step">
+        <div class="flow-left">
+          <div class="flow-dot" style="background:var(--green); font-size:12px;">S5</div>
+        </div>
+        <div class="flow-content" style="padding-bottom:0;">
+          <h4>口座に振り込まれる</h4>
+          <p>申請者本人の口座に直接振り込まれる。</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== SECTION 6: 落とし穴 ===== -->
+<div class="section fade-in" id="s6">
+  <div class="section-label">
+    <div class="section-num">6</div>
+    <div class="section-title">落とし穴と注意点</div>
+  </div>
+
+  <div class="trap-list">
+    <div class="trap-item" style="border-color:var(--red);">
+      <div>
+        <div class="trap-badge" style="background:var(--red-light); color:var(--red);">❌ よくある誤解</div>
+      </div>
+      <div class="trap-body">
+        <h5>「国民健康保険なのでもらえると思っていた」</h5>
+        <p>国民健康保険（自営業者・フリーランス等）には<strong>原則として傷病手当金がありません</strong>。一部の国保組合では独自に設ける場合があるが例外的。社会保険（協会けんぽ・健康保険組合）加入者のみが対象。</p>
+      </div>
+    </div>
+
+    <div class="trap-item" style="border-color:var(--red);">
+      <div>
+        <div class="trap-badge" style="background:var(--red-light); color:var(--red);">❌ タイミング注意</div>
+      </div>
+      <div class="trap-body">
+        <h5>「退職日に出勤してしまった」→受給資格を失うリスク</h5>
+        <p>退職後も継続受給するには「退職日に出勤していないこと」「1年以上の被保険者期間」が必要。退職日に無理して出勤すると、退職後の受給ができなくなる。</p>
+      </div>
+    </div>
+
+    <div class="trap-item" style="border-color:var(--amber);">
+      <div>
+        <div class="trap-badge" style="background:var(--amber-pale); color:#7a4e00;">⚠ 調整が発生</div>
+      </div>
+      <div class="trap-body">
+        <h5>給与の一部が支払われると差額のみの支給になる</h5>
+        <p>休職中でも給与の一部が支払われる場合、傷病手当金との差額のみが支給される。給与＞手当金の日は支給されない。</p>
+      </div>
+    </div>
+
+    <div class="trap-item" style="border-color:var(--amber);">
+      <div>
+        <div class="trap-badge" style="background:var(--amber-pale); color:#7a4e00;">⚠ 他制度との調整</div>
+      </div>
+      <div class="trap-body">
+        <h5>障害厚生年金との同時受給は原則できない</h5>
+        <p>同一の傷病で障害厚生年金を受けている場合、傷病手当金は支給停止。ただし手当金＞年金日額の場合は差額が支給される。障害手当金（一時金）との調整もある。</p>
+      </div>
+    </div>
+
+    <div class="trap-item" style="border-color:var(--navy-light);">
+      <div>
+        <div class="trap-badge" style="background:var(--gray-100); color:var(--navy);">📋 確認が必要</div>
+      </div>
+      <div class="trap-body">
+        <h5>休職中も社会保険料の支払い義務は続く</h5>
+        <p>健康保険料・厚生年金保険料は休職中も発生し、会社と本人がそれぞれ半額ずつ負担する。給与から天引きできないため、本人は会社に別途振り込む必要がある。</p>
+      </div>
+    </div>
+
+    <div class="trap-item" style="border-color:var(--navy-light);">
+      <div>
+        <div class="trap-badge" style="background:var(--gray-100); color:var(--navy);">📋 確認が必要</div>
+      </div>
+      <div class="trap-body">
+        <h5>傷病手当金と雇用保険（失業給付）は同時受給できない</h5>
+        <p>退職後に傷病手当金を受給している場合、失業給付の受給延期申請はできるが、両方を同時に受け取ることはできない。退職後の生活設計を慎重に考える必要がある。</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== SECTION 7: スタッフ向け ===== -->
+<div class="section fade-in" id="s7">
+  <div class="section-label">
+    <div class="section-num">7</div>
+    <div class="section-title">就労移行支援スタッフが知っておくべきポイント</div>
+  </div>
+
+  <div class="staff-note">
+    <h4>
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="margin-right:8px; vertical-align:middle;"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+      スタッフ実践ガイド
+    </h4>
+    <ul>
+      <li>利用者が「休職を検討している」と話したとき、<strong>まず就業規則の休職規定を確認することを勧める。</strong> 規定がない企業・短時間労働者は対象外の場合がある。</li>
+      <li>傷病手当金の受給要件として「社会保険に加入していること」が前提。利用者の現在の保険種別（社保 or 国保）を早期に確認しておくと支援がスムーズになる。</li>
+      <li>「退職してから傷病手当金を申請できますか？」という質問は多い。<strong>在職中に申請を開始していれば、退職後も受給を継続できる</strong>可能性がある（1年以上の被保険者期間が条件）。</li>
+      <li>傷病手当金の受給期間（最長1年6ヵ月）が終わった後の生活保障として、<strong>障害年金・生活保護・障害者手帳に基づく各種支援</strong>への移行を事前に見通すことが重要。就労移行支援の開始タイミングもこの文脈で検討する。</li>
+      <li>就労移行支援の利用開始は休職中でも可能な場合があるが、<strong>傷病手当金受給中は「労務不能」の証明が必要</strong>なため、就労活動と矛盾しないか主治医・会社と確認が必要。</li>
+      <li>具体的な申請手続きや金額計算は、<strong>社会保険労務士・医療ソーシャルワーカー・ハローワーク</strong>等の専門家につなぐことが適切。スタッフは「制度の存在と大枠」を伝える役割に留める。</li>
+    </ul>
+  </div>
+</div>
+
+<!-- ===== SECTION 8: リワーク ===== -->
+<div class="section fade-in" id="s8">
+  <div class="section-band">
+    <div class="section-band-icon">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#e8a020" stroke-width="2"><path d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/></svg>
+    </div>
+    <div class="section-band-text">
+      <h3>リワーク支援：4つの選択肢</h3>
+      <p>「療養して終わり」ではなく、職場復帰に向けた段階的な準備のための資源</p>
+    </div>
+  </div>
+
+  <!-- リワークとは -->
+  <div class="card card-amber mb-16">
+    <p class="mb-8 fw-700" style="color:var(--navy);">リワーク（Return to Work）とは</p>
+    <p style="font-size:14px; line-height:1.9;">
+      精神疾患などを理由に休職した人が、<strong>職場復帰（復職）に向けたリハビリテーション</strong>を行うプログラムの総称。<br>
+      単に「元気になる」ことではなく、<strong>「職場で継続的に働き続けられる状態にする」</strong>ことを目的とし、再発・再休職の防止を重視する。
+    </p>
+    <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-top:14px;">
+      <div style="background:var(--green-light); border-radius:8px; padding:14px; font-size:13px;">
+        <div style="font-weight:700; color:var(--green); margin-bottom:6px;">リワークの5つの目的</div>
+        <div style="color:var(--gray-700); line-height:2;">
+          ① 基礎体力・生活リズムの回復<br>
+          ② 集中力・持続力の向上<br>
+          ③ ストレスの自己理解と対処法習得<br>
+          ④ 休職要因の分析と再発防止策<br>
+          ⑤ 対人・コミュニケーションスキルの回復
+        </div>
+      </div>
+      <div style="background:var(--red-light); border-radius:8px; padding:14px; font-size:13px;">
+        <div style="font-weight:700; color:var(--red); margin-bottom:6px;">リワークが必要な理由</div>
+        <div style="color:var(--gray-700); line-height:2;">
+          主治医が「復職可能」と判断しても<br>
+          リワークなしで復職した場合、<br>
+          <strong>1,000日後の就労継続率は約2割</strong>という研究報告がある。<br>
+          「日常生活が送れる」≠「継続就労できる」<br>
+          この差を埋めるのがリワーク。<br>
+          <span style="font-size:11px; color:var(--gray-400);">出典：第19回日本産業精神保健学会（2012）</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 4種類の比較 -->
+  <p class="mb-12 fw-700" style="color:var(--navy);">リワーク支援の4種類：特徴と費用の比較</p>
+
+  <!-- ① 医療リワーク -->
+  <div style="background:var(--white); border-radius:12px; margin-bottom:14px; box-shadow:0 1px 6px rgba(26,39,68,0.08); overflow:hidden;">
+    <div style="background:var(--teal); padding:14px 20px; display:flex; align-items:center; gap:12px;">
+      <div style="background:rgba(255,255,255,0.2); border-radius:6px; padding:6px 10px; font-size:12px; font-weight:700; color:var(--white); white-space:nowrap;">① 医療リワーク</div>
+      <div style="color:rgba(255,255,255,0.9); font-size:13px; font-weight:700;">精神科・心療内科クリニック</div>
+      <div style="margin-left:auto; font-size:11px; color:rgba(255,255,255,0.7);">精神科デイケアとして実施</div>
+    </div>
+    <div style="padding:18px 20px;">
+      <div style="display:grid; grid-template-columns:1fr 1fr; gap:14px; margin-bottom:14px;">
+        <div>
+          <p style="font-size:12px; color:var(--gray-400); margin-bottom:6px; font-weight:700;">主な実施内容</p>
+          <ul style="list-style:none; font-size:13px; color:var(--gray-700); line-height:2;">
+            <li>・認知行動療法（CBT）</li>
+            <li>・疾病教育・心理教育</li>
+            <li>・作業療法・集団プログラム</li>
+            <li>・SST（社会生活技能訓練）</li>
+            <li>・ストレスマネジメント</li>
+          </ul>
+        </div>
+        <div>
+          <p style="font-size:12px; color:var(--gray-400); margin-bottom:6px; font-weight:700;">基本情報</p>
+          <ul style="list-style:none; font-size:13px; color:var(--gray-700); line-height:2;">
+            <li>📅 期間：3〜7ヵ月（平均）</li>
+            <li>👥 対象：医療機関の受診者</li>
+            <li>🏛 運営：医師・看護師・心理士</li>
+            <li>💴 費用：後述</li>
+          </ul>
+        </div>
+      </div>
+      <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-bottom:12px;">
+        <div style="background:var(--teal-light); border-radius:8px; padding:12px; font-size:12.5px;">
+          <div style="font-weight:700; color:var(--teal); margin-bottom:4px;">強み</div>
+          <div style="color:var(--gray-700);">治療と訓練が一体。医師が復職可否を直接判断できる。薬物療法との連携が最もスムーズ。</div>
+        </div>
+        <div style="background:var(--red-light); border-radius:8px; padding:12px; font-size:12.5px;">
+          <div style="font-weight:700; color:var(--red); margin-bottom:4px;">注意点</div>
+          <div style="color:var(--gray-700);">実施している医療機関が限られる。現在の主治医がいる場合、転院が必要なケースも。</div>
+        </div>
+      </div>
+      <div style="background:var(--amber-pale); border-radius:8px; padding:12px 14px; font-size:13px;">
+        <span style="font-weight:700; color:#7a4e00;">💴 費用：</span>
+        <span style="color:var(--gray-700);">健康保険適用（3割負担で1回2,000〜3,000円目安）。<strong style="color:#7a4e00;">自立支援医療（精神通院医療）を利用すると1割負担</strong>となり、月5,000〜10,000円程度に抑えられる場合が多い。</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ② 職リハリワーク -->
+  <div style="background:var(--white); border-radius:12px; margin-bottom:14px; box-shadow:0 1px 6px rgba(26,39,68,0.08); overflow:hidden;">
+    <div style="background:var(--navy); padding:14px 20px; display:flex; align-items:center; gap:12px;">
+      <div style="background:rgba(255,255,255,0.2); border-radius:6px; padding:6px 10px; font-size:12px; font-weight:700; color:var(--white); white-space:nowrap;">② 職リハリワーク</div>
+      <div style="color:rgba(255,255,255,0.9); font-size:13px; font-weight:700;">地域障害者職業センター（JEED）</div>
+      <div style="margin-left:auto; font-size:11px; color:rgba(255,255,255,0.7);">各都道府県に1ヵ所以上</div>
+    </div>
+    <div style="padding:18px 20px;">
+      <div style="display:grid; grid-template-columns:1fr 1fr; gap:14px; margin-bottom:14px;">
+        <div>
+          <p style="font-size:12px; color:var(--gray-400); margin-bottom:6px; font-weight:700;">主な実施内容</p>
+          <ul style="list-style:none; font-size:13px; color:var(--gray-700); line-height:2;">
+            <li>・生活リズム記録・自己管理</li>
+            <li>・集中力・持続力向上の作業課題</li>
+            <li>・ストレスコントロール講座</li>
+            <li>・職場へのリハビリ出勤調整</li>
+            <li>・事業主（会社）へのサポートも実施</li>
+          </ul>
+        </div>
+        <div>
+          <p style="font-size:12px; color:var(--gray-400); margin-bottom:6px; font-weight:700;">基本情報</p>
+          <ul style="list-style:none; font-size:13px; color:var(--gray-700); line-height:2;">
+            <li>📅 期間：4〜6ヵ月程度</li>
+            <li>👥 対象：民間企業の雇用保険適用事業所の休職者</li>
+            <li>🏛 運営：障害者職業カウンセラー</li>
+            <li>⚠ 公務員は対象外</li>
+          </ul>
+        </div>
+      </div>
+      <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-bottom:12px;">
+        <div style="background:var(--green-light); border-radius:8px; padding:12px; font-size:12.5px;">
+          <div style="font-weight:700; color:var(--green); margin-bottom:4px;">強み</div>
+          <div style="color:var(--gray-700);">本人・会社・主治医の三者連携を専門的にコーディネート。東京障害者職業センターでは毎年<strong>職場復帰率80%以上</strong>の実績（JEED公表）。</div>
+        </div>
+        <div style="background:var(--red-light); border-radius:8px; padding:12px; font-size:12.5px;">
+          <div style="font-weight:700; color:var(--red); margin-bottom:4px;">注意点</div>
+          <div style="color:var(--gray-700);">施設数が少なく待機が発生する場合がある。治療は行わないため、医療機関との並行利用が基本。</div>
+        </div>
+      </div>
+      <div style="background:var(--green-light); border-radius:8px; padding:12px 14px; font-size:13px;">
+        <span style="font-weight:700; color:var(--green);">💴 費用：</span>
+        <span style="color:var(--gray-700);"><strong style="color:var(--green);">本人・企業ともに無料</strong>（公費負担）。</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ③ 福祉リワーク -->
+  <div style="background:var(--white); border-radius:12px; margin-bottom:14px; box-shadow:0 1px 6px rgba(26,39,68,0.08); overflow:hidden;">
+    <div style="background:var(--amber); padding:14px 20px; display:flex; align-items:center; gap:12px;">
+      <div style="background:rgba(255,255,255,0.25); border-radius:6px; padding:6px 10px; font-size:12px; font-weight:700; color:var(--white); white-space:nowrap;">③ 福祉リワーク</div>
+      <div style="color:rgba(255,255,255,0.95); font-size:13px; font-weight:700;">就労移行支援・自立訓練（生活訓練）事業所</div>
+    </div>
+    <div style="padding:18px 20px;">
+      <div style="display:grid; grid-template-columns:1fr 1fr; gap:14px; margin-bottom:14px;">
+        <div>
+          <p style="font-size:12px; color:var(--gray-400); margin-bottom:6px; font-weight:700;">就労移行支援でのリワーク</p>
+          <ul style="list-style:none; font-size:13px; color:var(--gray-700); line-height:2;">
+            <li>・実践的なビジネススキル訓練</li>
+            <li>・PC・コミュニケーション演習</li>
+            <li>・就労相談・自己理解支援</li>
+            <li>・<strong>復職後の職場定着支援あり</strong></li>
+            <li>・退職者も対象（復職だけでなく転職も視野に）</li>
+          </ul>
+        </div>
+        <div>
+          <p style="font-size:12px; color:var(--gray-400); margin-bottom:6px; font-weight:700;">自立訓練（生活訓練）でのリワーク</p>
+          <ul style="list-style:none; font-size:13px; color:var(--gray-700); line-height:2;">
+            <li>・生活習慣の立て直しに特化</li>
+            <li>・就労前段階の基盤づくり</li>
+            <li>・原則2年以内の利用</li>
+            <li>・就労移行への橋渡しとしても機能</li>
+          </ul>
+        </div>
+      </div>
+      <div style="background:var(--amber-pale); border-radius:8px; padding:12px; font-size:12.5px; margin-bottom:12px;">
+        <div style="font-weight:700; color:#7a4e00; margin-bottom:4px;">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="margin-right:4px; vertical-align:middle;"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+          就労移行でのリワーク活用の視点
+        </div>
+        <div style="color:var(--gray-700);">精神疾患の診断書があれば利用できる。傷病手当金受給中は「労務不能」証明との兼ね合いに注意が必要。主治医・会社と方針を合わせてから開始することが重要。</div>
+      </div>
+      <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-bottom:12px;">
+        <div style="background:var(--green-light); border-radius:8px; padding:12px; font-size:12.5px;">
+          <div style="font-weight:700; color:var(--green); margin-bottom:4px;">強み</div>
+          <div style="color:var(--gray-700);">事業所ごとに特色あるプログラム。復職後の定着支援が手厚い。退職者も対象になる柔軟さ。</div>
+        </div>
+        <div style="background:var(--red-light); border-radius:8px; padding:12px; font-size:12.5px;">
+          <div style="font-weight:700; color:var(--red); margin-bottom:4px;">注意点</div>
+          <div style="color:var(--gray-700);">利用には市区町村への申請と受給者証の取得が必要。医療リワークほど治療的関与は強くない。</div>
+        </div>
+      </div>
+      <div style="background:var(--amber-pale); border-radius:8px; padding:12px 14px; font-size:13px;">
+        <span style="font-weight:700; color:#7a4e00;">💴 費用：</span>
+        <span style="color:var(--gray-700);">障害者総合支援法の訓練給付のため健康保険は適用されず、世帯の所得区分に応じた月額上限が設定される。</span>
+        <div style="margin-top:10px; display:grid; grid-template-columns:1fr 1fr; gap:6px;">
+          <div style="background:rgba(46,125,82,0.12); border-radius:6px; padding:8px 10px; font-size:12px;">
+            <div style="font-weight:700; color:var(--green);">生活保護受給世帯</div>
+            <div style="color:var(--gray-700); margin-top:2px;">月額上限 <strong>0円</strong></div>
+          </div>
+          <div style="background:rgba(46,125,82,0.12); border-radius:6px; padding:8px 10px; font-size:12px;">
+            <div style="font-weight:700; color:var(--green);">低所得（市民税非課税世帯）</div>
+            <div style="color:var(--gray-700); margin-top:2px;">月額上限 <strong>0円</strong></div>
+          </div>
+          <div style="background:rgba(232,160,32,0.15); border-radius:6px; padding:8px 10px; font-size:12px;">
+            <div style="font-weight:700; color:#7a4e00;">一般1（所得割16万円未満）</div>
+            <div style="color:var(--gray-700); margin-top:2px;">月額上限 <strong>9,300円</strong></div>
+          </div>
+          <div style="background:rgba(192,57,43,0.08); border-radius:6px; padding:8px 10px; font-size:12px;">
+            <div style="font-weight:700; color:var(--red);">一般2（それ以外の課税世帯）</div>
+            <div style="color:var(--gray-700); margin-top:2px;">月額上限 <strong>37,200円</strong></div>
+          </div>
+        </div>
+        <div style="color:var(--gray-400); font-size:11px; margin-top:8px;">※ 1割負担がこの上限を下回る場合は実費のみ。休職中は収入が減少するため、多くの場合は低所得〜一般1に該当する。</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ④ 職場リワーク -->
+  <div style="background:var(--white); border-radius:12px; margin-bottom:20px; box-shadow:0 1px 6px rgba(26,39,68,0.08); overflow:hidden;">
+    <div style="background:var(--gray-700); padding:14px 20px; display:flex; align-items:center; gap:12px;">
+      <div style="background:rgba(255,255,255,0.2); border-radius:6px; padding:6px 10px; font-size:12px; font-weight:700; color:var(--white); white-space:nowrap;">④ 職場リワーク</div>
+      <div style="color:rgba(255,255,255,0.9); font-size:13px; font-weight:700;">企業内の復職支援プログラム（試し出勤）</div>
+    </div>
+    <div style="padding:18px 20px;">
+      <div style="display:grid; grid-template-columns:1fr 1fr; gap:14px; margin-bottom:14px;">
+        <div>
+          <p style="font-size:12px; color:var(--gray-400); margin-bottom:6px; font-weight:700;">主な実施内容</p>
+          <ul style="list-style:none; font-size:13px; color:var(--gray-700); line-height:2;">
+            <li>・実際の職場への段階的な出勤</li>
+            <li>・業務負荷を絞ったリハビリ勤務</li>
+            <li>・産業医・上司・人事の定期面談</li>
+            <li>・EAP（従業員支援プログラム）との連動</li>
+          </ul>
+        </div>
+        <div>
+          <p style="font-size:12px; color:var(--gray-400); margin-bottom:6px; font-weight:700;">基本情報</p>
+          <ul style="list-style:none; font-size:13px; color:var(--gray-700); line-height:2;">
+            <li>📅 期間：1〜2ヵ月程度</li>
+            <li>👥 対象：在籍している企業の従業員のみ</li>
+            <li>🏛 実施主体：企業（任意）</li>
+            <li>⚠ 中小企業は未整備が多い</li>
+          </ul>
+        </div>
+      </div>
+      <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-bottom:12px;">
+        <div style="background:var(--green-light); border-radius:8px; padding:12px; font-size:12.5px;">
+          <div style="font-weight:700; color:var(--green); margin-bottom:4px;">強み</div>
+          <div style="color:var(--gray-700);">実際の職場環境での適応確認ができる。段階的な復帰で本人・職場双方の不安を軽減。</div>
+        </div>
+        <div style="background:var(--red-light); border-radius:8px; padding:12px; font-size:12.5px;">
+          <div style="font-weight:700; color:var(--red); margin-bottom:4px;">注意点</div>
+          <div style="color:var(--gray-700);">制度は法的義務ではなく企業任意。大企業中心に普及しており、中小・零細では利用できないことが多い。</div>
+        </div>
+      </div>
+      <div style="background:var(--gray-100); border-radius:8px; padding:12px 14px; font-size:13px;">
+        <span style="font-weight:700; color:var(--gray-700);">💴 費用：</span>
+        <span style="color:var(--gray-700);">企業が負担するため本人費用は原則なし。ただし試し出勤中の給与支払い義務は法律上ないため、会社の規程次第。</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- 選び方のガイド -->
+  <div class="card">
+    <p class="mb-16 fw-700" style="color:var(--navy);">状況別・どのリワークを選ぶか</p>
+    <div style="display:flex; flex-direction:column; gap:10px;">
+      <div style="display:flex; gap:12px; align-items:flex-start; background:var(--gray-100); border-radius:8px; padding:12px 14px; font-size:13px;">
+        <div style="min-width:120px; font-weight:700; color:var(--teal);">症状がまだ不安定</div>
+        <div style="color:var(--gray-700);">→ まず<strong>医療リワーク</strong>で医師の管理下での回復を優先。症状が安定したら他の選択肢を検討。</div>
+      </div>
+      <div style="display:flex; gap:12px; align-items:flex-start; background:var(--gray-100); border-radius:8px; padding:12px 14px; font-size:13px;">
+        <div style="min-width:120px; font-weight:700; color:var(--navy);">復職先が明確にある</div>
+        <div style="color:var(--gray-700);">→ <strong>職リハリワーク（地域障害者職業センター）</strong>が三者連携を強力に支援。無料で利用可能。</div>
+      </div>
+      <div style="display:flex; gap:12px; align-items:flex-start; background:var(--gray-100); border-radius:8px; padding:12px 14px; font-size:13px;">
+        <div style="min-width:120px; font-weight:700; color:#7a4e00;">退職した/転職も検討</div>
+        <div style="color:var(--gray-700);">→ <strong>就労移行支援（福祉リワーク）</strong>なら退職後でも利用可能。転職先への就職支援も含む。</div>
+      </div>
+      <div style="display:flex; gap:12px; align-items:flex-start; background:var(--gray-100); border-radius:8px; padding:12px 14px; font-size:13px;">
+        <div style="min-width:120px; font-weight:700; color:var(--gray-700);">生活習慣の立て直しが先決</div>
+        <div style="color:var(--gray-700);">→ <strong>自立訓練（生活訓練）</strong>で起床・食事・睡眠リズムの回復から。就労移行への橋渡しとして活用。</div>
+      </div>
+      <div style="display:flex; gap:12px; align-items:flex-start; background:var(--gray-100); border-radius:8px; padding:12px 14px; font-size:13px;">
+        <div style="min-width:120px; font-weight:700; color:var(--green);">大企業に在籍中</div>
+        <div style="color:var(--gray-700);">→ <strong>職場リワーク（社内プログラム）</strong>を活用した段階的復帰が最も現場感覚のすり合わせに有効。</div>
+      </div>
+    </div>
+    <div class="alert alert-tip" style="margin-top:14px; padding:10px 14px; font-size:12.5px;">
+      <svg class="alert-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width:18px;"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87L18.18 21 12 17.77 5.82 21 7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+      <div>複数を組み合わせることも可能。例：医療リワークで症状を安定させた後、就労移行で実践訓練を積む。主治医・支援者・本人で方針をすり合わせることが重要。</div>
+    </div>
+  </div>
+
+  <!-- 傷病手当金との兼ね合い -->
+  <div class="alert alert-warn" style="margin-top:16px;">
+    <svg class="alert-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+    <div>
+      <strong>傷病手当金受給中のリワーク利用に関する重要な注意：</strong><br>
+      傷病手当金の受給要件は「労務不能であること」です。リワークへの通所が「就労能力の回復・労働」と判断されると、支給が停止するリスクがあります。特に職場リワーク（試し出勤）中の手当金支給停止は典型的なケース。<strong>開始前に必ず主治医・会社・健康保険組合に確認</strong>してください。
+    </div>
+  </div>
+</div>
+
+<!-- ===== SECTION 9: 通常支援とリワーク支援の違い ===== -->
+<div class="section fade-in" id="s9">
+  <div class="section-band" style="background: #2a5a4a;">
+    <div class="section-band-icon" style="background:rgba(255,255,255,0.15);">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#f5c050" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+    </div>
+    <div class="section-band-text">
+      <h3>通常の就労移行支援 vs リワーク支援</h3>
+      <p>同じ「就労移行」でも、支援の構造・連携先・時間軸が根本的に異なる</p>
+    </div>
+  </div>
+
+  <!-- ① 前提の違い -->
+  <div class="card mb-16">
+    <p class="mb-12 fw-700" style="color:var(--navy);">① 対象・ゴール・出発点の違い</p>
+    <div style="display:grid; grid-template-columns:1fr 1fr; gap:12px;">
+      <div style="background:var(--gray-100); border-radius:10px; padding:16px;">
+        <div style="font-size:12px; font-weight:700; color:var(--gray-400); margin-bottom:10px; letter-spacing:0.06em;">通常の就労移行支援</div>
+        <div style="display:flex; flex-direction:column; gap:8px;">
+          <div style="font-size:13px;"><span style="color:var(--gray-400); font-size:11px; display:block;">対象</span>未就労・離職者が中心</div>
+          <div style="font-size:13px;"><span style="color:var(--gray-400); font-size:11px; display:block;">ゴール</span>新しい職場への<strong>新規就職</strong></div>
+          <div style="font-size:13px;"><span style="color:var(--gray-400); font-size:11px; display:block;">出発点</span>「働いたことがない・働くことから離れていた」状態</div>
+          <div style="font-size:13px;"><span style="color:var(--gray-400); font-size:11px; display:block;">時間的制約</span>利用期間2年以内（原則）</div>
+        </div>
+      </div>
+      <div style="background:#e8f5ee; border-radius:10px; padding:16px; border:1px solid rgba(42,90,74,0.2);">
+        <div style="font-size:12px; font-weight:700; color:#2a5a4a; margin-bottom:10px; letter-spacing:0.06em;">リワーク支援（就労移行の場合）</div>
+        <div style="display:flex; flex-direction:column; gap:8px;">
+          <div style="font-size:13px;"><span style="color:var(--gray-400); font-size:11px; display:block;">対象</span>休職中・休職後の在職者または退職者</div>
+          <div style="font-size:13px;"><span style="color:var(--gray-400); font-size:11px; display:block;">ゴール</span><strong>復職</strong>または転職・障害者雇用への接続</div>
+          <div style="font-size:13px;"><span style="color:var(--gray-400); font-size:11px; display:block;">出発点</span>「働いていたが病気・不調で倒れた」状態</div>
+          <div style="font-size:13px;"><span style="color:var(--gray-400); font-size:11px; display:block;">時間的制約</span><strong style="color:var(--red);">休職期間の残日数</strong>という外部制約がある</div>
+        </div>
+      </div>
+    </div>
+    <div class="alert alert-tip" style="margin-top:12px; padding:10px 14px; font-size:12.5px;">
+      <svg class="alert-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width:18px;"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+      <div>同じ「ビジネスマナー訓練」「PC演習」でも、リワークの文脈では<strong>「かつてできていたことを再び安定してできるか」の確認</strong>という意味を持つ。新規習得ではなく、持続力・耐性・再現性の確認が主眼。</div>
+    </div>
+  </div>
+
+  <!-- ② 連携先の違い -->
+  <div class="card mb-16">
+    <p class="mb-12 fw-700" style="color:var(--navy);">② 連携先の構造が根本的に異なる</p>
+    <div style="display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-bottom:14px;">
+      <div style="background:var(--gray-100); border-radius:10px; padding:16px;">
+        <div style="font-size:12px; font-weight:700; color:var(--gray-400); margin-bottom:12px;">通常支援の関係図</div>
+        <div style="display:flex; flex-direction:column; gap:8px; align-items:center;">
+          <div style="background:var(--navy); color:var(--white); border-radius:6px; padding:6px 16px; font-size:12px; font-weight:700;">本人</div>
+          <div style="font-size:11px; color:var(--gray-400);">↕</div>
+          <div style="background:var(--white); border:1px solid var(--gray-200); border-radius:6px; padding:6px 16px; font-size:12px; color:var(--gray-700);">就労移行スタッフ</div>
+          <div style="font-size:11px; color:var(--gray-400);">↕</div>
+          <div style="display:flex; gap:8px;">
+            <div style="background:var(--white); border:1px solid var(--gray-200); border-radius:6px; padding:6px 10px; font-size:11px; color:var(--gray-700);">ハローワーク</div>
+            <div style="background:var(--white); border:1px solid var(--gray-200); border-radius:6px; padding:6px 10px; font-size:11px; color:var(--gray-700);">就職先企業</div>
+          </div>
+        </div>
+      </div>
+      <div style="background:#e8f5ee; border-radius:10px; padding:16px; border:1px solid rgba(42,90,74,0.2);">
+        <div style="font-size:12px; font-weight:700; color:#2a5a4a; margin-bottom:12px;">リワーク支援の関係図</div>
+        <div style="display:flex; flex-direction:column; gap:8px; align-items:center;">
+          <div style="background:var(--navy); color:var(--white); border-radius:6px; padding:6px 16px; font-size:12px; font-weight:700;">本人</div>
+          <div style="font-size:11px; color:var(--gray-400);">↕</div>
+          <div style="background:#2a5a4a; color:var(--white); border-radius:6px; padding:6px 16px; font-size:12px; font-weight:700;">就労移行スタッフ</div>
+          <div style="font-size:11px; color:var(--gray-400);">↕↕↕</div>
+          <div style="display:flex; gap:6px; flex-wrap:wrap; justify-content:center;">
+            <div style="background:var(--amber-pale); border:1px solid rgba(232,160,32,0.4); border-radius:6px; padding:5px 8px; font-size:11px; color:#7a4e00; font-weight:700;">主治医</div>
+            <div style="background:var(--teal-light); border:1px solid rgba(42,128,128,0.3); border-radius:6px; padding:5px 8px; font-size:11px; color:var(--teal); font-weight:700;">人事・上司</div>
+            <div style="background:var(--teal-light); border:1px solid rgba(42,128,128,0.3); border-radius:6px; padding:5px 8px; font-size:11px; color:var(--teal); font-weight:700;">産業医</div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div style="background:var(--navy); color:var(--white); border-radius:8px; padding:12px 16px; font-size:13px; line-height:1.8;">
+      リワーク支援では<strong style="color:var(--amber-light);">「すでに存在する関係者」との三者・四者調整</strong>が支援の核心になる。就職先を探す支援ではなく、<strong style="color:var(--amber-light);">既存の雇用関係を維持・再構築する支援</strong>。
+    </div>
+  </div>
+
+  <!-- ③ 企業連携の具体的な中身 -->
+  <div class="card mb-16">
+    <p class="mb-12 fw-700" style="color:var(--navy);">③ 企業連携の具体的な中身</p>
+
+    <div style="display:flex; flex-direction:column; gap:10px;">
+      <div style="background:var(--white); border:1px solid var(--gray-200); border-radius:10px; padding:16px; border-left:4px solid var(--teal);">
+        <div style="font-weight:700; color:var(--teal); font-size:13px; margin-bottom:8px;">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="margin-right:6px; vertical-align:middle;"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"/></svg>
+          人事・上司との連携
+        </div>
+        <ul style="list-style:none; font-size:13px; color:var(--gray-700); line-height:2.2; padding:0;">
+          <li>・休職期間の残日数と復職期限の確認</li>
+          <li>・復職条件（業務内容・勤務時間・場所）の事前すり合わせ</li>
+          <li>・段階的復帰プランの合意形成（週3日→週5日 等）</li>
+          <li>・リハビリ勤務中の評価基準と担当者の確認</li>
+          <li>・復職後の職場環境調整（席の配置・業務量・報告ルート）</li>
+        </ul>
+
+        <!-- 配置転換交渉 -->
+        <div style="margin-top:14px; padding-top:14px; border-top:1px dashed var(--gray-200);">
+          <div style="font-weight:700; color:var(--navy); font-size:13px; margin-bottom:10px;">配置転換の交渉・調整</div>
+          <div style="background:var(--gray-100); border-radius:8px; padding:12px 14px; font-size:13px; color:var(--text); line-height:1.9; margin-bottom:10px;">
+            厚労省の職場復帰支援手引きでも<strong>「元の慣れた職場への復帰が原則」</strong>とされており、就業規則に原職復帰規定がある企業も多い。ただし「原則」であり絶対ではなく、発症要因が職場環境にある場合は配置転換が支援の重要な論点になる。
+          </div>
+          <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-bottom:10px;">
+            <div style="background:var(--green-light); border-radius:8px; padding:12px; font-size:12.5px;">
+              <div style="font-weight:700; color:var(--green); margin-bottom:6px;">交渉が通りやすい条件</div>
+              <ul style="list-style:none; color:var(--gray-700); line-height:1.9; padding:0;">
+                <li>・発症要因が元の部署にある<br>（人間関係・業務過多・ハラスメント等）</li>
+                <li>・主治医・産業医の診断書に<br>「配置転換が望ましい」と明記</li>
+                <li>・本人が配置転換を希望・同意している</li>
+                <li>・受け入れ可能なポジションが存在する</li>
+              </ul>
+            </div>
+            <div style="background:var(--red-light); border-radius:8px; padding:12px; font-size:12.5px;">
+              <div style="font-weight:700; color:var(--red); margin-bottom:6px;">難しくなる条件</div>
+              <ul style="list-style:none; color:var(--gray-700); line-height:1.9; padding:0;">
+                <li>・中小企業で異動先ポジションがない</li>
+                <li>・他部署が受け入れを拒否する</li>
+                <li>・就業規則に原職復帰が明記されている<br>（会社側の義務が強くなる）</li>
+                <li>・配置転換が降格・減給を伴う場合<br>（本人の同意が必須）</li>
+              </ul>
+            </div>
+          </div>
+          <div style="background:var(--navy); color:var(--white); border-radius:8px; padding:12px 14px; font-size:12.5px; line-height:1.9;">
+            <strong style="color:var(--amber-light);">支援者としての役割：</strong>配置転換の必要性を「降格・窓際」ではなく<strong style="color:var(--amber-light);">「再発防止のための合理的配慮」</strong>として位置づけ、医療的根拠（主治医・産業医の見立て）とともに人事に伝える。配置転換が難しい場合も、業務内容の調整・担当上司の変更・席の移動など代替案を提案することが現実的な交渉になる。発症要因が職場にある場合、対応しなければ会社側の<strong style="color:var(--amber-light);">安全配慮義務違反</strong>が問われるリスクもある点を押さえておく。
+          </div>
+        </div>
+      </div>
+
+      <div style="background:var(--white); border:1px solid var(--gray-200); border-radius:10px; padding:16px; border-left:4px solid var(--amber);">
+        <div style="font-weight:700; color:#7a4e00; font-size:13px; margin-bottom:8px;">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="margin-right:6px; vertical-align:middle;"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>
+          産業医との連携
+        </div>
+        <ul style="list-style:none; font-size:13px; color:var(--gray-700); line-height:2.2; padding:0;">
+          <li>・復職可否判断への情報提供（訓練状況・通所安定性・本人の自己評価）</li>
+          <li>・就業上の配慮事項の共有（過集中しやすい・騒音に弱い 等）</li>
+          <li>・職場環境のアセスメント結果の照合</li>
+          <li>・産業医と主治医の意見が食い違う場合の調整支援</li>
+        </ul>
+        <div style="background:var(--amber-pale); border-radius:6px; padding:10px 12px; margin-top:10px; font-size:12.5px; color:#7a4e00;">
+          <strong>よくある課題：</strong>主治医が「復職可」と判断しても産業医・会社が認めないケース、またはその逆。支援者は「職場の実態を医療者に伝え、医療的状態を職場に伝える」翻訳者的な役割を担う。
+        </div>
+      </div>
+    </div>
+    <div class="alert alert-warn" style="margin-top:12px;">
+      <svg class="alert-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+      <div><strong>情報管理の原則：</strong>企業・産業医との連携はすべて<strong>本人の同意のもと</strong>で行う。何を・誰に・どこまで伝えるかを事前に本人と確認し、記録に残す。</div>
+    </div>
+  </div>
+
+  <!-- ④ 主治医との連携 -->
+  <div class="card mb-16">
+    <p class="mb-12 fw-700" style="color:var(--navy);">④ 主治医との連携の具体的な中身</p>
+    <div style="font-size:13.5px; line-height:1.9; color:var(--text); margin-bottom:14px;">
+      通常の就労移行支援でも主治医連携は行うが、リワークでは<strong>「復職可否という医療的ゲート」</strong>が存在するため、連携の密度と内容が大きく異なる。
+    </div>
+    <div style="display:flex; flex-direction:column; gap:10px;">
+      <div style="display:flex; gap:12px; align-items:flex-start; background:var(--gray-100); border-radius:8px; padding:12px 14px; font-size:13px;">
+        <div style="min-width:6px; height:6px; background:var(--navy); border-radius:50%; margin-top:7px; flex-shrink:0;"></div>
+        <div><strong>訓練状況の定期的な情報提供</strong>　通所日数・集中力の持続時間・対人場面での様子・本人の主観的な疲労感など、診察室では見えない「生活・活動場面の実態」を主治医に伝える。</div>
+      </div>
+      <div style="display:flex; gap:12px; align-items:flex-start; background:var(--gray-100); border-radius:8px; padding:12px 14px; font-size:13px;">
+        <div style="min-width:6px; height:6px; background:var(--navy); border-radius:50%; margin-top:7px; flex-shrink:0;"></div>
+        <div><strong>復職基準の共有</strong>　「主治医の復職可」と「企業が求める復職基準」が異なる場合、その差を主治医に説明する。「通常業務を8時間こなせること」を企業が求めていることを主治医が知らないケースは多い。</div>
+      </div>
+      <div style="display:flex; gap:12px; align-items:flex-start; background:var(--gray-100); border-radius:8px; padding:12px 14px; font-size:13px;">
+        <div style="min-width:6px; height:6px; background:var(--navy); border-radius:50%; margin-top:7px; flex-shrink:0;"></div>
+        <div><strong>休職要因の理解と支援方針の統一</strong>　主治医が把握している発症要因（職場環境・本人特性）と、訓練を通じて見えてきた課題を照合し、支援の方向性を揃える。</div>
+      </div>
+      <div style="display:flex; gap:12px; align-items:flex-start; background:var(--gray-100); border-radius:8px; padding:12px 14px; font-size:13px;">
+        <div style="min-width:6px; height:6px; background:var(--navy); border-radius:50%; margin-top:7px; flex-shrink:0;"></div>
+        <div><strong>復職後の再発防止策の共有</strong>　「この環境・この条件なら継続できる」という見立てを主治医・企業・本人・支援者で共有し、復職後の観察ポイントを決める。</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ⑤ タイムラインの制約 -->
+  <div class="card mb-16">
+    <p class="mb-12 fw-700" style="color:var(--navy);">⑤ タイムラインの制約：リワーク支援固有の時間軸</p>
+    <div style="background:var(--red-light); border-radius:10px; padding:16px 18px; margin-bottom:14px;">
+      <div style="font-weight:700; color:var(--red); margin-bottom:8px; font-size:13px;">通常支援にはない「外部デッドライン」が存在する</div>
+      <div style="font-size:13px; color:var(--text); line-height:1.9;">
+        休職期間の満了日までに復職できなければ、多くの就業規則では<strong>自然退職</strong>となる。これは支援の優先順位とスピードを根本的に変える制約。「焦らずじっくり」だけでは間に合わないケースがある。
+      </div>
+    </div>
+    <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px;">
+      <div style="background:var(--gray-100); border-radius:8px; padding:14px; font-size:13px;">
+        <div style="font-weight:700; color:var(--navy); margin-bottom:6px;">支援開始時に確認すること</div>
+        <ul style="list-style:none; color:var(--gray-700); line-height:2;">
+          <li>・休職開始日と期間満了日</li>
+          <li>・就業規則上の休職期間の上限</li>
+          <li>・傷病手当金の残り受給可能日数</li>
+          <li>・会社側の復職判断プロセス</li>
+        </ul>
+      </div>
+      <div style="background:var(--gray-100); border-radius:8px; padding:14px; font-size:13px;">
+        <div style="font-weight:700; color:var(--navy); margin-bottom:6px;">逆算して設計すること</div>
+        <ul style="list-style:none; color:var(--gray-700); line-height:2;">
+          <li>・復職判断に必要な訓練期間の見積もり</li>
+          <li>・産業医面談・復職面談のタイミング</li>
+          <li>・期間内に復職困難な場合の代替プラン<br>（退職→転職・障害者雇用）</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- まとめ -->
+  <div class="staff-note" style="background:#2a5a4a;">
+    <h4>
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="margin-right:8px; vertical-align:middle;"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87L18.18 21 12 17.77 5.82 21 7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+      リワーク支援における就労移行スタッフの役割
+    </h4>
+    <ul>
+      <li>訓練の場を提供するだけでなく、<strong>本人・主治医・企業（人事・産業医）の三者が同じ目標と基準を共有できる状態をつくる</strong>コーディネーターとしての役割を担う。</li>
+      <li>「診察室では見えない生活・活動の実態」を主治医に、「医療的な状態・配慮の必要性」を企業に、それぞれ正確に伝える翻訳者でもある。</li>
+      <li>復職だけがゴールではない。期間内に復職が難しい場合、<strong>退職→転職・障害者雇用</strong>という別の出口を早めに視野に入れ、本人と方向性を整理することも重要な支援。</li>
+      <li>企業との連携はすべて本人同意のもとで行い、何を・どこまで伝えるかを事前に確認する。情報管理の丁寧さが信頼関係の基盤になる。</li>
+    </ul>
+  </div>
+</div>
+
+<!-- ===== SECTION 10: 出口の複数化 ===== -->
+<div class="section fade-in" id="s10">
+  <div class="section-band" style="background: #4a3060;">
+    <div class="section-band-icon" style="background:rgba(255,255,255,0.15);">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#f5c050" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 8 16 12 12 16"/><line x1="8" y1="12" x2="16" y2="12"/></svg>
+    </div>
+    <div class="section-band-text">
+      <h3>復職だけがゴールではない</h3>
+      <p>転職・障害者雇用・定着支援まで含めた「出口の複数化」という視点</p>
+    </div>
+  </div>
+
+  <!-- 冒頭 -->
+  <div class="card card-amber mb-16">
+    <p style="font-size:14px; line-height:1.9;">
+      リワーク支援は「元の職場への復職」だけを目指すものではない。休職期間の制約・発症要因の深刻さ・本人の意向によっては、<strong>転職・障害者雇用・キャリアの再構築</strong>が最善の選択になるケースも多い。支援者は早い段階から複数の出口を視野に入れ、本人が自分の状況を正確に理解した上で方向を選択できるよう支える役割を担う。
+    </p>
+  </div>
+
+  <!-- 出口の4パターン -->
+  <p class="mb-12 fw-700" style="color:var(--navy);">出口のパターンと支援の切り替え判断</p>
+  <div style="display:flex; flex-direction:column; gap:10px; margin-bottom:20px;">
+
+    <div style="background:var(--white); border-radius:10px; padding:18px 20px; box-shadow:0 1px 4px rgba(26,39,68,0.07); border-left:4px solid var(--teal);">
+      <div style="display:flex; align-items:center; gap:10px; margin-bottom:10px;">
+        <div style="background:var(--teal); color:var(--white); border-radius:6px; padding:3px 10px; font-size:11px; font-weight:700;">パターン①</div>
+        <div style="font-weight:700; color:var(--navy); font-size:14px;">元の職場・部署への復職</div>
+      </div>
+      <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px; font-size:13px;">
+        <div><span style="color:var(--gray-400); font-size:11px; display:block; margin-bottom:2px;">向いているケース</span>発症要因が解消されている・環境調整が可能・本人が復帰を希望している</div>
+        <div><span style="color:var(--gray-400); font-size:11px; display:block; margin-bottom:2px;">注意点</span>発症要因が未解消のまま戻ると再発リスクが高い。配置転換・業務調整の交渉が現実的かどうかの見極めが重要。</div>
+      </div>
+    </div>
+
+    <div style="background:var(--white); border-radius:10px; padding:18px 20px; box-shadow:0 1px 4px rgba(26,39,68,0.07); border-left:4px solid var(--amber);">
+      <div style="display:flex; align-items:center; gap:10px; margin-bottom:10px;">
+        <div style="background:var(--amber); color:var(--white); border-radius:6px; padding:3px 10px; font-size:11px; font-weight:700;">パターン②</div>
+        <div style="font-weight:700; color:var(--navy); font-size:14px;">退職して一般枠で転職</div>
+      </div>
+      <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px; font-size:13px;">
+        <div><span style="color:var(--gray-400); font-size:11px; display:block; margin-bottom:2px;">向いているケース</span>休職期間満了が迫っている・発症要因が職場文化そのもの・本人が新しい環境を希望している</div>
+        <div><span style="color:var(--gray-400); font-size:11px; display:block; margin-bottom:2px;">支援の中身</span>就労移行での訓練がそのまま転職準備になる。傷病手当金の残日数・雇用保険の受給タイミングを整理した上で進める。</div>
+      </div>
+    </div>
+
+    <div style="background:var(--white); border-radius:10px; padding:18px 20px; box-shadow:0 1px 4px rgba(26,39,68,0.07); border-left:4px solid var(--navy-light);">
+      <div style="display:flex; align-items:center; gap:10px; margin-bottom:10px;">
+        <div style="background:var(--navy-light); color:var(--white); border-radius:6px; padding:3px 10px; font-size:11px; font-weight:700;">パターン③</div>
+        <div style="font-weight:700; color:var(--navy); font-size:14px;">退職して障害者雇用（オープン就労）</div>
+      </div>
+      <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px; font-size:13px;">
+        <div><span style="color:var(--gray-400); font-size:11px; display:block; margin-bottom:2px;">向いているケース</span>精神障害者保健福祉手帳を取得・または取得見込み。配慮のある環境での安定就労を優先したい。</div>
+        <div><span style="color:var(--gray-400); font-size:11px; display:block; margin-bottom:2px;">支援の中身</span>手帳取得の検討・障害者雇用求人との照合・クローズ就労との比較検討。就労移行支援の本来機能に近い。</div>
+      </div>
+    </div>
+
+    <div style="background:var(--white); border-radius:10px; padding:18px 20px; box-shadow:0 1px 4px rgba(26,39,68,0.07); border-left:4px solid #4a3060;">
+      <div style="display:flex; align-items:center; gap:10px; margin-bottom:10px;">
+        <div style="background:#4a3060; color:var(--white); border-radius:6px; padding:3px 10px; font-size:11px; font-weight:700;">パターン④</div>
+        <div style="font-weight:700; color:var(--navy); font-size:14px;">復職後の定着支援</div>
+      </div>
+      <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px; font-size:13px;">
+        <div><span style="color:var(--gray-400); font-size:11px; display:block; margin-bottom:2px;">重要性</span>復職できても約5割が5年以内に再休職する。「復職＝支援終了」にしないことが再発防止の鍵。</div>
+        <div><span style="color:var(--gray-400); font-size:11px; display:block; margin-bottom:2px;">支援の中身</span>復職後の定期的な状況確認・職場との継続連携・不調サインの早期キャッチ。就労移行の「定着支援（6ヵ月）」の活用。</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 転職支援への切り替え判断 -->
+  <div class="card mb-16">
+    <p class="mb-12 fw-700" style="color:var(--navy);">復職断念・転職支援への切り替えを検討するタイミング</p>
+    <div style="font-size:13.5px; line-height:1.9; color:var(--text); margin-bottom:14px;">
+      切り替えは「失敗」ではなく、<strong>本人にとってより持続可能なキャリアへの移行</strong>として位置づける。ただし切り替えのタイミングが遅れると、傷病手当金の残日数・雇用保険の受給タイミング・次の就職活動の準備期間が圧迫される。早めの見立てと早めの対話が重要。
+    </div>
+    <div style="display:flex; flex-direction:column; gap:8px; margin-bottom:14px;">
+      <div style="display:flex; gap:12px; align-items:flex-start; background:var(--red-light); border-radius:8px; padding:12px 14px; font-size:13px;">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#c0392b" stroke-width="2" style="flex-shrink:0; margin-top:2px;"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+        <div><strong>発症要因が職場環境そのものであり解消の見込みがない</strong>（特定の上司・構造的な長時間労働・組織文化等）</div>
+      </div>
+      <div style="display:flex; gap:12px; align-items:flex-start; background:var(--red-light); border-radius:8px; padding:12px 14px; font-size:13px;">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#c0392b" stroke-width="2" style="flex-shrink:0; margin-top:2px;"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+        <div><strong>休職期間満了まで3ヵ月を切っており、復職基準に達する見込みが低い</strong></div>
+      </div>
+      <div style="display:flex; gap:12px; align-items:flex-start; background:var(--red-light); border-radius:8px; padding:12px 14px; font-size:13px;">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#c0392b" stroke-width="2" style="flex-shrink:0; margin-top:2px;"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+        <div><strong>本人が「戻りたくない」という意向を一貫して示している</strong>（義務感・罪悪感ではなく、本人の率直な意思として）</div>
+      </div>
+      <div style="display:flex; gap:12px; align-items:flex-start; background:var(--red-light); border-radius:8px; padding:12px 14px; font-size:13px;">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#c0392b" stroke-width="2" style="flex-shrink:0; margin-top:2px;"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+        <div><strong>過去に同じ職場で複数回の再休職歴がある</strong></div>
+      </div>
+    </div>
+    <div class="alert alert-tip" style="padding:10px 14px; font-size:12.5px;">
+      <svg class="alert-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width:18px;"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87L18.18 21 12 17.77 5.82 21 7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+      <div>切り替えの対話は「復職を諦めさせる」ではなく、<strong>「今の状況を一緒に正直に見る」</strong>という姿勢で行う。本人が自分で選択できる状態にすることが支援者の役割。</div>
+    </div>
+  </div>
+
+  <!-- 転職支援時の実務ポイント -->
+  <div class="card mb-16">
+    <p class="mb-12 fw-700" style="color:var(--navy);">転職支援に切り替えた場合の実務ポイント</p>
+    <div style="display:flex; flex-direction:column; gap:10px;">
+      <div style="display:flex; gap:12px; align-items:flex-start; background:var(--gray-100); border-radius:8px; padding:12px 14px; font-size:13px;">
+        <div style="min-width:24px; height:24px; background:var(--navy); color:var(--white); border-radius:50%; display:flex; align-items:center; justify-content:center; font-size:11px; font-weight:700; flex-shrink:0;">1</div>
+        <div><strong>傷病手当金と雇用保険の受給タイミングを整理する</strong><br><span style="color:var(--gray-700);">退職後も傷病手当金の継続受給が可能な場合がある（1年以上の被保険者期間が条件）。就職活動が可能な状態であれば失業給付への切り替えも視野に。両方の同時受給は不可。</span></div>
+      </div>
+      <div style="display:flex; gap:12px; align-items:flex-start; background:var(--gray-100); border-radius:8px; padding:12px 14px; font-size:13px;">
+        <div style="min-width:24px; height:24px; background:var(--navy); color:var(--white); border-radius:50%; display:flex; align-items:center; justify-content:center; font-size:11px; font-weight:700; flex-shrink:0;">2</div>
+        <div><strong>クローズ（一般枠）かオープン（障害者雇用）かを本人と整理する</strong><br><span style="color:var(--gray-700);">診断・手帳の有無・本人の意向・希望する職種・給与水準などを踏まえて比較検討する。どちらが「正解」ではなく、本人の状況と優先順位による。</span></div>
+      </div>
+      <div style="display:flex; gap:12px; align-items:flex-start; background:var(--gray-100); border-radius:8px; padding:12px 14px; font-size:13px;">
+        <div style="min-width:24px; height:24px; background:var(--navy); color:var(--white); border-radius:50%; display:flex; align-items:center; justify-content:center; font-size:11px; font-weight:700; flex-shrink:0;">3</div>
+        <div><strong>前職の発症要因を次の就職活動に活かす</strong><br><span style="color:var(--gray-700);">「なぜ倒れたか」の自己理解が「どんな環境なら継続できるか」という就職条件の整理につながる。自己理解支援がそのまま転職支援の核になる。</span></div>
+      </div>
+      <div style="display:flex; gap:12px; align-items:flex-start; background:var(--gray-100); border-radius:8px; padding:12px 14px; font-size:13px;">
+        <div style="min-width:24px; height:24px; background:var(--navy); color:var(--white); border-radius:50%; display:flex; align-items:center; justify-content:center; font-size:11px; font-weight:700; flex-shrink:0;">4</div>
+        <div><strong>面接での病歴・休職歴の開示をどうするか</strong><br><span style="color:var(--gray-700);">一般枠では開示義務はないが、隠して入社後に再発するリスクもある。開示する場合の伝え方（再発防止策を添えて前向きに語る）を一緒に準備する。</span></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- まとめ -->
+  <div class="staff-note" style="background:#4a3060;">
+    <h4>
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="margin-right:8px; vertical-align:middle;"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87L18.18 21 12 17.77 5.82 21 7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+      スタッフとして持っておきたい視点
+    </h4>
+    <ul>
+      <li>「復職を目指す支援」から始めても、状況の変化に応じて柔軟に方向を変えられることが、本人にとって安心できる支援環境になる。最初から「どの出口も選べる」という前提で関わることが重要。</li>
+      <li>転職・障害者雇用への切り替えは支援の「失敗」ではない。<strong>本人が持続可能な働き方を自分で選んだ結果</strong>として、肯定的に位置づける。</li>
+      <li>復職後も就労移行の定着支援（最長6ヵ月）を活用できる。「復職したら終わり」にせず、職場との継続的な連携を維持することが再発防止の実質的な手立て。</li>
+      <li>どの出口に向かうにしても、<strong>傷病手当金の残日数・休職期間の残り・雇用保険の受給可能性</strong>という経済的タイムラインを常に把握しておく。本人の選択肢が経済的制約で狭まらないよう、早めに情報を整理して共有する。</li>
+    </ul>
+  </div>
+</div>
+
+<!-- ===== SOURCES ===== -->
+<div class="sources fade-in">
+  <div class="sources-inner">
+    <h4>情報ソース</h4>
+    <ul>
+      <li>🏛 <a href="https://www.kyoukaikenpo.or.jp/g3/sb3040/r139/" target="_blank">全国健康保険協会（協会けんぽ）「病気やケガで会社を休んだとき（傷病手当金）」</a></li>
+      <li>🏛 <a href="https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/0000060286.html" target="_blank">厚生労働省「傷病手当金について」</a></li>
+      <li>🏛 <a href="https://www.mhlw.go.jp/content/000496428.pdf" target="_blank">厚生労働省「モデル就業規則（令和5年版）」（PDF）</a></li>
+      <li>🏛 <a href="https://www.kanagawas.johas.go.jp/files/libs/190/201711221555038968.pdf" target="_blank">独立行政法人 労働者健康安全機構「私傷病による休職・復職に関する就業規則（例）」</a></li>
+      <li>🏛 <a href="https://www.kyoukaikenpo.or.jp/g7/cat710/sb3160/sb3170/sbb31710/1950-271/" target="_blank">全国健康保険協会「傷病手当金の支給額は？」</a></li>
+      <li>🏛 <a href="https://www.jil.go.jp/press/documents/20130624.pdf" target="_blank">労働政策研究・研修機構（JILPT）「治療と職業生活の両立等の実態に関する調査」（2012年、5,904社）</a></li>
+      <li>🏛 <a href="https://www.nivr.jeed.go.jp/research/advance/yomitoku_2019-11-004.html" target="_blank">障害者職業総合センター（NIVR）「うつ病等の休職者に対する復職条件・復職率」</a></li>
+      <li>🏛 <a href="https://www.jeed.go.jp/location/chiiki/tokyo/reworkshien.html" target="_blank">独立行政法人高齢・障害・求職者雇用支援機構（JEED）「リワーク支援（職場復帰支援）」</a></li>
+      <li>🏛 <a href="https://utsu-rework.org/rework/" target="_blank">日本うつ病リワーク協会「リワークプログラムとは」</a></li>
+      <li>🏛 <a href="https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/koyou_roudou/shougaishakoyou/jiritsu/index.html" target="_blank">厚生労働省「自立支援医療制度の概要」</a></li>
+    </ul>
+  </div>
+</div>
+
+<!-- ===== FOOTER ===== -->
+<div class="page-footer">
+  岡村雄一郎
+</div>
+
+<script>
+// ===== TOC SMOOTH SCROLL =====
+document.querySelectorAll('.toc a[data-target]').forEach(link => {
+  link.addEventListener('click', function(e) {
+    e.preventDefault();
+    const target = document.getElementById(this.dataset.target);
+    if (target) {
+      target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+  });
+});
+
+// ===== SCROLL ANIMATION =====
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      e.target.classList.add('visible');
+    }
+  });
+}, { threshold: 0.08 });
+
+document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+
+// ===== CALCULATOR =====
+function calcSickLeave() {
+  const salary = parseInt(document.getElementById('salary').value) || 0;
+  const days = parseInt(document.getElementById('days').value) || 0;
+
+  const hyojun = salary;
+  const daily = Math.floor((hyojun / 30) * (2 / 3));
+  const paydays = Math.max(0, days - 3);
+  const total = daily * paydays;
+
+  document.getElementById('hyojun').textContent = hyojun.toLocaleString() + ' 円';
+  document.getElementById('daily').textContent = daily.toLocaleString() + ' 円';
+  document.getElementById('paydays').textContent = paydays + ' 日';
+  document.getElementById('total').textContent = total.toLocaleString() + ' 円';
+}
+calcSickLeave();
+
+// ===== TABLE =====
+const salaries = [150000, 200000, 250000, 300000, 350000, 400000, 500000];
+const tbody = document.getElementById('tableBody');
+salaries.forEach((s, i) => {
+  const daily = Math.floor((s / 30) * (2/3));
+  const monthly = daily * 30;
+  const row = document.createElement('tr');
+  row.style.background = i % 2 === 0 ? '#f7f8fa' : '#ffffff';
+  row.innerHTML = `
+    <td style="padding:10px 12px; font-size:13px; color:var(--navy); font-weight:500;">${s.toLocaleString()} 円</td>
+    <td style="padding:10px 12px; text-align:right; font-weight:700; color:var(--teal);">${daily.toLocaleString()} 円</td>
+    <td style="padding:10px 12px; text-align:right; font-weight:700; color:var(--navy);">${monthly.toLocaleString()} 円</td>
+  `;
+  tbody.appendChild(row);
+});
+</script>
+<p style="margin:0;padding:20px 24px;background:#eff1f1;color:#2c3235;font:15px/1.9 'Hiragino Sans','Noto Sans JP',sans-serif;text-align:center;position:relative;z-index:1"><a href="/zukai/" style="color:#2f5d73;text-decoration:underline;text-underline-offset:4px">図解の一覧へ戻る</a></p></body>
+</html>

@@ -1,0 +1,9 @@
+---
+layout: default
+---
+<div class="in read">
+  <h1>{{ page.title }}</h1>
+  {% assign ph = site.data.home.photo %}{% if page.url == "/about/" and ph and ph != "" %}<img class="photo" src="{{ ph | relative_url }}" alt="岡村雄一郎の顔写真" width="220">{% endif %}
+  <div class="body">{{ content }}</div>
+  {% if page.form_url and page.form_url != "" %}<p class="apply"><a href="{{ page.form_url }}">申し込みフォームを開く</a></p>{% endif %}
+</div>

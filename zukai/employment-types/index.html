@@ -1,0 +1,907 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>契約社員・無期雇用・正社員 ― その違いを正しく理解する</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@500;700;900&family=Noto+Sans+JP:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --navy:#152742;
+    --navy-deep:#0c1830;
+    --teal:#1f7a6c;
+    --teal-light:#e4f1ee;
+    --amber:#d99a3d;
+    --amber-deep:#b97a1f;
+    --cream:#faf6ec;
+    --cream-deep:#f1ead8;
+    --ink:#1c2430;
+    --ink-soft:#4a5568;
+    --line:#d9d2bf;
+    --danger:#b64a3c;
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    font-family:"Noto Sans JP", sans-serif;
+    background:var(--cream);
+    color:var(--ink);
+    line-height:1.85;
+    -webkit-font-smoothing:antialiased;
+  }
+  h1,h2,h3,h4{
+    font-family:"Noto Serif JP", serif;
+    color:var(--navy);
+    margin:0 0 .6em;
+    line-height:1.5;
+  }
+  p{margin:0 0 1em;}
+  a{color:var(--teal);}
+  img,svg{display:block;}
+  .icon{width:1em;height:1em;stroke:currentColor;fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;}
+
+  /* ---------- レイアウト共通 ---------- */
+  .wrap{max-width:760px;margin:0 auto;padding:0 24px;}
+  section{padding:76px 0;position:relative;}
+  .eyebrow{
+    display:inline-flex;align-items:center;gap:8px;
+    font-family:"Noto Sans JP",sans-serif;
+    font-size:.78rem;font-weight:700;letter-spacing:.12em;
+    color:var(--teal);text-transform:uppercase;
+    margin-bottom:14px;
+  }
+  .eyebrow .icon{width:16px;height:16px;}
+  .lead{font-size:1.06rem;color:var(--ink-soft);}
+  .fade-up{opacity:0;transform:translateY(24px);transition:opacity .7s ease, transform .7s ease;}
+  .fade-up.is-visible{opacity:1;transform:translateY(0);}
+
+  /* ---------- ナビ ---------- */
+  nav.sticky-nav{
+    position:sticky;top:0;z-index:50;
+    background:rgba(250,246,236,.94);
+    backdrop-filter:blur(6px);
+    border-bottom:1px solid var(--line);
+  }
+  .nav-inner{
+    max-width:760px;margin:0 auto;padding:0 24px;
+    display:flex;align-items:center;gap:4px;
+    overflow-x:auto;white-space:nowrap;
+    -ms-overflow-style:none;scrollbar-width:none;
+  }
+  .nav-inner::-webkit-scrollbar{display:none;}
+  .nav-inner button{
+    font-family:"Noto Sans JP",sans-serif;
+    background:none;border:none;cursor:pointer;
+    font-size:.78rem;font-weight:500;color:var(--ink-soft);
+    padding:14px 10px;position:relative;
+    flex:0 0 auto;
+  }
+  .nav-inner button.active{color:var(--navy);font-weight:700;}
+  .nav-inner button.active::after{
+    content:"";position:absolute;left:10px;right:10px;bottom:0;height:3px;
+    background:var(--amber);border-radius:2px 2px 0 0;
+  }
+
+  /* ---------- ヒーロー ---------- */
+  .hero{
+    padding:64px 0 56px;
+    background:
+      radial-gradient(1100px 480px at 15% -10%, rgba(31,122,108,.14), transparent 60%),
+      linear-gradient(180deg, var(--navy) 0%, var(--navy-deep) 100%);
+    color:#fff;
+  }
+  .hero .eyebrow{color:var(--amber);}
+  .hero h1{
+    color:#fff;font-size:2.05rem;font-weight:900;
+    letter-spacing:.01em;
+  }
+  .hero h1 .accent{color:var(--amber);}
+  .hero p.lead{color:#cdd8e6;font-size:1.02rem;}
+  .hero-badges{display:flex;gap:10px;flex-wrap:wrap;margin-top:28px;}
+  .hero-badge{
+    display:flex;align-items:center;gap:8px;
+    background:rgba(255,255,255,.08);
+    border:1px solid rgba(255,255,255,.18);
+    border-radius:100px;padding:9px 16px;
+    font-size:.82rem;color:#e8edf4;
+  }
+  .hero-badge .icon{width:16px;height:16px;color:var(--amber);}
+  .scroll-cue{
+    display:flex;flex-direction:column;align-items:center;gap:6px;
+    margin-top:48px;color:#9fb0c6;font-size:.72rem;letter-spacing:.1em;
+  }
+  .scroll-cue .icon{width:18px;height:18px;animation:bob 1.8s ease-in-out infinite;}
+  @keyframes bob{0%,100%{transform:translateY(0);}50%{transform:translateY(6px);}}
+
+  /* ---------- カード共通 ---------- */
+  .card{
+    background:#fff;border:1px solid var(--line);
+    border-radius:16px;padding:26px 24px;
+    box-shadow:0 2px 14px rgba(21,39,66,.05);
+  }
+  .card + .card{margin-top:16px;}
+
+  /* ---------- 3つの定義カード ---------- */
+  .def-grid{display:flex;flex-direction:column;gap:16px;margin-top:28px;}
+  .def-card{
+    border-radius:18px;padding:26px 24px;position:relative;overflow:hidden;
+    border:1px solid var(--line);background:#fff;
+  }
+  .def-card .tag{
+    position:absolute;top:0;right:0;
+    font-family:"Noto Serif JP",serif;font-weight:900;
+    font-size:3.6rem;color:rgba(21,39,66,.05);
+    line-height:1;padding:8px 16px;
+  }
+  .def-card .icon-badge{
+    width:46px;height:46px;border-radius:12px;
+    display:flex;align-items:center;justify-content:center;
+    margin-bottom:14px;
+  }
+  .def-card .icon-badge .icon{width:24px;height:24px;color:#fff;}
+  .def-card.c1 .icon-badge{background:var(--ink-soft);}
+  .def-card.c2 .icon-badge{background:var(--teal);}
+  .def-card.c3 .icon-badge{background:var(--amber-deep);}
+  .def-card h3{font-size:1.15rem;margin-bottom:6px;}
+  .def-card .sub{font-size:.82rem;color:var(--ink-soft);font-weight:500;margin-bottom:14px;}
+  .def-card p{font-size:.94rem;color:var(--ink);margin-bottom:0;}
+
+  /* ---------- タイムライン（無期転換ルール） ---------- */
+  .timeline-wrap{
+    background:#fff;border:1px solid var(--line);border-radius:20px;
+    padding:32px 20px 26px;margin-top:28px;overflow-x:auto;
+  }
+  .timeline-track{position:relative;min-width:560px;padding:0 10px;}
+  .timeline-line{
+    position:absolute;left:0;right:0;top:34px;height:3px;
+    background:var(--line);border-radius:3px;
+  }
+  .timeline-years{display:flex;justify-content:space-between;position:relative;}
+  .ty{display:flex;flex-direction:column;align-items:center;width:60px;}
+  .ty .dot{
+    width:15px;height:15px;border-radius:50%;background:var(--ink-soft);
+    border:3px solid #fff;box-shadow:0 0 0 2px var(--line);
+    margin-top:27px;z-index:2;
+  }
+  .ty.year5 .dot{background:var(--amber-deep);box-shadow:0 0 0 2px var(--amber-deep);}
+  .ty .lbl{font-size:.72rem;color:var(--ink-soft);margin-top:8px;font-weight:700;}
+  .ty.year5 .lbl{color:var(--amber-deep);}
+  .branch{
+    display:flex;justify-content:center;gap:26px;margin-top:30px;
+  }
+  .branch-item{
+    flex:1;max-width:250px;border-radius:14px;padding:16px 16px 18px;
+    border:1.5px dashed var(--line);text-align:center;
+  }
+  .branch-item.on{border-color:var(--teal);background:var(--teal-light);}
+  .branch-item.off{border-color:var(--line);background:var(--cream-deep);}
+  .branch-item .icon{width:22px;height:22px;margin:0 auto 8px;color:var(--teal);}
+  .branch-item.off .icon{color:var(--ink-soft);}
+  .branch-item .bt{font-weight:700;font-size:.9rem;margin-bottom:4px;color:var(--navy);}
+  .branch-item .bd{font-size:.78rem;color:var(--ink-soft);}
+
+  /* ---------- 強調ボックス ---------- */
+  .callout{
+    border-radius:18px;padding:26px 24px;margin:28px 0;
+    display:flex;gap:16px;align-items:flex-start;
+  }
+  .callout.warn{background:#fbeee9;border:1.5px solid #e7c3b5;}
+  .callout.warn .icon{color:var(--danger);}
+  .callout.info{background:var(--teal-light);border:1.5px solid #bcdcd4;}
+  .callout.info .icon{color:var(--teal);}
+  .callout .icon-wrap{flex:0 0 auto;width:34px;height:34px;}
+  .callout .icon-wrap .icon{width:100%;height:100%;}
+  .callout h4{font-size:1rem;margin-bottom:6px;}
+  .callout p{font-size:.92rem;margin-bottom:0;color:var(--ink);}
+  .callout p + p{margin-top:.7em;}
+
+  /* ---------- 分岐図（無期転換≠正社員） ---------- */
+  .fork-visual{
+    background:var(--navy);border-radius:20px;padding:34px 22px;margin-top:26px;color:#fff;
+  }
+  .fork-top{
+    display:flex;align-items:center;gap:12px;justify-content:center;
+    margin-bottom:22px;
+  }
+  .fork-top .box{
+    background:rgba(255,255,255,.09);border:1px solid rgba(255,255,255,.2);
+    border-radius:12px;padding:12px 18px;font-size:.85rem;font-weight:700;text-align:center;
+  }
+  .fork-lines{position:relative;height:34px;}
+  .fork-lines svg{width:100%;height:100%;}
+  .fork-bottom{display:flex;gap:16px;}
+  .fork-bottom .box{
+    flex:1;border-radius:14px;padding:18px 16px;
+  }
+  .fork-bottom .box.a{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.16);}
+  .fork-bottom .box.b{background:rgba(217,154,61,.16);border:1px solid rgba(217,154,61,.5);}
+  .fork-bottom .icon{width:20px;height:20px;margin-bottom:8px;color:var(--amber);}
+  .fork-bottom .box.a .icon{color:#9fb0c6;}
+  .fork-bottom h5{font-size:.92rem;font-weight:700;margin:0 0 6px;color:#fff;}
+  .fork-bottom p{font-size:.8rem;color:#c8d3e2;margin:0;}
+
+  /* ---------- 比較表 ---------- */
+  .compare-tabs{display:flex;gap:8px;margin:24px 0 12px;flex-wrap:wrap;}
+  .compare-tabs button{
+    font-family:"Noto Sans JP",sans-serif;
+    border:1.5px solid var(--line);background:#fff;color:var(--ink-soft);
+    border-radius:100px;padding:8px 16px;font-size:.82rem;font-weight:700;cursor:pointer;
+  }
+  .compare-tabs button.active{background:var(--navy);border-color:var(--navy);color:#fff;}
+  .compare-table{width:100%;border-collapse:collapse;background:#fff;border-radius:14px;overflow:hidden;border:1px solid var(--line);}
+  .compare-table th, .compare-table td{
+    padding:13px 12px;text-align:left;font-size:.84rem;border-bottom:1px solid var(--line);vertical-align:top;
+  }
+  .compare-table thead th{
+    background:var(--navy);color:#fff;font-family:"Noto Serif JP",serif;font-weight:700;font-size:.82rem;
+  }
+  .compare-table tbody th{
+    background:var(--cream-deep);font-weight:700;color:var(--navy);width:32%;white-space:nowrap;
+  }
+  .compare-table td.hl{background:var(--teal-light);}
+  .compare-table tr:last-child td, .compare-table tr:last-child th{border-bottom:none;}
+
+  /* ---------- 解雇規制の強さ（バー表現） ---------- */
+  .strength-row{margin:18px 0;}
+  .strength-row .lbl-row{display:flex;justify-content:space-between;font-size:.86rem;margin-bottom:6px;}
+  .strength-row .lbl-row strong{color:var(--navy);}
+  .bar-track{height:12px;border-radius:8px;background:var(--cream-deep);overflow:hidden;}
+  .bar-fill{height:100%;border-radius:8px;background:linear-gradient(90deg, var(--teal), var(--navy));}
+
+  /* ---------- Q&A アコーディオン ---------- */
+  .acc-item{border:1px solid var(--line);border-radius:14px;background:#fff;margin-bottom:12px;overflow:hidden;}
+  .acc-q{
+    display:flex;align-items:center;justify-content:space-between;gap:12px;
+    width:100%;background:none;border:none;text-align:left;cursor:pointer;
+    padding:18px 20px;font-family:"Noto Sans JP",sans-serif;font-size:.95rem;font-weight:700;color:var(--navy);
+  }
+  .acc-q .icon{width:18px;height:18px;flex:0 0 auto;transition:transform .3s ease;color:var(--teal);}
+  .acc-item.open .acc-q .icon{transform:rotate(180deg);}
+  .acc-a{max-height:0;overflow:hidden;transition:max-height .35s ease;}
+  .acc-a-inner{padding:0 20px 20px;font-size:.88rem;color:var(--ink-soft);}
+
+  /* ---------- 実務ポイント ---------- */
+  .point-list{display:flex;flex-direction:column;gap:14px;margin-top:22px;}
+  .point{
+    display:flex;gap:14px;background:#fff;border:1px solid var(--line);border-radius:14px;padding:18px 18px;
+  }
+  .point .num{
+    flex:0 0 auto;width:30px;height:30px;border-radius:50%;
+    background:var(--navy);color:#fff;display:flex;align-items:center;justify-content:center;
+    font-family:"Noto Serif JP",serif;font-weight:700;font-size:.86rem;
+  }
+  .point h4{font-size:.94rem;margin-bottom:5px;}
+  .point p{font-size:.86rem;color:var(--ink-soft);margin:0;}
+
+  /* ---------- まとめ ---------- */
+  .summary-box{
+    background:var(--navy);border-radius:20px;padding:30px 26px;color:#fff;margin-top:12px;
+  }
+  .summary-box h3{color:#fff;font-size:1.1rem;}
+  .summary-box ul{margin:14px 0 0;padding-left:1.2em;font-size:.9rem;color:#dbe3ee;}
+  .summary-box li{margin-bottom:8px;}
+
+  /* ---------- 出典 ---------- */
+  .source-list{list-style:none;margin:20px 0 0;padding:0;display:flex;flex-direction:column;gap:10px;}
+  .source-list li{
+    background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px 16px;font-size:.83rem;
+  }
+  .source-list a{color:var(--navy);font-weight:700;text-decoration:none;}
+  .source-list a:hover{text-decoration:underline;}
+  .source-list .src-note{display:block;color:var(--ink-soft);margin-top:3px;font-size:.78rem;}
+
+  footer{
+    text-align:center;padding:44px 0 56px;color:var(--ink-soft);font-size:.82rem;
+  }
+  footer .fname{
+    font-family:"Noto Serif JP",serif;font-weight:700;color:var(--navy);font-size:.95rem;display:block;margin-bottom:4px;
+  }
+
+  hr.divider{border:none;border-top:1px solid var(--line);margin:0;}
+
+  /* ---------- パート・アルバイト マトリクス ---------- */
+  .matrix-wrap{margin-top:26px;overflow-x:auto;}
+  .matrix{display:grid;grid-template-columns:90px 1fr 1fr;min-width:480px;border:1px solid var(--line);border-radius:16px;overflow:hidden;background:#fff;}
+  .matrix .cell{padding:16px 14px;border-bottom:1px solid var(--line);border-right:1px solid var(--line);}
+  .matrix .cell:last-child{border-right:none;}
+  .matrix .head{background:var(--navy);color:#fff;font-family:"Noto Serif JP",serif;font-weight:700;font-size:.86rem;display:flex;align-items:center;justify-content:center;text-align:center;}
+  .matrix .row-head{background:var(--cream-deep);font-weight:700;color:var(--navy);font-size:.82rem;display:flex;align-items:center;justify-content:center;text-align:center;writing-mode:horizontal-tb;}
+  .matrix .data{}
+  .matrix .data .tt{font-weight:700;color:var(--navy);font-size:.92rem;margin-bottom:4px;}
+  .matrix .data .dd{font-size:.78rem;color:var(--ink-soft);}
+  .matrix .corner{background:var(--navy);}
+  .matrix .row-bottom .cell{border-bottom:none;}
+
+  @media (max-width:520px){
+    .hero h1{font-size:1.65rem;}
+    section{padding:56px 0;}
+    .fork-bottom{flex-direction:column;}
+    .branch{flex-direction:column;align-items:center;}
+    .branch-item{max-width:100%;}
+  }
+</style>
+</head>
+<body>
+
+<nav class="sticky-nav">
+  <div class="nav-inner" id="navInner">
+    <button data-target="sec-intro" class="active">はじめに</button>
+    <button data-target="sec-defs">3つの定義</button>
+    <button data-target="sec-parttime">パート・アルバイト</button>
+    <button data-target="sec-contract">契約社員</button>
+    <button data-target="sec-timeline">無期転換</button>
+    <button data-target="sec-fork">最重要ポイント</button>
+    <button data-target="sec-equalpay">待遇差の法律</button>
+    <button data-target="sec-seishain">正社員とは</button>
+    <button data-target="sec-compare">比較表</button>
+    <button data-target="sec-dismissal">解雇の違い</button>
+    <button data-target="sec-insurance">社会保険</button>
+    <button data-target="sec-2024">2024年改正</button>
+    <button data-target="sec-practice">実務ポイント</button>
+    <button data-target="sec-qa">Q&A</button>
+    <button data-target="sec-summary">まとめ</button>
+    <button data-target="sec-source">出典</button>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="eyebrow">
+      <svg class="icon" viewBox="0 0 24 24"><path d="M4 19V6a2 2 0 0 1 2-2h9l5 5v10a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2Z"/><path d="M14 4v5h5"/></svg>
+      制度解説
+    </div>
+    <h1>契約社員・無期雇用・<span class="accent">正社員</span><br>その違いを正しく理解する</h1>
+    <p class="lead">「契約社員が5年働くと無期雇用になる」——ここまでは知られています。ですが、<strong style="color:#fff;">無期雇用になることと、正社員になることはイコールではありません。</strong>この誤解は、利用者さんへの求人説明や就職後のフォローの場面で、思わぬすれ違いを生みます。法律の条文にまで立ち返り、正しく整理します。</p>
+    <div class="hero-badges">
+      <div class="hero-badge"><svg class="icon" viewBox="0 0 24 24"><path d="M12 2 3 6v6c0 5 4 9 9 10 5-1 9-5 9-10V6l-9-4Z"/></svg>厚生労働省の一次情報に基づく</div>
+    </div>
+    <div class="scroll-cue">
+      <span>SCROLL</span>
+      <svg class="icon" viewBox="0 0 24 24"><path d="M12 4v16M6 14l6 6 6-6"/></svg>
+    </div>
+  </div>
+</header>
+
+<main>
+
+  <!-- ============ 1. はじめに ============ -->
+  <section id="sec-intro">
+    <div class="wrap fade-up">
+      <div class="eyebrow"><svg class="icon" viewBox="0 0 24 24"><path d="M12 2 2 7l10 5 10-5-10-5Z"/><path d="M2 17l10 5 10-5M2 12l10 5 10-5"/></svg>なぜこれを知る必要があるか</div>
+      <h2>「無期雇用になれば安心」だけでは足りない</h2>
+      <p>就労移行支援では、利用者さんが受け取る求人票や内定通知に「契約社員」「無期雇用契約社員」「正社員登用あり」といった言葉が並びます。スタッフがこれらの違いを正確に説明できないと、利用者さんは「とりあえず正社員っぽい言葉が入っているから安心」という誤った受け止め方をしてしまうことがあります。</p>
+      <p>実際には、契約社員が法律上のルールに従って「無期雇用」に切り替わったとしても、給料・賞与・仕事の範囲・昇進の機会は、原則として<strong>それまでの契約社員時代のまま変わりません。</strong>「無期雇用＝正社員と同じ待遇」という思い込みは、法律的には正しくないのです。</p>
+      <p>この図解では、３つの働き方の言葉の意味を１つずつ定義したうえで、「有期契約から無期契約へ切り替わる仕組み（無期転換ルール）」の実際の流れと、そこに潜む誤解のポイントを、条文の根拠とともに解説します。</p>
+    </div>
+  </section>
+
+  <hr class="divider">
+
+  <!-- ============ 2. 3つの定義 ============ -->
+  <section id="sec-defs">
+    <div class="wrap fade-up">
+      <div class="eyebrow"><svg class="icon" viewBox="0 0 24 24"><rect x="3" y="4" width="7" height="7" rx="1"/><rect x="14" y="4" width="7" height="7" rx="1"/><rect x="3" y="13" width="7" height="7" rx="1"/><rect x="14" y="13" width="7" height="7" rx="1"/></svg>まず言葉を整理する</div>
+      <h2>3つの言葉は、それぞれ「別の質問」に答えている</h2>
+      <p class="lead">この3つは同じ土俵の選択肢ではありません。実は、それぞれ違う問いに対する答えなのです。</p>
+      <div class="def-grid">
+        <div class="def-card c1 fade-up">
+          <div class="tag">Q1</div>
+          <div class="icon-badge"><svg class="icon" viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/></svg></div>
+          <h3>契約社員（有期雇用）</h3>
+          <div class="sub">問い：「この契約に終わりの日は決まっているか？」→ 決まっている</div>
+          <p>雇用契約に「令和◯年◯月◯日まで」という<strong>契約期間の定め</strong>がある働き方です。法律上は「有期労働契約」と呼ばれます。パート・アルバイト・派遣社員・嘱託社員なども、期間の定めがある点では同じ枠組みに含まれます。期間が来るたびに更新するかどうかが会社と労働者の間で判断されます。</p>
+        </div>
+        <div class="def-card c2 fade-up">
+          <div class="tag">Q2</div>
+          <div class="icon-badge"><svg class="icon" viewBox="0 0 24 24"><path d="M4 12a8 8 0 1 1 8 8"/><path d="M4 12h4M4 12l3-3M4 12l3 3"/></svg></div>
+          <h3>無期雇用</h3>
+          <div class="sub">問い：「この契約に終わりの日は決まっているか？」→ 決まっていない</div>
+          <p>契約期間の定めが<strong>ない</strong>働き方です。最初から無期契約で採用される場合もあれば、契約社員が「無期転換ルール」という制度を使って、有期契約から無期契約へ切り替える場合もあります。ただし、期間の定めがなくなるだけで、給料や仕事内容が自動的に変わるわけではありません（詳しくは後述）。</p>
+        </div>
+        <div class="def-card c3 fade-up">
+          <div class="tag">Q3</div>
+          <div class="icon-badge"><svg class="icon" viewBox="0 0 24 24"><circle cx="12" cy="8" r="3.4"/><path d="M5 20c0-4 3-6.5 7-6.5S19 16 19 20"/></svg></div>
+          <h3>正社員</h3>
+          <div class="sub">問い：「会社の中でどんな立場・処遇の社員か？」</div>
+          <p>実は<strong>正社員という言葉に、法律上の統一された定義はありません。</strong>一般的には「①契約期間の定めがない」「②所定労働時間がフルタイムである」「③直接雇用である（労働者派遣ではない）」の3つを満たす労働者を指すとされ、これに加えて賞与・退職金・昇進など会社の中核的な処遇体系の対象になっていることが多い、という社会的な呼び名です。つまり正社員は「無期雇用」であることが多いですが、無期雇用だからといって正社員とは限りません。</p>
+        </div>
+      </div>
+      <div class="callout info fade-up" style="margin-top:26px;">
+        <div class="icon-wrap"><svg class="icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 8h.01M11 12h1v5h1"/></svg></div>
+        <div>
+          <h4>ここが整理のカギ</h4>
+          <p>「契約社員／無期雇用」は<strong>契約期間についての区分</strong>。「正社員」は<strong>処遇・立場についての呼び名</strong>。軸が違うので、「無期雇用の契約社員」という状態も普通に存在します。次の章から、この2つの軸がどうつながっているのかを詳しく見ていきます。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <hr class="divider">
+
+  <!-- ============ 2.5 パート・アルバイトはどこに位置するか ============ -->
+  <section id="sec-parttime">
+    <div class="wrap fade-up">
+      <div class="eyebrow"><svg class="icon" viewBox="0 0 24 24"><rect x="3" y="3" width="8" height="8" rx="1"/><rect x="13" y="3" width="8" height="8" rx="1"/><rect x="3" y="13" width="8" height="8" rx="1"/><rect x="13" y="13" width="8" height="8" rx="1"/></svg>もう1つの軸</div>
+      <h2>パート・アルバイトは、どこに位置するのか</h2>
+      <p>実は、「パート」と「アルバイト」に<strong>法律上の違いはありません。</strong>パートタイム・有期雇用労働法2条は、その会社の「通常の労働者」（多くは正社員）と比べて1週間の所定労働時間が短い労働者を「短時間労働者」と定義しています。「パート」「アルバイト」「準社員」「臨時社員」などは、この定義に当てはまる労働者に会社が付けている呼び名の違いに過ぎず、法律上の扱いは同じです。</p>
+      <p>では契約社員とパート・アルバイトは何が違うのでしょうか。ここまで見てきた「契約期間の定めがあるか」という軸に加えて、<strong>「所定労働時間がフルタイムか、短いか」という、もう1つの軸</strong>を組み合わせると整理できます。</p>
+
+      <div class="matrix-wrap">
+        <div class="matrix">
+          <div class="cell corner"></div>
+          <div class="cell head">フルタイム<br>（通常の労働者と同じ）</div>
+          <div class="cell head">短時間<br>（通常の労働者より短い）</div>
+
+          <div class="cell row-head">契約期間の<br>定めあり</div>
+          <div class="cell data"><div class="tt">契約社員</div><div class="dd">典型的にはフルタイムの有期契約労働者を指す呼び方</div></div>
+          <div class="cell data"><div class="tt">パート・アルバイト</div><div class="dd">短時間の有期契約労働者。呼び方の違いのみで法的扱いは同じ</div></div>
+
+          <div class="cell row-head row-bottom">契約期間の<br>定めなし</div>
+          <div class="cell data row-bottom"><div class="tt">正社員／無期転換フルタイム労働者</div><div class="dd">無期転換ルールで契約社員から移行した場合を含む</div></div>
+          <div class="cell data row-bottom"><div class="tt">無期転換パート</div><div class="dd">パート・アルバイトのまま無期転換した場合。短時間であることは変わらない</div></div>
+        </div>
+      </div>
+
+      <p style="margin-top:22px;">パート・アルバイトも「有期雇用契約」である点は契約社員と共通するため、同じ会社で通算5年を超えて働けば、無期転換ルールの対象になります（無期転換パート）。ここで前の章の内容とつながる重要な補足があります。無期転換してもフルタイムにならず短時間労働者のままであれば、<strong>パートタイム・有期雇用労働法による「正社員との不合理な待遇差の是正」の保護対象であり続けます。</strong>保護の対象から外れるのは、無期転換して<strong>フルタイムになった場合に限られる</strong>という点は、あわせて押さえておきたいポイントです。</p>
+    </div>
+  </section>
+
+  <hr class="divider">
+
+  <!-- ============ 3. 契約社員の実態 ============ -->
+  <section id="sec-contract">
+    <div class="wrap fade-up">
+      <div class="eyebrow"><svg class="icon" viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/></svg>基本のしくみ</div>
+      <h2>契約社員は「更新」を繰り返して働いている</h2>
+      <p>契約社員は、たとえば「1年契約」「半年契約」など期間を区切った労働契約を結びます。期間が満了するたびに、会社と労働者の双方が合意すれば契約を更新し、そのまま働き続けます。裏を返せば、<strong>会社が更新しないと判断すれば、契約期間の満了と同時に雇用が終了する</strong>可能性があるということです（これを「雇止め」と呼びます）。</p>
+      <p>ただし、雇止めは会社が自由にできるわけではありません。何度も更新されてきた契約や、更新されると期待するのが合理的な状況では、労働契約法19条により、正社員の解雇に近いレベルの厳しい基準（後述）が適用され、雇止めが無効とされることもあります。とはいえ、最初から契約期間が決まっている働き方である以上、<strong>正社員と比べて雇用の先行きが不確定になりやすい</strong>という性質は変わりません。ここに、次に説明する「無期転換ルール」という安定化の仕組みが生まれた背景があります。</p>
+    </div>
+  </section>
+
+  <hr class="divider">
+
+  <!-- ============ 4. 無期転換ルール タイムライン ============ -->
+  <section id="sec-timeline">
+    <div class="wrap fade-up">
+      <div class="eyebrow"><svg class="icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg>労働契約法18条</div>
+      <h2>5年を超えたら、無期契約に切り替えられる</h2>
+      <p>平成24年（2012年）8月の労働契約法改正により「無期転換ルール」が定められ、平成25年（2013年）4月1日から施行されました。<strong>同じ会社との有期労働契約が更新されて通算5年を超えたとき、労働者が申し込めば、会社は断ることができず</strong>、期間の定めのない契約（無期労働契約）に切り替わります。契約が5年を超えて働いていること自体が条件ではなく、あくまで「通算の契約期間」が5年を超えることが条件です。</p>
+
+      <div class="timeline-wrap">
+        <div class="timeline-track">
+          <div class="timeline-line"></div>
+          <div class="timeline-years">
+            <div class="ty"><div class="dot"></div><div class="lbl">1年目<br>契約</div></div>
+            <div class="ty"><div class="dot"></div><div class="lbl">2年目<br>更新</div></div>
+            <div class="ty"><div class="dot"></div><div class="lbl">3年目<br>更新</div></div>
+            <div class="ty"><div class="dot"></div><div class="lbl">4年目<br>更新</div></div>
+            <div class="ty"><div class="dot"></div><div class="lbl">5年目<br>更新</div></div>
+            <div class="ty year5"><div class="dot"></div><div class="lbl">通算5年超<br>申込み可</div></div>
+          </div>
+          <div class="branch">
+            <div class="branch-item on">
+              <svg class="icon" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg>
+              <div class="bt">労働者が申込む</div>
+              <div class="bd">会社は拒否できない。契約満了の翌日から無期労働契約が成立</div>
+            </div>
+            <div class="branch-item off">
+              <svg class="icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9 12h6"/></svg>
+              <div class="bt">申込まない</div>
+              <div class="bd">権利はあるが行使は労働者の自由。有期契約のまま続けることも可能</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <p style="margin-top:24px;">なお、契約と契約の間に契約のない空白期間（無契約期間）が<strong>6か月以上</strong>あると、それ以前の契約期間の通算はリセットされます（いわゆる「クーリング」）。これを利用して意図的に無期転換を避けようとする運用は、労働契約法の趣旨に反するとして、行政からも望ましくない対応とされています。</p>
+
+      <div class="callout warn">
+        <div class="icon-wrap"><svg class="icon" viewBox="0 0 24 24"><path d="M12 3 2 20h20L12 3Z"/><path d="M12 10v4M12 17h.01"/></svg></div>
+        <div>
+          <h4>「5年を超えなければよい」わけではない</h4>
+          <p>無期転換ルールを避ける目的で、更新の上限をあらかじめ「通算5年まで」「更新は◯回まで」などと定めるケースがあります。こうした運用自体は直ちに違法ではありませんが、無期転換を妨げる意図が明確な場合は労働契約法19条により無効と判断される可能性があります。求人票に更新上限の記載がある場合、就労移行支援の立場では「その先どうなるか」を利用者さんと一緒に確認しておくことが望ましいポイントです。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <hr class="divider">
+
+  <!-- ============ 5. 最重要：無期転換≠正社員化 ============ -->
+  <section id="sec-fork">
+    <div class="wrap fade-up">
+      <div class="eyebrow" style="color:var(--danger);"><svg class="icon" viewBox="0 0 24 24" style="color:var(--danger);"><path d="M12 3 2 20h20L12 3Z"/><path d="M12 10v4M12 17h.01"/></svg>最も誤解されやすいポイント</div>
+      <h2>無期転換しても、待遇は「契約社員時代のまま」が原則</h2>
+      <p>ここが今回のテーマの核心です。労働契約法18条は、無期転換後の労働条件（仕事内容・勤務地・賃金・労働時間など）について、<strong>「別段の定め」がない限り、直前の有期労働契約と同一のものとする</strong>と定めています。つまり、無期契約に切り替わった瞬間に自動的に賞与が出るようになったり、正社員と同じ昇進ルートに乗ったりするわけではありません。</p>
+
+      <div class="fork-visual">
+        <div class="fork-top">
+          <div class="box">契約社員として通算5年超 → 無期転換を申込み</div>
+        </div>
+        <div class="fork-lines">
+          <svg viewBox="0 0 300 40" preserveAspectRatio="none"><path d="M150 0 L150 12 M150 12 L60 40 M150 12 L240 40" stroke="rgba(255,255,255,.35)" stroke-width="2" fill="none"/></svg>
+        </div>
+        <div class="fork-bottom">
+          <div class="box a">
+            <svg class="icon" viewBox="0 0 24 24"><path d="M4 12a8 8 0 1 1 8 8"/><path d="M4 12h4M4 12l3-3M4 12l3 3"/></svg>
+            <h5>原則：無期雇用のみ</h5>
+            <p>期間の定めがなくなるだけ。仕事内容・給与・賞与・退職金の有無・異動の範囲は、それまでの契約社員時代の条件が引き継がれる。</p>
+          </div>
+          <div class="box b">
+            <svg class="icon" viewBox="0 0 24 24"><circle cx="12" cy="8" r="3.4"/><path d="M5 20c0-4 3-6.5 7-6.5S19 16 19 20"/></svg>
+            <h5>例外：正社員登用</h5>
+            <p>就業規則等に「別段の定め」があり、会社が別途「正社員登用試験」等の制度を設けている場合にのみ、正社員としての処遇に移行する。無期転換ルールとは別の会社ごとの制度。</p>
+          </div>
+        </div>
+      </div>
+
+      <p style="margin-top:24px;">この「別段の定め」は、就業規則や労働協約、個別の労働契約によって設定できます。有利な条件だけでなく、場合によっては不利な条件が設定されることもあり得るとされています（例えば、有期契約時代に割増されていた「有期プレミアム」分の賃金が、無期転換後に見直される可能性など）。ただし、業務内容が変わらないのに一方的に賃金を下げる、休日を減らすといった不利益変更は認められにくく、無期転換の申込みを抑制する目的の変更は無効とされる可能性が高いとされています。</p>
+
+      <div class="callout info">
+        <div class="icon-wrap"><svg class="icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 8h.01M11 12h1v5h1"/></svg></div>
+        <div>
+          <h4>注記：正社員登用は「5年後」に限った話ではない</h4>
+          <p>上の図は無期転換ルールという1つの制度の流れを示したものです。会社独自の正社員登用制度は、無期転換ルールとは別の仕組みであり、勤続1年目・2年目など、通算5年を待たずに実施している会社も多くあります。「5年経てば正社員になれる／なれない」という単純な話ではない点にご注意ください。</p>
+        </div>
+      </div>
+
+      <div class="callout info">
+        <div class="icon-wrap"><svg class="icon" viewBox="0 0 24 24"><path d="M4 19V6a2 2 0 0 1 2-2h9l5 5v10a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2Z"/><path d="M14 4v5h5"/><path d="M8 13h8M8 16h5"/></svg></div>
+        <div>
+          <h4>実務上の落とし穴：就業規則の適用範囲</h4>
+          <p>正社員用の就業規則が「期間の定めのない契約で雇用される労働者」とだけ定義されていると、無期転換した元契約社員にもその正社員用規則が適用されてしまうケースがあります。会社側がこれを意図していない場合は、契約社員用の就業規則の適用対象に無期転換者を明記するなど、就業規則側の整備が必要とされています。裏を返せば、会社の就業規則の定め方次第で、無期転換者の扱いには幅があるということです。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <hr class="divider">
+
+  <!-- ============ 5.5 同一労働同一賃金 ============ -->
+  <section id="sec-equalpay">
+    <div class="wrap fade-up">
+      <div class="eyebrow"><svg class="icon" viewBox="0 0 24 24"><path d="M12 3v18M5 8l-3 6a4 4 0 0 0 8 0l-3-6M19 8l-3 6a4 4 0 0 0 8 0l-3-6M5 8h4l-2-2-2 2ZM19 8h4l-2-2-2 2Z"/><path d="M5 21h14"/></svg>パートタイム・有期雇用労働法</div>
+      <h2>待遇差そのものを規律するのは、実は別の法律</h2>
+      <p>無期転換ルール（労働契約法18条）は「契約期間」を無期にする制度です。これに対して、<strong>契約社員（有期雇用労働者）と正社員の間の待遇差そのものの是非を問うのは、パートタイム・有期雇用労働法8条・9条</strong>という別の法律です。就労移行支援の実務では、この2つを混同せずに説明できることが大切です。</p>
+      <div class="card">
+        <h4 style="font-size:.98rem;">8条（均衡待遇規定）</h4>
+        <p style="font-size:.88rem;margin-bottom:14px;">職務内容、職務内容・配置変更の範囲、その他の事情を考慮し、正社員との間で<strong>不合理な待遇差</strong>を設けることを禁止。基本給・賞与・各種手当・教育訓練・福利厚生など、待遇ごとに個別に判断されます。</p>
+        <h4 style="font-size:.98rem;">9条（均等待遇規定）</h4>
+        <p style="font-size:.88rem;margin-bottom:0;">職務内容・配置変更の範囲が正社員と同一の場合は、雇用形態を理由とする<strong>差別的な取り扱い自体</strong>を禁止。8条より一段厳格な規定です。</p>
+      </div>
+
+      <div class="callout warn" style="margin-top:24px;">
+        <div class="icon-wrap"><svg class="icon" viewBox="0 0 24 24"><path d="M12 3 2 20h20L12 3Z"/><path d="M12 10v4M12 17h.01"/></svg></div>
+        <div>
+          <h4>見落としやすい逆転現象：無期転換すると、この法律の対象から外れる</h4>
+          <p>パートタイム・有期雇用労働法が保護するのは「短時間労働者」と「有期雇用労働者」です。無期転換してフルタイムで働く労働者は、どちらにも該当しなくなるため、<strong>この法律による「正社員との不合理な待遇差の是正」の直接の対象から外れる</strong>とする解説が複数の専門家から示されています。</p>
+          <p>つまり、契約社員のうちは「正社員との待遇差が不合理でないか」を法的に問える立場にあったのに、無期転換した瞬間にその物差しが使えなくなる、という逆説的な状況が起こり得ます。「無期転換＝待遇の面でも保護が手厚くなる」というイメージとは逆の帰結もあり得る点は、利用者さんへの説明の際に押さえておきたいポイントです。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <hr class="divider">
+
+  <!-- ============ 6. 正社員とは ============ -->
+  <section id="sec-seishain">
+    <div class="wrap fade-up">
+      <div class="eyebrow"><svg class="icon" viewBox="0 0 24 24"><circle cx="12" cy="8" r="3.4"/><path d="M5 20c0-4 3-6.5 7-6.5S19 16 19 20"/></svg>もう一方の主役</div>
+      <h2>正社員には、実は法律上の定義がない</h2>
+      <p>「正社員」は労働基準法や労働契約法に明文で定義された言葉ではなく、社会通念上のカテゴリーです。一般的には、①契約期間の定めがない、②所定労働時間がフルタイムである、③直接雇用である（労働者派遣ではない）、という3つの要素を備えた労働者を指すことが多いとされ、実務上はこれに加えて賞与・退職金・昇進昇格など会社の中核的な処遇体系の対象であることも特徴として挙げられます。</p>
+      <p>近年は、勤務地・職務・労働時間のいずれかを限定した「多様な正社員（限定正社員）」を導入する企業も増えています（導入企業は全体の18.3%というデータもあります）。「正社員＝転勤・異動が無制限」という従来のイメージも、実際には会社ごとに幅があることを押さえておくと、求人票の「正社員」表記をより正確に読み解けます。</p>
+    </div>
+  </section>
+
+  <hr class="divider">
+
+  <!-- ============ 7. 比較表 ============ -->
+  <section id="sec-compare">
+    <div class="wrap fade-up">
+      <div class="eyebrow"><svg class="icon" viewBox="0 0 24 24"><path d="M4 4h16v16H4z"/><path d="M4 9h16M9 4v16"/></svg>一覧で確認する</div>
+      <h2>6つの軸で比べる3つの働き方</h2>
+      <p class="lead">「無期雇用（転換後）」の列は、就業規則等で別段の定めがない限り、契約社員時代の条件がそのまま続く前提で整理しています。</p>
+      <div style="overflow-x:auto;">
+      <table class="compare-table">
+        <thead>
+          <tr><th>比較の軸</th><th>契約社員（有期）</th><th>無期雇用（転換後）</th><th>正社員</th></tr>
+        </thead>
+        <tbody>
+          <tr><th>契約期間</th><td>定めあり（更新制）</td><td class="hl">定めなし</td><td>定めなし</td></tr>
+          <tr><th>賃金・給与</th><td>契約時に定めた条件</td><td class="hl">原則、転換前と同一</td><td>会社の給与体系（昇給あり）</td></tr>
+          <tr><th>賞与・退職金</th><td>会社により、なし／限定的な場合が多い</td><td class="hl">原則、転換前と同一（なしのままもあり得る）</td><td>制度化されていることが多い</td></tr>
+          <tr><th>異動・転勤・昇進</th><td>限定的・原則なし</td><td class="hl">原則、転換前と同一の範囲</td><td>会社の裁量による異動・昇進ルートあり</td></tr>
+          <tr><th>雇用の安定性</th><td>雇止めの可能性あり（労契法19条で一定の歯止め）</td><td class="hl">解雇には正社員に近い厳格な理由が必要</td><td>解雇には厳格な理由が必要</td></tr>
+          <tr><th>定年の定め</th><td>契約期間満了で終了（定年という概念自体がない場合も）</td><td class="hl">就業規則に定年規定の整備が必要（未整備だと空白が生じやすい）</td><td>定年制度あり</td></tr>
+        </tbody>
+      </table>
+      </div>
+    </div>
+  </section>
+
+  <hr class="divider">
+
+  <!-- ============ 8. 解雇規制の違い ============ -->
+  <section id="sec-dismissal">
+    <div class="wrap fade-up">
+      <div class="eyebrow"><svg class="icon" viewBox="0 0 24 24"><path d="M12 2 3 6v6c0 5 4 9 9 10 5-1 9-5 9-10V6l-9-4Z"/></svg>雇用の守られ方</div>
+      <h2>「辞めさせられにくさ」にも段階がある</h2>
+      <p>契約社員・無期雇用・正社員の違いは、待遇面だけでなく、会社を辞めさせられる際に適用される法律上のハードルの高さにも表れます。契約社員の契約更新拒否（雇止め）には労働契約法19条の「雇止め法理」が、無期雇用・正社員の解雇には労働契約法16条の「解雇権濫用法理」が適用されます。後者のほうが、会社側に求められる合理性・社会的相当性のハードルが高い傾向にあります。</p>
+      <div class="strength-row">
+        <div class="lbl-row"><span>契約社員（雇止め）</span><strong>更新への合理的期待があれば一定の保護</strong></div>
+        <div class="bar-track"><div class="bar-fill" style="width:45%;"></div></div>
+      </div>
+      <div class="strength-row">
+        <div class="lbl-row"><span>無期雇用（転換後）</span><strong>正社員と同水準の解雇規制</strong></div>
+        <div class="bar-track"><div class="bar-fill" style="width:88%;"></div></div>
+      </div>
+      <div class="strength-row">
+        <div class="lbl-row"><span>正社員</span><strong>客観的合理性・社会的相当性が必要</strong></div>
+        <div class="bar-track"><div class="bar-fill" style="width:90%;"></div></div>
+      </div>
+      <p style="font-size:.82rem;color:var(--ink-soft);">※バーは法的保護の相対的な強さのイメージであり、数値的な指標ではありません。無期雇用と正社員の解雇規制はほぼ同水準です。差が出るのは主に「待遇」の面であって、「辞めさせられにくさ」の面ではない、という点が重要です。</p>
+    </div>
+  </section>
+
+  <hr class="divider">
+
+  <!-- ============ 8.5 社会保険 ============ -->
+  <section id="sec-insurance">
+    <div class="wrap fade-up">
+      <div class="eyebrow"><svg class="icon" viewBox="0 0 24 24"><path d="M12 2 3 6v6c0 5 4 9 9 10 5-1 9-5 9-10V6l-9-4Z"/><path d="M9 12l2 2 4-4"/></svg>見落とされがちな論点</div>
+      <h2>社会保険に入れるかは、雇用形態の呼び名では決まらない</h2>
+      <p>利用者さんから聞かれることが多いのが「契約社員だと社会保険に入れないのでは」という質問です。しかし、健康保険・厚生年金保険への加入は、契約社員・正社員といった<strong>呼び名ではなく、週の所定労働時間や雇用の見込み期間といった「働き方の実態」</strong>によって判断されます。</p>
+      <div class="point-list">
+        <div class="point">
+          <div class="num">1</div>
+          <div>
+            <h4>4分の3基準</h4>
+            <p>週の所定労働時間・月の所定労働日数が、その会社の正社員のおおむね4分の3以上であれば、契約社員・パート・アルバイトを問わず加入対象になります（例：正社員が週40時間の会社なら、週30時間以上で対象）。</p>
+          </div>
+        </div>
+        <div class="point">
+          <div class="num">2</div>
+          <div>
+            <h4>4分の3未満でも対象になる場合がある</h4>
+            <p>従業員数が一定規模を超える会社（特定適用事業所）では、週の所定労働時間が20時間以上であることなど複数の条件を満たす短時間労働者も、加入対象に含まれます。</p>
+          </div>
+        </div>
+      </div>
+      <div class="callout info" style="margin-top:22px;">
+        <div class="icon-wrap"><svg class="icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 8h.01M11 12h1v5h1"/></svg></div>
+        <div>
+          <h4>この分野は制度改正が続いている</h4>
+          <p>2025年6月に成立した年金制度改正法により、短時間労働者の社会保険加入をめぐる賃金要件（いわゆる「106万円の壁」）は2026年10月に撤廃予定、企業規模の要件も2027年以降段階的に縮小・撤廃される見込みです。加入条件は今後も変わっていく分野のため、利用者さんの個別ケースを確認する際は、日本年金機構や勤務先の労務担当への確認、最新の厚生労働省の案内もあわせて参照することをおすすめします。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <hr class="divider">
+
+  <!-- ============ 9. 2024年法改正 ============ -->
+  <section id="sec-2024">
+    <div class="wrap fade-up">
+      <div class="eyebrow"><svg class="icon" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M8 2v4M16 2v4M3 10h18"/></svg>制度のアップデート</div>
+      <h2>2024年4月から、会社の説明義務が強化された</h2>
+      <p>2023年の労働基準法施行規則等の改正により、2024年4月1日以降、契約の締結・更新の際に会社が明示すべき事項が追加されました。就労移行支援の実務でも押さえておきたい2点です。</p>
+      <div class="point-list" style="margin-top:8px;">
+        <div class="point">
+          <div class="num">1</div>
+          <div>
+            <h4>無期転換申込機会の明示</h4>
+            <p>無期転換申込権が発生する契約更新のタイミングごとに、「無期転換を申し込むことができる」旨を会社が書面で明示することが義務化されました。</p>
+          </div>
+        </div>
+        <div class="point">
+          <div class="num">2</div>
+          <div>
+            <h4>無期転換後の労働条件の明示</h4>
+            <p>同じタイミングで、無期転換した場合の労働条件（契約期間を除く）も書面で示す必要があります。これにより、利用者さんが「転換したらどうなるか」を事前に確認しやすくなりました。</p>
+          </div>
+        </div>
+      </div>
+      <p style="margin-top:18px;">あわせて、契約の締結・更新のたびに「就業場所・業務の変更の範囲」の明示や、更新上限を新設・短縮する場合の事前説明も義務化されています。求人票や労働条件通知書を確認する際に、こうした項目が明記されているかどうかも、良い求人かどうかを見極める材料になります。</p>
+    </div>
+  </section>
+
+  <hr class="divider">
+
+  <!-- ============ 10. 実務ポイント ============ -->
+  <section id="sec-practice">
+    <div class="wrap fade-up">
+      <div class="eyebrow"><svg class="icon" viewBox="0 0 24 24"><path d="M9 11l3 3 8-8"/><path d="M20 12v6a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h9"/></svg>就労移行支援の現場で</div>
+      <h2>スタッフとして押さえておきたい実務ポイント</h2>
+      <div class="point-list">
+        <div class="point">
+          <div class="num">1</div>
+          <div>
+            <h4>求人票の「正社員登用あり」は制度の有無を確認する</h4>
+            <p>「契約社員（正社員登用あり）」という表記は、無期転換ルールとは別に、会社独自の登用試験・審査制度がある場合を指すことが多いです。実績（登用率や直近の登用人数）まで確認できると、利用者さんへの説明の精度が上がります。</p>
+          </div>
+        </div>
+        <div class="point">
+          <div class="num">2</div>
+          <div>
+            <h4>「無期雇用」を過度に安心材料として伝えない</h4>
+            <p>無期雇用は雇用の安定性という点では大きな前進ですが、給与や賞与が上がるとは限りません。利用者さんが待遇改善を期待している場合は、「安定はするが、処遇は変わらない可能性がある」ことを丁寧に伝える必要があります。</p>
+          </div>
+        </div>
+        <div class="point">
+          <div class="num">3</div>
+          <div>
+            <h4>合理的配慮との関係を確認する</h4>
+            <p>雇用形態が変わっても、障害者雇用促進法に基づく合理的配慮の提供義務は雇用形態を問わず及びます。契約社員だから配慮が受けられない、ということはない旨を利用者さんに伝えられると安心材料になります。</p>
+          </div>
+        </div>
+        <div class="point">
+          <div class="num">4</div>
+          <div>
+            <h4>更新上限・通算期間の記載を一緒に確認する</h4>
+            <p>労働条件通知書に「更新上限あり（通算◯年まで）」といった記載がある場合、無期転換に至る前に契約が終了する可能性があります。内定後・就労後のフォローアップ時に、通知書の該当箇所を一緒に確認する習慣が有効です。</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <hr class="divider">
+
+  <!-- ============ 11. Q&A ============ -->
+  <section id="sec-qa">
+    <div class="wrap fade-up">
+      <div class="eyebrow"><svg class="icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 0 1 5 0c0 1.7-2.5 2-2.5 4M12 17h.01"/></svg>よくある誤解</div>
+      <h2>Q&A：ここは間違えやすい</h2>
+      <div class="acc-list" style="margin-top:22px;">
+        <div class="acc-item">
+          <button class="acc-q"><span>無期転換すれば、賞与や退職金がもらえるようになりますか？</span><svg class="icon" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></button>
+          <div class="acc-a"><div class="acc-a-inner">自動的にはなりません。無期転換後の労働条件は、就業規則等に「別段の定め」がない限り、転換前の契約社員時代と同一とするのが法律上の原則です。賞与や退職金を出すかどうかは、会社がその「別段の定め」を設けているかどうかによります。</div></div>
+        </div>
+        <div class="acc-item">
+          <button class="acc-q"><span>無期転換を申し込んだら、会社は断れますか？</span><svg class="icon" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></button>
+          <div class="acc-a"><div class="acc-a-inner">断れません。通算契約期間が5年を超えた労働者からの申込みがあれば、会社は承諾したものとみなされ、現在の契約が満了する日の翌日から無期労働契約が自動的に成立します。</div></div>
+        </div>
+        <div class="acc-item">
+          <button class="acc-q"><span>契約社員としてすでに3年働いています。会社を移ったら5年のカウントはどうなりますか？</span><svg class="icon" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></button>
+          <div class="acc-a"><div class="acc-a-inner">通算のカウントは「同一の使用者（同じ企業）」との契約が対象です。別の会社に転職した場合は、原則としてカウントはリセットされ、新しい会社での契約から改めて通算されます。ただし同じ企業内での部署異動や転勤では、通算契約期間は引き継がれます。</div></div>
+        </div>
+        <div class="acc-item">
+          <button class="acc-q"><span>「契約が一度途切れた期間」があるのですが、5年のカウントに影響しますか？</span><svg class="icon" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></button>
+          <div class="acc-a"><div class="acc-a-inner">契約のない空白期間（無契約期間）が6か月以上続くと、それより前の契約期間の通算はリセットされます（クーリング）。空白期間が6か月未満であれば、通算契約期間はリセットされず、そのまま合算されます。</div></div>
+        </div>
+        <div class="acc-item">
+          <button class="acc-q"><span>正社員には定年がありますが、無期転換した人にも定年はありますか？</span><svg class="icon" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></button>
+          <div class="acc-a"><div class="acc-a-inner">会社の就業規則に無期転換者向けの定年規定が整備されていない場合、定年という上限のないまま無期雇用が続くことになります。厚生労働省も、無期転換ルールへの対応として就業規則の整備（定年規定を含む）を企業に呼びかけています。求人選定時にこの点まで確認できると、より丁寧な支援につながります。</div></div>
+        </div>
+        <div class="acc-item">
+          <button class="acc-q"><span>5年を超えても無期転換の権利が発生しない働き方はありますか？</span><svg class="icon" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></button>
+          <div class="acc-a"><div class="acc-a-inner">「有期雇用特別措置法」という法律により、一定の要件のもとで無期転換ルールの特例が認められる場合があります。たとえば、定年後も引き続き雇用される高齢者や、高度な専門知識を持つ有期雇用労働者などが対象で、会社が都道府県労働局長の認定を受けることで、通常の5年ルールとは異なる扱いになることがあります（大学や研究機関等の研究者等は、5年ではなく10年が基準になる特例もあります）。就労移行支援の対象になるケースは多くありませんが、定年後再雇用の求人などで見かけることがあるため、頭の片隅に置いておくとよい制度です。</div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <hr class="divider">
+
+  <!-- ============ 12. まとめ ============ -->
+  <section id="sec-summary">
+    <div class="wrap fade-up">
+      <div class="eyebrow"><svg class="icon" viewBox="0 0 24 24"><path d="M9 11l3 3 8-8"/><path d="M20 12v6a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h9"/></svg>要点の整理</div>
+      <h2>まとめ</h2>
+      <div class="summary-box">
+        <h3>持ち帰りたい5つのポイント</h3>
+        <ul>
+          <li>「契約社員／無期雇用」は契約期間の区分、「正社員」は処遇・立場の呼び名。軸が違う。</li>
+          <li>契約社員が同じ会社で通算5年を超えて働くと、本人の申込みにより無期雇用へ転換できる（労働契約法18条）。会社は拒否できない。</li>
+          <li>無期転換は「期間の定めがなくなること」であり、賃金・賞与・異動範囲などの待遇は、原則として転換前の契約社員時代のまま。正社員化とは別物。</li>
+          <li>正社員への移行は、無期転換ルールとは別に、会社ごとの「正社員登用制度」がある場合にのみ生じる。制度の有無・実績を確認することが大切。</li>
+          <li>2024年4月からは、無期転換の機会や転換後の労働条件を会社が書面で明示することが義務化され、利用者さんが事前に確認しやすくなった。</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <hr class="divider">
+
+  <!-- ============ 13. 出典 ============ -->
+  <section id="sec-source">
+    <div class="wrap fade-up">
+      <div class="eyebrow"><svg class="icon" viewBox="0 0 24 24"><path d="M4 19V6a2 2 0 0 1 2-2h9l5 5v10a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2Z"/><path d="M14 4v5h5"/></svg>出典・参考資料</div>
+      <h2>一次情報で確認する</h2>
+      <p class="lead">本資料は以下の公的機関の一次情報をもとに作成しています。詳細は各リンク先をご確認ください。</p>
+      <ul class="source-list">
+        <li><a href="https://www.mhlw.go.jp/stf/newpage_21917.html" target="_blank" rel="noopener">無期転換ルールについて｜厚生労働省</a><span class="src-note">無期転換ルールの制度概要、通算5年のカウント方法について</span></li>
+        <li><a href="https://muki.mhlw.go.jp/rule.html" target="_blank" rel="noopener">2024年4月から労働条件明示のルールが変わります｜無期転換ポータルサイト（厚生労働省）</a><span class="src-note">2024年法改正による明示義務化の詳細</span></li>
+        <li><a href="https://www.mhlw.go.jp/content/001360782.pdf" target="_blank" rel="noopener">多様な正社員及び無期転換ルールに係るモデル就業規則と解説｜厚生労働省</a><span class="src-note">無期転換後の労働条件の原則、クーリング期間、多様な正社員（限定正社員）の導入割合</span></li>
+        <li><a href="https://jsite.mhlw.go.jp/mie-roudoukyoku/hourei_seido_tetsuzuki/roudoukijun_keiyaku/hourei_seido/1213_001.html" target="_blank" rel="noopener">無期転換ルールポータルサイト（三重労働局版）｜厚生労働省 三重労働局</a><span class="src-note">就業規則整備・定年規定に関する行政の呼びかけ</span></li>
+        <li><a href="https://part-tanjikan.mhlw.go.jp/reform/" target="_blank" rel="noopener">パートタイム・有期雇用労働法とは｜厚生労働省</a><span class="src-note">8条・9条（均衡待遇・均等待遇）の内容、短時間労働者（パート・アルバイト）の定義、比較対象となる正社員の範囲について</span></li>
+        <li><a href="https://www.nenkin.go.jp/service/kounen/tekiyo/jigyosho/tanjikan.html" target="_blank" rel="noopener">短時間労働者に対する健康保険・厚生年金保険の適用の拡大｜日本年金機構</a><span class="src-note">社会保険の加入条件（4分の3基準、短時間労働者の適用拡大、企業規模要件の段階的拡大）について</span></li>
+      </ul>
+      <div class="callout info" style="margin-top:24px;">
+        <div class="icon-wrap"><svg class="icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 8h.01M11 12h1v5h1"/></svg></div>
+        <div>
+          <h4>この資料の限界</h4>
+          <p>本資料は労働契約法・労働基準法に関する一般的な制度解説であり、個別の会社の就業規則や労働契約の内容によって、実際の取り扱いは異なります。利用者さんの個別ケースについて判断が必要な場合は、労働局や社会保険労務士など専門機関への確認をおすすめします。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <span class="fname">岡村雄一郎</span>
+  
+</footer>
+
+<script>
+(function(){
+  // スクロールフェードイン
+  var fadeEls = document.querySelectorAll('.fade-up');
+  var io = new IntersectionObserver(function(entries){
+    entries.forEach(function(e){
+      if(e.isIntersecting){ e.target.classList.add('is-visible'); io.unobserve(e.target); }
+    });
+  }, {threshold:.12});
+  fadeEls.forEach(function(el){ io.observe(el); });
+
+  // ナビのスクロール連動
+  var navButtons = Array.prototype.slice.call(document.querySelectorAll('.nav-inner button'));
+  var sections = navButtons.map(function(b){ return document.getElementById(b.getAttribute('data-target')); });
+
+  navButtons.forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var target = document.getElementById(btn.getAttribute('data-target'));
+      if(target){
+        var top = target.getBoundingClientRect().top + window.pageYOffset - 58;
+        window.scrollTo({top: top, behavior:'smooth'});
+      }
+    });
+  });
+
+  function updateActiveNav(){
+    var pos = window.scrollY + 120;
+    var currentIndex = 0;
+    sections.forEach(function(sec, i){
+      if(sec && sec.offsetTop <= pos){ currentIndex = i; }
+    });
+    navButtons.forEach(function(b, i){
+      b.classList.toggle('active', i === currentIndex);
+    });
+    var activeBtn = navButtons[currentIndex];
+    if(activeBtn){
+      activeBtn.scrollIntoView({inline:'center', block:'nearest', behavior:'smooth'});
+    }
+  }
+  window.addEventListener('scroll', updateActiveNav, {passive:true});
+  updateActiveNav();
+
+  // アコーディオン
+  document.querySelectorAll('.acc-item').forEach(function(item){
+    var q = item.querySelector('.acc-q');
+    var a = item.querySelector('.acc-a');
+    q.addEventListener('click', function(){
+      var isOpen = item.classList.contains('open');
+      document.querySelectorAll('.acc-item.open').forEach(function(openItem){
+        if(openItem !== item){
+          openItem.classList.remove('open');
+          openItem.querySelector('.acc-a').style.maxHeight = null;
+        }
+      });
+      if(isOpen){
+        item.classList.remove('open');
+        a.style.maxHeight = null;
+      } else {
+        item.classList.add('open');
+        a.style.maxHeight = a.scrollHeight + 'px';
+      }
+    });
+  });
+})();
+</script>
+
+<p style="margin:0;padding:20px 24px;background:#eff1f1;color:#2c3235;font:15px/1.9 'Hiragino Sans','Noto Sans JP',sans-serif;text-align:center;position:relative;z-index:1"><a href="/zukai/" style="color:#2f5d73;text-decoration:underline;text-underline-offset:4px">図解の一覧へ戻る</a></p></body>
+</html>

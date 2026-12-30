@@ -1,0 +1,915 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>オープンダイアローグ入門 ― 対話が支援を変える</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@400;500;600;700;900&family=Noto+Sans+JP:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --navy:#132743;
+  --navy-deep:#0b1a2d;
+  --teal:#2f7873;
+  --teal-deep:#1f5a56;
+  --amber:#c98a3e;
+  --amber-deep:#a86b26;
+  --cream:#faf6ec;
+  --cream-deep:#f2ead9;
+  --ink:#20261f;
+  --ink-soft:#4a5350;
+  --line:#dcd2ba;
+  --white:#ffffff;
+  --danger:#a33d2e;
+}
+*{box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{
+  margin:0;
+  font-family:"Noto Sans JP",sans-serif;
+  background:var(--cream);
+  color:var(--ink);
+  line-height:1.85;
+  font-weight:400;
+  -webkit-font-smoothing:antialiased;
+}
+h1,h2,h3,h4{
+  font-family:"Noto Serif JP",serif;
+  color:var(--navy);
+  margin:0 0 .6em;
+  line-height:1.5;
+}
+p{margin:0 0 1em;}
+a{color:var(--teal-deep);}
+img,svg{display:block;max-width:100%;}
+.container{max-width:820px;margin:0 auto;padding:0 24px;}
+.wide{max-width:960px;}
+
+/* ---------- ナビゲーション ---------- */
+#nav{
+  position:fixed;top:0;left:0;right:0;z-index:100;
+  background:rgba(19,39,67,.94);
+  backdrop-filter:blur(6px);
+  border-bottom:1px solid rgba(255,255,255,.08);
+  transform:translateY(-100%);
+  transition:transform .35s ease;
+}
+#nav.show{transform:translateY(0);}
+#nav .navwrap{
+  max-width:960px;margin:0 auto;padding:10px 20px;
+  display:flex;align-items:center;gap:10px;overflow-x:auto;
+  scrollbar-width:none;
+}
+#nav .navwrap::-webkit-scrollbar{display:none;}
+#nav .brand{
+  font-family:"Noto Serif JP",serif;color:var(--cream);font-weight:700;
+  font-size:.85rem;white-space:nowrap;padding-right:14px;border-right:1px solid rgba(255,255,255,.2);
+  flex-shrink:0;
+}
+.navlink{
+  background:none;border:none;color:rgba(250,246,236,.72);
+  font-family:"Noto Sans JP",sans-serif;font-size:.78rem;font-weight:500;
+  white-space:nowrap;cursor:pointer;padding:6px 10px;border-radius:20px;
+  transition:background .2s,color .2s;flex-shrink:0;
+}
+.navlink:hover,.navlink.active{background:rgba(255,255,255,.12);color:var(--cream);}
+
+/* ---------- 進捗バー ---------- */
+#progress{position:fixed;top:0;left:0;height:3px;background:linear-gradient(90deg,var(--amber),var(--teal));z-index:110;width:0%;}
+
+/* ---------- 共通セクション ---------- */
+section{padding:88px 0;position:relative;}
+.section-inner{opacity:0;transform:translateY(24px);transition:opacity .8s ease,transform .8s ease;}
+.section-inner.visible{opacity:1;transform:translateY(0);}
+.eyebrow{
+  display:inline-flex;align-items:center;gap:8px;
+  font-size:.72rem;letter-spacing:.14em;font-weight:600;
+  color:var(--teal-deep);text-transform:uppercase;margin-bottom:14px;
+}
+.eyebrow::before{content:"";width:22px;height:2px;background:var(--amber);display:inline-block;}
+h2.title{font-size:1.65rem;font-weight:700;}
+.lead{font-size:1.05rem;color:var(--ink-soft);}
+
+/* ---------- HERO ---------- */
+#hero{
+  min-height:100svh;display:flex;align-items:center;
+  background:
+    radial-gradient(ellipse at 20% 15%, rgba(47,120,115,.35), transparent 55%),
+    radial-gradient(ellipse at 85% 80%, rgba(201,138,62,.25), transparent 50%),
+    linear-gradient(160deg,var(--navy-deep) 0%, var(--navy) 60%, #16324f 100%);
+  color:var(--cream);position:relative;overflow:hidden;padding:140px 0 80px;
+}
+#hero .container{position:relative;z-index:2;}
+.hero-eyebrow{
+  font-size:.78rem;letter-spacing:.18em;color:#e8c98c;font-weight:600;
+  text-transform:uppercase;margin-bottom:22px;display:flex;align-items:center;gap:10px;
+}
+.hero-eyebrow::before{content:"";width:34px;height:1px;background:#e8c98c;}
+#hero h1{
+  color:var(--cream);font-size:2.5rem;font-weight:900;letter-spacing:.01em;
+  margin-bottom:22px;
+}
+#hero h1 span{color:#e8c98c;}
+#hero .sub{
+  font-size:1.02rem;color:rgba(250,246,236,.82);max-width:520px;margin-bottom:34px;
+}
+.hero-meta{display:flex;flex-wrap:wrap;gap:12px;margin-bottom:44px;}
+.hero-chip{
+  border:1px solid rgba(250,246,236,.28);border-radius:100px;padding:7px 16px;
+  font-size:.75rem;color:rgba(250,246,236,.85);display:flex;align-items:center;gap:6px;
+}
+.hero-chip svg{width:14px;height:14px;stroke:#e8c98c;}
+.scrolldown{
+  display:flex;align-items:center;gap:10px;color:rgba(250,246,236,.6);font-size:.75rem;
+  letter-spacing:.05em;
+}
+.scrolldown .line{width:1px;height:34px;background:linear-gradient(180deg,rgba(250,246,236,.7),transparent);animation:pulse 2s infinite;}
+@keyframes pulse{0%,100%{opacity:.3}50%{opacity:1}}
+
+/* 対話の輪 シグネチャーモチーフ */
+.voice-ring{position:absolute;right:-60px;top:50%;transform:translateY(-50%);width:420px;height:420px;opacity:.9;z-index:1;}
+@media(max-width:880px){.voice-ring{display:none;}}
+.voice-ring svg{width:100%;height:100%;}
+
+/* ---------- フック(導入)セクション ---------- */
+#hook{background:var(--cream);}
+.speech-row{display:flex;flex-direction:column;gap:14px;margin:32px 0;}
+.speech-bubble{
+  border:1px solid var(--line);background:var(--white);border-radius:4px 18px 18px 18px;
+  padding:16px 20px;font-size:.94rem;color:var(--ink-soft);max-width:88%;
+  position:relative;box-shadow:0 2px 10px rgba(19,39,67,.04);
+}
+.speech-bubble b{color:var(--navy);font-weight:600;}
+.speech-bubble.right{align-self:flex-end;border-radius:18px 4px 18px 18px;background:#f4ede0;}
+.hook-question{
+  margin-top:30px;padding:22px 24px;background:var(--navy);color:var(--cream);border-radius:6px;
+  font-family:"Noto Serif JP",serif;font-size:1.05rem;font-weight:600;line-height:1.7;
+}
+
+/* ---------- タイムライン(誕生の物語) ---------- */
+#origin{background:linear-gradient(180deg,var(--cream) 0%, #f3ecdd 100%);}
+.timeline{position:relative;margin-top:40px;padding-left:32px;border-left:2px solid var(--line);}
+.tl-item{position:relative;padding-bottom:40px;}
+.tl-item:last-child{padding-bottom:0;}
+.tl-dot{
+  position:absolute;left:-39px;top:2px;width:16px;height:16px;border-radius:50%;
+  background:var(--cream);border:3px solid var(--teal);
+}
+.tl-item.milestone .tl-dot{background:var(--amber);border-color:var(--amber-deep);width:20px;height:20px;left:-41px;}
+.tl-year{font-family:"Noto Serif JP",serif;font-weight:700;color:var(--teal-deep);font-size:.95rem;margin-bottom:4px;}
+.tl-item.milestone .tl-year{color:var(--amber-deep);font-size:1.05rem;}
+.tl-text{font-size:.94rem;color:var(--ink-soft);}
+.tl-card{
+  margin-top:10px;background:var(--white);border:1px solid var(--line);border-radius:8px;
+  padding:16px 18px;font-size:.9rem;color:var(--ink-soft);
+}
+
+/* ---------- Before/After 比較 ---------- */
+#compare{background:var(--cream-deep);}
+.compare-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:36px;}
+@media(max-width:680px){.compare-grid{grid-template-columns:1fr;}}
+.compare-card{border-radius:10px;padding:26px 22px;position:relative;}
+.compare-card.before{background:#eee5d3;border:1px solid var(--line);}
+.compare-card.after{background:var(--navy);color:var(--cream);}
+.compare-label{
+  font-size:.72rem;letter-spacing:.1em;font-weight:700;text-transform:uppercase;
+  display:inline-block;padding:4px 12px;border-radius:100px;margin-bottom:16px;
+}
+.compare-card.before .compare-label{background:#d8c9a3;color:#5a4a2a;}
+.compare-card.after .compare-label{background:var(--amber);color:var(--navy-deep);}
+.compare-card h4{font-size:1.05rem;margin-bottom:14px;}
+.compare-card.after h4{color:var(--cream);}
+.compare-flow{list-style:none;margin:0;padding:0;font-size:.88rem;}
+.compare-flow li{padding:9px 0 9px 26px;position:relative;border-bottom:1px solid rgba(0,0,0,.08);}
+.compare-card.after .compare-flow li{border-bottom:1px solid rgba(255,255,255,.12);color:rgba(250,246,236,.86);}
+.compare-flow li:last-child{border-bottom:none;}
+.compare-flow li::before{content:"→";position:absolute;left:0;color:var(--teal-deep);font-weight:700;}
+.compare-card.after .compare-flow li::before{content:"◎";color:var(--amber);font-size:.7rem;top:11px;}
+.compare-note{margin-top:22px;font-size:.88rem;color:var(--ink-soft);border-left:3px solid var(--amber);padding-left:14px;}
+
+/* ---------- 基本の型 ---------- */
+#structure{background:var(--cream);}
+.struct-block{margin-top:30px;}
+.rule24{
+  display:flex;align-items:center;gap:20px;background:var(--white);border:1px solid var(--line);
+  border-radius:10px;padding:22px 24px;margin-bottom:28px;
+}
+.rule24 .num{
+  font-family:"Noto Serif JP",serif;font-size:2.2rem;font-weight:900;color:var(--amber-deep);
+  flex-shrink:0;line-height:1;
+}
+.rule24 .txt{font-size:.92rem;color:var(--ink-soft);}
+.rule24 .txt b{color:var(--navy);}
+.network-diagram{background:var(--white);border:1px solid var(--line);border-radius:10px;padding:32px 20px;text-align:center;}
+.network-diagram svg{margin:0 auto;max-width:440px;width:100%;}
+.network-legend{display:flex;flex-wrap:wrap;justify-content:center;gap:18px;margin-top:18px;font-size:.82rem;color:var(--ink-soft);}
+.network-legend span{display:flex;align-items:center;gap:6px;}
+.legend-dot{width:11px;height:11px;border-radius:50%;display:inline-block;}
+
+/* ---------- リフレクティング ---------- */
+#reflecting{background:linear-gradient(180deg,#f3ecdd,var(--cream-deep));}
+.reflect-steps{display:flex;flex-direction:column;gap:16px;margin-top:32px;}
+.reflect-step{display:flex;gap:16px;align-items:flex-start;background:var(--white);border:1px solid var(--line);border-radius:8px;padding:18px 20px;}
+.reflect-step .icon{flex-shrink:0;width:38px;height:38px;border-radius:50%;background:var(--teal);display:flex;align-items:center;justify-content:center;}
+.reflect-step .icon svg{width:20px;height:20px;stroke:var(--cream);}
+.reflect-step .txt b{color:var(--navy);display:block;margin-bottom:3px;font-size:.95rem;}
+.reflect-step .txt p{font-size:.88rem;color:var(--ink-soft);margin:0;}
+.reflect-quote{
+  margin-top:26px;font-family:"Noto Serif JP",serif;font-size:1rem;color:var(--navy);
+  border-left:4px solid var(--teal);padding:4px 0 4px 18px;
+}
+
+/* ---------- 7つの原則 ---------- */
+#principles{background:var(--cream);}
+.principle-list{margin-top:34px;display:flex;flex-direction:column;gap:12px;}
+.principle-item{border:1px solid var(--line);border-radius:8px;background:var(--white);overflow:hidden;}
+.principle-head{
+  width:100%;display:flex;align-items:center;gap:16px;padding:18px 20px;background:none;border:none;
+  cursor:pointer;text-align:left;font-family:"Noto Sans JP",sans-serif;
+}
+.principle-num{
+  font-family:"Noto Serif JP",serif;font-weight:700;font-size:1rem;color:var(--cream);
+  background:var(--teal);width:32px;height:32px;border-radius:50%;display:flex;align-items:center;justify-content:center;
+  flex-shrink:0;
+}
+.principle-head h4{margin:0;font-size:1rem;color:var(--navy);flex-grow:1;font-family:"Noto Serif JP",serif;font-weight:600;}
+.principle-head .chev{width:18px;height:18px;stroke:var(--ink-soft);flex-shrink:0;transition:transform .3s;}
+.principle-item.open .principle-head .chev{transform:rotate(180deg);}
+.principle-body{max-height:0;overflow:hidden;transition:max-height .4s ease;}
+.principle-body-in{padding:0 20px 22px 68px;font-size:.9rem;color:var(--ink-soft);}
+.principle-body-in .example{
+  margin-top:12px;background:var(--cream-deep);border-radius:6px;padding:12px 16px;font-size:.87rem;
+  border-left:3px solid var(--amber);
+}
+.principle-body-in .example b{color:var(--amber-deep);}
+
+/* ---------- 理論的背景 ---------- */
+#theory{background:var(--cream-deep);}
+.theory-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:32px;}
+@media(max-width:700px){.theory-grid{grid-template-columns:1fr;}}
+.theory-card{background:var(--white);border:1px solid var(--line);border-radius:10px;padding:22px 20px;}
+.theory-card .icon{width:34px;height:34px;stroke:var(--teal-deep);margin-bottom:12px;}
+.theory-card h4{font-size:.98rem;margin-bottom:8px;}
+.theory-card p{font-size:.86rem;color:var(--ink-soft);margin:0;}
+
+/* ---------- エビデンス ---------- */
+#evidence{background:var(--cream);}
+.stat-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;margin-top:30px;}
+@media(max-width:600px){.stat-grid{grid-template-columns:1fr;}}
+.stat-card{background:var(--navy);color:var(--cream);border-radius:10px;padding:22px 22px;}
+.stat-card .label{font-size:.78rem;color:rgba(250,246,236,.7);margin-bottom:8px;}
+.stat-bar-row{display:flex;align-items:center;gap:10px;margin-bottom:8px;}
+.stat-bar-row .tag{width:64px;font-size:.72rem;color:rgba(250,246,236,.8);flex-shrink:0;}
+.stat-bar-track{flex-grow:1;height:10px;background:rgba(255,255,255,.15);border-radius:6px;overflow:hidden;}
+.stat-bar-fill{height:100%;border-radius:6px;}
+.stat-bar-fill.od{background:var(--amber);}
+.stat-bar-fill.tau{background:rgba(255,255,255,.4);}
+.stat-bar-val{width:44px;font-size:.78rem;text-align:right;color:var(--cream);flex-shrink:0;}
+.evidence-note{
+  margin-top:24px;background:var(--white);border:1px solid var(--line);border-radius:8px;
+  padding:18px 20px;font-size:.88rem;color:var(--ink-soft);
+}
+.evidence-note b{color:var(--navy);}
+.study-tabs{display:flex;gap:8px;margin-top:36px;flex-wrap:wrap;}
+.study-tab{
+  padding:9px 16px;border-radius:100px;border:1px solid var(--line);background:var(--white);
+  font-size:.82rem;cursor:pointer;color:var(--ink-soft);font-family:"Noto Sans JP",sans-serif;
+}
+.study-tab.active{background:var(--teal);color:var(--cream);border-color:var(--teal);}
+.study-panel{display:none;margin-top:18px;background:var(--white);border:1px solid var(--line);border-radius:8px;padding:20px 22px;font-size:.9rem;color:var(--ink-soft);}
+.study-panel.active{display:block;}
+.study-panel h5{margin:0 0 8px;color:var(--navy);font-family:"Noto Serif JP",serif;font-size:.98rem;}
+
+/* ---------- 批判的視点 ---------- */
+#critique{background:#efe3d1;border-top:1px solid var(--line);border-bottom:1px solid var(--line);}
+.critique-list{display:flex;flex-direction:column;gap:16px;margin-top:32px;}
+.critique-item{display:flex;gap:16px;background:var(--white);border-radius:8px;padding:18px 20px;border-left:4px solid var(--danger);}
+.critique-item .icon{flex-shrink:0;width:28px;height:28px;stroke:var(--danger);margin-top:2px;}
+.critique-item h4{font-size:.96rem;margin-bottom:6px;color:var(--navy);}
+.critique-item p{font-size:.88rem;color:var(--ink-soft);margin:0;}
+
+/* ---------- 応用可能性 ---------- */
+#application{background:var(--cream);}
+.app-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:32px;}
+@media(max-width:680px){.app-grid{grid-template-columns:1fr;}}
+.app-card{background:var(--white);border:1px solid var(--line);border-radius:10px;padding:22px 20px;}
+.app-card.limit{background:#eee5d3;}
+.app-card h4{font-size:.96rem;margin-bottom:10px;display:flex;align-items:center;gap:8px;}
+.app-card h4 svg{width:20px;height:20px;stroke:var(--teal-deep);flex-shrink:0;}
+.app-card.limit h4 svg{stroke:var(--amber-deep);}
+.app-card ul{margin:0;padding-left:20px;font-size:.88rem;color:var(--ink-soft);}
+.app-card li{margin-bottom:8px;}
+
+/* ---------- 未来語り ---------- */
+#future{background:var(--cream-deep);}
+.future-box{margin-top:28px;background:var(--white);border:1px solid var(--line);border-radius:10px;padding:24px 24px;font-size:.9rem;color:var(--ink-soft);}
+.future-box h4{color:var(--navy);font-size:1rem;margin-bottom:10px;}
+
+/* ---------- まとめ ---------- */
+#summary{background:var(--navy);color:var(--cream);}
+#summary h2.title{color:var(--cream);}
+#summary .lead{color:rgba(250,246,236,.78);}
+.check-list{display:flex;flex-direction:column;gap:12px;margin-top:32px;}
+.check-item{display:flex;gap:14px;align-items:flex-start;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);border-radius:8px;padding:16px 18px;}
+.check-item .box{width:22px;height:22px;border:2px solid var(--amber);border-radius:5px;flex-shrink:0;margin-top:2px;}
+.check-item p{margin:0;font-size:.92rem;color:rgba(250,246,236,.9);}
+
+/* ---------- 参考情報源 ---------- */
+#sources{background:var(--navy-deep);color:rgba(250,246,236,.85);}
+#sources h2.title{color:var(--cream);}
+.source-list{list-style:none;margin:28px 0 0;padding:0;display:flex;flex-direction:column;gap:14px;}
+.source-list li{border-bottom:1px solid rgba(255,255,255,.1);padding-bottom:14px;font-size:.86rem;}
+.source-list a{color:#e8c98c;text-decoration:none;}
+.source-list a:hover{text-decoration:underline;}
+.source-list .meta{display:block;color:rgba(250,246,236,.55);font-size:.78rem;margin-top:3px;}
+
+footer{background:var(--navy-deep);color:rgba(250,246,236,.5);text-align:center;padding:30px 0 40px;font-size:.82rem;border-top:1px solid rgba(255,255,255,.08);}
+</style>
+</head>
+<body>
+
+<div id="progress"></div>
+<nav id="nav">
+  <div class="navwrap" id="navwrap">
+    <span class="brand">対話と支援</span>
+  </div>
+</nav>
+
+<!-- ============ HERO ============ -->
+<section id="hero" data-nav="はじめに">
+  <div class="voice-ring" aria-hidden="true">
+    <svg viewBox="0 0 400 400" fill="none">
+      <circle cx="200" cy="200" r="170" stroke="#e8c98c" stroke-opacity=".25" stroke-width="1"/>
+      <circle cx="200" cy="200" r="120" stroke="#ffffff" stroke-opacity=".15" stroke-width="1"/>
+      <line x1="200" y1="200" x2="200" y2="40" stroke="#ffffff" stroke-opacity=".18"/>
+      <line x1="200" y1="200" x2="338" y2="118" stroke="#ffffff" stroke-opacity=".18"/>
+      <line x1="200" y1="200" x2="338" y2="282" stroke="#ffffff" stroke-opacity=".18"/>
+      <line x1="200" y1="200" x2="200" y2="360" stroke="#ffffff" stroke-opacity=".18"/>
+      <line x1="200" y1="200" x2="62" y2="282" stroke="#ffffff" stroke-opacity=".18"/>
+      <line x1="200" y1="200" x2="62" y2="118" stroke="#ffffff" stroke-opacity=".18"/>
+      <circle cx="200" cy="200" r="22" fill="#e8c98c" fill-opacity=".9"/>
+      <circle cx="200" cy="40" r="13" fill="#2f7873"/>
+      <circle cx="338" cy="118" r="13" fill="#faf6ec" fill-opacity=".9"/>
+      <circle cx="338" cy="282" r="13" fill="#2f7873"/>
+      <circle cx="200" cy="360" r="13" fill="#faf6ec" fill-opacity=".9"/>
+      <circle cx="62" cy="282" r="13" fill="#2f7873"/>
+      <circle cx="62" cy="118" r="13" fill="#faf6ec" fill-opacity=".9"/>
+    </svg>
+  </div>
+  <div class="container">
+    <div class="hero-eyebrow">勉強会資料 ・ 読了目安5分</div>
+    <h1>本人抜きで、<br>方針を決めていませんか。<br><span>オープンダイアローグ</span>という問い</h1>
+    <p class="sub">フィンランド発、精神医療の現場で生まれた「対話」を中心に据えた支援のかたち。専門用語を使わず、その仕組み・エビデンス・限界を、就労移行支援の現場に引きつけて解説します。</p>
+    <div class="hero-meta">
+      <span class="hero-chip"><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M12 2v20M2 12h20"/></svg>非医療者にもわかる言葉で</span>
+      <span class="hero-chip"><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg>仕組み・データ・批判を網羅</span>
+      <span class="hero-chip"><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M4 19V5a2 2 0 0 1 2-2h8l6 6v10a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2Z"/></svg>出典リンク付き</span>
+    </div>
+    <div class="scrolldown"><span class="line"></span>下にスクロールして読み進める</div>
+  </div>
+</section>
+
+<!-- ============ 導入フック ============ -->
+<section id="hook" data-nav="なぜ今">
+  <div class="container section-inner">
+    <div class="eyebrow">なぜ、この話をするのか</div>
+    <h2 class="title">支援会議で、こんな場面はありませんか</h2>
+    <p class="lead">就労移行支援の現場でよくある「支援者だけの話し合い」を思い浮かべてみてください。</p>
+
+    <div class="speech-row">
+      <div class="speech-bubble"><b>支援員A：</b>「この方、就職はまだ早いと思うんです。もう少し様子を見ましょう」</div>
+      <div class="speech-bubble right"><b>支援員B：</b>「私は逆に、今のタイミングで実習を組んだ方がいいと思います」</div>
+      <div class="speech-bubble"><b>サビ管：</b>「じゃあ来月の個別支援計画会議で方針を決めましょう」</div>
+    </div>
+    <p style="font-size:.92rem;color:var(--ink-soft);">――この話し合いの輪の中に、<b style="color:var(--navy);">利用者本人</b>はいたでしょうか。多くの現場で、支援方針は「本人について」支援者だけで話し合い、後から本人に伝える、という順番になりがちです。決して悪意があるわけではなく、効率的に「正しい支援」を組み立てようとした結果、そうなってしまいます。</p>
+
+    <div class="hook-question">
+      オープンダイアローグは、この順番を逆転させる発想から生まれました。<br>
+      「本人について話す」のではなく、「本人と、本人の前で」話す。<br>
+      その違いが、なぜ支援の質を変えるのか ―― フィンランドの小さな病院で始まった話から見ていきましょう。
+    </div>
+  </div>
+</section>
+
+<!-- ============ 誕生の物語 ============ -->
+<section id="origin" data-nav="誕生の背景">
+  <div class="container section-inner">
+    <div class="eyebrow">誕生の背景</div>
+    <h2 class="title">人口7万人ほどの地域で起きた、静かな転換</h2>
+    <p>オープンダイアローグは、フィンランド北部・西ラップランド地方(正式な地名ではなく、当時のラッピ県西南部の医療圏を指す通称)にあるケロプダス病院で、1980年代から1990年代にかけて開発されました。人口わずか7万人台という小さな医療圏だったからこそ、地域ぐるみで治療のあり方を作り変えることができたと言われています。</p>
+
+    <div class="timeline">
+      <div class="tl-item">
+        <div class="tl-dot"></div>
+        <div class="tl-year">1980年代前半</div>
+        <div class="tl-text">フィンランドで進んでいた精神科の脱施設化政策を背景に、ケロプダス病院では「ニード適合型治療」など、家族療法や社会構成主義の考え方を取り入れた実践が模索されていた。</div>
+      </div>
+      <div class="tl-item milestone">
+        <div class="tl-dot"></div>
+        <div class="tl-year">1984年8月27日</div>
+        <div class="tl-card">
+          この日、ケロプダス病院では一つの取り決めが交わされました。<br><b style="color:var(--navy);">「クライアントのことについて、スタッフだけで話すのをやめる」。</b><br>
+          それまで当たり前だった「専門家だけの治療方針会議」を廃止し、本人・家族・治療チームが同じ部屋で同じ話をする、というシンプルな決定でした。この一日を境に、治療のヒエラルキーと一方的な方針決定のあり方が根底から見直されることになります。
+        </div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-dot"></div>
+        <div class="tl-year">1980〜90年代</div>
+        <div class="tl-text">臨床心理士・家族療法家のヤーコ・セイックラ(Jaakko Seikkula)らを中心に、「開かれた対話」を軸にした治療システムが体系化されていく。並行して入院病床は300床から19床まで減少した。</div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-year">2015年〜</div>
+        <div class="tl-text">日本には精神科医・斎藤環らによって本格的に紹介され、オープンダイアローグ・ネットワーク・ジャパン(ODNJP)を中心に普及が進む。現在は医療の枠を超え、教育・福祉・企業など対人支援全般で関心が広がっている。</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ Before/After 比較 ============ -->
+<section id="compare" data-nav="何が違うのか">
+  <div class="container section-inner">
+    <div class="eyebrow">従来の支援との違い</div>
+    <h2 class="title">「決める順番」がまるごと変わる</h2>
+    <p class="lead">オープンダイアローグが変えたのは、治療法そのものというより、<b>誰が・いつ・どこで方針を話し合うか</b>という順番です。</p>
+    <div class="compare-grid">
+      <div class="compare-card before">
+        <span class="compare-label">従来型のプロセス</span>
+        <h4>専門家が決めて、本人に伝える</h4>
+        <ul class="compare-flow">
+          <li>本人から相談・依頼を受ける</li>
+          <li>専門家チームだけで会議し、症状を評価する</li>
+          <li>チームだけで治療方針・支援計画を決定する</li>
+          <li>決まった方針を本人・家族に説明する</li>
+          <li>本人は「従う」か「従わない」かの立場になりやすい</li>
+        </ul>
+      </div>
+      <div class="compare-card after">
+        <span class="compare-label">オープンダイアローグ</span>
+        <h4>本人の前で、みんなで話しながら決める</h4>
+        <ul class="compare-flow">
+          <li>依頼を受けたら24時間以内にチームを組む</li>
+          <li>本人・家族・友人・支援者が同じ場に集まる</li>
+          <li>その場で全員が発言し、方針は結論を急がず対話の中で見えてくる</li>
+          <li>専門家同士の意見交換も本人の目の前で行う</li>
+          <li>本人は方針が決まる過程そのものに参加し続ける</li>
+        </ul>
+      </div>
+    </div>
+    <p class="compare-note">重要なのは、後者が「本人に優しい対応」という気配りの話ではなく、<b style="color:var(--navy);">対話そのものが治療的に働く</b>という考え方に基づいている点です。次のセクションで、その具体的な仕組みを見ていきます。</p>
+  </div>
+</section>
+
+<!-- ============ 基本の型 ============ -->
+<section id="structure" data-nav="基本の型">
+  <div class="container section-inner">
+    <div class="eyebrow">実践の骨組み</div>
+    <h2 class="title">「すぐ集まる」「みんなで集まる」という2つの型</h2>
+    <div class="struct-block">
+      <div class="rule24">
+        <div class="num">24h</div>
+        <div class="txt">依頼(相談の電話など)があってから<b>24時間以内</b>に、本人・家族を交えた最初のミーティングを開くという原則。危機は「後回しにしない」ことで孤立を防ぎ、関係性が壊れる前に対話を始めます。深刻な危機では、10〜12日間ほど毎日ミーティングを行うこともあります。</div>
+      </div>
+
+      <div class="network-diagram">
+        <svg viewBox="0 0 440 300" fill="none">
+          <ellipse cx="220" cy="150" rx="180" ry="120" stroke="#dcd2ba" stroke-dasharray="4 5" fill="none"/>
+          <circle cx="220" cy="150" r="34" fill="#c98a3e"/>
+          <text x="220" y="155" text-anchor="middle" font-size="12" fill="#0b1a2d" font-family="Noto Sans JP, sans-serif" font-weight="600">本人</text>
+
+          <circle cx="220" cy="45" r="24" fill="#2f7873"/>
+          <text x="220" y="49" text-anchor="middle" font-size="10.5" fill="#faf6ec" font-family="Noto Sans JP, sans-serif">支援員</text>
+
+          <circle cx="360" cy="95" r="24" fill="#132743"/>
+          <text x="360" y="99" text-anchor="middle" font-size="10.5" fill="#faf6ec" font-family="Noto Sans JP, sans-serif">家族</text>
+
+          <circle cx="380" cy="210" r="24" fill="#2f7873"/>
+          <text x="380" y="214" text-anchor="middle" font-size="10.5" fill="#faf6ec" font-family="Noto Sans JP, sans-serif">主治医</text>
+
+          <circle cx="240" cy="262" r="24" fill="#132743"/>
+          <text x="240" y="266" text-anchor="middle" font-size="10.5" fill="#faf6ec" font-family="Noto Sans JP, sans-serif">友人</text>
+
+          <circle cx="80" cy="215" r="24" fill="#2f7873"/>
+          <text x="80" y="219" text-anchor="middle" font-size="10.5" fill="#faf6ec" font-family="Noto Sans JP, sans-serif">職場</text>
+
+          <circle cx="65" cy="90" r="24" fill="#132743"/>
+          <text x="65" y="94" text-anchor="middle" font-size="10.5" fill="#faf6ec" font-family="Noto Sans JP, sans-serif">相談員</text>
+
+          <line x1="220" y1="150" x2="220" y2="45" stroke="#c9c0a8"/>
+          <line x1="220" y1="150" x2="360" y2="95" stroke="#c9c0a8"/>
+          <line x1="220" y1="150" x2="380" y2="210" stroke="#c9c0a8"/>
+          <line x1="220" y1="150" x2="240" y2="262" stroke="#c9c0a8"/>
+          <line x1="220" y1="150" x2="80" y2="215" stroke="#c9c0a8"/>
+          <line x1="220" y1="150" x2="65" y2="90" stroke="#c9c0a8"/>
+        </svg>
+        <div class="network-legend">
+          <span><span class="legend-dot" style="background:#c98a3e;"></span>本人(すべての決定の中心)</span>
+          <span><span class="legend-dot" style="background:#2f7873;"></span>直接支援に関わる人</span>
+          <span><span class="legend-dot" style="background:#132743;"></span>本人の生活を支えるネットワーク</span>
+        </div>
+      </div>
+      <p style="margin-top:18px;font-size:.9rem;color:var(--ink-soft);">これが「ネットワークミーティング」です。<b style="color:var(--navy);">本人が信頼する人</b>であれば、医療者・支援者に限らず家族や友人、職場の人も呼ぶことができます。誰を呼ぶかも、本人と一緒に決めます。</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ リフレクティング ============ -->
+<section id="reflecting" data-nav="対話の心臓部">
+  <div class="container section-inner">
+    <div class="eyebrow">対話の心臓部</div>
+    <h2 class="title">「本人の目の前で、専門家同士が話す」という技法</h2>
+    <p>オープンダイアローグを象徴する技法が<b style="color:var(--navy);">「リフレクティング」</b>です。心理療法家トム・アンデルセンが発展させたこの技法は、支援者同士の内輪の検討を、本人に見えない場所からあえて本人の前に持ち出します。</p>
+    <div class="reflect-steps">
+      <div class="reflect-step">
+        <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M8 12h8M12 8v8"/></svg></div>
+        <div class="txt"><b>1. まず本人が話す</b><p>本人・家族が、今困っていること、感じていることを、支援チームに向けて話します。支援者は口を挟まず、最後まで聞きます。</p></div>
+      </div>
+      <div class="reflect-step">
+        <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.97-4.03 9-9 9-1.5 0-2.9-.36-4.14-1L3 21l1-3.86A8.96 8.96 0 0 1 3 12c0-4.97 4.03-9 9-9s9 4.03 9 9Z"/></svg></div>
+        <div class="txt"><b>2. 支援者同士が、本人の前で意見交換する</b><p>次に、支援者たちが本人に向かってではなく、支援者同士で「今の話を聞いてどう感じたか」を話し合います。本人は発言せず、その様子をただ聞きます。</p></div>
+      </div>
+      <div class="reflect-step">
+        <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M17 8V6a4 4 0 0 0-8 0v2M5 8h14l-1 12H6L5 8Z"/></svg></div>
+        <div class="txt"><b>3. 本人が、その意見交換を聞いてどう思うかを話す</b><p>支援者の対話を「聞いていた」本人が、今度は自分の感想を話します。ここで初めて、本人にとって新しい気づきや選択肢が生まれやすくなります。</p></div>
+      </div>
+    </div>
+    <p class="reflect-quote">支援者が本人について話す言葉を、本人自身に「聞いてもらう」。これによって、支援者の見立ては一方的な判断ではなく、本人が受け取り・応答できる「開かれた声」に変わります。</p>
+  </div>
+</section>
+
+<!-- ============ 7つの原則 ============ -->
+<section id="principles" data-nav="7つの原則">
+  <div class="container section-inner">
+    <div class="eyebrow">実践を支える骨格</div>
+    <h2 class="title">7つの原則 ― タップして詳しく</h2>
+    <p class="lead">これらは技法というより、対話が機能するための「土台となる姿勢」です。就労移行支援の場面に置き換えた例もあわせて紹介します。</p>
+
+    <div class="principle-list" id="principleList">
+
+      <div class="principle-item">
+        <button class="principle-head">
+          <span class="principle-num">1</span>
+          <h4>即時対応</h4>
+          <svg class="chev" viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg>
+        </button>
+        <div class="principle-body"><div class="principle-body-in">
+          相談や危機の連絡を受けたら、できるだけ早く(原則24時間以内に)対応する。時間が経つほど、関係者の記憶や感情はずれていき、対話の機会そのものが失われやすくなります。
+          <div class="example"><b>就労移行支援での例え：</b>「実習中に体調を崩した」「職場で行き違いがあった」という連絡が入ったとき、次回の定例面談まで先送りにせず、できるだけ早く本人・実習先・支援員が顔を合わせる場を作る、という姿勢。</div>
+        </div></div>
+      </div>
+
+      <div class="principle-item">
+        <button class="principle-head">
+          <span class="principle-num">2</span>
+          <h4>社会的ネットワークの視点</h4>
+          <svg class="chev" viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg>
+        </button>
+        <div class="principle-body"><div class="principle-body-in">
+          本人一人だけを見るのではなく、家族・友人・職場など、本人を取り巻く人間関係全体を治療・支援の資源として捉える。問題は個人の中だけにあるのではなく、関係性の中に立ち現れると考えます。
+          <div class="example"><b>就労移行支援での例え：</b>本人の「働きづらさ」を、本人の特性だけの問題として扱うのではなく、職場の環境・家族の関わり方・支援体制との「組み合わせ」の問題として捉える視点。</div>
+        </div></div>
+      </div>
+
+      <div class="principle-item">
+        <button class="principle-head">
+          <span class="principle-num">3</span>
+          <h4>柔軟性と機動性</h4>
+          <svg class="chev" viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg>
+        </button>
+        <div class="principle-body"><div class="principle-body-in">
+          事前に決まったマニュアルやプログラムに本人を当てはめるのではなく、その人・その状況に合わせて、頻度・場所・参加者を柔軟に変える。
+          <div class="example"><b>就労移行支援での例え：</b>「支援計画は3か月ごとに見直す」という決まりに縛られすぎず、必要であればその都度、本人と相談しながら支援内容を組み替える姿勢。</div>
+        </div></div>
+      </div>
+
+      <div class="principle-item">
+        <button class="principle-head">
+          <span class="principle-num">4</span>
+          <h4>責任性</h4>
+          <svg class="chev" viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg>
+        </button>
+        <div class="principle-body"><div class="principle-body-in">
+          最初に依頼を受けたスタッフが、その後の対応にも責任を持って関わり続ける。「担当が変わって一から説明し直す」という負担を本人に負わせない。
+          <div class="example"><b>就労移行支援での例え：</b>相談を最初に受けた支援員が、部署をまたいでも窓口として関わり続け、本人が何度も同じ事情を説明しなくて済むようにする体制。</div>
+        </div></div>
+      </div>
+
+      <div class="principle-item">
+        <button class="principle-head">
+          <span class="principle-num">5</span>
+          <h4>心理的連続性</h4>
+          <svg class="chev" viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg>
+        </button>
+        <div class="principle-body"><div class="principle-body-in">
+          入院・通所・在宅など「場」が変わっても、同じチームが同じ人として関わり続ける。急性期から回復期まで、関係性そのものを支援の土台として保ちます。
+          <div class="example"><b>就労移行支援での例え：</b>通所から実習、就職後の定着支援まで、担当者や関わり方が途切れず引き継がれ、本人にとって「知っている人が伴走してくれている」感覚が続くこと。</div>
+        </div></div>
+      </div>
+
+      <div class="principle-item">
+        <button class="principle-head">
+          <span class="principle-num">6</span>
+          <h4>不確実性への耐性</h4>
+          <svg class="chev" viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg>
+        </button>
+        <div class="principle-body"><div class="principle-body-in">
+          結論を急がず、「まだわからない」という状態に留まり続ける力。答えのない不確かな状況の中で、本人・家族・関係者それぞれの異なる意見をすぐに一つにまとめようとせず、対話を続けながら方針が自然に見えてくるのを待ちます。
+          <div class="example"><b>就労移行支援での例え：</b>「一般就労かA型か」をその日の面談ですぐに結論づけようとせず、本人の迷いそのものを尊重し、対話を重ねながら本人の中で答えが育つのを待つ姿勢。</div>
+        </div></div>
+      </div>
+
+      <div class="principle-item">
+        <button class="principle-head">
+          <span class="principle-num">7</span>
+          <h4>対話主義(ポリフォニー)</h4>
+          <svg class="chev" viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg>
+        </button>
+        <div class="principle-body"><div class="principle-body-in">
+          対話は問題を解決するための「手段」ではなく、それ自体が目的である、という考え方。全員が発言でき、どの発言にも必ず応答があり、一人の声(専門家の見立てなど)だけが正しい答えとして扱われない。哲学者バフチンの「ポリフォニー(多声性)」の概念に由来します。
+          <div class="example"><b>就労移行支援での例え：</b>本人の希望、家族の心配、支援員の見立て、実習先の意向――どれか一つを「正解」として採用するのではなく、すべての声が場に残ったまま、対話を通じて折り合いどころを探っていくこと。</div>
+        </div></div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ============ 理論的背景 ============ -->
+<section id="theory" data-nav="なぜ効くのか">
+  <div class="container section-inner">
+    <div class="eyebrow">なぜ、そう考えられるのか</div>
+    <h2 class="title">対話がなぜ「治療的」に働くと考えられているか</h2>
+    <p class="lead">オープンダイアローグは、いくつかの思想を土台に組み立てられています。専門用語は避けつつ、その考え方の骨子だけ押さえておきます。</p>
+    <div class="theory-grid">
+      <div class="theory-card">
+        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.97-4.03 9-9 9-1.5 0-2.9-.36-4.14-1L3 21l1-3.86A8.96 8.96 0 0 1 3 12c0-4.97 4.03-9 9-9s9 4.03 9 9Z"/></svg>
+        <h4>ポリフォニー(多声性)</h4>
+        <p>一つの「正しい説明」に収束させるのではなく、異なる声が並んで存在し続けることを大切にする考え方。哲学者バフチンの文学理論に由来します。</p>
+      </div>
+      <div class="theory-card">
+        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M3 12h4l3 8 4-16 3 8h4"/></svg>
+        <h4>社会構成主義</h4>
+        <p>「問題」や「症状」の意味は、個人の中に固定されているのではなく、周囲との言葉のやりとりの中で作られていく、という考え方。対話の中で意味そのものが変化しうると捉えます。</p>
+      </div>
+      <div class="theory-card">
+        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M4 4v16h16M8 15l3-4 3 3 5-6"/></svg>
+        <h4>家族システム理論</h4>
+        <p>個人を単独で見るのではなく、家族や周囲との相互作用の「システム」として捉える、家族療法の伝統的な考え方を引き継いでいます。</p>
+      </div>
+    </div>
+    <p style="margin-top:22px;font-size:.88rem;color:var(--ink-soft);">ここは仮説的な理論の話であり、次のセクションで扱う「実際に効果が確認されているか」というエビデンスの話とは区別して読んでください。</p>
+  </div>
+</section>
+
+<!-- ============ エビデンス ============ -->
+<section id="evidence" data-nav="エビデンス">
+  <div class="container section-inner">
+    <div class="eyebrow">エビデンス(誠実に、限界も含めて)</div>
+    <h2 class="title">何が確認されていて、何がまだ確認されていないか</h2>
+    <p class="lead">オープンダイアローグが世界的に注目される最大の理由は、いくつかの追跡調査で良好な数値が報告されてきたことです。ただし、その質については専門家の間でも評価が分かれています。まずは代表的なデータから見ていきます。</p>
+
+    <div class="study-tabs">
+      <button class="study-tab active" data-tab="s1">Seikkula 2003(初期報告)</button>
+      <button class="study-tab" data-tab="s2">Bergström 2018(長期コホート)</button>
+      <button class="study-tab" data-tab="s3">ODDESSI(進行中のRCT)</button>
+    </div>
+
+    <div class="study-panel active" id="s1">
+      <h5>ケロプダス病院の2年間追跡データ(Seikkula &amp; Olson, 2003)</h5>
+      <p style="margin-bottom:14px;">西ラップランド地方で統合失調症などと診断された患者群について、オープンダイアローグ的アプローチ(ODAP)群と、従来型治療群を比較した後ろ向きコホート研究です。</p>
+      <div class="stat-grid">
+        <div class="stat-card">
+          <div class="label">抗精神病薬の使用率</div>
+          <div class="stat-bar-row"><span class="tag">OD群</span><div class="stat-bar-track"><div class="stat-bar-fill od" style="width:35%;"></div></div><span class="stat-bar-val">35%</span></div>
+          <div class="stat-bar-row"><span class="tag">従来群</span><div class="stat-bar-track"><div class="stat-bar-fill tau" style="width:100%;"></div></div><span class="stat-bar-val">100%</span></div>
+        </div>
+        <div class="stat-card">
+          <div class="label">2年間の再発率</div>
+          <div class="stat-bar-row"><span class="tag">OD群</span><div class="stat-bar-track"><div class="stat-bar-fill od" style="width:24%;"></div></div><span class="stat-bar-val">24%</span></div>
+          <div class="stat-bar-row"><span class="tag">従来群</span><div class="stat-bar-track"><div class="stat-bar-fill tau" style="width:71%;"></div></div><span class="stat-bar-val">71%</span></div>
+        </div>
+        <div class="stat-card">
+          <div class="label">精神症状の残遺率</div>
+          <div class="stat-bar-row"><span class="tag">OD群</span><div class="stat-bar-track"><div class="stat-bar-fill od" style="width:18%;"></div></div><span class="stat-bar-val">18%</span></div>
+          <div class="stat-bar-row"><span class="tag">従来群</span><div class="stat-bar-track"><div class="stat-bar-fill tau" style="width:50%;"></div></div><span class="stat-bar-val">50%</span></div>
+        </div>
+        <div class="stat-card">
+          <div class="label">障害者手当の受給率</div>
+          <div class="stat-bar-row"><span class="tag">OD群</span><div class="stat-bar-track"><div class="stat-bar-fill od" style="width:23%;"></div></div><span class="stat-bar-val">23%</span></div>
+          <div class="stat-bar-row"><span class="tag">従来群</span><div class="stat-bar-track"><div class="stat-bar-fill tau" style="width:57%;"></div></div><span class="stat-bar-val">57%</span></div>
+        </div>
+      </div>
+      <p style="margin-top:16px;font-size:.85rem;color:var(--ink-soft);">出典：Seikkula, J., Olson, M. E. (2003). The open dialogue approach to acute psychosis: Its poetics and micropolitics. <i>Family Process</i>, 42(3), 403–418.</p>
+    </div>
+
+    <div class="study-panel" id="s2">
+      <h5>Bergströmらによる約19年間の追跡コホート(2018)</h5>
+      <p>トルニオ(西ラップランド)で実施されたオープンダイアローグ群108名と、フィンランド国民コホート全体から抽出した対照群1,763名を比較した観察研究です。社会参加の維持につながりうる差が報告された一方、死亡率については統計的に有意な差は見られませんでした。</p>
+      <p style="margin-top:12px;">これはランダム化を行わない後ろ向きの観察研究であり、「効果があった」と断定するにはデータの質に限界があります。次のセクションで、こうした限界を詳しく扱います。</p>
+    </div>
+
+    <div class="study-panel" id="s3">
+      <h5>ODDESSI試験(イギリス、進行中の大規模RCT)</h5>
+      <p>これまでのオープンダイアローグ研究に不足していた「ランダム化比較試験(RCT)」を実施しようという取り組みが、イギリスのODDESSI試験です。2025年以降、予備的な報告が公表され始めていますが、有効性を確定づける主要な結果はまだ示されておらず、評価は今後の研究の蓄積を待つ段階にあります。</p>
+    </div>
+
+    <div class="evidence-note">
+      <b>まとめて言えること：</b>入院日数の短縮、抗精神病薬使用率の低下、社会参加の維持といった良好な結果を示す報告は複数存在します。ただし、これらの多くは<b>ランダム化されていない観察研究</b>であり、開発者自身が評価に関わっている、サンプルサイズが小さい、アウトカムの測り方が研究ごとに異なる、といった方法論上の課題が指摘されています。2018年までの研究を対象にした系統的レビュー(Freeman et al., 2019, <i>Psychiatric Services</i>)は、量的研究・質的研究ともにバイアスのリスクが高く、「現時点でのエビデンスの質は低い」と結論づけています。
+    </div>
+  </div>
+</section>
+
+<!-- ============ 批判的視点 ============ -->
+<section id="critique" data-nav="批判的視点">
+  <div class="container section-inner">
+    <div class="eyebrow">批判的視点</div>
+    <h2 class="title">導入を検討する前に、知っておきたい限界</h2>
+    <p class="lead">魅力的な理念だからこそ、都合の良い部分だけを見てしまうリスクがあります。ここでは意図的に、懐疑的な視点を独立して整理します。</p>
+
+    <div class="critique-list">
+      <div class="critique-item">
+        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M12 9v4M12 17h.01M10.29 3.86l-8.18 14.14A2 2 0 0 0 3.82 21h16.36a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0Z"/></svg>
+        <div><h4>質の高いエビデンスがまだ存在しない</h4><p>ランダム化比較試験(RCT)による検証はイギリスのODDESSI試験が進行中の段階で、確定的な結論は出ていません。これまでの多くの研究は開発者自身が関わる観察研究であり、系統的レビューでは「エビデンスの質は低い」と評価されています。</p></div>
+      </div>
+      <div class="critique-item">
+        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8ZM23 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+        <div><h4>「技法」だけ真似ても効果は保証されない</h4><p>リフレクティングという技法だけを取り入れて「オープンダイアローグを実践している」とするケースがありますが、本来は即時対応が可能な医療体制、対等性を重んじる思想、対話の技術という3つが揃って初めて機能するとされます。技法の模倣だけでは同じ効果は期待できません。</p></div>
+      </div>
+      <div class="critique-item">
+        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M3 3v18h18M7 15l4-4 4 4 5-6"/></svg>
+        <div><h4>日本にそのまま輸入できる制度ではない</h4><p>公費で医療が保障されるフィンランドと違い、日本ではオープンダイアローグは保険適用外です。「24時間以内に多職種チームを組成する」という体制自体、多くの現場では人員的に用意できません。精神疾患への偏見が残る社会状況の違いも無視できません。</p></div>
+      </div>
+      <div class="critique-item">
+        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M12 20a8 8 0 1 0 0-16 8 8 0 0 0 0 16ZM12 8v4l3 2"/></svg>
+        <div><h4>「対話すれば必ずうまくいく」わけではない</h4><p>不確実性への耐性を重視するあまり、緊急に医学的介入が必要な状態(自傷・他害のリスクが高い場合など)への対応が遅れてはなりません。対話を目的化しすぎず、安全確保とのバランスを取る視点が欠かせません。</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 就労移行支援現場への応用可能性 ============ -->
+<section id="application" data-nav="現場への応用">
+  <div class="container section-inner">
+    <div class="eyebrow">就労移行支援の現場で</div>
+    <h2 class="title">制度をそのまま真似るのではなく、姿勢を持ち帰る</h2>
+    <p class="lead">就労移行支援事業所が、オープンダイアローグの制度そのものを導入することは現実的ではありません。ですが、いくつかの「姿勢」は明日からの支援会議に持ち帰ることができます。</p>
+
+    <div class="app-grid">
+      <div class="app-card">
+        <h4><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><path d="M22 4 12 14.01l-3-3"/></svg>持ち帰れる姿勢</h4>
+        <ul>
+          <li>支援方針は、本人の目の前・本人を交えて話す(スタッフだけの事前会議で決めきらない)</li>
+          <li>担当者の見立てが割れているときこそ、その意見の違いを本人の前で共有する</li>
+          <li>「まだ結論を出さない」ことに耐え、本人の中で答えが育つ時間を尊重する</li>
+          <li>連絡・相談は先送りにせず、できるだけ早く関係者が顔を合わせる場をつくる</li>
+          <li>本人の困りごとを、本人個人の問題ではなく、環境・関係性との組み合わせとして捉える</li>
+        </ul>
+      </div>
+      <div class="app-card limit">
+        <h4><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 8v4M12 16h.01"/></svg>現実的な制約として残るもの</h4>
+        <ul>
+          <li>24時間以内の多職種チーム招集のような体制は、人員・制度上そのままは組めない</li>
+          <li>診断や医学的判断が必要な場面まで「対話に委ねる」ことはできない</li>
+          <li>職業指導員・生活支援員・サビ管など役割分担がある以上、責任の所在は明確にする必要がある</li>
+          <li>本来の意味での「オープンダイアローグ実践」と、その理念を部分的に取り入れる「対話的な姿勢」は、はっきり区別して語る必要がある</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 未来語りのダイアローグ ============ -->
+<section id="future" data-nav="関連実践">
+  <div class="container section-inner">
+    <div class="eyebrow">関連する実践</div>
+    <h2 class="title">医療の外にも広がる対話実践 ― 未来語りのダイアローグ</h2>
+    <p>オープンダイアローグと同じフィンランドで生まれ、対人支援全般に応用されている実践に<b style="color:var(--navy);">「未来語りのダイアローグ(アンティシペーション・ダイアローグ)」</b>があります。</p>
+    <div class="future-box">
+      <h4>どんな実践か</h4>
+      <p>本人・家族・複数の支援機関の担当者などが集まり、「望ましい未来が実現しているとしたら、そのときの状況」を先に語り合い、そこから逆算して「今、誰が何をすればよいか」を対話の中で見つけていく手法です。学校・福祉・職場など、精神医療以外の対人支援の場面にも応用が広がっています。</p>
+      <p style="margin-top:10px;">就労移行支援の文脈で言えば、「半年後に本人が働き続けられているとしたら、そこに至るまでに何が起きていたか」を関係者全員で先に思い描き、そこから今日の支援内容を逆算する、という発想に近いものです。オープンダイアローグ本体とは別の技法として、こちらも研究・実践の蓄積が進められている段階にあります。</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ まとめ ============ -->
+<section id="summary" data-nav="まとめ">
+  <div class="container section-inner">
+    <div class="eyebrow" style="color:#e8c98c;">今日、持ち帰ること</div>
+    <h2 class="title">明日の支援会議で、試せる問い</h2>
+    <p class="lead">オープンダイアローグそのものを導入することと、その姿勢から学ぶことは別の話です。今日の内容を、次の問いに凝縮しました。</p>
+    <div class="check-list">
+      <div class="check-item"><div class="box"></div><p>この方針、本人がいない場所だけで決めてしまっていないか？</p></div>
+      <div class="check-item"><div class="box"></div><p>支援員同士で見立てが分かれているとき、その違いを本人に隠さず共有できているか？</p></div>
+      <div class="check-item"><div class="box"></div><p>「まだわからない」という状態のまま、結論を焦って出そうとしていないか？</p></div>
+      <div class="check-item"><div class="box"></div><p>相談や違和感の連絡を、次回の定例面談まで先送りにしていないか？</p></div>
+      <div class="check-item"><div class="box"></div><p>本人の「困りごと」を、本人だけの課題として切り取ってしまっていないか？</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 参考情報源 ============ -->
+<section id="sources" data-nav="出典">
+  <div class="container section-inner">
+    <div class="eyebrow" style="color:#e8c98c;">参考・出典</div>
+    <h2 class="title">情報源</h2>
+    <ul class="source-list">
+      <li>Seikkula, J., Olson, M. E. (2003). The open dialogue approach to acute psychosis: Its poetics and micropolitics. <i>Family Process</i>, 42(3), 403–418.<a href="https://pubmed.ncbi.nlm.nih.gov/14606203" target="_blank" rel="noopener">PubMed</a><span class="meta">ケロプダス病院における2年間追跡データの一次資料</span></li>
+      <li>Freeman, A. M., Tribe, R. H., Stott, J. C. H., Pilling, S. (2019). Open Dialogue: A Review of the Evidence. <i>Psychiatric Services</i>, 70(1), 46–59.<a href="https://doi.org/10.1176/appi.ps.201800236" target="_blank" rel="noopener">DOI: 10.1176/appi.ps.201800236</a><span class="meta">エビデンスの質を評価した系統的レビュー</span></li>
+      <li>斎藤環 (2024).「オープンダイアローグの実装とその展望」<i>精神神経学雑誌</i>, 126(2), 79–89.<a href="https://journal.jspn.or.jp/jspn/openpdf/1260020079.pdf" target="_blank" rel="noopener">journal.jspn.or.jp</a><span class="meta">ODDESSI試験を含む国際的な実装状況のレビュー</span></li>
+      <li>オープンダイアローグ・ネットワーク・ジャパン(ODNJP)「オープンダイアローグ対話実践のガイドライン(2018年版)」<a href="https://www.opendialogue.jp/対話実践のガイドライン/" target="_blank" rel="noopener">opendialogue.jp</a><span class="meta">7つの原則・12の基本要素の公式ガイドライン</span></li>
+      <li>東京大学出版会「オープンダイアローグ 思想と哲学」書誌情報<a href="https://www.u-tokyo.ac.jp/biblioplaza/ja/J_00136.html" target="_blank" rel="noopener">UTokyo BiblioPlaza</a><span class="meta">西ラップランドでの誕生の経緯・理論的背景</span></li>
+      <li>「オープン・ダイアローグ」<i>Wikipedia日本語版</i><a href="https://ja.wikipedia.org/wiki/オープン・ダイアローグ" target="_blank" rel="noopener">ja.wikipedia.org</a><span class="meta">概要・批判的視点の出典整理として参照</span></li>
+      <li>J-STAGE「オープンダイアローグの原則とその概略」<i>精神神経学雑誌</i>関連論文<a href="https://www.jstage.jst.go.jp/article/jjghp/35/4/35_313/_article/-char/ja" target="_blank" rel="noopener">jstage.jst.go.jp</a><span class="meta">7つの原則の定義・トラウマインフォームドケアとの関連</span></li>
+      <li>J-STAGE「未来語りのダイアローグ(Anticipation / future Dialogues)」<a href="https://www.jstage.jst.go.jp/article/purs/1/1/1_E5/_article/-char/ja/" target="_blank" rel="noopener">jstage.jst.go.jp</a><span class="meta">未来語りのダイアローグの学術的紹介</span></li>
+    </ul>
+  </div>
+</section>
+
+<footer>岡村雄一郎</footer>
+
+<script>
+// ---------- スクロールで進捗バー & セクションフェードイン ----------
+const sections = document.querySelectorAll('section');
+const inners = document.querySelectorAll('.section-inner');
+const progress = document.getElementById('progress');
+const nav = document.getElementById('nav');
+const navwrap = document.getElementById('navwrap');
+
+// ナビリンク自動生成(hero含む全セクション)
+sections.forEach(sec=>{
+  const label = sec.getAttribute('data-nav');
+  if(!label) return;
+  const btn = document.createElement('button');
+  btn.className = 'navlink';
+  btn.textContent = label;
+  btn.dataset.target = sec.id;
+  navwrap.appendChild(btn);
+});
+
+function scrollToSection(id){
+  const el = document.getElementById(id);
+  if(el){ el.scrollIntoView({behavior:'smooth', block:'start'}); }
+}
+navwrap.addEventListener('click', (e)=>{
+  const btn = e.target.closest('.navlink');
+  if(!btn) return;
+  scrollToSection(btn.dataset.target);
+});
+
+function onScroll(){
+  const scrollTop = window.scrollY;
+  const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+  progress.style.width = (docHeight>0 ? (scrollTop/docHeight*100) : 0) + '%';
+
+  nav.classList.toggle('show', scrollTop > window.innerHeight * 0.6);
+
+  // アクティブナビの判定
+  let currentId = sections[0].id;
+  sections.forEach(sec=>{
+    const rect = sec.getBoundingClientRect();
+    if(rect.top <= 120){ currentId = sec.id; }
+  });
+  document.querySelectorAll('.navlink').forEach(l=>{
+    l.classList.toggle('active', l.dataset.target === currentId);
+  });
+}
+window.addEventListener('scroll', onScroll, {passive:true});
+onScroll();
+
+// フェードイン監視
+const io = new IntersectionObserver((entries)=>{
+  entries.forEach(entry=>{
+    if(entry.isIntersecting){ entry.target.classList.add('visible'); }
+  });
+}, {threshold:0.12});
+inners.forEach(el=>io.observe(el));
+
+// ---------- 7つの原則 アコーディオン ----------
+document.querySelectorAll('#principleList .principle-item').forEach(item=>{
+  const head = item.querySelector('.principle-head');
+  const body = item.querySelector('.principle-body');
+  head.addEventListener('click', ()=>{
+    const isOpen = item.classList.contains('open');
+    // 他を閉じる場合はここでループしてもよいが、複数開けられる仕様にする
+    item.classList.toggle('open');
+    if(!isOpen){
+      body.style.maxHeight = body.scrollHeight + 'px';
+    } else {
+      body.style.maxHeight = 0;
+    }
+  });
+});
+
+// ---------- エビデンス タブ切替 ----------
+document.querySelectorAll('.study-tab').forEach(tab=>{
+  tab.addEventListener('click', ()=>{
+    document.querySelectorAll('.study-tab').forEach(t=>t.classList.remove('active'));
+    document.querySelectorAll('.study-panel').forEach(p=>p.classList.remove('active'));
+    tab.classList.add('active');
+    document.getElementById(tab.dataset.tab).classList.add('active');
+  });
+});
+</script>
+
+<p style="margin:0;padding:20px 24px;background:#eff1f1;color:#2c3235;font:15px/1.9 'Hiragino Sans','Noto Sans JP',sans-serif;text-align:center;position:relative;z-index:1"><a href="/zukai/" style="color:#2f5d73;text-decoration:underline;text-underline-offset:4px">図解の一覧へ戻る</a></p></body>
+</html>

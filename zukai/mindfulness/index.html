@@ -1,0 +1,1398 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>マインドフルネス 実践リファレンス</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&family=Noto+Serif+JP:wght@500;700&display=swap" rel="stylesheet">
+<style>
+/* Layout idea: 一本の縦の流れ。「注意がそれる→気づく→戻る」という波紋のモチーフを、各章の区切りと図に繰り返し使う。 */
+:root{
+  --navy:#1B2A38;
+  --teal:#1E6E66;
+  --amber:#B97D33;
+  --cream:#F6F1E7;
+  --rust:#9C4A3C;
+  --paper:#FFFDF8;
+  --ink:#1B2A38;
+  --ink-soft:#4A5866;
+  --line:#DDD4C3;
+  --teal-tint:#E3EFEC;
+  --amber-tint:#F5EAD9;
+  --rust-tint:#F3E3DF;
+  --navy-tint:#E6E9EC;
+  --font-display:"Noto Serif JP","Hiragino Mincho ProN","Yu Mincho",serif;
+  --font-body:"Noto Sans JP","Hiragino Sans","Yu Gothic UI","Meiryo",sans-serif;
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--cream);color:var(--ink);font-family:var(--font-body);font-size:16px;line-height:1.85;-webkit-font-smoothing:antialiased}
+h1,h2,h3,h4{font-family:var(--font-display);line-height:1.45;text-wrap:balance;margin:0;color:var(--navy)}
+p{margin:0}
+a{color:var(--teal);text-underline-offset:3px}
+a:hover{color:var(--navy)}
+button{font-family:inherit}
+:focus-visible{outline:3px solid var(--amber);outline-offset:2px;border-radius:4px}
+.wrap{max-width:860px;margin:0 auto;padding:0 20px}
+.measure{max-width:40em}
+.stack{display:flex;flex-direction:column;gap:16px}
+.icon{width:22px;height:22px;flex:none;stroke:currentColor;fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+
+/* ---------- Sticky nav ---------- */
+.topbar{position:sticky;top:0;z-index:50;background:rgba(246,241,231,.94);backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
+.topbar-inner{max-width:860px;margin:0 auto;padding:6px 12px;display:flex;align-items:center;gap:10px}
+.topbar-title{font-family:var(--font-display);font-size:13px;font-weight:700;color:var(--navy);white-space:nowrap}
+.navchips{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;flex:1}
+.navchips::-webkit-scrollbar{display:none}
+.navchip{border:1px solid transparent;background:none;color:var(--ink-soft);font-size:12.5px;padding:3px 9px;border-radius:999px;cursor:pointer;white-space:nowrap}
+.navchip:hover{background:var(--navy-tint)}
+.navchip.active{background:var(--navy);color:#fff}
+.progress{height:3px;background:transparent}
+.progress span{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--teal),var(--amber))}
+@media (max-width:560px){.topbar-title{display:none}.hero .ripple-bg{opacity:.18;right:-200px}}
+
+/* ---------- Hero ---------- */
+.hero{padding:56px 0 40px;position:relative;overflow:hidden}
+.hero .ripple-bg{position:absolute;right:-120px;top:-60px;width:420px;height:420px;opacity:.55;pointer-events:none}
+.eyebrow{font-size:13px;letter-spacing:.08em;color:var(--teal);font-weight:700}
+.hero h1{font-size:clamp(30px,6vw,46px);margin:10px 0 14px}
+.hero .sub{font-size:17px;color:var(--ink-soft);max-width:34em}
+.hero-lede{margin-top:28px;background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:22px 24px;position:relative}
+.hero-lede .big{font-family:var(--font-display);font-size:20px;line-height:1.7;color:var(--navy)}
+.hero-lede .note{font-size:13px;color:var(--ink-soft);margin-top:10px}
+.keypoints{margin-top:22px;display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.kp{background:var(--navy);color:#F3F1EC;border-radius:12px;padding:16px 16px 18px}
+.kp .n{font-family:var(--font-display);color:#E9C28E;font-size:13px;font-weight:700}
+.kp p{font-size:14.5px;line-height:1.7;margin-top:4px;color:#F3F1EC}
+@media (max-width:720px){.keypoints{grid-template-columns:1fr}}
+
+/* ---------- Sections ---------- */
+section.chapter{padding:56px 0 24px;scroll-margin-top:56px}
+.chapter-head{display:flex;align-items:flex-start;gap:14px;margin-bottom:22px}
+.chapter-num{font-family:var(--font-display);font-size:14px;font-weight:700;color:var(--paper);background:var(--teal);border-radius:999px;width:40px;height:40px;display:grid;place-items:center;flex:none;margin-top:2px}
+.chapter-head h2{font-size:clamp(23px,4vw,30px)}
+.chapter-head .kicker{font-size:14px;color:var(--ink-soft);margin-top:4px}
+.divider{display:flex;justify-content:center;padding:8px 0}
+.divider svg{width:120px;height:24px}
+h3{font-size:20px;margin-bottom:10px}
+h4{font-size:16.5px;margin-bottom:6px}
+.lead{font-size:16.5px}
+.muted{color:var(--ink-soft)}
+.small{font-size:13.5px;line-height:1.75}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:20px 22px}
+.callout{border-left:4px solid var(--teal);background:var(--teal-tint);border-radius:0 12px 12px 0;padding:14px 18px}
+.callout.warn{border-color:var(--rust);background:var(--rust-tint)}
+.callout.amber{border-color:var(--amber);background:var(--amber-tint)}
+.callout h4{display:flex;align-items:center;gap:8px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+@media (max-width:720px){.grid2,.grid3{grid-template-columns:1fr}}
+.cite{font-size:12.5px;color:var(--ink-soft)}
+.term{font-weight:700;color:var(--navy);background:linear-gradient(transparent 62%,var(--amber-tint) 62%)}
+
+/* Badges */
+.badge{display:inline-flex;align-items:center;gap:4px;font-size:12px;font-weight:700;padding:1px 9px;border-radius:999px;white-space:nowrap;vertical-align:2px;font-family:var(--font-body);line-height:1.7}
+.b-high{background:var(--teal);color:#fff}
+.b-mid{background:var(--amber);color:#fff}
+.b-low{background:var(--rust);color:#fff}
+.b-note{background:var(--navy-tint);color:var(--navy)}
+.legend{display:flex;flex-wrap:wrap;gap:8px 14px;font-size:13px;color:var(--ink-soft);align-items:center}
+
+/* Rise animation: visible at rest, gentle rise when first scrolled into view */
+@keyframes rise{from{opacity:.25;transform:translateY(14px)}to{opacity:1;transform:none}}
+.reveal.in{animation:rise .7s ease-out both}
+@media (prefers-reduced-motion:reduce){.reveal.in{animation:none}}
+
+/* ---------- Exercise ---------- */
+.exercise{display:grid;grid-template-columns:260px 1fr;gap:22px;align-items:center}
+@media (max-width:720px){.exercise{grid-template-columns:1fr}}
+.ex-visual{position:relative;width:240px;height:240px;margin:0 auto}
+.ex-visual svg{width:100%;height:100%}
+.ex-time{position:absolute;inset:0;display:grid;place-items:center;font-family:var(--font-display);font-size:34px;color:var(--navy);font-variant-numeric:tabular-nums;pointer-events:none}
+.anchor-choice{display:flex;flex-wrap:wrap;gap:8px}
+.chip{border:1.5px solid var(--line);background:var(--paper);color:var(--ink);padding:6px 14px;border-radius:999px;font-size:14px;cursor:pointer}
+.chip[aria-pressed="true"]{border-color:var(--teal);background:var(--teal-tint);color:var(--teal);font-weight:700}
+.btn{display:inline-flex;align-items:center;gap:8px;border:none;border-radius:10px;padding:10px 18px;font-size:15px;font-weight:700;cursor:pointer;background:var(--navy);color:#fff}
+.btn:hover{background:#2B4054}
+.btn.teal{background:var(--teal)}
+.btn.teal:hover{background:#185A53}
+.btn.ghost{background:transparent;color:var(--navy);border:1.5px solid var(--navy)}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.btn-row{display:flex;flex-wrap:wrap;gap:10px}
+.ex-count{font-family:var(--font-display);font-size:15px;color:var(--navy)}
+.ex-count b{font-size:28px;color:var(--teal);font-variant-numeric:tabular-nums}
+.ex-result{display:none}
+.ex-result.show{display:block}
+
+/* ---------- Definition diagram ---------- */
+.def-quote{font-family:var(--font-display);font-size:19px;line-height:1.75;color:var(--navy)}
+.twocomp{display:grid;grid-template-columns:1fr 40px 1fr;align-items:stretch;gap:0}
+.twocomp .plus{display:grid;place-items:center;font-size:26px;color:var(--amber);font-family:var(--font-display)}
+@media (max-width:640px){.twocomp{grid-template-columns:1fr}.twocomp .plus{padding:4px 0}}
+.comp{border-radius:14px;padding:18px 18px}
+.comp.c1{background:var(--teal-tint);border:1.5px solid var(--teal)}
+.comp.c2{background:var(--amber-tint);border:1.5px solid var(--amber)}
+.comp .label{font-size:12.5px;font-weight:700;letter-spacing:.06em}
+.comp.c1 .label{color:var(--teal)}
+.comp.c2 .label{color:#8A5A1E}
+.uses{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+@media (max-width:720px){.uses{grid-template-columns:1fr 1fr}}
+.use{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.use .k{font-weight:700;color:var(--navy);font-size:15px}
+.use p{font-size:13.5px;color:var(--ink-soft);line-height:1.7;margin-top:2px}
+
+/* ---------- Myth cards ---------- */
+.myths{display:grid;grid-template-columns:1fr 1fr;gap:12px;align-items:start}
+@media (max-width:720px){.myths{grid-template-columns:1fr}}
+.myth{border:1px solid var(--line);background:var(--paper);border-radius:14px;padding:0;text-align:left;cursor:pointer;display:block;width:100%;font-size:15px;color:var(--ink);overflow:hidden}
+.myth .front,.myth .back{padding:16px 18px}
+.myth .front{display:flex;gap:12px;align-items:flex-start}
+.myth .tag{font-size:12px;font-weight:700;border-radius:6px;padding:0 7px;flex:none;margin-top:3px}
+.myth .front .tag{background:var(--rust-tint);color:var(--rust)}
+.myth .back{display:none;border-top:1px dashed var(--line);background:var(--teal-tint)}
+.myth .back .tag{background:var(--teal);color:#fff;display:inline-block;margin-bottom:6px}
+.myth[aria-expanded="true"] .back{display:block}
+.myth .hint{font-size:12px;color:var(--ink-soft);margin-left:auto;white-space:nowrap;padding-left:8px}
+.myth[aria-expanded="true"] .hint{display:none}
+.myth .claim{font-weight:700;color:var(--navy)}
+
+/* ---------- Loop diagram ---------- */
+.loop-wrap{display:grid;grid-template-columns:minmax(260px,330px) 1fr;gap:22px;align-items:center}
+@media (max-width:720px){.loop-wrap{grid-template-columns:1fr}}
+.loop-svg{width:100%;max-width:330px;margin:0 auto;display:block}
+.loop-svg text{font-family:var(--font-body);fill:var(--navy)}
+.loop-steps{counter-reset:s;display:flex;flex-direction:column;gap:10px}
+.loop-step{display:flex;gap:12px;align-items:flex-start;padding:10px 12px;border-radius:10px;border:1px solid transparent;cursor:pointer;background:none;text-align:left;font-size:15px;color:var(--ink);width:100%}
+.loop-step .dot{width:28px;height:28px;border-radius:999px;display:grid;place-items:center;font-weight:700;font-size:13px;flex:none;background:var(--navy-tint);color:var(--navy)}
+.loop-step.active{border-color:var(--teal);background:var(--teal-tint)}
+.loop-step.active .dot{background:var(--teal);color:#fff}
+.loop-step b{color:var(--navy)}
+.loop-node{transition:fill .3s, r .3s}
+
+/* ---------- Mode toggle ---------- */
+.toggle{display:inline-flex;background:var(--navy-tint);border-radius:999px;padding:4px}
+.toggle button{border:none;background:none;padding:6px 16px;border-radius:999px;font-size:14px;cursor:pointer;color:var(--ink-soft);font-weight:700}
+.toggle button[aria-pressed="true"]{background:var(--navy);color:#fff}
+.mode-panel{margin-top:14px}
+.mode-flow{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:10px}
+.mode-flow .box{background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:8px 12px;font-size:14px}
+.mode-flow .arr{color:var(--amber);font-weight:700}
+
+/* Decentering */
+.decenter{display:grid;grid-template-columns:1fr;gap:12px}
+.thought{font-family:var(--font-display);font-size:20px;color:var(--navy);text-align:center;padding:26px 16px;border-radius:14px;background:var(--paper);border:1px solid var(--line);transition:all .45s}
+.thought .frame{color:var(--teal);font-size:15px;font-family:var(--font-body);display:block;opacity:0;max-height:0;overflow:hidden;transition:all .45s}
+.thought.decentered{background:var(--teal-tint);border-color:var(--teal)}
+.thought.decentered .frame{opacity:1;max-height:60px}
+.thought .core{display:inline-block;transition:transform .45s}
+.thought.decentered .core{transform:scale(.88)}
+
+/* Accordions (details) */
+details.acc{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:0}
+details.acc + details.acc{margin-top:10px}
+details.acc summary{list-style:none;cursor:pointer;padding:14px 18px;display:flex;align-items:center;gap:10px;font-weight:700;color:var(--navy)}
+details.acc summary::-webkit-details-marker{display:none}
+details.acc summary .chev{margin-left:auto;transition:transform .25s;color:var(--ink-soft)}
+details.acc[open] summary .chev{transform:rotate(180deg)}
+details.acc .acc-body{padding:0 18px 16px}
+
+/* ---------- Timeline ---------- */
+.timeline{position:relative;padding-left:26px}
+.timeline::before{content:"";position:absolute;left:8px;top:6px;bottom:6px;width:2px;background:var(--line)}
+.tl-item{position:relative;padding:0 0 18px}
+.tl-item::before{content:"";position:absolute;left:-23px;top:8px;width:12px;height:12px;border-radius:999px;background:var(--paper);border:2.5px solid var(--teal)}
+.tl-item.crit::before{border-color:var(--rust)}
+.tl-year{font-family:var(--font-display);font-weight:700;color:var(--teal);font-size:15px;font-variant-numeric:tabular-nums}
+.tl-item.crit .tl-year{color:var(--rust)}
+.tl-item p{font-size:15px}
+
+/* ---------- Evidence chart ---------- */
+.chart-card svg{width:100%;height:auto;display:block}
+.chart-card text{font-family:var(--font-body)}
+.ev-filter{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
+.ev-list{display:grid;grid-template-columns:1fr;gap:10px}
+.ev{display:grid;grid-template-columns:96px 1fr;gap:14px;background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:14px 16px;align-items:start}
+.ev.hidden{display:none}
+@media (max-width:560px){.ev{grid-template-columns:1fr;gap:6px}}
+.ev .who{font-size:12.5px;color:var(--ink-soft);line-height:1.6}
+.ev h4{font-size:15.5px;margin-bottom:4px}
+.ev p{font-size:14.5px;line-height:1.75}
+.ev .cmp{display:inline-block;font-size:12px;background:var(--navy-tint);color:var(--navy);border-radius:6px;padding:0 7px;margin-top:6px}
+
+/* Adverse pyramid */
+.harm-bars{display:flex;flex-direction:column;gap:10px}
+.hb{display:grid;grid-template-columns:minmax(150px,220px) 1fr 64px;gap:12px;align-items:center;font-size:14px}
+@media (max-width:560px){.hb{grid-template-columns:1fr 54px}.hb .lab{grid-column:1 / -1}}
+.hb .track{height:18px;background:var(--navy-tint);border-radius:999px;overflow:hidden;position:relative}
+.hb .fill{height:100%;border-radius:999px;background:var(--amber)}
+.hb .fill.range{background:repeating-linear-gradient(45deg,var(--rust),var(--rust) 6px,#B3604F 6px,#B3604F 12px)}
+.hb .val{font-family:var(--font-display);font-weight:700;color:var(--navy);font-variant-numeric:tabular-nums;text-align:right}
+
+/* Window of tolerance */
+.wot{display:grid;grid-template-rows:auto auto auto;border-radius:14px;overflow:hidden;border:1px solid var(--line)}
+.wot > div{padding:14px 18px;display:grid;grid-template-columns:150px 1fr;gap:12px}
+@media (max-width:560px){.wot > div{grid-template-columns:1fr;gap:2px}}
+.wot .hi{background:var(--rust-tint)}
+.wot .mid{background:var(--teal-tint)}
+.wot .lo{background:var(--navy-tint)}
+.wot .z{font-weight:700;color:var(--navy);font-family:var(--font-display)}
+.wot p{font-size:14.5px}
+
+/* Scenario */
+.scen{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:20px 22px}
+.scen-top{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:10px}
+.scen-step{font-size:13px;color:var(--ink-soft);font-variant-numeric:tabular-nums}
+.scen-q{font-family:var(--font-display);font-size:18px;color:var(--navy);line-height:1.7}
+.scen-opts{display:flex;flex-direction:column;gap:8px;margin-top:14px}
+.opt{border:1.5px solid var(--line);background:var(--cream);color:var(--ink);text-align:left;border-radius:10px;padding:10px 14px;font-size:15px;cursor:pointer;line-height:1.7}
+.opt:hover:not(:disabled){border-color:var(--navy)}
+.opt.good{border-color:var(--teal);background:var(--teal-tint)}
+.opt.bad{border-color:var(--rust);background:var(--rust-tint)}
+.opt.partial{border-color:var(--amber);background:var(--amber-tint)}
+.opt:disabled{cursor:default}
+.scen-fb{margin-top:14px;display:none}
+.scen-fb.show{display:block}
+.scen-nav{display:flex;gap:10px;margin-top:16px;flex-wrap:wrap}
+
+/* Role table */
+.roles{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media (max-width:720px){.roles{grid-template-columns:1fr}}
+.role{border-radius:14px;padding:18px 20px}
+.role.can{background:var(--teal-tint);border:1.5px solid var(--teal)}
+.role.refer{background:var(--rust-tint);border:1.5px solid var(--rust)}
+.role h4{display:flex;align-items:center;gap:8px}
+.role ul{margin:8px 0 0;padding-left:1.2em}
+.role li{font-size:14.5px;margin:4px 0}
+
+.phrases{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+@media (max-width:720px){.phrases{grid-template-columns:1fr}}
+.phrase{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:12px 16px;font-size:15px}
+.phrase .say{font-family:var(--font-display);color:var(--navy)}
+.phrase .why{font-size:13px;color:var(--ink-soft);margin-top:4px;display:block}
+
+.checklist{list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:6px}
+.checklist label{display:flex;gap:10px;align-items:flex-start;background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:10px 14px;cursor:pointer;font-size:15px}
+.checklist input{margin-top:6px;accent-color:var(--teal);width:17px;height:17px;flex:none}
+.check-meter{font-size:14px;color:var(--ink-soft);margin-top:8px}
+.check-meter b{color:var(--teal);font-variant-numeric:tabular-nums}
+
+/* Structure diagram */
+.layers{display:flex;flex-direction:column;gap:0;border-radius:14px;overflow:hidden;border:1px solid var(--line)}
+.layer{padding:16px 20px;display:flex;gap:14px;align-items:flex-start}
+.layer.l1{background:var(--navy);color:#F3F1EC}
+.layer.l1 h4{color:#F3F1EC}
+.layer.l1 p{color:#DCE2E8}
+.layer.l2{background:#2E4558;color:#F3F1EC}
+.layer.l2 h4{color:#F3F1EC}
+.layer.l2 p{color:#DCE2E8}
+.layer.l3{background:var(--teal-tint)}
+.layer .lv{font-family:var(--font-display);font-weight:700;font-size:13px;flex:none;width:68px;color:#E9C28E}
+.layer.l3 .lv{color:var(--teal)}
+.layer p{font-size:14.5px}
+
+/* Tables */
+.tbl-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:12px;background:var(--paper)}
+.tbl{border-collapse:collapse;min-width:640px;width:100%;font-size:14px;line-height:1.7}
+.tbl th,.tbl td{padding:10px 12px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+.tbl th{background:var(--navy-tint);color:var(--navy);font-weight:700;white-space:nowrap}
+.tbl tr:last-child td{border-bottom:none}
+.tbl td:first-child{font-weight:700;color:var(--navy);white-space:nowrap}
+@media (max-width:720px){.tbl{min-width:0}.tbl thead{display:none}.tbl,.tbl tbody,.tbl tr,.tbl td{display:block;width:100%}.tbl tr{border-bottom:1px solid var(--line);padding:8px 0}.tbl tr:last-child{border-bottom:none}.tbl td{border:none;padding:4px 14px;white-space:normal!important}.tbl td::before{content:attr(data-label);display:block;font-size:12px;color:var(--ink-soft);font-weight:700}.tbl td:first-child::before{display:none}.tbl td:first-child{font-size:15.5px}}
+.plain-list{margin:8px 0 0;padding-left:1.2em}
+.plain-list li{margin:6px 0;font-size:14.5px}
+
+/* Dark section */
+.dark{background:var(--navy);color:#EEF0F2;border-radius:18px;padding:28px 26px}
+.dark h3,.dark h4{color:#FFFFFF}
+.dark p,.dark li{color:#DCE2E8}
+.dark .q{border-left:3px solid #E9C28E;padding:6px 0 6px 14px;font-family:var(--font-display);color:#FFFFFF;font-size:17px;line-height:1.7}
+.dark .q + .q{margin-top:12px}
+
+/* Sources */
+.sources ol{padding-left:1.4em;margin:0;display:flex;flex-direction:column;gap:8px}
+.sources li{font-size:13.5px;line-height:1.7;color:var(--ink-soft)}
+.sources li a{word-break:break-all}
+.sources h4{margin-top:22px;margin-bottom:10px;font-size:15px}
+
+footer{padding:40px 0 60px;text-align:center;color:var(--ink-soft);font-size:14px}
+</style>
+</head>
+<body>
+
+<!-- SVG icon sprite -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-alert" viewBox="0 0 24 24"><path d="M12 3 2.5 20h19L12 3z"/><path d="M12 10v4.5"/><circle cx="12" cy="17.3" r=".6"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m8 12.3 2.7 2.7L16.5 9"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></symbol>
+  <symbol id="i-chev" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+  <symbol id="i-hand" viewBox="0 0 24 24"><path d="M7 11V6.5a1.5 1.5 0 0 1 3 0V11"/><path d="M10 10V5a1.5 1.5 0 0 1 3 0v5"/><path d="M13 10V6a1.5 1.5 0 0 1 3 0v6"/><path d="M16 9.5a1.5 1.5 0 0 1 3 0V14a7 7 0 0 1-7 7h-.5a6 6 0 0 1-4.6-2.2L4 15.2a1.6 1.6 0 0 1 2.4-2.1L7 14"/></symbol>
+  <symbol id="i-book" viewBox="0 0 24 24"><path d="M4 5.5A1.5 1.5 0 0 1 5.5 4H11v16H5.5A1.5 1.5 0 0 1 4 18.5z"/><path d="M20 5.5A1.5 1.5 0 0 0 18.5 4H13v16h5.5a1.5 1.5 0 0 0 1.5-1.5z"/></symbol>
+  <symbol id="i-scale" viewBox="0 0 24 24"><path d="M12 4v16"/><path d="M7 20h10"/><path d="M5 7h14"/><path d="m5 7-3 6a3 3 0 0 0 6 0z"/><path d="m19 7-3 6a3 3 0 0 0 6 0z"/></symbol>
+  <symbol id="i-users" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.2"/><path d="M3 20a6 6 0 0 1 12 0"/><circle cx="17" cy="9" r="2.4"/><path d="M15.5 14.2A5 5 0 0 1 21 19"/></symbol>
+  <symbol id="i-building" viewBox="0 0 24 24"><rect x="4" y="3" width="11" height="18" rx="1"/><path d="M15 9h4a1 1 0 0 1 1 1v11h-5"/><path d="M8 7h3M8 11h3M8 15h3"/></symbol>
+  <symbol id="i-play" viewBox="0 0 24 24"><path d="M7 5v14l11-7z"/></symbol>
+  <symbol id="i-stop" viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="1.5"/></symbol>
+  <symbol id="i-eye" viewBox="0 0 24 24"><path d="M2 12s3.6-6.5 10-6.5S22 12 22 12s-3.6 6.5-10 6.5S2 12 2 12z"/><circle cx="12" cy="12" r="2.8"/></symbol>
+  <symbol id="i-flag" viewBox="0 0 24 24"><path d="M5 21V4"/><path d="M5 4h11l-2 4 2 4H5"/></symbol>
+</svg>
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <span class="topbar-title">マインドフルネス</span>
+    <nav class="navchips" aria-label="章へ移動">
+      <button class="navchip" data-target="s1">体験</button>
+      <button class="navchip" data-target="s2">定義</button>
+      <button class="navchip" data-target="s3">誤解</button>
+      <button class="navchip" data-target="s4">仕組み</button>
+      <button class="navchip" data-target="s5">系譜</button>
+      <button class="navchip" data-target="s6">根拠</button>
+      <button class="navchip" data-target="s7">限界</button>
+      <button class="navchip" data-target="s8">安全</button>
+      <button class="navchip" data-target="s9">現場</button>
+      <button class="navchip" data-target="s10">構造</button>
+      <button class="navchip" data-target="s11">まとめ</button>
+      <button class="navchip" data-target="sources">出典</button>
+    </nav>
+  </div>
+  <div class="progress" aria-hidden="true"><span id="progress"></span></div>
+</header>
+
+<main>
+<!-- ================= HERO ================= -->
+<div class="hero">
+  <svg class="ripple-bg" viewBox="0 0 400 400" aria-hidden="true">
+    <g fill="none" stroke="#1E6E66">
+      <circle cx="200" cy="200" r="30" stroke-width="2"/>
+      <circle cx="200" cy="200" r="70" stroke-width="1.5" opacity=".7"/>
+      <circle cx="200" cy="200" r="115" stroke-width="1.2" opacity=".5"/>
+      <circle cx="200" cy="200" r="165" stroke-width="1" opacity=".3"/>
+    </g>
+    <circle cx="200" cy="200" r="6" fill="#B97D33"/>
+  </svg>
+  <div class="wrap">
+    <div class="eyebrow">実践リファレンス</div>
+    <h1>マインドフルネス<br>実践リファレンス</h1>
+    <p class="sub">仕組み、研究で分かっていること、限界と有害事象、そして支援の現場でどう扱うか</p>
+
+    <div class="hero-lede">
+      <p class="big">人の心は、起きている時間のおよそ半分、目の前のこと以外を考えている、という調査があります。マインドフルネスは、その「さまよい」を消す技法ではありません。<span class="term">さまよったことに気づいて、戻ってくる</span>練習です。</p>
+      <p class="note">米国の成人を中心とする約2,250人にスマートフォンで随時たずねた調査で、心がさまよっていた回答は46.9%でした（Killingsworth &amp; Gilbert, 2010）。参加者が自分で応募した集団であり、日本の就労移行の利用者にそのまま当てはまる数字ではありません。</p>
+    </div>
+
+    <div class="keypoints">
+      <div class="kp"><div class="n">要点 1</div><p>中核は「注意を向ける → それる → 気づく → 戻す」の反復。考えの中身を変えるのではなく、考えとの距離を変えるとされる。</p></div>
+      <div class="kp"><div class="n">要点 2</div><p>「何もしない」と比べると小〜中程度の効果がある。運動やCBTなど他の有効な方法と比べると同程度で、万能ではない。</p></div>
+      <div class="kp"><div class="n">要点 3</div><p>不快な反応が出る人が一定数いる。任意参加、目を開けたまま、短時間、いつでも中止できる設計が前提。</p></div>
+    </div>
+    <div class="legend" style="margin-top:18px">
+      <span>根拠の確からしさ：</span>
+      <span><span class="badge b-high">確度：高</span> 複数の質の高い研究で一致</span>
+      <span><span class="badge b-mid">確度：中</span> 支持はあるが条件つき・研究に偏り</span>
+      <span><span class="badge b-low">確度：低</span> 小規模・予備的・論争中</span>
+      <span>※確度は本資料の編集上の目安で、GRADEなどの正式な評価ではありません。</span>
+    </div>
+  </div>
+</div>
+
+<div class="wrap">
+
+<!-- ================= 1 体験 ================= -->
+<section class="chapter" id="s1">
+  <div class="chapter-head reveal">
+    <div class="chapter-num">01</div>
+    <div><h2>まず60秒、体験してみる（任意）</h2><p class="kicker">説明を読む前に、「気づいて戻る」を一度だけ確かめる</p></div>
+  </div>
+
+  <div class="callout amber reveal" style="margin-bottom:16px">
+    <h4><svg class="icon"><use href="#i-alert"/></svg>始める前に</h4>
+    <p class="small">これは任意です。読み飛ばしても問題ありません。<b>目は開けたまま</b>で行います。気分が悪くなる、過去のつらい場面が浮かぶ、ぼんやりして現実感が薄れる、などがあれば、すぐにやめて周りの物を見てください。やらない選択は、やる選択と同じだけ尊重されるべきものです（理由は「08 安全」で説明します）。</p>
+  </div>
+
+  <div class="card reveal">
+    <div class="exercise">
+      <div class="ex-visual">
+        <svg viewBox="0 0 240 240" aria-hidden="true">
+          <circle cx="120" cy="120" r="108" fill="none" stroke="#DDD4C3" stroke-width="6"/>
+          <circle id="exArc" cx="120" cy="120" r="108" fill="none" stroke="#1E6E66" stroke-width="6" stroke-linecap="round" stroke-dasharray="678.6" stroke-dashoffset="678.6" transform="rotate(-90 120 120)"/>
+          <circle id="exPulse" cx="120" cy="120" r="44" fill="#E3EFEC"/>
+          <g id="exRipples" fill="none" stroke="#B97D33" stroke-width="1.5"></g>
+        </svg>
+        <div class="ex-time" id="exTime" aria-live="off">60</div>
+      </div>
+      <div class="stack">
+        <div>
+          <p class="small muted" style="margin-bottom:6px">注意を置く場所（アンカー）を一つ選んでください</p>
+          <div class="anchor-choice" role="group" aria-label="アンカーの選択">
+            <button class="chip" aria-pressed="true" data-anchor="feet">足の裏</button>
+            <button class="chip" aria-pressed="false" data-anchor="sound">周りの音</button>
+            <button class="chip" aria-pressed="false" data-anchor="breath">呼吸</button>
+          </div>
+          <p class="small" id="anchorText" style="margin-top:8px">床に触れている足の裏の感覚に注意を置きます。重さ、温度、靴下の感触など、感じられるものをそのまま感じます。</p>
+        </div>
+        <p class="small">考えごとをしている自分に気づいたら、下のボタンを押して、注意をアンカーに戻してください。何回押しても構いません。</p>
+        <div class="btn-row">
+          <button class="btn teal" id="exStart"><svg class="icon"><use href="#i-play"/></svg>始める</button>
+          <button class="btn" id="exNotice" disabled><svg class="icon"><use href="#i-hand"/></svg>考えごとに気づいた</button>
+          <button class="btn ghost" id="exStop" disabled><svg class="icon"><use href="#i-stop"/></svg>やめる</button>
+        </div>
+        <p class="ex-count">気づいて戻った回数：<b id="exCount">0</b> 回</p>
+        <div class="ex-result callout" id="exResult" aria-live="polite">
+          <h4>押した回数は「失敗した回数」ではありません</h4>
+          <p class="small" id="exResultText"></p>
+        </div>
+      </div>
+    </div>
+  </div>
+  <p class="small muted reveal" style="margin-top:12px">トラウマに配慮したマインドフルネスの文献では、呼吸に注意を向け続けることで、かえって息苦しさや不安が強まる人がいると指摘されています（Treleaven, 2018）。そのため初期設定を「足の裏」にし、呼吸を使うかどうかは本人が選べるようにしています。この60秒の体験は本資料の設計であり、効果を検証した手順ではありません。</p>
+</section>
+
+<div class="divider" aria-hidden="true"><svg viewBox="0 0 120 24"><g fill="none" stroke="#B97D33"><circle cx="60" cy="12" r="3"/><circle cx="60" cy="12" r="7" opacity=".6"/><circle cx="60" cy="12" r="11" opacity=".3"/></g><path d="M4 12h38M78 12h38" stroke="#DDD4C3"/></svg></div>
+
+<!-- ================= 2 定義 ================= -->
+<section class="chapter" id="s2">
+  <div class="chapter-head reveal">
+    <div class="chapter-num">02</div>
+    <div><h2>定義：二つの部品でできている</h2><p class="kicker">「注意の向け方」と「向き合い方」の組み合わせ</p></div>
+  </div>
+
+  <div class="grid2 reveal">
+    <div class="card">
+      <p class="small muted">臨床応用の出発点になった説明（Kabat-Zinn）</p>
+      <p class="def-quote" style="margin-top:6px">意図的に、いまこの瞬間に、評価をせずに注意を向けること</p>
+      <p class="cite" style="margin-top:8px">英語の定義を要約して訳したもの。Hölzel et al. (2011) などの研究論文で標準的に引用されています。</p>
+    </div>
+    <div class="card">
+      <p class="small muted">日本マインドフルネス学会の定義</p>
+      <p class="def-quote" style="margin-top:6px">今、この瞬間の体験に意図的に意識を向け、評価をせずに、とらわれのない状態で、ただ観ること</p>
+      <p class="cite" style="margin-top:8px">「何かに注意が向いた」という受け身の状態ではなく、「向ける」という意図的な行為である点が強調されています。</p>
+    </div>
+  </div>
+
+  <h3 class="reveal" style="margin-top:30px">研究者が合意した「操作的定義」（Bishop et al., 2004）</h3>
+  <p class="measure reveal" style="margin-bottom:14px">研究で測れるように、マインドフルネスを二つの要素に分けた定義です。現在の心理学研究の多くがこの枠組みを下敷きにしています。</p>
+  <div class="twocomp reveal">
+    <div class="comp c1">
+      <div class="label">部品 1：注意の自己調整</div>
+      <h4 style="margin-top:6px">注意を、いま起きている体験にとどめる</h4>
+      <p class="small">それたら気づいて戻す。そのことで、いま心の中で起きていること（考え、感情、体の感覚）に気づきやすくなるとされます。</p>
+    </div>
+    <div class="plus" aria-hidden="true">＋</div>
+    <div class="comp c2">
+      <div class="label">部品 2：体験への向き合い方</div>
+      <h4 style="margin-top:6px">好奇心、開かれた態度、受け入れ</h4>
+      <p class="small">気づいた内容を、良い・悪いと裁いたり追い払おうとしたりせず、「いまこうなっている」と認める態度です。我慢やあきらめとは区別されます。</p>
+    </div>
+  </div>
+
+  <div class="callout amber reveal" style="margin-top:22px">
+    <h4><span class="badge b-mid">確度：中</span> 一つの言葉が、四つの別のものを指している</h4>
+    <p class="small">批判的レビュー「Mind the Hype」（Van Dam et al., 2018）は、「マインドフルネス」という言葉が状態・特性・練習・プログラムを区別せずに使われていることを、研究と報道の混乱の主な原因の一つに挙げています。話すときは、どの意味で使っているのかをそろえると誤解が減ります。</p>
+  </div>
+  <div class="uses reveal" style="margin-top:12px">
+    <div class="use"><div class="k">状態</div><p>ある瞬間に、気づいていて巻き込まれていない心のあり方</p></div>
+    <div class="use"><div class="k">特性</div><p>普段からそうなりやすい傾向。多くは質問紙（自己報告）で測る</p></div>
+    <div class="use"><div class="k">練習</div><p>呼吸や体の感覚に注意を向ける瞑想、日常動作への注意など</p></div>
+    <div class="use"><div class="k">プログラム</div><p>MBSR、MBCTなど。8週間程度の構造化された集団コース</p></div>
+  </div>
+</section>
+
+<div class="divider" aria-hidden="true"><svg viewBox="0 0 120 24"><g fill="none" stroke="#B97D33"><circle cx="60" cy="12" r="3"/><circle cx="60" cy="12" r="7" opacity=".6"/><circle cx="60" cy="12" r="11" opacity=".3"/></g><path d="M4 12h38M78 12h38" stroke="#DDD4C3"/></svg></div>
+
+<!-- ================= 3 誤解 ================= -->
+<section class="chapter" id="s3">
+  <div class="chapter-head reveal">
+    <div class="chapter-num">03</div>
+    <div><h2>よくある誤解を先に外しておく</h2><p class="kicker">カードを押すと、研究に基づく見方が開きます</p></div>
+  </div>
+  <div class="myths reveal" id="myths">
+    <button class="myth" aria-expanded="false">
+      <div class="front"><span class="tag">誤解</span><span class="claim">雑念をなくして、頭を空っぽにすること</span><span class="hint">押して開く</span></div>
+      <div class="back"><span class="tag">見方</span><p class="small">雑念は必ず起きる前提です。それたことに気づき、戻すことそのものが練習の中身です。何度それても「失敗」ではありません。</p></div>
+    </button>
+    <button class="myth" aria-expanded="false">
+      <div class="front"><span class="tag">誤解</span><span class="claim">リラックス法の一種</span><span class="hint">押して開く</span></div>
+      <div class="back"><span class="tag">見方</span><p class="small">リラックスは起きることもある副産物で、目的ではありません。注意を向けた結果、不快な感覚や感情に気づくこともあります。そのため安全への配慮が要ります（08章）。</p></div>
+    </button>
+    <button class="myth" aria-expanded="false">
+      <div class="front"><span class="tag">誤解</span><span class="claim">宗教的な修行</span><span class="hint">押して開く</span></div>
+      <div class="back"><span class="tag">見方</span><p class="small">起源は上座部仏教の瞑想で、パーリ語の「サティ（気づき、心にとどめること）」の英訳とされます（池埜, 人間福祉学研究 第7巻第1号）。臨床で使われるプログラムは宗教色を外して世俗化したものです。ただし、由来を気にする人がいることは前提にしておきます。</p></div>
+    </button>
+    <button class="myth" aria-expanded="false">
+      <div class="front"><span class="tag">誤解</span><span class="claim">誰がやっても安全で、副作用はない</span><span class="hint">押して開く</span></div>
+      <div class="back"><span class="tag">見方</span><p class="small">8週間のMBCT参加者96人を詳しく面接した研究では、生活機能に悪影響が出た人が37%、1か月以上続いた人が6〜14%いました（Britton et al., 2021）。割合は他の心理療法と同程度とされますが、ゼロではありません。</p></div>
+    </button>
+    <button class="myth" aria-expanded="false">
+      <div class="front"><span class="tag">誤解</span><span class="claim">8週間で脳の構造が変わる</span><span class="hint">押して開く</span></div>
+      <div class="back"><span class="tag">見方</span><p class="small">初期の小規模研究ではそう報告されましたが、218人を対象にした厳密なランダム化比較試験2本の統合解析では、MBSRによる脳の構造変化は確認されませんでした（Kral et al., 2022）。</p></div>
+    </button>
+    <button class="myth" aria-expanded="false">
+      <div class="front"><span class="tag">誤解</span><span class="claim">他のストレス対処法よりも優れている</span><span class="hint">押して開く</span></div>
+      <div class="back"><span class="tag">見方</span><p class="small">何もしない場合と比べると効果がありますが、運動や他の心理療法など、効果が確かめられた方法と比べると同程度です（Goyal et al., 2014; Galante et al., 2021）。たくさんある選択肢の一つと位置づけるのが妥当です。</p></div>
+    </button>
+    <button class="myth" aria-expanded="false">
+      <div class="front"><span class="tag">誤解</span><span class="claim">ストレスの根本的な解決策</span><span class="hint">押して開く</span></div>
+      <div class="back"><span class="tag">見方</span><p class="small">マインドフルネスは、長時間労働やハラスメントのような環境側の原因を変えません。個人の心がけの問題にすり替える使い方には、強い批判があります（Purser, 2019。10章）。</p></div>
+    </button>
+    <button class="myth" aria-expanded="false">
+      <div class="front"><span class="tag">誤解</span><span class="claim">「受け入れる」とは我慢すること</span><span class="hint">押して開く</span></div>
+      <div class="back"><span class="tag">見方</span><p class="small">ここでの受け入れは、いま起きている体験を「そうなっている」と認めることです。状況を変える行動をやめることではありません。むしろ、反射的に反応する代わりに、行動を選び直す余地をつくるとされます。</p></div>
+    </button>
+  </div>
+</section>
+
+<div class="divider" aria-hidden="true"><svg viewBox="0 0 120 24"><g fill="none" stroke="#B97D33"><circle cx="60" cy="12" r="3"/><circle cx="60" cy="12" r="7" opacity=".6"/><circle cx="60" cy="12" r="11" opacity=".3"/></g><path d="M4 12h38M78 12h38" stroke="#DDD4C3"/></svg></div>
+
+<!-- ================= 4 仕組み ================= -->
+<section class="chapter" id="s4">
+  <div class="chapter-head reveal">
+    <div class="chapter-num">04</div>
+    <div><h2>仕組み：何が起きていると考えられているか</h2><p class="kicker">ループ → モード → 距離 → 四つの要素、の順で深めます</p></div>
+  </div>
+
+  <h3 class="reveal">4-1　基本の単位：「気づいて戻る」ループ</h3>
+  <p class="measure reveal" style="margin-bottom:16px">練習の最小単位は、次の四つのステップの繰り返しです。01章で押したボタンの1回が、このループの1周にあたります。ステップを押すと図が対応します。</p>
+  <div class="loop-wrap reveal">
+    <svg class="loop-svg" viewBox="0 0 320 320" role="img" aria-label="注意を向ける、それる、気づく、戻す、の循環図">
+      <circle cx="160" cy="160" r="110" fill="none" stroke="#DDD4C3" stroke-width="2" stroke-dasharray="4 6"/>
+      <path d="M160 50 A110 110 0 0 1 270 160" fill="none" stroke="#1E6E66" stroke-width="3" marker-end="url(#ah)"/>
+      <path d="M270 160 A110 110 0 0 1 160 270" fill="none" stroke="#9C4A3C" stroke-width="3" marker-end="url(#ah2)"/>
+      <path d="M160 270 A110 110 0 0 1 50 160" fill="none" stroke="#B97D33" stroke-width="3" marker-end="url(#ah3)"/>
+      <path d="M50 160 A110 110 0 0 1 160 50" fill="none" stroke="#1E6E66" stroke-width="3" marker-end="url(#ah)"/>
+      <defs>
+        <marker id="ah" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 10 5 0 10z" fill="#1E6E66"/></marker>
+        <marker id="ah2" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 10 5 0 10z" fill="#9C4A3C"/></marker>
+        <marker id="ah3" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 10 5 0 10z" fill="#B97D33"/></marker>
+      </defs>
+      <g id="loopNodes">
+        <circle class="loop-node" data-i="0" cx="160" cy="50" r="16" fill="#1E6E66"/>
+        <circle class="loop-node" data-i="1" cx="270" cy="160" r="12" fill="#C9BFAE"/>
+        <circle class="loop-node" data-i="2" cx="160" cy="270" r="12" fill="#C9BFAE"/>
+        <circle class="loop-node" data-i="3" cx="50" cy="160" r="12" fill="#C9BFAE"/>
+      </g>
+      <text x="160" y="20" text-anchor="middle" font-size="14" font-weight="700">① 向ける</text>
+      <text x="270" y="134" text-anchor="middle" font-size="14" font-weight="700">② それる</text>
+      <text x="160" y="308" text-anchor="middle" font-size="14" font-weight="700">③ 気づく</text>
+      <text x="50" y="134" text-anchor="middle" font-size="14" font-weight="700">④ 戻す</text>
+      <text x="160" y="150" text-anchor="middle" font-size="13" fill="#4A5866" style="fill:#4A5866">この1周が</text>
+      <text x="160" y="172" text-anchor="middle" font-size="16" font-weight="700">練習の1回</text>
+    </svg>
+    <div class="loop-steps" id="loopSteps">
+      <button class="loop-step active" data-i="0"><span class="dot">1</span><span><b>注意を向ける</b><br><span class="small">足の裏、音、呼吸など、一つのアンカーに意図して注意を置く。</span></span></button>
+      <button class="loop-step" data-i="1"><span class="dot">2</span><span><b>注意がそれる</b><br><span class="small">昨日の失敗、明日の面接、夕飯の献立へ。誰にでも起きる、自然なこと。</span></span></button>
+      <button class="loop-step" data-i="2"><span class="dot">3</span><span><b>それたことに気づく</b><br><span class="small">「いま、面接のことを考えていた」と気づく。この瞬間が練習の要とされる。</span></span></button>
+      <button class="loop-step" data-i="3"><span class="dot">4</span><span><b>責めずに戻す</b><br><span class="small">「またそれた、ダメだ」と評価せずに、アンカーへ戻る。ここで部品2の「向き合い方」が働く。</span></span></button>
+    </div>
+  </div>
+
+  <h3 class="reveal" style="margin-top:40px">4-2　「することモード」と「あることモード」 <span class="badge b-mid">確度：中</span></h3>
+  <p class="measure reveal">MBCTの開発者たちは、心には二つの働き方のモードがあるという理論モデルを使って説明しました（Segal, Williams &amp; Teasdale）。説明のための理論モデルであって、脳の中にこの二つの部位がある、という意味ではありません。</p>
+  <div class="card reveal" style="margin-top:14px">
+    <div class="toggle" role="group" aria-label="モードの切り替え">
+      <button aria-pressed="true" data-mode="doing">することモード</button>
+      <button aria-pressed="false" data-mode="being">あることモード</button>
+    </div>
+    <div class="mode-panel" id="modePanel"></div>
+  </div>
+
+  <h3 class="reveal" style="margin-top:40px">4-3　考えとの「距離」を変える：脱中心化 <span class="badge b-high">確度：高</span></h3>
+  <p class="measure reveal">ネガティブな考えを「自分そのもの」や「事実」としてではなく、「心に浮かんだ出来事」として体験する力を、<span class="term">メタ認知的気づき</span>または<span class="term">脱中心化</span>と呼びます。下のボタンで、同じ考えの体験のされ方がどう変わるかを見てください。</p>
+  <div class="card reveal" style="margin-top:14px">
+    <div class="decenter">
+      <div class="thought" id="thought"><span class="frame">「……」という考えが、いま浮かんでいる</span><span class="core">「自分は何をやってもダメだ」</span></div>
+      <div class="btn-row" style="justify-content:center"><button class="btn teal" id="decBtn">距離をとって見る</button></div>
+      <p class="small" id="decText">考えに巻き込まれている状態では、「ダメだ」は事実のように感じられ、気分や行動を直接動かします。</p>
+    </div>
+  </div>
+  <div class="grid2 reveal" style="margin-top:14px">
+    <div class="card">
+      <h4>根拠：再発予防は「内容」ではなく「関係」の変化から</h4>
+      <p class="small">Teasdale et al. (2002) は、MBCTや認知療法が再発を減らす際、考えの内容を信じる度合いが変わるのではなく、考えとの関係（メタ認知的気づき）が変わることで効いている可能性を示しました。</p>
+    </div>
+    <div class="card">
+      <h4>マインドフルネスだけのものではない</h4>
+      <p class="small">MBCTと認知療法を直接比べた試験では、どちらも脱中心化が高まり、再発率に差はありませんでした（Farb et al., 2018）。脱中心化は、複数の心理療法に共通する変化のしくみと見るのが妥当です。</p>
+    </div>
+  </div>
+
+  <h3 class="reveal" style="margin-top:40px">4-4　作用を説明する四つの要素 <span class="badge b-mid">確度：中</span></h3>
+  <p class="measure reveal" style="margin-bottom:14px">Hölzel et al. (2011) は、マインドフルネスが効く経路を四つの要素の組み合わせとして整理しました。互いに支え合って、自己調整の力全体が高まるという提案です。研究の枠組みとしての提案であり、それぞれの要素の証拠の強さには差があります。</p>
+  <div class="reveal">
+    <details class="acc"><summary>① 注意の調整<svg class="icon chev"><use href="#i-chev"/></svg></summary><div class="acc-body"><p class="small">注意を一つの対象にとどめ、それたら戻す力。4-1のループの直接の練習対象です。他の要素の土台になると考えられています。</p></div></details>
+    <details class="acc"><summary>② 体の感覚への気づき<svg class="icon chev"><use href="#i-chev"/></svg></summary><div class="acc-body"><p class="small">肩のこわばり、胃の重さなど、体の内側の感覚に気づくこと。感情は体の感覚として先に現れることが多く、早めに気づく手がかりになるとされます。一方で、トラウマのある人では体の感覚に注意を向けることがつらさを強める場合があります（08章）。</p></div></details>
+    <details class="acc"><summary>③ 感情の調整<svg class="icon chev"><use href="#i-chev"/></svg></summary><div class="acc-body"><p class="small">二つの経路が提案されています。一つは、出来事の受け取り方を変える「再評価」。もう一つは、避けていた感情や感覚に、反応せずにとどまることで慣れていく「曝露」に近い働きです。後者は暴露療法と似たしくみで、強度の調整が欠かせません。</p></div></details>
+    <details class="acc"><summary>④ 自己の見え方の変化<svg class="icon chev"><use href="#i-chev"/></svg></summary><div class="acc-body"><p class="small">「自分はこういう人間だ」という固定的な自己像に縛られにくくなる変化。4-3の脱中心化と重なります。四つの中でもっとも抽象的で、測定が難しい要素です。</p></div></details>
+    <p class="small muted" style="margin-top:12px">脳画像研究の知見も紹介されていますが、さらに厳密な大規模試験で構造変化が再現されなかったこと（Kral et al., 2022）を踏まえ、本資料では脳の話を根拠の中心に置いていません。</p>
+  </div>
+</section>
+
+<div class="divider" aria-hidden="true"><svg viewBox="0 0 120 24"><g fill="none" stroke="#B97D33"><circle cx="60" cy="12" r="3"/><circle cx="60" cy="12" r="7" opacity=".6"/><circle cx="60" cy="12" r="11" opacity=".3"/></g><path d="M4 12h38M78 12h38" stroke="#DDD4C3"/></svg></div>
+
+<!-- ================= 5 系譜 ================= -->
+<section class="chapter" id="s5">
+  <div class="chapter-head reveal">
+    <div class="chapter-num">05</div>
+    <div><h2>系譜：仏教の瞑想から、臨床のプログラムへ</h2><p class="kicker">広がりと、その後の見直しの流れ</p></div>
+  </div>
+  <div class="timeline reveal">
+    <div class="tl-item"><div class="tl-year">起源</div><p>東南アジアやスリランカに根ざす上座部仏教の瞑想。パーリ語の「サティ」が英語で mindfulness と訳されました（池埜, 人間福祉学研究 第7巻第1号）。</p></div>
+    <div class="tl-item"><div class="tl-year">1979</div><p>Jon Kabat-Zinn が米マサチューセッツ大学でストレス低減クリニックを開設。慢性の痛みや病気を抱える人向けの8週間コース <b>MBSR</b>（マインドフルネスストレス低減法）として、宗教色を外して臨床に導入しました。</p></div>
+    <div class="tl-item"><div class="tl-year">1990年代</div><p>弁証法的行動療法（DBT）、アクセプタンス＆コミットメント・セラピー（ACT）など、マインドフルネスを技能の一部として組み込む心理療法が広がります。</p></div>
+    <div class="tl-item"><div class="tl-year">2002</div><p>Segal、Williams、Teasdale が <b>MBCT</b>（マインドフルネス認知療法）を体系化。うつ病を繰り返した人の再発予防を目的に、MBSRと認知療法を組み合わせました。週1回2〜2.5時間の集団セッションを8回、毎日の自宅練習つきが基本形です。</p></div>
+    <div class="tl-item"><div class="tl-year">2004</div><p>研究者が集まり、二つの要素からなる操作的定義を提案（Bishop et al.）。研究が急増します。</p></div>
+    <div class="tl-item"><div class="tl-year">2010年代</div><p>職場や学校、アプリへと急速に普及。効果の宣伝が研究の実態を上回るようになります。</p></div>
+    <div class="tl-item crit"><div class="tl-year">2018〜</div><p>見直しの時期。誇大な宣伝への批判（Van Dam et al., 2018）、有害事象の系統的レビュー（Farias et al., 2020）、学校での一律実施の効果否定（MYRIAD, 2022）、脳の構造変化の否定（Kral et al., 2022）が相次ぎます。</p></div>
+    <div class="tl-item"><div class="tl-year">2022</div><p>英国NICEのうつ病ガイドライン（NG222）が、軽めのうつ病の初期治療の選択肢の一つとして「集団でのマインドフルネスと瞑想」を挙げます。推奨順は、ガイドつきセルフヘルプや集団CBT、運動などの後です。</p></div>
+  </div>
+
+  <h3 class="reveal" style="margin-top:34px">近縁の療法との関係</h3>
+  <p class="measure reveal" style="margin-bottom:14px">「マインドフルネスの効果」と言うとき、どのプログラムを指しているのかで根拠は変わります。Crane et al. (2017) は、MBSRやMBCTのように瞑想の訓練を中心に据えるプログラムと、マインドフルネスの考え方を取り入れた療法を区別しています。心理療法は、行動療法を第一の波、認知行動療法を第二の波として、マインドフルネスを取り入れたものが「第三の波」と呼ばれています。</p>
+  <div class="tbl-wrap reveal">
+    <table class="tbl">
+      <thead><tr><th>分類</th><th>中心となる実践</th><th>例</th></tr></thead>
+      <tbody>
+        <tr><td data-label="分類">マインドフルネスを基盤にしたプログラム</td><td data-label="中心となる実践">持続的で集中的な瞑想の訓練、探究的な学習、理解を深める演習が中心</td><td data-label="例">MBSR、MBCT</td></tr>
+        <tr><td data-label="分類">マインドフルネスの考え方を取り入れた療法</td><td data-label="中心となる実践">理論の一部を共有し、瞑想を一部に含むものもある。アクセプタンス系の療法は、マインドフルネスを受容を促す道具として使い、系統的な瞑想の訓練は用いないとされる</td><td data-label="例">ACT（アクセプタンス＆コミットメント・セラピー）など</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="callout reveal" style="margin-top:14px">
+    <h4>話すときの注意</h4>
+    <p class="small">06章の根拠の多くはMBSRやMBCTのものです。ACTなど別の療法の効果を、そのままマインドフルネスの効果として語ることはできません。逆に、講座で行う数分の注意の練習は、これらのプログラムとは別物です。</p>
+  </div>
+</section>
+
+<div class="divider" aria-hidden="true"><svg viewBox="0 0 120 24"><g fill="none" stroke="#B97D33"><circle cx="60" cy="12" r="3"/><circle cx="60" cy="12" r="7" opacity=".6"/><circle cx="60" cy="12" r="11" opacity=".3"/></g><path d="M4 12h38M78 12h38" stroke="#DDD4C3"/></svg></div>
+
+<!-- ================= 6 根拠 ================= -->
+<section class="chapter" id="s6">
+  <div class="chapter-head reveal">
+    <div class="chapter-num">06</div>
+    <div><h2>根拠：何と比べたかで、答えが変わる</h2><p class="kicker">効果の大きさを読むときの一番大事な視点</p></div>
+  </div>
+
+  <p class="measure reveal">「効果がある」という言葉の意味は、比較の相手で大きく変わります。下のグラフは、精神疾患のある人を対象にした研究から142の独立したサンプル（12,005人）を統合した分析で、比較相手ごとに効果の大きさを並べたものです。</p>
+
+  <div class="card chart-card reveal" style="margin-top:16px">
+    <h4>比較相手別の効果の大きさ（治療直後）</h4>
+    <p class="cite" style="margin-bottom:10px">Goldberg et al. (2018) Clinical Psychology Review。数値は効果量 d。目安として 0.2 が小、0.5 が中程度とされます。</p>
+    <div id="chartHost"></div>
+    <p class="small" style="margin-top:10px">何もしない群と比べると中程度の効果がありますが、相手が「効果が確かめられた治療」になると差はほぼゼロです。言い換えると、<b>マインドフルネスは既存の有効な治療と同じくらい効く選択肢</b>であって、それらを上回る方法ではありません。</p>
+  </div>
+
+  <div class="callout warn reveal" style="margin-top:14px">
+    <h4><svg class="icon"><use href="#i-scale"/></svg>研究者の「肩入れ」による上乗せ</h4>
+    <p class="small">同じデータを再分析すると、マインドフルネスに思い入れのある研究者が行った試験ほど効果が大きく出る傾向がありました。思い入れがない、または両方に公平な試験では、他の正規の治療に勝るという証拠は見られませんでした（Goldberg &amp; Tucker, 2020）。</p>
+  </div>
+
+  <div class="callout amber reveal" style="margin-top:14px">
+    <h4>就労移行の現場との距離</h4>
+    <p class="small">ここに挙げる根拠の多くは、不安、抑うつ、痛みなどの症状の改善を測った研究です。復職率を測った試験は見つかりましたが（下の一覧）、マインドフルネス以外の要素を組み合わせたプログラムで、単独の効果は分かりません。就職や定着を主要な成果にした厳密な試験は、今回の調査では確認できませんでした。「症状が軽くなる」ことと「就職・定着につながる」ことは別の問いで、後者の根拠は現時点では乏しいと考えるのが妥当です。</p>
+  </div>
+
+  <h3 class="reveal" style="margin-top:34px">分野別の主な知見</h3>
+  <div class="ev-filter reveal" role="group" aria-label="分野で絞り込む">
+    <button class="chip" aria-pressed="true" data-f="all">すべて</button>
+    <button class="chip" aria-pressed="false" data-f="clinical">臨床（症状・疾患）</button>
+    <button class="chip" aria-pressed="false" data-f="dx">診断別（うつ・不安・PTSD・精神病・双極）</button>
+    <button class="chip" aria-pressed="false" data-f="dev">発達障害</button>
+    <button class="chip" aria-pressed="false" data-f="work">職場・就労</button>
+    <button class="chip" aria-pressed="false" data-f="null">効果が見られなかったもの</button>
+  </div>
+  <div class="ev-list reveal" id="evList">
+    <div class="ev" data-cat="clinical">
+      <div><span class="badge b-high">確度：高</span><div class="who" style="margin-top:6px">Kuyken et al., 2016<br>9試験・1,258人</div></div>
+      <div><h4>うつ病を繰り返した人の再発予防（MBCT）</h4><p>60週の追跡で、再発はMBCT群38%、受けなかった群49%。再発リスクはおよそ3割低下（ハザード比0.69）。維持療法の抗うつ薬など他の積極的治療と比べても、リスクは低めでした（ハザード比0.79）。対象は寛解期の人です。</p><span class="cmp">比較：通常ケア、抗うつ薬の継続など</span></div>
+    </div>
+    <div class="ev" data-cat="clinical">
+      <div><span class="badge b-high">確度：高</span><div class="who" style="margin-top:6px">Goyal et al., 2014<br>47試験・3,515人</div></div>
+      <div><h4>不安・抑うつ・痛みへの小〜中程度の効果</h4><p>注意を払う時間などをそろえた「積極的な対照群」と比べた試験だけを集めた分析です。効果量は不安0.38、抑うつ0.30（いずれも8週時点）、痛み0.33で、根拠の確からしさは「中程度」と評価されています。一方、薬や運動など他の治療よりも優れるという証拠はありませんでした。前向きな気分、注意、睡眠、体重などへの効果は不十分か、確認できませんでした。</p><span class="cmp">比較：積極的な対照群</span></div>
+    </div>
+    <div class="ev" data-cat="clinical">
+      <div><span class="badge b-mid">確度：中</span><div class="who" style="margin-top:6px">Cherkin et al., 2016<br>RCT・342人</div></div>
+      <div><h4>慢性腰痛：MBSRとCBTが同程度</h4><p>26週時点で痛みのつらさが意味のある程度改善した人は、MBSR 44%、CBT 45%、通常ケア 27%。MBSRはCBTと並ぶ選択肢の一つになり得ることが示されました。</p><span class="cmp">比較：CBT、通常ケア</span></div>
+    </div>
+    <div class="ev" data-cat="clinical">
+      <div><span class="badge b-mid">確度：中</span><div class="who" style="margin-top:6px">Galante et al., 2021<br>136試験・11,605人</div></div>
+      <div><h4>一般の人（病気の診断なし）のメンタルヘルス</h4><p>大半の場面で、何もしない群と比べて不安・抑うつ・ストレスが軽減しました（不安の効果量 −0.56）。ただし、20に1つを超える場面では改善しない可能性があり、偏りのリスクが高い研究を除くと「心理的苦痛」への効果だけが残りました。運動など他の予防的な取り組みと比べると、優劣はありませんでした。</p><span class="cmp">比較：介入なし、他の予防的取り組み</span></div>
+    </div>
+    <div class="ev" data-cat="dx">
+      <div><span class="badge b-mid">確度：中</span><div class="who" style="margin-top:6px">Goldberg et al., 2019<br>13試験・1,046人</div></div>
+      <div><h4>いまうつ症状がある人（急性期）への MBCT</h4><p>治療的ではない対照（待機や通常ケアなど）と比べると、治療後に効果がありました（効果量 0.71）。他の積極的な治療との比較では、差はほぼありませんでした（効果量 0.002）。方法の質が高い研究ほど効果が小さい傾向もありました。MBSRとMBCTはもともと再発予防のために作られたもので、急性期の治療として設計されたものではありません。現在の診断がある人だけを対象にした別の分析では、うつ症状には効果がありましたが、不安症状では有意な効果は確認されませんでした（Strauss et al., 2014）。</p><span class="cmp">比較：待機・通常ケア ／ 他の積極的治療</span></div>
+    </div>
+    <div class="ev" data-cat="dx">
+      <div><span class="badge b-mid">確度：中</span><div class="who" style="margin-top:6px">Kuyken et al., 2015<br>PREVENT試験（英国）</div></div>
+      <div><h4>再発予防：抗うつ薬の維持療法と比べて</h4><p>うつ病のエピソードを3回以上経験し、抗うつ薬を続けていた人を、MBCTと抗うつ薬の漸減・中止を組み合わせた群と、抗うつ薬の維持療法を続けた群に分けて24か月追跡した試験です。MBCTが維持療法よりも優れるという証拠は示されず、両群とも再発や症状、生活の質の結果は良好でした。抗うつ薬の代わりになり得る選択肢の一つ、という位置づけです。薬の変更は必ず主治医の判断で行います。</p><span class="cmp">比較：抗うつ薬の維持療法</span></div>
+    </div>
+    <div class="ev" data-cat="dx">
+      <div><span class="badge b-mid">確度：中</span><div class="who" style="margin-top:6px">Hoge et al., 2023<br>RCT・276人</div></div>
+      <div><h4>不安症：MBSRと抗うつ薬（エスシタロプラム）</h4><p>不安症の成人を、MBSR（週2.5時間の授業、1日の集中実習、自宅練習を含む標準的なプログラム）と、エスシタロプラムに無作為に割り付けた非劣性試験です。8週時点の臨床全般印象（重症度）で、MBSRは薬に劣らないと判定されました。6か月時点で服薬を続けていた人は52%、定期的に瞑想を続けていた人は28%でしたが、不安の得点は改善したままでした。1つの試験で、別の場面での再現が今後の課題です。現在症の不安では有意な効果がなかったとする2014年の分析とは結果が分かれます。</p><span class="cmp">比較：エスシタロプラム（積極的治療）</span></div>
+    </div>
+    <div class="ev" data-cat="dx">
+      <div><span class="badge b-low">確度：低〜中</span><div class="who" style="margin-top:6px">Polusny et al., 2015<br>RCT・116人（退役軍人）</div></div>
+      <div><h4>PTSD：MBSRと現在中心の集団療法</h4><p>MBSRと、現在の生活の問題を扱う集団療法を比べた試験です。MBSR群で自己報告のPTSD症状が大きく減り、臨床的に意味のある改善を示した人は48.9%対28.1%でした。一方、PTSDの診断が消えた割合には差がなく（53.3%対47.3%）、著者らは効果は「控えめ」と述べています。追跡は短期間です。トラウマのある人への実施では、08章の安全面の配慮が前提になります。</p><span class="cmp">比較：現在中心の集団療法</span></div>
+    </div>
+    <div class="ev" data-cat="dx">
+      <div><span class="badge b-low">確度：低</span><div class="who" style="margin-top:6px">Hodann-Caudevilla et al., 2020 ほか<br>10試験・1,094人</div></div>
+      <div><h4>統合失調症などの精神病</h4><p>標準的な治療に加えたマインドフルネスは、陽性症状（g=0.32）と陰性症状（g=0.40）の改善と関連しました。ただし介入の内容がばらつき、方法上の限界も大きいため、慎重に解釈すべきとされています。別の統合分析（8試験・434人、マインドフルネス系とアクセプタンス系を含む）では、短期的な精神病症状の改善には中程度の根拠がある一方、陰性症状への効果は確認されませんでした（Cramer et al., 2016）。結果は一貫していません。安全性を調べた39研究のレビューでは、介入の副作用を報告していた研究は0%でした（O'Brien-Venus et al., 2024）。副作用の情報が乏しい領域です。</p><span class="cmp">比較：通常の治療など</span></div>
+    </div>
+    <div class="ev" data-cat="dx">
+      <div><span class="badge b-low">確度：低</span><div class="who" style="margin-top:6px">Chu et al., 2018 ／ Burgos-Julián et al., 2022</div></div>
+      <div><h4>双極性障害</h4><p>12の試験を統合した分析（対照群のある試験は3つ、132人）では、開始前と比べるとうつと不安が改善しましたが、待機群との比較では有意な差がありませんでした。躁症状は変化しませんでした（Chu et al., 2018）。13研究（331人）の別の分析でも、うつ（g=0.21）と躁（g=−0.13）に効果はなく、不安にだけ中程度の効果（g=0.53）がありました（Burgos-Julián et al., 2022）。小規模で、追跡も乏しい領域です。</p><span class="cmp">比較：待機群</span></div>
+    </div>
+    <div class="ev" data-cat="dev">
+      <div><span class="badge b-low">確度：低〜中</span><div class="who" style="margin-top:6px">Oliva et al., 2021<br>31研究</div></div>
+      <div><h4>成人のADHD</h4><p>待機群と比べると症状に中程度の改善。ところが、他の積極的な介入と比べた研究では効果は小さいか、ほぼありませんでした。出版バイアスも検出されています。著者らは「他の支援の代わりではなく、補完として」の位置づけを提案しています。</p><span class="cmp">比較：待機群 ／ 積極的な介入</span></div>
+    </div>
+    <div class="ev" data-cat="dev">
+      <div><span class="badge b-low">確度：低</span><div class="who" style="margin-top:6px">Spek et al., 2013<br>RCT・42人</div></div>
+      <div><h4>成人のASD（調整版プログラム）</h4><p>知的発達に遅れのないASDの成人42人を対象に、ASD向けに調整した9週間のプログラムで、待機群と比べて抑うつ・不安・反すう（同じことを繰り返し考え続けること）が減りました。比較対象が待機群で人数も少ないため、予備的な結果と見るべきです。</p><span class="cmp">比較：待機群</span></div>
+    </div>
+    <div class="ev" data-cat="work">
+      <div><span class="badge b-mid">確度：中</span><div class="who" style="margin-top:6px">Vonderlin et al., 2020<br>職場のRCTの統合</div></div>
+      <div><h4>職場で働く人の健康とウェルビーイング</h4><p>さまざまな職場で、働く人の健康とウェルビーイングを高めることが示されました。一方、仕事への熱意や生産性など仕事の成果に関する研究は少なく、長期の効果も今後の課題とされています。仕事の成果については、2025年の別のレビュー（下）が確信度を非常に低いと評価しています。</p><span class="cmp">比較：対照群</span></div>
+    </div>
+    <div class="ev" data-cat="work">
+      <div><span class="badge b-low">確度：低〜中</span><div class="who" style="margin-top:6px">Fendel et al., 2021<br>医師対象の統合分析</div></div>
+      <div><h4>対人援助職の燃え尽きとストレス</h4><p>医師の燃え尽きとストレスを減らし得る、という結論です。ただし研究の質に課題があり、長期の追跡データを持つ質の高い試験が必要とされています。</p><span class="cmp">比較：対照群、介入の前後</span></div>
+    </div>
+    <div class="ev" data-cat="work">
+      <div><span class="badge b-low">確度：低</span><div class="who" style="margin-top:6px">Netterstrøm et al., 2013<br>RCT・198人（デンマーク）</div></div>
+      <div><h4>復職：職場ストレスで休職中の人</h4><p>職場のストレスで休職中の人を、職場に焦点を当てた心理療法（9回）とMBSR（8週）を組み合わせたプログラム群、通常の心理士相談（12回）群、待機群に分けた試験です。治療後にフルタイムで復職した割合は、プログラム群67%、通常相談群36%、待機群24%でした。ただし、結果はマインドフルネス単独ではなく、仕事量の調整や職場との対話を含む組み合わせの効果です。MBSRの寄与は切り分けられません。</p><span class="cmp">比較：通常の心理士相談、待機群</span></div>
+    </div>
+    <div class="ev" data-cat="work">
+      <div><span class="badge b-low">確度：低</span><div class="who" style="margin-top:6px">Stress and Health, 2025<br>99試験・16,054人</div></div>
+      <div><h4>職場での仕事のパフォーマンス</h4><p>仕事の遂行を測った試験を統合した分析です。課題遂行は、何もしない（受動的）対照と比べると小さな改善（g=0.25、95%信頼区間 0.06〜0.44）でしたが、積極的な対照との比較では有意な差がありませんでした（g=0.12、−0.30〜0.55、4件）。結果への確信度（GRADE）は「非常に低い」と評価されています。職場への導入を根拠づける材料としては弱い、と読むのが妥当です。</p><span class="cmp">比較：受動的対照 ／ 積極的対照</span></div>
+    </div>
+    <div class="ev" data-cat="null">
+      <div><span class="badge b-high">確度：高</span><div class="who" style="margin-top:6px">MYRIAD, 2022<br>英国の学校単位RCT群</div></div>
+      <div><h4>中学生に一律で教えても、心の健康は改善しなかった</h4><p>11〜14歳への学校でのマインドフルネス授業は、通常の心理教育と比べて生徒の心の健康を改善しませんでした。生徒は自宅練習をほとんどしていませんでした。教員の燃え尽きと学校の雰囲気は短期的に改善しましたが、時間とともに薄れました。<b>「対象を選ばず全員に」という提供の仕方の限界</b>を示す結果です。</p><span class="cmp">比較：通常の授業</span></div>
+    </div>
+    <div class="ev" data-cat="null">
+      <div><span class="badge b-high">確度：高</span><div class="who" style="margin-top:6px">Kral et al., 2022<br>RCT2本・218人</div></div>
+      <div><h4>8週間のMBSRで、脳の構造は変わらなかった</h4><p>MBSR、マインドフルネスを含まない健康増進プログラム、待機群の3群を比べ、脳の構造変化に差はありませんでした。面白いことに、自己報告の「マインドフルネス得点」はMBSR群と健康増進プログラム群の両方で上がりました。質問紙の得点が、マインドフルネス特有の変化を測れていない可能性を示しています。</p><span class="cmp">比較：健康増進プログラム、待機群</span></div>
+    </div>
+  </div>
+</section>
+
+<div class="divider" aria-hidden="true"><svg viewBox="0 0 120 24"><g fill="none" stroke="#B97D33"><circle cx="60" cy="12" r="3"/><circle cx="60" cy="12" r="7" opacity=".6"/><circle cx="60" cy="12" r="11" opacity=".3"/></g><path d="M4 12h38M78 12h38" stroke="#DDD4C3"/></svg></div>
+
+<!-- ================= 7 限界 ================= -->
+<section class="chapter" id="s7">
+  <div class="chapter-head reveal">
+    <div class="chapter-num">07</div>
+    <div><h2>限界と批判：研究を読むときの五つの注意</h2><p class="kicker">「研究で証明済み」という宣伝に出会ったときに確かめること</p></div>
+  </div>
+  <div class="reveal">
+    <details class="acc" open><summary>1. 比べた相手は何か（待機群か、有効な治療か）<svg class="icon chev"><use href="#i-chev"/></svg></summary><div class="acc-body"><p class="small">待機群との比較では、期待や注目、集団で過ごす時間といった「マインドフルネス以外の要素」の効果もまとめて上乗せされます。ADHDの研究では、待機群比較で中〜大の効果が、積極的な対照との比較では小さいかほぼゼロになりました（Oliva et al., 2021）。</p></div></details>
+    <details class="acc"><summary>2. 何で測ったか（自己報告の限界）<svg class="icon chev"><use href="#i-chev"/></svg></summary><div class="acc-body"><p class="small">マインドフルネスの程度は主に質問紙で測られます。言葉の意味の受け取り方が練習経験によって変わる、期待に沿った回答をしやすい、などの問題が指摘されています（Van Dam et al., 2018）。マインドフルネスを含まない健康プログラムでも得点が上がった結果（Kral et al., 2022）は、この問題の具体例です。</p></div></details>
+    <details class="acc"><summary>3. 誰が研究したか（研究者の肩入れ）<svg class="icon chev"><use href="#i-chev"/></svg></summary><div class="acc-body"><p class="small">開発者や推進者が行った試験ほど効果が大きく出る傾向があります（Goldberg &amp; Tucker, 2020）。心理療法研究全般にある問題ですが、マインドフルネスでも確認されています。</p></div></details>
+    <details class="acc"><summary>4. 害を測っていたか<svg class="icon chev"><use href="#i-chev"/></svg></summary><div class="acc-body"><p class="small">多くの試験は有害事象を体系的に調べていません。参加者は講師の前で否定的な体験を言いにくく、「何かつらいことはありましたか」という漠然とした質問では、実際よりも低く見積もられることが分かっています（Britton et al., 2021）。</p></div></details>
+    <details class="acc"><summary>5. 報道は研究をどう伝えたか<svg class="icon chev"><use href="#i-chev"/></svg></summary><div class="acc-body"><p class="small">一つの小規模研究が「脳が変わる」「心理療法の代わりになる」と報じられる例が繰り返されてきました。Van Dam et al. (2018) は、こうした誇張が人々を害したり、誤った期待を抱かせたりし得ると警告しています。</p></div></details>
+  </div>
+
+  <div class="card reveal" style="margin-top:18px">
+    <h4>この資料自体の限界</h4>
+    <ul class="plain-list">
+      <li><b>数値の確認の範囲</b>：多くの数値は、論文の要旨や大学・学会の公開情報で確認したもので、原著の本文までは読んでいません。再発率の38%と49%（Kuyken et al., 2016）、腰痛の44%・45%・27%（Cherkin et al., 2016）、米国の全国調査の数値（Van Dam et al., 2025）が該当します。</li>
+      <li><b>確度の印</b>：編集上の目安です。GRADEなどの正式な評価とは別のものです。</li>
+      <li><b>設計した部分</b>：60秒の体験、判断シナリオの「考え方」、中止のサイン、練習の種類の表は、Treleaven (2018) などの原則から本資料が整理したものです。検証された手順ではありません。</li>
+      <li><b>一次資料を確認できていない点</b>：日本マインドフルネス学会の定義（研修資料経由）、1990年代にDBTやACTが広がったという年代の記述（出典なし。ACTがマインドフルネスを取り入れた療法に位置づく点は Crane et al., 2017 で確認）、「することモード／あることモード」（MBCT開発者の理論モデルで、二次資料で確認）、日本の診療ガイドライン上の位置づけ（見つかりませんでした）。</li>
+      <li><b>批判の紹介の偏り</b>：構造への批判（Purser）を中心に紹介しており、それに対する反論や、倫理を実践に含めるべきかという論争の整理は未了です。</li>
+    </ul>
+  </div>
+</section>
+
+<div class="divider" aria-hidden="true"><svg viewBox="0 0 120 24"><g fill="none" stroke="#B97D33"><circle cx="60" cy="12" r="3"/><circle cx="60" cy="12" r="7" opacity=".6"/><circle cx="60" cy="12" r="11" opacity=".3"/></g><path d="M4 12h38M78 12h38" stroke="#DDD4C3"/></svg></div>
+
+<!-- ================= 8 安全 ================= -->
+<section class="chapter" id="s8">
+  <div class="chapter-head reveal">
+    <div class="chapter-num">08</div>
+    <div><h2>安全：不快な反応は「まれ」とは言えない</h2><p class="kicker">知っておけば防げることと、気づけることがある</p></div>
+  </div>
+
+  <div class="grid2 reveal">
+    <div class="card">
+      <h4>系統的レビュー（Farias et al., 2020）</h4>
+      <p class="small">83研究・6,703人の分析で、瞑想に関連する有害事象は全体で8.3%。ただし研究の種類で大きく違い、実験研究では3.7%、観察研究では33.2%でした。多かったのは不安、抑うつ、認知の異常（考えや知覚の違和感）。<b>精神疾患の既往がない人にも起きていました。</b></p>
+    </div>
+    <div class="card">
+      <h4>詳しい面接調査（Britton et al., 2021）</h4>
+      <p class="small">MBCTを受けた96人に、独立した評価者が44項目の面接を実施。良い効果と有害な反応は同じ人に同時に起きることが多く、両立し得ることも分かりました。長引いた反応は、過覚醒（高ぶり）と解離（ぼんやり、現実感の低下）のサインと関連していました。</p>
+    </div>
+  </div>
+
+  <div class="callout amber reveal" style="margin-top:14px">
+    <h4>数字が研究ごとに大きく違う理由</h4>
+    <p class="small">ランダム化比較試験を集めたレビューでは、有害事象は介入群1%、対照群0.9%で差がなかったという報告もあります。ただし有害事象の監視を報告していた試験は一部にとどまります（Wong et al., 2018）。一方、項目を一つずつ尋ねる方法では割合が大きく上がります。米国の瞑想実践者約900人を対象に、全国の実践者の構成に合わせて集めた調査では、約60%が何らかの反応を、9%が生活に支障の出る反応を経験していました。直近30日以内に心の不調があった人は反応が出やすく、長期の泊まり込みの瞑想合宿の参加者は生活に支障の出る反応が多い傾向でした（Van Dam et al., 2025）。<b>どう尋ねるかで、見える害の量が変わります。</b></p>
+  </div>
+
+  <div class="card reveal" style="margin-top:14px">
+    <h4>MBCT参加者96人に見られた反応の広がり（Britton et al., 2021）</h4>
+    <div class="harm-bars" style="margin-top:12px">
+      <div class="hb"><span class="lab">瞑想に関連する何らかの反応</span><div class="track"><div class="fill" style="width:83%;background:#C9BFAE"></div></div><span class="val">83%</span></div>
+      <div class="hb"><span class="lab">不快に感じた反応</span><div class="track"><div class="fill" style="width:58%"></div></div><span class="val">58%</span></div>
+      <div class="hb"><span class="lab">生活機能に悪影響があった反応</span><div class="track"><div class="fill" style="width:37%;background:#B3604F"></div></div><span class="val">37%</span></div>
+      <div class="hb"><span class="lab">1か月以上続いた悪影響</span><div class="track"><div class="fill range" style="width:14%"></div></div><span class="val">6〜14%</span></div>
+    </div>
+    <p class="small muted" style="margin-top:10px">著者らは、この割合は他の心理療法と同程度と述べています。マインドフルネスが特に危険という意味ではなく、心理的な介入には一般に害の可能性があり、測れば見つかる、ということです。</p>
+  </div>
+
+  <h3 class="reveal" style="margin-top:34px">「耐性の窓」の外に出ていないかを見る</h3>
+  <p class="measure reveal" style="margin-bottom:14px">トラウマに配慮したマインドフルネスを提唱する Treleaven (2018) は、Siegel の「耐性の窓（落ち着いて体験を受け止められる覚醒の幅）」を判断の軸にしています。練習中に窓の上か下に外れたら、続けるよりも戻すことを優先します。</p>
+  <div class="wot reveal">
+    <div class="hi"><span class="z">窓の上：過覚醒</span><p>呼吸が浅く速い、体がこわばる、そわそわする、涙が出る、パニック、フラッシュバック</p></div>
+    <div class="mid"><span class="z">耐性の窓</span><p>不快さがあっても、気づいて、その場にとどまれる。周りとのやりとりもできる</p></div>
+    <div class="lo"><span class="z">窓の下：低覚醒</span><p>ぼんやりする、反応が薄い、表情が固まる、体の感覚がなくなる、現実感が薄れる（解離）</p></div>
+  </div>
+
+  <h3 class="reveal" style="margin-top:30px">安全のための調整</h3>
+  <div class="grid3 reveal">
+    <div class="card"><h4>選べるようにする</h4><p class="small">参加も、目を閉じるかどうかも、姿勢も、アンカーも、本人が選ぶ。「やらない」を選べる空気をつくる。</p></div>
+    <div class="card"><h4>外に向けた錨（アンカー）</h4><p class="small">体の内側（呼吸など）がつらい人には、足の裏、手に持った物、周りの音や色など、外側に注意を向ける。</p></div>
+    <div class="card"><h4>短く、話しかけを多めに</h4><p class="small">長い沈黙を避け、1〜3分程度から。精神病症状のある人を対象にした研究でも、10分未満で誘導の多い調整版が使われています（Chadwick, 2014; Strauss et al., 2015）。</p></div>
+  </div>
+  <div class="callout warn reveal" style="margin-top:14px">
+    <h4><svg class="icon"><use href="#i-flag"/></svg>中止して、つなぐサイン</h4>
+    <p class="small">練習中や練習後に、パニック、フラッシュバック、強い解離、気分の落ち込みが続くといった反応が出た場合は、練習を止め、本人の安全を確かめ、本人の了解を得て主治医や支援計画の担当者と共有します。「続ければ慣れる」と励まして続けさせることはしません。</p>
+  </div>
+
+  <h3 class="reveal" style="margin-top:34px">練習の種類ごとの目安 <span class="badge b-low">確度：低</span></h3>
+  <p class="measure reveal" style="margin-bottom:14px">練習の種類ごとに有害事象を直接比べた研究は、今回の調査では確認できませんでした。次の表は、Treleaven (2018) の原則（体の内側よりも外側に注意を向ける、短くする、選べるようにする）と一般的な練習の説明から整理した目安です。瞑想に伴う困難な体験は50以上の種類、7つの領域に及ぶと報告されていますが、対象は主に長期の実践者です（Lindahl et al., 2017）。</p>
+  <div class="tbl-wrap reveal">
+    <table class="tbl">
+      <thead><tr><th>練習</th><th>内容</th><th>配慮が要りやすい人・場面</th><th>調整の例</th></tr></thead>
+      <tbody>
+        <tr><td data-label="練習">ボディスキャン</td><td data-label="内容">足先から頭へ、体の各部の感覚に順に注意を向ける。閉眼で行うことが多い</td><td data-label="配慮が要りやすい人・場面">体の感覚を感じるとつらい人、解離しやすい人、トラウマのある人、体調への不安が強い人</td><td data-label="調整の例">目を開ける。手や足など部位を限定する。短く区切る。いつでも止めてよいと伝える</td></tr>
+        <tr><td data-label="練習">呼吸への注意</td><td data-label="内容">鼻、胸、おなかで感じる呼吸に注意を置く</td><td data-label="配慮が要りやすい人・場面">息苦しさやパニック発作の経験がある人。呼吸を意識すると不安が強まる人</td><td data-label="調整の例">足の裏や音など、呼吸以外のアンカーを選べるようにする。呼吸は整えなくてよいと伝える</td></tr>
+        <tr><td data-label="練習">外の音・景色への注意</td><td data-label="内容">聞こえる音や見える物に注意を向ける。開眼で行える</td><td data-label="配慮が要りやすい人・場面">体の内側に注意を向けるよりも負荷が小さいと考えられる。音に敏感な人は負担になることがある</td><td data-label="調整の例">静かな場所を選ぶ。音に名前をつけず、聞こえ方をそのまま聞く</td></tr>
+        <tr><td data-label="練習">歩行・動作への注意</td><td data-label="内容">ゆっくり歩き、足の裏や動きの感覚に注意を向ける</td><td data-label="配慮が要りやすい人・場面">目を開けて動くため、静かに座るよりも負荷が小さいと考えられる。身体に制限がある人</td><td data-label="調整の例">動作は本人が選べるようにする。歩けない場合は手の動きなどで代える</td></tr>
+        <tr><td data-label="練習">3分間呼吸空間</td><td data-label="内容">MBCTに含まれる短い練習。いまの状態に気づき、呼吸に注意を絞り、体全体に広げる</td><td data-label="配慮が要りやすい人・場面">呼吸の段階が苦手な人</td><td data-label="調整の例">呼吸の段階を足の裏などに置き換える。3分と短く、日常の場面で使いやすい</td></tr>
+        <tr><td data-label="練習">食べる瞑想</td><td data-label="内容">食べ物の見た目、匂い、食感をゆっくり味わう</td><td data-label="配慮が要りやすい人・場面">食事や食感に強い苦手さがある人</td><td data-label="調整の例">題材を本人が選べるようにする。食べずに見る・嗅ぐだけでもよいと伝える</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="callout warn reveal" style="margin-top:16px">
+    <h4><svg class="icon"><use href="#i-alert"/></svg>8週間プログラムの根拠を、講座内の数分の練習に当てはめられるか</h4>
+    <p class="small">06章の根拠の多くは、MBSRやMBCTのような構造化された8週間のプログラムで得られたものです。たとえばMBCTは週1回2〜2.5時間の集団セッションを8回行い、毎日の自宅練習がつきます。標準的なプログラムは1日約45分の自宅練習を求めますが、実際の平均は約30分と報告されています。自宅練習の量と効果には小さな関連が見られました（28研究・898人でr=0.26、Parsons et al., 2017）。講座の中で行う数分の練習に、同じ効果があるという根拠はありません。短い練習の効果や安全性を、8週間プログラムの結果から直接読み取ることもできません。数分の練習は、気づきの体験や関心のきっかけとして位置づけるのが妥当です。</p>
+  </div>
+</section>
+
+<div class="divider" aria-hidden="true"><svg viewBox="0 0 120 24"><g fill="none" stroke="#B97D33"><circle cx="60" cy="12" r="3"/><circle cx="60" cy="12" r="7" opacity=".6"/><circle cx="60" cy="12" r="11" opacity=".3"/></g><path d="M4 12h38M78 12h38" stroke="#DDD4C3"/></svg></div>
+
+<!-- ================= 9 現場 ================= -->
+<section class="chapter" id="s9">
+  <div class="chapter-head reveal">
+    <div class="chapter-num">09</div>
+    <div><h2>就労移行支援の現場で、どう扱うか</h2><p class="kicker">判断の練習 → 役割の線引き → 声かけ → 導入前の確認 → 日本の文脈 → アプリ・オンライン → 同意と配慮</p></div>
+  </div>
+
+  <h3 class="reveal">9-1　この場面、どうする？</h3>
+  <p class="measure reveal" style="margin-bottom:14px">選択肢を選ぶと、根拠とあわせて考え方が表示されます。正解を当てるクイズではなく、判断の観点を確かめるためのものです。各場面の「考え方」は、文献に示された原則から本資料が整理したもので、検証された手順ではありません。</p>
+  <div class="scen reveal" id="scen">
+    <div class="scen-top"><span class="scen-step" id="scenStep"></span><span class="badge b-note" id="scenTag"></span></div>
+    <p class="scen-q" id="scenQ"></p>
+    <div class="scen-opts" id="scenOpts"></div>
+    <div class="scen-fb callout" id="scenFb"><p class="small" id="scenFbText"></p></div>
+    <div class="scen-nav">
+      <button class="btn ghost" id="scenPrev">前の場面</button>
+      <button class="btn" id="scenNext">次の場面<svg class="icon"><use href="#i-arrow"/></svg></button>
+    </div>
+  </div>
+
+  <h3 class="reveal" style="margin-top:36px">9-2　役割の線引き</h3>
+  <div class="roles reveal">
+    <div class="role can">
+      <h4><svg class="icon"><use href="#i-check"/></svg>支援スタッフが行ってよいこと</h4>
+      <ul>
+        <li>講座の中で、任意参加・目を開けたまま・数分程度の注意の練習を案内する</li>
+        <li>「いま何に気づいていますか」など、気づきを促す言葉を面談で使う</li>
+        <li>マインドフルネスの研究で分かっていること、分かっていないことを正確に情報提供する</li>
+        <li>関心のある利用者に、主治医への相談や信頼できるプログラムの情報を伝える</li>
+        <li>スタッフ自身のセルフケアとして練習する</li>
+      </ul>
+    </div>
+    <div class="role refer">
+      <h4><svg class="icon"><use href="#i-alert"/></svg>専門職・医療と相談すること</h4>
+      <ul>
+        <li>MBSR・MBCTのような8週間プログラムの実施</li>
+        <li>うつ病、不安症、トラウマ関連、精神病症状のある人に、治療を目的として導入すること</li>
+        <li>練習中のパニック、フラッシュバック、解離など強い反応への対応</li>
+        <li>1か月以上続く不調や、気分の悪化が見られる場合</li>
+        <li>服薬の変更と結びつけた話（例：「瞑想で薬を減らせる」）。必ず主治医の判断</li>
+      </ul>
+    </div>
+  </div>
+
+  <h3 class="reveal" style="margin-top:36px">9-3　声かけの例</h3>
+  <div class="phrases reveal">
+    <div class="phrase"><span class="say">「目は閉じても、開けたままでも大丈夫です」</span><span class="why">閉眼が不安を強める人がいるため、選択肢を先に示す</span></div>
+    <div class="phrase"><span class="say">「つらくなったら、いつでもやめて周りを見てください」</span><span class="why">中止してよいことを、始める前に伝えておく</span></div>
+    <div class="phrase"><span class="say">「気が散ったら、気づけたことが一回の練習です」</span><span class="why">「うまくできない自分」への評価を和らげる</span></div>
+    <div class="phrase"><span class="say">「今日は参加せずに休む、も一つの選択です」</span><span class="why">集団の圧力で参加させないために</span></div>
+    <div class="phrase"><span class="say">「息に注意を向けるのが落ち着かなければ、足の裏でも構いません」</span><span class="why">アンカーを本人が選べるように</span></div>
+    <div class="phrase"><span class="say">「やってみて、どんな感じがしましたか。良くても悪くても教えてください」</span><span class="why">否定的な体験も話してよい、と明示して聞く</span></div>
+  </div>
+
+  <h3 class="reveal" style="margin-top:36px">9-4　講座に取り入れる前の確認</h3>
+  <ul class="checklist reveal" id="checklist">
+    <li><label for="c1"><input type="checkbox" id="c1">参加は任意で、参加しなくても不利益がないことを事前に伝えた</label></li>
+    <li><label for="c2"><input type="checkbox" id="c2">目を開けたまま、外のアンカーを選べるように設計した</label></li>
+    <li><label for="c3"><input type="checkbox" id="c3">1回の練習を数分程度にし、長い沈黙を避けた</label></li>
+    <li><label for="c4"><input type="checkbox" id="c4">途中退出や中止の合図を決め、説明した</label></li>
+    <li><label for="c5"><input type="checkbox" id="c5">トラウマ歴や精神病症状など、配慮が必要な利用者を支援計画で確認した</label></li>
+    <li><label for="c6"><input type="checkbox" id="c6">不快な体験を話してよい振り返りの時間（個別でも可）を用意した</label></li>
+    <li><label for="c7"><input type="checkbox" id="c7">効果を「脳が変わる」「薬の代わり」などと説明していない</label></li>
+    <li><label for="c8"><input type="checkbox" id="c8">強い反応が出たときの対応と、相談先（主治医、サービス管理責任者）を決めた</label></li>
+  </ul>
+  <p class="check-meter reveal">確認済み：<b id="checkCount">0</b> / 8</p>
+
+  <h3 class="reveal" style="margin-top:36px">9-5　日本の文脈</h3>
+  <div class="grid2 reveal">
+    <div class="card"><h4>広まり方</h4><p class="small">日本では、2012年にMBSRの創始者である Kabat-Zinn が来日したことを契機に関心が高まったとされます（がん情報サービスの研修資料）。池埜は、欧米のマインドフルネスの流行の伝来には「逆輸入」の面が大きいと述べ、日本の仏教や禅の文化的な土壌にも触れています。</p></div>
+    <div class="card"><h4>国内の到達点と課題</h4><p class="small">佐渡ら (2021) の総説は、精神科医療とメンタルヘルスの領域での現状を概観し、課題として、標準化されていない介入の効果検証、効果が生じる仕組みの解明、普及のための方策を挙げています。</p></div>
+    <div class="card"><h4>国内の試験の例 <span class="badge b-low">確度：低</span></h4><p class="small">慶應義塾大学が公表した無作為化比較試験（パニック症または社交不安症の40人、通常治療に追加、待機群と比較）では、8週後の不安得点が介入群で低くなりました（STAI-state 38.0対49.8）。小規模で、大学の発表ページに基づく情報です。著者名や掲載年を含む原著は確認できておらず、日本語ページと英語抄録でp値の表記が一致していません。</p></div>
+    <div class="card"><h4>確認できなかったこと</h4><p class="small">日本の診療ガイドライン上の位置づけと、就労移行支援の利用者を対象にした国内の研究は、今回の調査の範囲では見つかりませんでした。利用者への紹介は、主治医への相談を前提にします。</p></div>
+  </div>
+
+  <h3 class="reveal" style="margin-top:36px">9-6　アプリ・オンラインを使うとき</h3>
+  <p class="measure reveal" style="margin-bottom:14px">利用者が自分でアプリや動画を使っている場面は増えています。対面のプログラムとは別に、根拠を見ておきます。</p>
+  <div class="grid2 reveal">
+    <div class="card"><h4>効果 <span class="badge b-mid">確度：中</span></h4><p class="small">オンライン版のプログラムを統合した分析（15試験）では、うつ（g=0.29）、不安（g=0.22）、ウェルビーイング（g=0.23）に小さな効果、ストレスには中程度の改善がありました（Spijkerman et al., 2016）。更新版では、ストレス g=0.41、うつ g=0.31、不安 g=0.23でした（Sommers-Spijkerman et al., 2021）。アプリでも、うつと不安への小さいが一貫した改善が報告されています（Creswell &amp; Goldberg, 2025）。</p></div>
+    <div class="card"><h4>人の支えの有無</h4><p class="small">ストレスやマインドフルネスの得点は、ガイドつきのほうが大きく改善しました（Spijkerman et al., 2016）。続けられた割合は研究によって35〜92%で、基準もまちまちでした（Sommers-Spijkerman et al., 2021）。Galante は、オンライン版も場面によって効果が大きく変わるなら、人の支えがないことが問題を生み得ると懸念を述べています（ケンブリッジ大学の発表）。</p></div>
+    <div class="card"><h4>市販のアプリの根拠 <span class="badge b-low">確度：低</span></h4><p class="small">市販のアプリの多くは、対照のある臨床研究の裏付けがないと指摘されています（Linardon et al., 2023）。診断のない成人での28のRCTの検討でも、効果は小さいか小〜中程度で、結果を一般化できる範囲は限られるとされています（Schwartz et al., 2023）。</p></div>
+    <div class="card"><h4>確認できなかったこと</h4><p class="small">アプリ利用中の有害事象については、今回の調査では確認できませんでした。利用者が使っているときは、「使ってみて、つらくなることはありませんか」と聞き、8章の中止のサインを共有します。</p></div>
+  </div>
+
+  <h3 class="reveal" style="margin-top:36px">9-7　同意と配慮</h3>
+  <div class="grid2 reveal">
+    <div class="card"><h4>同意を形だけにしない</h4><p class="small">Farias らは、研究者や実施する側には、有害事象があることとその割合を参加者に伝える倫理的な義務があり、同意書にも記すべきだと述べています（Coventry大学の発表）。参加者は、恥ずかしさや講師に気に入られたい気持ちから、否定的な反応を言いにくいことも分かっています（Britton et al., 2021）。利用者は支援者から評価される立場にあり、断ると不利になると感じやすいと考えられます（本資料の推論）。「やらなくても支援に影響しない」と、始める前に言葉にして伝えます。</p></div>
+    <div class="card"><h4>由来と宗教的な配慮</h4><p class="small">プログラムは宗教色を外して作られていますが、起源は仏教の瞑想です（02章、03章）。米国では、職場での必須の瞑想研修が、宗教上の信念との関係で法的に問題になり得るという解説があります（Brown）。日本の法制での扱いは確認できていません。本資料では、任意参加、由来の説明、断れることを基本とします。</p></div>
+  </div>
+</section>
+
+<div class="divider" aria-hidden="true"><svg viewBox="0 0 120 24"><g fill="none" stroke="#B97D33"><circle cx="60" cy="12" r="3"/><circle cx="60" cy="12" r="7" opacity=".6"/><circle cx="60" cy="12" r="11" opacity=".3"/></g><path d="M4 12h38M78 12h38" stroke="#DDD4C3"/></svg></div>
+
+<!-- ================= 10 構造 ================= -->
+<section class="chapter" id="s10">
+  <div class="chapter-head reveal">
+    <div class="chapter-num">10</div>
+    <div><h2>構造の視点：「気づく」が「我慢する」にすり替わらないように</h2><p class="kicker">個人のスキルは、環境の問題を解決しない</p></div>
+  </div>
+  <p class="measure reveal">Purser (2019) は、職場のマインドフルネスが、長時間労働や雇用不安といったストレスの構造的な原因を問わないまま、ストレスを個人の心の問題として扱う使われ方をしていると批判しました。彼は練習そのものを否定しているわけではなく、使われ方の問題を指摘しています。就労支援では、この視点が特に重要です。</p>
+  <div class="layers reveal" style="margin-top:18px">
+    <div class="layer l1"><span class="lv">組織・社会</span><div><h4>まず環境を見る</h4><p>業務量、人員配置、合理的配慮、ハラスメント対策、雇用の安定。利用者の就職先でも、自分たちの職場でも同じです。</p></div></div>
+    <div class="layer l2"><span class="lv">関係・支援</span><div><h4>つながりと調整</h4><p>定着支援での職場との調整、相談できる体制、ケース検討、スーパービジョン。</p></div></div>
+    <div class="layer l3"><span class="lv">個人</span><div><h4>個人のスキルの一つとして</h4><p class="muted">マインドフルネスは、ここに位置づく選択肢の一つです。上の二つの層の代わりにはなりません。</p></div></div>
+  </div>
+  <div class="card reveal" style="margin-top:14px">
+    <h4>環境側の要因が健康に与える影響 <span class="badge b-mid">確度：中</span></h4>
+    <p class="small">Goh、Pfeffer、Zenios (2016) は、228研究のメタ分析の結果を使い、長時間労働、雇用の不安定さ、仕事の要求の高さ、仕事のコントロールの低さ、職場での支えの乏しさ、不公正さなど10の職場の要因と健康との関係を整理しました。雇用不安は健康不良を報告するオッズを50%、長時間労働は死亡を約20%、要求の高い仕事は医師が診断した病気のオッズを35%、不公正だと感じる職場は診断された病気の可能性を約50%高めると報告されています。観察研究が中心で、因果関係までは断定できません（著者の説明）。米国のデータです。個人の対処を考える前に、環境側の要因を確かめる根拠になります。</p>
+    <p class="small muted" style="margin-top:8px">職場のマインドフルネス研修には、意図しない影響や倫理上の課題があるとする論文もあります（Qiu &amp; Rooney）。</p>
+  </div>
+  <div class="grid2 reveal" style="margin-top:14px">
+    <div class="card"><h4><svg class="icon" style="vertical-align:-5px;color:var(--teal)"><use href="#i-users"/></svg> 利用者の場合</h4><p class="small">就職先で強いストレスを訴える利用者に、まず「マインドフルネスで受け流しましょう」と返すのは順序が逆です。何が起きているのかを聞き取り、配慮の調整や職場との話し合いを先に検討します。</p></div>
+    <div class="card"><h4><svg class="icon" style="vertical-align:-5px;color:var(--teal)"><use href="#i-building"/></svg> スタッフの場合</h4><p class="small">支援者の燃え尽き対策として役立つ可能性はあります。ただし、ケース数や業務の偏りといった要因の見直しと並行して、任意で提供するのが前提です。一律に義務化すると、「休めないのは本人の心の持ち方のせい」というメッセージになりかねません。</p></div>
+  </div>
+</section>
+
+<div class="divider" aria-hidden="true"><svg viewBox="0 0 120 24"><g fill="none" stroke="#B97D33"><circle cx="60" cy="12" r="3"/><circle cx="60" cy="12" r="7" opacity=".6"/><circle cx="60" cy="12" r="11" opacity=".3"/></g><path d="M4 12h38M78 12h38" stroke="#DDD4C3"/></svg></div>
+
+<!-- ================= 11 まとめ ================= -->
+<section class="chapter" id="s11">
+  <div class="chapter-head reveal">
+    <div class="chapter-num">11</div>
+    <div><h2>まとめと、話し合いのための問い</h2></div>
+  </div>
+  <div class="dark reveal">
+    <h3>この資料で確認したこと</h3>
+    <ul style="margin:10px 0 0;padding-left:1.2em;line-height:1.9">
+      <li>マインドフルネスは「注意の自己調整」と「好奇心・受け入れの態度」の組み合わせで、中核は「気づいて戻る」の反復。</li>
+      <li>考えとの距離（脱中心化）が変わることが、うつ病の再発予防などの効果を支えると考えられている。ただし他の心理療法にも共通するしくみ。</li>
+      <li>何もしない場合と比べると効果はあるが、他の有効な方法と同程度。研究者の肩入れや測定の問題で、過大に見えやすい。</li>
+      <li>不快な反応は一定の割合で起き、既往のない人にも起きる。任意・開眼・短時間・中止の自由が前提。</li>
+      <li>治療としての導入やプログラムの実施は専門職の領域。環境の問題を個人の心がけにすり替えない。</li>
+    </ul>
+    <h4 style="margin-top:26px;margin-bottom:12px">ケース検討で話してみたい問い</h4>
+    <p class="q">講座で短い注意の練習を入れるなら、「参加しない」を自然に選べる空気をどうつくるか。</p>
+    <p class="q">利用者が「瞑想でうまくいかなかった」と話したとき、私たちはそれをどう受け止め、誰と共有するか。</p>
+    <p class="q">自分たちの燃え尽き対策で、個人のセルフケアに頼りすぎている部分はないか。</p>
+  </div>
+</section>
+
+<!-- ================= 出典 ================= -->
+<section class="chapter sources" id="sources">
+  <div class="chapter-head">
+    <div class="chapter-num" style="background:var(--navy)"><svg class="icon" style="color:#fff"><use href="#i-book"/></svg></div>
+    <div><h2>出典</h2><p class="kicker">リンクは原著論文、または公開されている要旨・全文へ</p></div>
+  </div>
+  <h4>定義・仕組み</h4>
+  <ol>
+    <li>Bishop, S. R., et al. (2004). Mindfulness: A proposed operational definition. <i>Clinical Psychology: Science and Practice, 11</i>, 230–241. <a href="https://doi.org/10.1093/clipsy.bph077">https://doi.org/10.1093/clipsy.bph077</a></li>
+    <li>Hölzel, B. K., et al. (2011). How does mindfulness meditation work? Proposing mechanisms of action from a conceptual and neural perspective. <i>Perspectives on Psychological Science, 6</i>(6), 537–559. <a href="https://doi.org/10.1177/1745691611419671">https://doi.org/10.1177/1745691611419671</a></li>
+    <li>Teasdale, J. D., et al. (2002). Metacognitive awareness and prevention of relapse in depression: Empirical evidence. <i>Journal of Consulting and Clinical Psychology, 70</i>(2), 275–287. <a href="https://pubmed.ncbi.nlm.nih.gov/11952186/">https://pubmed.ncbi.nlm.nih.gov/11952186/</a></li>
+    <li>Farb, N. A. S., et al. (2018). Prevention of relapse/recurrence in major depressive disorder with either mindfulness-based cognitive therapy or cognitive therapy. <i>Journal of Consulting and Clinical Psychology, 86</i>(2), 200–204. <a href="https://pubmed.ncbi.nlm.nih.gov/29265831/">https://pubmed.ncbi.nlm.nih.gov/29265831/</a></li>
+    <li>Killingsworth, M. A., &amp; Gilbert, D. T. (2010). A wandering mind is an unhappy mind. <i>Science, 330</i>(6006), 932. <a href="https://doi.org/10.1126/science.1192439">https://doi.org/10.1126/science.1192439</a></li>
+    <li>池埜聡. 日本における"マインドフルネス"の展望（特集）. 人間福祉学研究 第7巻第1号, 関西学院大学人間福祉学部. <a href="https://www.kwansei.ac.jp/cms/kwansei_s_hws/pdf/0000065610.pdf">https://www.kwansei.ac.jp/cms/kwansei_s_hws/pdf/0000065610.pdf</a></li>
+    <li>日本マインドフルネス学会の定義（学会公式サイトからの引用として掲載された資料）. <a href="https://ganjoho.jp/med_pro/vod/training_tdfk/forum/kyushu_okinawa/pdf/oita_20180210_shiryo_09.pdf">がん情報サービス 研修資料</a></li>
+  </ol>
+  <h4>効果の研究</h4>
+  <ol start="8">
+    <li>Goyal, M., et al. (2014). Meditation programs for psychological stress and well-being: A systematic review and meta-analysis. <i>JAMA Internal Medicine, 174</i>(3), 357–368. <a href="https://pubmed.ncbi.nlm.nih.gov/24395196/">https://pubmed.ncbi.nlm.nih.gov/24395196/</a></li>
+    <li>Kuyken, W., et al. (2016). Efficacy of mindfulness-based cognitive therapy in prevention of depressive relapse: An individual patient data meta-analysis from randomized trials. <i>JAMA Psychiatry, 73</i>(6), 565–574. <a href="https://doi.org/10.1001/jamapsychiatry.2016.0076">https://doi.org/10.1001/jamapsychiatry.2016.0076</a></li>
+    <li>Goldberg, S. B., et al. (2018). Mindfulness-based interventions for psychiatric disorders: A systematic review and meta-analysis. <i>Clinical Psychology Review, 59</i>, 52–60. <a href="https://doi.org/10.1016/j.cpr.2017.10.011">https://doi.org/10.1016/j.cpr.2017.10.011</a></li>
+    <li>Goldberg, S. B., &amp; Tucker, R. P. (2020). Allegiance effects in mindfulness-based interventions for psychiatric disorders: A meta-re-analysis. <i>Psychotherapy Research, 30</i>(6), 753–762. <a href="https://pubmed.ncbi.nlm.nih.gov/31506031/">https://pubmed.ncbi.nlm.nih.gov/31506031/</a></li>
+    <li>Galante, J., et al. (2021). Mindfulness-based programmes for mental health promotion in adults in nonclinical settings: A systematic review and meta-analysis of randomised controlled trials. <i>PLOS Medicine, 18</i>(1), e1003481. <a href="https://doi.org/10.1371/journal.pmed.1003481">https://doi.org/10.1371/journal.pmed.1003481</a></li>
+    <li>Cherkin, D. C., et al. (2016). Effect of mindfulness-based stress reduction vs cognitive behavioral therapy or usual care on back pain and functional limitations in adults with chronic low back pain. <i>JAMA, 315</i>(12), 1240–1249. <a href="https://doi.org/10.1001/jama.2016.2323">https://doi.org/10.1001/jama.2016.2323</a></li>
+    <li>Oliva, F., et al. (2021). The efficacy of mindfulness-based interventions in attention-deficit/hyperactivity disorder beyond core symptoms. <i>Journal of Affective Disorders, 292</i>, 475–486. <a href="https://doi.org/10.1016/j.jad.2021.05.068">https://doi.org/10.1016/j.jad.2021.05.068</a></li>
+    <li>Spek, A. A., van Ham, N. C., &amp; Nyklíček, I. (2013). Mindfulness-based therapy in adults with an autism spectrum disorder: A randomized controlled trial. <i>Research in Developmental Disabilities, 34</i>(1), 246–253. <a href="https://doi.org/10.1016/j.ridd.2012.08.009">https://doi.org/10.1016/j.ridd.2012.08.009</a></li>
+    <li>Vonderlin, R., et al. (2020). Mindfulness-based programs in the workplace: A meta-analysis of randomized controlled trials. <i>Mindfulness, 11</i>, 1579–1598. <a href="https://doi.org/10.1007/s12671-020-01328-3">https://doi.org/10.1007/s12671-020-01328-3</a></li>
+    <li>Fendel, J. C., Bürkle, J. J., &amp; Göritz, A. S. (2021). Mindfulness-based interventions to reduce burnout and stress in physicians: A systematic review and meta-analysis. <i>Academic Medicine, 96</i>(5), 751–764. <a href="https://pubmed.ncbi.nlm.nih.gov/33496433/">https://pubmed.ncbi.nlm.nih.gov/33496433/</a></li>
+    <li>Kuyken, W., et al. (2022). MYRIAD 試験の結果. <i>Evidence-Based Mental Health, 25</i>(3)（MYRIAD特集号）. <a href="https://mentalhealth.bmj.com/content/25/3">https://mentalhealth.bmj.com/content/25/3</a></li>
+    <li>Kral, T. R. A., et al. (2022). Absence of structural brain changes from mindfulness-based stress reduction: Two combined randomized controlled trials. <i>Science Advances, 8</i>(20), eabk3316. <a href="https://doi.org/10.1126/sciadv.abk3316">https://doi.org/10.1126/sciadv.abk3316</a></li>
+    <li>NICE (2022). Depression in adults: treatment and management (NG222). <a href="https://www.nice.org.uk/guidance/ng222">https://www.nice.org.uk/guidance/ng222</a></li>
+  </ol>
+  <h4>批判・安全</h4>
+  <ol start="21">
+    <li>Van Dam, N. T., et al. (2018). Mind the hype: A critical evaluation and prescriptive agenda for research on mindfulness and meditation. <i>Perspectives on Psychological Science, 13</i>(1), 36–61. <a href="https://doi.org/10.1177/1745691617709589">https://doi.org/10.1177/1745691617709589</a></li>
+    <li>Farias, M., et al. (2020). Adverse events in meditation practices and meditation-based therapies: A systematic review. <i>Acta Psychiatrica Scandinavica, 142</i>(5), 374–393. <a href="https://doi.org/10.1111/acps.13225">https://doi.org/10.1111/acps.13225</a></li>
+    <li>Britton, W. B., et al. (2021). Defining and measuring meditation-related adverse effects in mindfulness-based programs. <i>Clinical Psychological Science, 9</i>(6), 1185–1204. <a href="https://doi.org/10.1177/2167702621996340">https://doi.org/10.1177/2167702621996340</a></li>
+    <li>Wong, S. Y. S., et al. (2018). The safety of mindfulness-based interventions: A systematic review of randomized controlled trials. <i>Mindfulness, 9</i>(5), 1344–1357. <a href="https://doi.org/10.1007/s12671-018-0897-0">https://doi.org/10.1007/s12671-018-0897-0</a></li>
+    <li>Van Dam, N. T., et al. (2025). Incidence and predictors of meditation-related unusual experiences and adverse effects in a representative sample of meditators in the United States. <i>Clinical Psychological Science, 13</i>(3), 632–648. <a href="https://www.psychologicalscience.org/news/2025-aug-meditation-side-effects.html">APSによる紹介記事</a></li>
+    <li>Treleaven, D. A. (2018). <i>Trauma-sensitive mindfulness: Practices for safe and transformative healing.</i> W. W. Norton. <a href="https://journals.qmu.ac.uk/approaches/article/download/54/589">書評（Approaches誌）</a></li>
+    <li>Chadwick, P. (2014). Mindfulness for psychosis. <i>British Journal of Psychiatry, 204</i>(5), 333–334. <a href="https://doi.org/10.1192/bjp.bp.113.136044">https://doi.org/10.1192/bjp.bp.113.136044</a></li>
+    <li>Strauss, C., Thomas, N., &amp; Hayward, M. (2015). Can we respond mindfully to distressing voices? A systematic review of evidence for engagement, acceptability, effectiveness and mechanisms of change for mindfulness-based interventions for people distressed by hearing voices. <i>Frontiers in Psychology, 6</i>, 1154. <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC4536375/">https://pmc.ncbi.nlm.nih.gov/articles/PMC4536375/</a></li>
+    <li>Purser, R. E. (2019). <i>McMindfulness: How mindfulness became the new capitalist spirituality.</i> Repeater Books. <a href="https://www.thenation.com/article/archive/ron-purser-mcmindfulness-mindfulness-meditation-book-interview/">著者インタビュー（The Nation）</a></li>
+  </ol>
+  <h4>追加の調査（診断別・就労・練習・日本）</h4>
+  <ol start="30">
+    <li>Goldberg, S. B., et al. (2019). Mindfulness-based cognitive therapy for the treatment of current depressive symptoms: A meta-analysis. <i>Cognitive Behaviour Therapy, 48</i>(6), 445–462. <a href="https://doi.org/10.1080/16506073.2018.1556330">https://doi.org/10.1080/16506073.2018.1556330</a></li>
+    <li>Strauss, C., et al. (2014). Mindfulness-based interventions for people diagnosed with a current episode of an anxiety or depressive disorder: A meta-analysis of randomised controlled trials. <i>PLOS ONE, 9</i>(4), e96110. <a href="https://doi.org/10.1371/journal.pone.0096110">https://doi.org/10.1371/journal.pone.0096110</a></li>
+    <li>Kuyken, W., et al. (2015). PREVENT試験（MBCTと抗うつ薬維持療法の比較）. <i>The Lancet</i>（オンライン版 2015年4月）. <a href="https://www.carenet.com/news/journal/carenet/39887">日本語の解説（ケアネット）</a></li>
+    <li>Hoge, E. A., et al. (2023). Mindfulness-based stress reduction vs escitalopram for the treatment of adults with anxiety disorders: A randomized clinical trial. <i>JAMA Psychiatry, 80</i>(1), 13–21. <a href="https://doi.org/10.1001/jamapsychiatry.2022.3679">https://doi.org/10.1001/jamapsychiatry.2022.3679</a></li>
+    <li>Polusny, M. A., et al. (2015). Mindfulness-based stress reduction for posttraumatic stress disorder among veterans: A randomized clinical trial. <i>JAMA, 314</i>(5), 456–465. <a href="https://doi.org/10.1001/jama.2015.8361">https://doi.org/10.1001/jama.2015.8361</a></li>
+    <li>Hodann-Caudevilla, R. M., et al. (2020). Mindfulness-based interventions for people with schizophrenia: A systematic review and meta-analysis. <i>International Journal of Environmental Research and Public Health, 17</i>(13), 4690. <a href="https://www.ncbi.nlm.nih.gov/pmc/articles/PMC7369977/">https://www.ncbi.nlm.nih.gov/pmc/articles/PMC7369977/</a></li>
+    <li>Cramer, H., et al. (2016). Mindfulness- and acceptance-based interventions for psychosis: A systematic review and meta-analysis. <i>Global Advances in Health and Medicine, 5</i>(1), 30–43. <a href="https://opus.lib.uts.edu.au/handle/10453/43352">https://opus.lib.uts.edu.au/handle/10453/43352</a></li>
+    <li>O'Brien-Venus, B., et al. (2024). Systematic review of the safety of mindfulness-based interventions for psychosis. <i>Clinical Psychology Review, 112</i>, 102445. <a href="https://researchportal.bath.ac.uk/en/publications/systematic-review-of-the-safety-of-mindfulness-based-intervention/">https://researchportal.bath.ac.uk/…</a></li>
+    <li>Chu, C.-S., et al. (2018). The effectiveness of adjunct mindfulness-based intervention in treatment of bipolar disorder: A systematic review and meta-analysis. <i>Journal of Affective Disorders, 225</i>, 234–245. <a href="https://doi.org/10.1016/j.jad.2017.08.025">https://doi.org/10.1016/j.jad.2017.08.025</a></li>
+    <li>Burgos-Julián, F. A., et al. (2022). Mindfulness-based and mindfulness-informed interventions in bipolar disorder: A meta-analysis based on Becker's method. <i>Clinical Psychology &amp; Psychotherapy</i>. <a href="https://doi.org/10.1002/cpp.2717">https://doi.org/10.1002/cpp.2717</a></li>
+    <li>Netterstrøm, B., Friebel, L., &amp; Ladegaard, Y. (2013). Effects of a multidisciplinary stress treatment programme on patient return to work rate and symptom reduction: Results from a randomised, wait-list controlled trial. <i>Psychotherapy and Psychosomatics, 82</i>(3), 177–186. <a href="https://pubmed.ncbi.nlm.nih.gov/23548852/">https://pubmed.ncbi.nlm.nih.gov/23548852/</a></li>
+    <li>Mindfulness-based programmes for work performance: A systematic review and meta-analysis of randomised controlled trials. <i>Stress and Health</i> (2025). <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC12680914">https://pmc.ncbi.nlm.nih.gov/articles/PMC12680914</a></li>
+    <li>Parsons, C. E., et al. (2017). Home practice in MBCT and MBSR: A systematic review and meta-analysis of participants' mindfulness practice and its association with outcomes. <i>Behaviour Research and Therapy, 95</i>, 29–41. <a href="https://doi.org/10.1016/j.brat.2017.05.004">https://doi.org/10.1016/j.brat.2017.05.004</a></li>
+    <li>Lindahl, J. R., et al. (2017). The varieties of contemplative experience: A mixed-methods study of meditation-related challenges in Western Buddhists. <i>PLOS ONE, 12</i>(5), e0176239. <a href="https://doi.org/10.1371/journal.pone.0176239">https://doi.org/10.1371/journal.pone.0176239</a></li>
+    <li>佐渡充洋ら (2021). 精神科医療およびメンタルヘルスにおけるマインドフルネス療法の意義と未来：日本における現状と課題を中心に. 心理学評論, 64(4), 555–578. <a href="https://www.jstage.jst.go.jp/article/sjpr/64/4/64_555/_article/-char/ja">https://www.jstage.jst.go.jp/article/sjpr/64/4/64_555/_article/-char/ja</a></li>
+    <li>慶應義塾大学. マインドフルネス認知療法の無作為化比較試験（パニック症・社交不安症）の発表ページ. <a href="https://csr.keio.ac.jp/news/413">https://csr.keio.ac.jp/news/413</a></li>
+  </ol>
+  <h4>追加の調査（近縁の療法・オンライン・環境要因・倫理）</h4>
+  <ol start="45">
+    <li>Crane, R. S., et al. (2017). What defines mindfulness-based programs? The warp and the weft. <i>Psychological Medicine, 47</i>(6), 990–999. <a href="https://doi.org/10.1017/S0033291716003317">https://doi.org/10.1017/S0033291716003317</a></li>
+    <li>Spijkerman, M. P. J., Pots, W. T. M., &amp; Bohlmeijer, E. T. (2016). Effectiveness of online mindfulness-based interventions in improving mental health: A review and meta-analysis of randomised controlled trials. <i>Clinical Psychology Review, 45</i>, 102–114. <a href="https://doi.org/10.1016/j.cpr.2016.03.009">https://doi.org/10.1016/j.cpr.2016.03.009</a></li>
+    <li>Sommers-Spijkerman, M., et al. (2021). New evidence in the booming field of online mindfulness: An updated meta-analysis of randomized controlled trials. <i>JMIR Mental Health, 8</i>(7), e28168. <a href="https://doi.org/10.2196/28168">https://doi.org/10.2196/28168</a></li>
+    <li>Creswell, J. D., &amp; Goldberg, S. B. (2025). The meditation app revolution. <i>American Psychologist</i>. <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC12333550/">https://pmc.ncbi.nlm.nih.gov/articles/PMC12333550/</a></li>
+    <li>Linardon, J., et al. (2023). The efficacy of mindfulness apps on symptoms of depression and anxiety: An updated meta-analysis of randomized controlled trials（原稿）. <a href="https://centerhealthyminds.org/assets/files-publications/Linardon-et-al-2023-The-efficacy-of-mindfulness-apps-on-symptoms-of-depression-and-anxiety-An-updated-meta-analysis-of-randomized-controlled-trials.pdf">原稿PDF</a></li>
+    <li>Schwartz, K., Ganster, F. M., &amp; Tran, U. S. (2023). Mindfulness-based mobile apps and their impact on well-being in nonclinical populations: Systematic review of randomized controlled trials. <i>Journal of Medical Internet Research, 25</i>, e44638. <a href="https://doi.org/10.2196/44638">https://doi.org/10.2196/44638</a></li>
+    <li>Galante, J., et al. (2021). 研究成果の発表（ケンブリッジ大学）. <a href="https://www.cam.ac.uk/research/news/mindfulness-can-improve-mental-health-and-wellbeing-but-unlikely-to-work-for-everyone">Mindfulness can improve mental health and wellbeing, but unlikely to work for everyone</a></li>
+    <li>Farias, M., et al. (2020). 研究の紹介（Coventry大学）. <a href="https://www.coventry.ac.uk/news/2020/research-finds-meditation-and-mindfulness-practices-can-lead-to-depression-and-anxiety/">Research finds meditation and mindfulness practices can lead to depression and anxiety</a></li>
+    <li>Brown, C. G. Complying with religion laws in workplace mindfulness programs（米国の法的な解説記事）. <a href="https://www.mindfulleader.org/blog/27584-complying-with-religion-laws-in">https://www.mindfulleader.org/blog/27584-complying-with-religion-laws-in</a></li>
+    <li>Goh, J., Pfeffer, J., &amp; Zenios, S. A. (2016). The relationship between workplace stressors and mortality and health costs in the United States. <i>Management Science, 62</i>(2), 608–628. <a href="https://doi.org/10.1287/mnsc.2014.2115">https://doi.org/10.1287/mnsc.2014.2115</a></li>
+    <li>Qiu, J. X. J., &amp; Rooney, D. Addressing unintended ethical challenges of workplace mindfulness: A four-stage mindfulness development model. <i>Journal of Business Ethics</i>. <a href="https://doi.org/10.1007/s10551-017-3693-1">https://doi.org/10.1007/s10551-017-3693-1</a></li>
+  </ol>
+</section>
+
+</div>
+</main>
+
+<footer>岡村雄一郎</footer>
+
+<script>
+(function(){
+  /* ---------- Navigation & progress ---------- */
+  function scrollToSection(id){
+    var el=document.getElementById(id);
+    if(el){el.scrollIntoView({behavior: matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'});}
+  }
+  var chips=[].slice.call(document.querySelectorAll('.navchip'));
+  chips.forEach(function(c){c.addEventListener('click',function(){scrollToSection(c.getAttribute('data-target'));});});
+  var bar=document.getElementById('progress');
+  var sectionIds=chips.map(function(c){return c.getAttribute('data-target');});
+  function onScroll(){
+    var h=document.documentElement;
+    var max=h.scrollHeight-h.clientHeight;
+    bar.style.width=(max>0?(h.scrollTop/max*100):0)+'%';
+    var current=null;
+    sectionIds.forEach(function(id){
+      var el=document.getElementById(id);
+      if(el && el.getBoundingClientRect().top<140){current=id;}
+    });
+    chips.forEach(function(c){
+      var on=c.getAttribute('data-target')===current;
+      c.classList.toggle('active',on);
+      if(on){
+        var nav=c.parentNode;
+        var l=c.offsetLeft, r=l+c.offsetWidth;
+        if(l<nav.scrollLeft||r>nav.scrollLeft+nav.clientWidth){nav.scrollLeft=l-20;}
+      }
+    });
+  }
+  window.addEventListener('scroll',onScroll,{passive:true});
+  onScroll();
+
+  /* ---------- Reveal (visible at rest; gentle rise on first view) ---------- */
+  if('IntersectionObserver' in window){
+    var io=new IntersectionObserver(function(entries){
+      entries.forEach(function(e){
+        if(e.isIntersecting){
+          var r=e.boundingClientRect;
+          if(r.top>window.innerHeight*0.2){e.target.classList.add('in');}
+          io.unobserve(e.target);
+        }
+      });
+    },{threshold:0.08});
+    document.querySelectorAll('.reveal').forEach(function(el){io.observe(el);});
+  }
+
+  /* ---------- Exercise ---------- */
+  var anchors={
+    feet:'床に触れている足の裏の感覚に注意を置きます。重さ、温度、靴下の感触など、感じられるものをそのまま感じます。',
+    sound:'聞こえてくる音に注意を置きます。空調、遠くの車、キーボード。音の名前をつけずに、聞こえ方そのものを聞きます。',
+    breath:'鼻やおなかで感じる呼吸に注意を置きます。呼吸を整えようとせず、そのまま観察します。息苦しさを感じたら、足の裏に切り替えてください。'
+  };
+  var anchorBtns=[].slice.call(document.querySelectorAll('[data-anchor]'));
+  anchorBtns.forEach(function(b){
+    b.addEventListener('click',function(){
+      anchorBtns.forEach(function(x){x.setAttribute('aria-pressed','false');});
+      b.setAttribute('aria-pressed','true');
+      document.getElementById('anchorText').textContent=anchors[b.getAttribute('data-anchor')];
+    });
+  });
+  var exStart=document.getElementById('exStart'),exNotice=document.getElementById('exNotice'),exStop=document.getElementById('exStop');
+  var exTime=document.getElementById('exTime'),exArc=document.getElementById('exArc'),exPulse=document.getElementById('exPulse');
+  var exCount=document.getElementById('exCount'),exResult=document.getElementById('exResult'),exResultText=document.getElementById('exResultText');
+  var ripples=document.getElementById('exRipples');
+  var C=678.6, total=60, timer=null, t0=0, count=0, raf=null;
+  var reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function tick(){
+    var el=(Date.now()-t0)/1000;
+    var left=Math.max(0,total-el);
+    exTime.textContent=Math.ceil(left);
+    exArc.setAttribute('stroke-dashoffset',String(C*(left/total)));
+    if(!reduce){
+      var s=Math.sin(el*Math.PI*2/10);
+      exPulse.setAttribute('r',String(44+s*8));
+    }
+    if(left<=0){finish(true);return;}
+    raf=requestAnimationFrame(tick);
+  }
+  function addRipple(){
+    var NS='http://www.w3.org/2000/svg';
+    var c=document.createElementNS(NS,'circle');
+    c.setAttribute('cx','120');c.setAttribute('cy','120');c.setAttribute('r','44');
+    ripples.appendChild(c);
+    if(reduce){setTimeout(function(){c.remove();},600);return;}
+    var start=null;
+    function anim(ts){
+      if(!start)start=ts;
+      var p=(ts-start)/1200;
+      c.setAttribute('r',String(44+p*60));
+      c.setAttribute('opacity',String(Math.max(0,1-p)));
+      if(p<1)requestAnimationFrame(anim);else c.remove();
+    }
+    requestAnimationFrame(anim);
+  }
+  function finish(done){
+    cancelAnimationFrame(raf);
+    exStart.disabled=false;exNotice.disabled=true;exStop.disabled=true;
+    exStart.innerHTML='<svg class="icon"><use href="#i-play"/></svg>もう一度';
+    var msg;
+    if(!done){msg='途中でやめるのも、大切な判断です。不快さを感じてやめたのなら、それは自分の状態に気づいて行動を選べた、ということでもあります。';}
+    else if(count===0){msg='一度も押さなかった場合、本当にそれなかった可能性もあれば、それたことに気づかないまま時間が過ぎた可能性もあります。どちらも普通のことです。';}
+    else{msg=count+'回、それたことに気づいて戻ってきました。マインドフルネスの練習で鍛えると考えられているのは、この「気づいて戻る」動きそのものです。';}
+    exResultText.textContent=msg;
+    exResult.classList.add('show');
+  }
+  exStart.addEventListener('click',function(){
+    count=0;exCount.textContent='0';exResult.classList.remove('show');
+    t0=Date.now();exStart.disabled=true;exNotice.disabled=false;exStop.disabled=false;
+    raf=requestAnimationFrame(tick);
+  });
+  exNotice.addEventListener('click',function(){count++;exCount.textContent=String(count);addRipple();});
+  exStop.addEventListener('click',function(){finish(false);});
+
+  /* ---------- Myths ---------- */
+  document.querySelectorAll('.myth').forEach(function(m){
+    m.addEventListener('click',function(){
+      m.setAttribute('aria-expanded',m.getAttribute('aria-expanded')==='true'?'false':'true');
+    });
+  });
+
+  /* ---------- Loop ---------- */
+  var loopBtns=[].slice.call(document.querySelectorAll('.loop-step'));
+  var nodes=[].slice.call(document.querySelectorAll('.loop-node'));
+  var nodeColors=['#1E6E66','#9C4A3C','#B97D33','#1E6E66'];
+  function setLoop(i){
+    loopBtns.forEach(function(b,j){b.classList.toggle('active',j===i);});
+    nodes.forEach(function(n,j){n.setAttribute('fill',j===i?nodeColors[j]:'#C9BFAE');n.setAttribute('r',j===i?'16':'12');});
+  }
+  loopBtns.forEach(function(b){b.addEventListener('click',function(){setLoop(+b.getAttribute('data-i'));});});
+
+  /* ---------- Modes ---------- */
+  var modes={
+    doing:{
+      lead:'目標と現状のズレを見つけ、埋めようとする働き方です。仕事の段取りや問題解決には欠かせません。',
+      flow:['気分が落ちている','「なぜこうなった？」','ズレを考え続ける','解決しないまま反すう','さらに気分が落ちる'],
+      note:'問題は、気分のような「考えても埋まらないズレ」にもこのモードが向かったときです。うつ病の再発に関わる反すう（同じことを繰り返し考え続けること）の悪循環になると説明されます。'
+    },
+    being:{
+      lead:'いま起きていることを、変えようとする前に、そのまま感じ取る働き方です。',
+      flow:['気分が落ちている','「いま落ちているな」と気づく','体の感覚や考えを観察する','反すうに入らずにとどまる','次の行動を選び直す'],
+      note:'MBCTは、このモードへ意図して切り替える練習だとされます。「することモード」が悪いのではなく、状況に応じて切り替えられることが目標です。'
+    }
+  };
+  var modeBtns=[].slice.call(document.querySelectorAll('[data-mode]'));
+  var panel=document.getElementById('modePanel');
+  function setMode(k){
+    modeBtns.forEach(function(b){b.setAttribute('aria-pressed',b.getAttribute('data-mode')===k?'true':'false');});
+    var m=modes[k];
+    var html='<p class="small">'+m.lead+'</p><div class="mode-flow">';
+    m.flow.forEach(function(s,i){html+=(i?'<span class="arr" aria-hidden="true">→</span>':'')+'<span class="box">'+s+'</span>';});
+    html+='</div><p class="small muted" style="margin-top:10px">'+m.note+'</p>';
+    panel.innerHTML=html;
+  }
+  modeBtns.forEach(function(b){b.addEventListener('click',function(){setMode(b.getAttribute('data-mode'));});});
+  setMode('doing');
+
+  /* ---------- Decentering ---------- */
+  var thought=document.getElementById('thought'),decBtn=document.getElementById('decBtn'),decText=document.getElementById('decText');
+  decBtn.addEventListener('click',function(){
+    var on=thought.classList.toggle('decentered');
+    decBtn.textContent=on?'巻き込まれた状態に戻す':'距離をとって見る';
+    decText.textContent=on?'考えの中身は同じでも、「浮かんでいる考え」として見ると、それに従うかどうかを選ぶ余地が生まれます。考えを打ち消したり、前向きな考えに置き換えたりはしていません。':'考えに巻き込まれている状態では、「ダメだ」は事実のように感じられ、気分や行動を直接動かします。';
+  });
+
+  /* ---------- Evidence chart (Goldberg 2018) ---------- */
+  var data=[
+    {l:'何もしない群',s:'何もしない',v:0.55},
+    {l:'最小限の対応',s:'最小限の対応',v:0.37},
+    {l:'一般的な対照活動',s:'一般的な対照',v:0.35},
+    {l:'特定の対照治療',s:'特定の対照',v:0.23},
+    {l:'効果が確かめられた治療',s:'既存の有効な治療',v:-0.004}
+  ];
+  function drawChart(){
+    var host=document.getElementById('chartHost');
+    var W=Math.max(300,host.clientWidth||600);
+    var narrow=W<480;
+    var labelW=narrow?118:170, padR=50, rowH=40, top=10, axisH=28;
+    var H=top+data.length*rowH+axisH;
+    var x0=labelW, x1=W-padR;
+    var min=-0.1,max=0.6;
+    function sx(v){return x0+(v-min)/(max-min)*(x1-x0);}
+    var s='<svg viewBox="0 0 '+W+' '+H+'" role="img" aria-label="比較相手別の効果量の棒グラフ">';
+    [0,0.2,0.4,0.6].forEach(function(t){
+      var x=sx(t);
+      s+='<line x1="'+x+'" x2="'+x+'" y1="'+top+'" y2="'+(top+data.length*rowH)+'" stroke="'+(t===0?'#4A5866':'#DDD4C3')+'" stroke-width="'+(t===0?1.2:1)+'"/>';
+      s+='<text x="'+x+'" y="'+(top+data.length*rowH+18)+'" text-anchor="middle" font-size="12" fill="#4A5866">'+t.toFixed(1)+'</text>';
+    });
+    data.forEach(function(d,i){
+      var y=top+i*rowH+8, bh=rowH-16;
+      var xa=sx(Math.min(0,d.v)), xb=sx(Math.max(0,d.v));
+      var color=i===data.length-1?'#9C4A3C':(i===0?'#1E6E66':'#3E8A80');
+      s+='<text x="'+(labelW-10)+'" y="'+(y+bh/2+4)+'" text-anchor="end" font-size="'+(narrow?11.5:13)+'" fill="#1B2A38">'+(narrow?d.s:d.l)+'</text>';
+      s+='<rect x="'+xa+'" y="'+y+'" width="'+Math.max(2,xb-xa)+'" height="'+bh+'" rx="4" fill="'+color+'"/>';
+      var lbl=d.v<0?'≈ 0':d.v.toFixed(2);
+      s+='<text x="'+(Math.max(xb,sx(0))+6)+'" y="'+(y+bh/2+4)+'" font-size="13" font-weight="700" fill="#1B2A38">'+lbl+'</text>';
+    });
+    s+='</svg>';
+    host.innerHTML=s;
+  }
+  drawChart();
+  var rz;window.addEventListener('resize',function(){clearTimeout(rz);rz=setTimeout(drawChart,150);});
+
+  /* ---------- Evidence filter ---------- */
+  var fBtns=[].slice.call(document.querySelectorAll('[data-f]'));
+  var evs=[].slice.call(document.querySelectorAll('#evList .ev'));
+  fBtns.forEach(function(b){
+    b.addEventListener('click',function(){
+      var f=b.getAttribute('data-f');
+      fBtns.forEach(function(x){x.setAttribute('aria-pressed',x===b?'true':'false');});
+      evs.forEach(function(e){e.classList.toggle('hidden',!(f==='all'||e.getAttribute('data-cat')===f));});
+    });
+  });
+
+  /* ---------- Scenarios ---------- */
+  var scenes=[
+    {tag:'講座中',q:'グループワーク中、利用者のAさんの呼吸が浅く速くなり、手が震えています。「パニックになりそう」と小声で言いました。',
+     opts:[
+      {t:'「ゆっくり呼吸に集中してみましょう」と、その場で呼吸の練習を促す',k:'bad',f:'呼吸に注意を向けることで、かえって息苦しさや不安が強まる人がいます。過覚醒（耐性の窓の上）の状態では、体の内側に注意を向ける練習は負荷になり得ます。'},
+      {t:'静かな場所へ一緒に移り、本人がいつも使う対処法を聞く。必要なら足の裏や周りの物など外側に注意を向ける声かけをする',k:'good',f:'まず安全と本人の対処法を優先します。注意を外に向ける（足の裏、部屋にある物の色を数えるなど）のは、体の内側に向けるよりも負荷が小さいとされます（Treleaven, 2018）。頻度が高い場合は、本人の了解を得て主治医や支援計画の担当者と共有します。'},
+      {t:'様子を見て、ワークを最後まで続けてもらう',k:'bad',f:'窓の外に出ている状態で続けることは勧められません。本人が中断を選べるように声をかけます。'}
+     ]},
+    {tag:'個別面談',q:'うつ病で通院中のBさんが「ネットで、マインドフルネスで薬がいらなくなると読んだ。やってみたい」と話しています。',
+     opts:[
+      {t:'「研究で効果が証明されているので、ぜひ」と勧め、アプリを紹介する',k:'bad',f:'MBCTの再発予防の根拠は主に「寛解期」の人が対象です（Kuyken et al., 2016）。服薬の変更は主治医の判断で、スタッフが関わる話ではありません。'},
+      {t:'関心を受け止めたうえで、分かっていることを伝え、主治医に相談してみることを勧める',k:'good',f:'関心そのものは尊重します。そのうえで「再発予防の根拠はあるが、主に回復した時期の人が対象」「薬のことは主治医と」と正確に伝えるのが、スタッフの役割の範囲です。'},
+      {t:'「危ないのでやめたほうがいい」と止める',k:'partial',f:'有害事象のリスクはありますが、一律に止めるのも根拠に沿いません。判断は本人と主治医が行えるように、情報を整理して渡します。'}
+     ]},
+    {tag:'講座設計',q:'来月の講座に「マインドフルネス体験」を入れる予定です。参加者には、トラウマ歴があると分かっている利用者もいます。',
+     opts:[
+      {t:'全員で目を閉じて、15分間のボディスキャン（体の各部位に順に注意を向ける練習）を行う',k:'bad',f:'長い沈黙、閉眼、体の内側への注意は、トラウマのある人にとって負荷の高い組み合わせです（Treleaven, 2018）。'},
+      {t:'任意参加にし、目を開けたまま、数分の外的アンカーの練習にする。中止の自由と、振り返りの場を用意する',k:'good',f:'安全のための調整がそろっています。事前に支援計画で配慮点を確認し、強い反応が出たときの対応も決めておきます（9-4のチェックリスト）。'},
+      {t:'トラウマ歴のある利用者だけ、事前に参加しないよう伝える',k:'partial',f:'配慮のつもりでも、本人の選択を奪い、特定の人を目立たせることになります。全員が選べる設計にするほうが、トラウマに配慮した方法として一般に勧められます。'}
+     ]},
+    {tag:'組織',q:'スタッフ会議で「燃え尽き対策として、全スタッフにマインドフルネス研修を必須にしよう」という案が出ました。',
+     opts:[
+      {t:'研究で燃え尽きが減るとされているので、必須化に賛成する',k:'partial',f:'対人援助職への効果は報告されていますが、主に短期的で、研究の質にも課題があります（Fendel et al., 2021）。必須化にはリスクもあります。'},
+      {t:'任意の選択肢の一つとして提供しつつ、業務量やケース数など環境の見直しも同時に議題にする',k:'good',f:'Galante et al. (2021) は「多くの選択肢の一つ」としての提供を勧めています。Purser (2019) の批判のとおり、個人のセルフケアだけに頼ると、構造的な原因が見えにくくなります。'},
+      {t:'効果がないので反対する',k:'bad',f:'「効果がない」は研究の実態と合いません。有効な選択肢になり得ますが、万能ではない、というのが妥当な読み方です。'}
+     ]},
+    {tag:'個別面談',q:'ADHDのあるDさんが「集中力が上がるなら、毎日瞑想を頑張りたい」と話しています。',
+     opts:[
+      {t:'「ADHDに効くと証明されている」と伝えて、毎日30分の練習を目標にする',k:'bad',f:'待機群比較では効果が見られますが、積極的な対照と比べると差は小さいかほぼありません（Oliva et al., 2021）。過大な目標は、続かなかったときの自己否定にもつながり得ます。'},
+      {t:'試してみることは応援しつつ、環境調整や他の支援の補完であることを共有し、短い時間から始める',k:'good',f:'補完としての位置づけは研究とも合います。続けられたかどうかでなく、本人にとって役立ったかで振り返ります。治療に関わる内容は主治医とも共有します。'},
+      {t:'ADHDの人には向かないので、やめておくように伝える',k:'bad',f:'「向かない」という根拠はありません。本人の関心を尊重し、期待値を調整したうえで試すことができます。'}
+     ]}
+  ];
+  var si=0;
+  var sQ=document.getElementById('scenQ'),sO=document.getElementById('scenOpts'),sFb=document.getElementById('scenFb'),sFbT=document.getElementById('scenFbText');
+  var sStep=document.getElementById('scenStep'),sTag=document.getElementById('scenTag');
+  var sPrev=document.getElementById('scenPrev'),sNext=document.getElementById('scenNext');
+  function renderScene(){
+    var sc=scenes[si];
+    sStep.textContent='場面 '+(si+1)+' / '+scenes.length;
+    sTag.textContent=sc.tag;
+    sQ.textContent=sc.q;
+    sO.innerHTML='';
+    sFb.classList.remove('show','warn','amber');
+    sc.opts.forEach(function(o){
+      var b=document.createElement('button');
+      b.className='opt';b.type='button';b.textContent=o.t;
+      b.addEventListener('click',function(){
+        [].forEach.call(sO.children,function(x,j){x.disabled=true;x.classList.add(sc.opts[j].k);});
+        var label=o.k==='good'?'考え方のポイント：':(o.k==='partial'?'一部はもっともですが：':'注意が必要です：');
+        sFbT.innerHTML='<b>'+label+'</b>'+o.f;
+        sFb.classList.remove('warn','amber');
+        if(o.k==='bad')sFb.classList.add('warn');
+        if(o.k==='partial')sFb.classList.add('amber');
+        sFb.classList.add('show');
+      });
+      sO.appendChild(b);
+    });
+    sPrev.disabled=si===0;
+    sNext.disabled=si===scenes.length-1;
+  }
+  sPrev.addEventListener('click',function(){if(si>0){si--;renderScene();}});
+  sNext.addEventListener('click',function(){if(si<scenes.length-1){si++;renderScene();}});
+  renderScene();
+
+  /* ---------- Checklist ---------- */
+  var boxes=[].slice.call(document.querySelectorAll('#checklist input'));
+  var cc=document.getElementById('checkCount');
+  boxes.forEach(function(b){b.addEventListener('change',function(){cc.textContent=String(boxes.filter(function(x){return x.checked;}).length);});});
+})();
+</script>
+<p style="margin:0;padding:20px 24px;background:#eff1f1;color:#2c3235;font:15px/1.9 'Hiragino Sans','Noto Sans JP',sans-serif;text-align:center;position:relative;z-index:1"><a href="/zukai/" style="color:#2f5d73;text-decoration:underline;text-underline-offset:4px">図解の一覧へ戻る</a></p></body>
+</html>

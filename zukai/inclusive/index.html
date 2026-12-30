@@ -1,0 +1,1257 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>学校から職場へ — インクルージョンを考える</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@400;600;700&family=Noto+Sans+JP:wght@300;400;500;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --forest:    #2d5016;
+  --forest-mid:#3d6b20;
+  --forest-lt: #5a8f3c;
+  --forest-pale:#eef4e8;
+  --terra:     #c0522a;
+  --terra-lt:  #d97748;
+  --terra-pale:#fdf0e8;
+  --sand:      #f5f0e8;
+  --cream:     #faf8f4;
+  --white:     #ffffff;
+  --ink:       #1e2a1a;
+  --ink-mid:   #3d4a38;
+  --ink-lt:    #6b7a65;
+  --rule:      #dde5d6;
+  --gold:      #b8963e;
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body {
+  font-family: 'Noto Sans JP', sans-serif;
+  background: var(--cream);
+  color: var(--ink);
+  line-height: 1.85;
+  font-size: 15px;
+}
+
+/* ── PROGRESS ─── */
+#prog {
+  position: fixed; top: 0; left: 0;
+  height: 3px; width: 0%;
+  background: linear-gradient(90deg, var(--forest-lt), var(--terra));
+  z-index: 999;
+  transition: width .12s;
+}
+
+/* ── HERO ─── */
+.hero {
+  background: var(--forest);
+  color: var(--white);
+  padding: 72px 24px 64px;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+.hero::before {
+  content: '';
+  position: absolute; inset: 0;
+  background:
+    radial-gradient(ellipse at 20% 80%, rgba(90,143,60,.22) 0%, transparent 60%),
+    radial-gradient(ellipse at 85% 15%, rgba(192,82,42,.15) 0%, transparent 55%);
+}
+.hero-eyebrow {
+  display: inline-block;
+  font-size: 11px; font-weight: 700; letter-spacing: 2.5px;
+  color: rgba(255,255,255,.55);
+  border: 1px solid rgba(255,255,255,.2);
+  padding: 4px 14px; border-radius: 20px;
+  margin-bottom: 28px;
+  position: relative;
+  text-transform: uppercase;
+}
+.hero h1 {
+  font-family: 'Noto Serif JP', serif;
+  font-size: clamp(24px, 4.5vw, 40px);
+  font-weight: 700;
+  line-height: 1.45;
+  margin-bottom: 20px;
+  position: relative;
+}
+.hero h1 .accent { color: #a8d080; }
+.hero-sub {
+  font-size: 15px;
+  color: rgba(255,255,255,.65);
+  max-width: 520px;
+  margin: 0 auto 40px;
+  position: relative;
+}
+.hero-pills {
+  display: flex; justify-content: center; gap: 16px; flex-wrap: wrap;
+  position: relative;
+}
+.hero-pills span {
+  font-size: 12px; color: rgba(255,255,255,.45);
+  display: flex; align-items: center; gap: 6px;
+}
+.hero-pills svg { width: 13px; height: 13px; }
+
+/* ── LAYOUT ─── */
+.wrap {
+  max-width: 840px;
+  margin: 0 auto;
+  padding: 64px 24px;
+  opacity: 0;
+  transform: translateY(20px);
+  transition: opacity .55s ease, transform .55s ease;
+}
+.wrap.visible { opacity: 1; transform: translateY(0); }
+
+.sec-label {
+  font-size: 10.5px; font-weight: 700; letter-spacing: 3px;
+  color: var(--forest-lt);
+  text-transform: uppercase;
+  margin-bottom: 8px;
+}
+h2 {
+  font-family: 'Noto Serif JP', serif;
+  font-size: clamp(20px, 3.2vw, 28px);
+  font-weight: 700;
+  line-height: 1.45;
+  color: var(--ink);
+  margin-bottom: 12px;
+}
+.lead {
+  font-size: 15px;
+  color: var(--ink-mid);
+  border-left: 3px solid var(--forest-lt);
+  padding-left: 16px;
+  margin-bottom: 36px;
+  line-height: 1.8;
+}
+p { color: var(--ink-mid); margin-bottom: 16px; line-height: 1.85; }
+
+.divider-rule {
+  max-width: 840px; margin: 0 auto;
+  border: none; border-top: 1px solid var(--rule);
+}
+
+/* ── S2: インクルーシブ教育ミニ解説 ─── */
+.edu-mini {
+  background: var(--sand);
+  border-radius: 14px;
+  padding: 32px 28px;
+  margin-bottom: 28px;
+  border: 1px solid var(--rule);
+}
+.edu-mini h3 {
+  font-family: 'Noto Serif JP', serif;
+  font-size: 17px; font-weight: 700;
+  color: var(--forest);
+  margin-bottom: 16px;
+}
+.edu-two {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+  margin-top: 20px;
+}
+.edu-card {
+  background: var(--white);
+  border-radius: 10px;
+  padding: 20px 18px;
+  border: 1px solid var(--rule);
+}
+.edu-card .ec-tag {
+  font-size: 10px; font-weight: 700; letter-spacing: 1.5px;
+  padding: 3px 10px; border-radius: 10px;
+  margin-bottom: 10px; display: inline-block;
+}
+.edu-card.old .ec-tag { background: #fde8e8; color: #b94040; }
+.edu-card.new .ec-tag { background: var(--forest-pale); color: var(--forest); }
+.edu-card h4 {
+  font-size: 14px; font-weight: 700;
+  color: var(--ink);
+  margin-bottom: 8px;
+}
+.edu-card p { font-size: 13px; margin: 0; line-height: 1.65; }
+
+.quote-box {
+  background: var(--forest);
+  color: var(--white);
+  border-radius: 12px;
+  padding: 28px 32px;
+  margin-top: 20px;
+  position: relative;
+  overflow: hidden;
+}
+.quote-box::before {
+  content: '"';
+  position: absolute;
+  font-family: 'Noto Serif JP', serif;
+  font-size: 160px;
+  color: rgba(255,255,255,.06);
+  top: -20px; left: 12px;
+  line-height: 1;
+}
+.quote-box p {
+  color: rgba(255,255,255,.85);
+  font-size: 14.5px;
+  line-height: 1.9;
+  margin: 0;
+  position: relative;
+}
+.quote-box .qsrc {
+  display: block;
+  margin-top: 12px;
+  font-size: 11.5px;
+  color: rgba(255,255,255,.45);
+}
+
+/* ── S3: ブリッジ（核心） ─── */
+.bridge-intro {
+  text-align: center;
+  background: var(--forest-pale);
+  border-radius: 14px;
+  padding: 32px 28px;
+  margin-bottom: 32px;
+  border: 1px solid var(--rule);
+}
+.bridge-intro p {
+  font-size: 15.5px;
+  color: var(--ink);
+  margin: 0;
+  font-weight: 500;
+  line-height: 1.8;
+}
+.bridge-intro .arrow {
+  font-size: 28px;
+  color: var(--forest-lt);
+  margin: 12px 0;
+}
+
+.bridge-table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  border-radius: 12px;
+  overflow: hidden;
+  border: 1px solid var(--rule);
+  margin-bottom: 20px;
+}
+.bridge-table thead tr th {
+  padding: 14px 18px;
+  font-size: 12px; font-weight: 700; letter-spacing: 1.5px;
+  text-align: center;
+}
+.bridge-table thead th:first-child {
+  background: var(--sand);
+  color: var(--ink-lt);
+  text-align: left;
+  width: 24%;
+}
+.bridge-table thead th:nth-child(2) {
+  background: #e8f0ff;
+  color: #3456a0;
+}
+.bridge-table thead th:nth-child(3) {
+  background: var(--forest-pale);
+  color: var(--forest);
+}
+.bridge-table tbody tr td {
+  padding: 14px 18px;
+  font-size: 13.5px;
+  border-top: 1px solid var(--rule);
+  vertical-align: top;
+  line-height: 1.7;
+}
+.bridge-table tbody td:first-child {
+  background: var(--sand);
+  font-weight: 700;
+  color: var(--ink-mid);
+  font-size: 12.5px;
+}
+.bridge-table tbody td:nth-child(2) {
+  background: #f5f7ff;
+  color: #3456a0;
+}
+.bridge-table tbody td:nth-child(3) {
+  background: var(--forest-pale);
+  color: var(--forest-mid);
+}
+.bridge-callout {
+  background: var(--terra-pale);
+  border-left: 4px solid var(--terra);
+  border-radius: 0 10px 10px 0;
+  padding: 16px 20px;
+  font-size: 14px;
+  color: var(--ink);
+  line-height: 1.8;
+  margin-top: 8px;
+}
+.bridge-callout strong { color: var(--terra); }
+
+/* ── S4: スペクトラム ─── */
+.spectrum-bar-wrap { margin: 32px 0 8px; }
+.spectrum-gradient {
+  height: 12px;
+  border-radius: 6px;
+  background: linear-gradient(90deg, #c0392b 0%, #e67e22 33%, #d4ac0d 66%, var(--forest-lt) 100%);
+  margin-bottom: 16px;
+}
+.spectrum-cards {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 10px;
+}
+.sc {
+  border-radius: 10px;
+  padding: 18px 14px;
+  border: 2px solid var(--rule);
+  background: var(--white);
+  cursor: pointer;
+  transition: all .22s;
+}
+.sc:hover { transform: translateY(-3px); box-shadow: 0 6px 20px rgba(0,0,0,.09); }
+.sc.active { border-color: var(--forest-lt); background: var(--forest-pale); }
+.sc-num { font-size: 10px; font-weight: 700; letter-spacing: 1px; margin-bottom: 6px; }
+.sc h4 {
+  font-family: 'Noto Serif JP', serif;
+  font-size: 14px; font-weight: 700;
+  color: var(--ink);
+  margin-bottom: 6px;
+}
+.sc p { font-size: 12px; color: var(--ink-lt); margin: 0; line-height: 1.6; }
+
+.sc-detail {
+  background: var(--forest-pale);
+  border: 1px solid var(--forest-lt);
+  border-radius: 10px;
+  padding: 20px 22px;
+  margin-top: 14px;
+  font-size: 13.5px;
+  color: var(--ink);
+  display: none;
+}
+.sc-detail.show { display: block; }
+.sc-detail .school-eg, .sc-detail .work-eg {
+  display: flex; gap: 10px; align-items: flex-start;
+  padding: 10px 0;
+  border-bottom: 1px dashed rgba(45,80,22,.15);
+  font-size: 13px;
+}
+.sc-detail .work-eg { border-bottom: none; padding-bottom: 0; }
+.sc-detail .eg-tag {
+  font-size: 10px; font-weight: 700; letter-spacing: 1px;
+  padding: 2px 8px; border-radius: 8px; flex-shrink: 0; margin-top: 2px;
+}
+.eg-tag.school { background: #e8f0ff; color: #3456a0; }
+.eg-tag.work { background: var(--forest-pale); color: var(--forest); }
+
+/* ── S5: 医療 vs 社会 ─── */
+.model-two {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+  margin: 28px 0;
+}
+.mc {
+  border-radius: 12px;
+  padding: 26px 22px;
+}
+.mc.med { background: #fdf2f2; border: 2px solid #e07070; }
+.mc.soc { background: var(--forest-pale); border: 2px solid var(--forest-lt); }
+.mc-tag {
+  font-size: 10px; font-weight: 700; letter-spacing: 2px;
+  margin-bottom: 10px;
+}
+.mc.med .mc-tag { color: #b94040; }
+.mc.soc .mc-tag { color: var(--forest); }
+.mc h4 {
+  font-family: 'Noto Serif JP', serif;
+  font-size: 16px; font-weight: 700;
+  color: var(--ink);
+  margin-bottom: 14px;
+}
+.mc ul { list-style: none; }
+.mc ul li {
+  font-size: 13px; color: var(--ink-mid);
+  padding: 7px 0;
+  border-bottom: 1px solid rgba(0,0,0,.06);
+  display: flex; gap: 8px; align-items: flex-start;
+  line-height: 1.6;
+}
+.mc ul li:last-child { border-bottom: none; }
+.mc ul li::before {
+  content: '';
+  width: 6px; height: 6px;
+  border-radius: 50%;
+  flex-shrink: 0; margin-top: 7px;
+}
+.mc.med ul li::before { background: #e07070; }
+.mc.soc ul li::before { background: var(--forest-lt); }
+
+.icf-strip {
+  background: var(--ink);
+  border-radius: 12px;
+  padding: 26px 26px;
+  margin-top: 20px;
+  color: var(--white);
+}
+.icf-strip h4 {
+  font-family: 'Noto Serif JP', serif;
+  font-size: 16px;
+  color: #a8d080;
+  margin-bottom: 12px;
+}
+.icf-strip p { font-size: 13.5px; color: rgba(255,255,255,.75); margin: 0; }
+.icf-nodes {
+  display: flex; gap: 8px; flex-wrap: wrap; margin-top: 16px;
+}
+.icf-node {
+  flex: 1; min-width: 90px;
+  background: rgba(255,255,255,.08);
+  border-radius: 8px;
+  padding: 10px 12px;
+  font-size: 12px; color: rgba(255,255,255,.8);
+  text-align: center;
+}
+.icf-node strong { display: block; color: #a8d080; font-size: 12.5px; margin-bottom: 3px; }
+
+/* ── S6: 法制度 ─── */
+.tl {
+  position: relative;
+  padding-left: 30px;
+  margin: 28px 0;
+}
+.tl::before {
+  content: '';
+  position: absolute; left: 7px; top: 0; bottom: 0;
+  width: 2px;
+  background: linear-gradient(180deg, var(--forest-lt) 0%, var(--terra) 100%);
+}
+.tl-row {
+  position: relative;
+  margin-bottom: 24px;
+}
+.tl-row::before {
+  content: '';
+  position: absolute;
+  left: -26px; top: 5px;
+  width: 11px; height: 11px;
+  border-radius: 50%;
+  background: var(--white);
+  border: 2.5px solid var(--forest-lt);
+}
+.tl-year { font-size: 11px; font-weight: 700; letter-spacing: 1px; color: var(--forest-lt); margin-bottom: 3px; }
+.tl-row h5 { font-size: 14px; font-weight: 700; color: var(--ink); margin-bottom: 5px; }
+.tl-row p { font-size: 13px; margin: 0; }
+
+.accom-block {
+  background: var(--white);
+  border: 1px solid var(--rule);
+  border-radius: 12px;
+  padding: 26px 24px;
+  margin-top: 24px;
+}
+.accom-block h4 {
+  font-family: 'Noto Serif JP', serif;
+  font-size: 16px; font-weight: 700;
+  color: var(--ink);
+  margin-bottom: 6px;
+}
+.accom-block .sub { font-size: 13px; color: var(--ink-lt); margin-bottom: 18px; }
+.accom-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+.ag {
+  background: var(--forest-pale);
+  border-radius: 9px;
+  padding: 16px 16px;
+  font-size: 13px; color: var(--ink-mid);
+  display: flex; gap: 12px; align-items: flex-start;
+  line-height: 1.65;
+}
+.ag svg { width: 18px; height: 18px; color: var(--forest-lt); flex-shrink: 0; margin-top: 2px; }
+.ag strong { display: block; color: var(--ink); font-size: 13px; margin-bottom: 3px; }
+
+.accom-note {
+  margin-top: 16px;
+  background: var(--terra-pale);
+  border-left: 4px solid var(--terra);
+  border-radius: 0 8px 8px 0;
+  padding: 14px 18px;
+  font-size: 13px;
+  color: var(--ink);
+  line-height: 1.8;
+}
+.accom-note strong { color: var(--terra); }
+
+/* ── S7: 職場でのインクルージョン具体像 ─── */
+.scenario-tabs {
+  display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 20px;
+}
+.stab {
+  padding: 8px 16px;
+  border-radius: 20px;
+  font-size: 13px; font-weight: 500;
+  border: 2px solid var(--rule);
+  background: var(--white);
+  cursor: pointer;
+  transition: all .2s;
+  color: var(--ink-mid);
+}
+.stab.active {
+  background: var(--forest);
+  border-color: var(--forest);
+  color: var(--white);
+}
+.scenario-panel { display: none; }
+.scenario-panel.show { display: block; }
+.scenario-card {
+  background: var(--white);
+  border: 1px solid var(--rule);
+  border-radius: 12px;
+  overflow: hidden;
+}
+.scenario-head {
+  background: var(--forest);
+  color: var(--white);
+  padding: 20px 24px;
+}
+.scenario-head h4 {
+  font-family: 'Noto Serif JP', serif;
+  font-size: 16px; font-weight: 700;
+  margin-bottom: 4px;
+}
+.scenario-head p { font-size: 13px; color: rgba(255,255,255,.7); margin: 0; }
+.scenario-body { padding: 0; }
+.scenario-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  border-bottom: 1px solid var(--rule);
+}
+.scenario-row:last-child { border-bottom: none; }
+.sr-left, .sr-right {
+  padding: 18px 20px;
+  font-size: 13.5px;
+  line-height: 1.7;
+}
+.sr-left {
+  background: #fdf5f5;
+  border-right: 1px solid var(--rule);
+  color: #8a3030;
+}
+.sr-right {
+  background: var(--forest-pale);
+  color: var(--forest-mid);
+}
+.sr-tag {
+  font-size: 10px; font-weight: 700; letter-spacing: 1.5px;
+  margin-bottom: 8px; display: block;
+}
+.sr-left .sr-tag { color: #b94040; }
+.sr-right .sr-tag { color: var(--forest); }
+
+/* ── S8: スタッフできること ─── */
+.acc {
+  border: 1px solid var(--rule);
+  border-radius: 10px;
+  overflow: hidden;
+  margin-bottom: 10px;
+  background: var(--white);
+}
+.acc-btn {
+  width: 100%; background: none; border: none;
+  padding: 17px 20px;
+  text-align: left; cursor: pointer;
+  display: flex; justify-content: space-between; align-items: center;
+  font-family: 'Noto Sans JP', sans-serif;
+  font-size: 14px; font-weight: 700;
+  color: var(--ink);
+  transition: background .2s;
+}
+.acc-btn:hover { background: var(--sand); }
+.acc-btn.open { background: var(--forest-pale); color: var(--forest); }
+.acc-ico { width: 18px; height: 18px; flex-shrink: 0; transition: transform .3s; }
+.acc-btn.open .acc-ico { transform: rotate(45deg); }
+.acc-body {
+  max-height: 0; overflow: hidden;
+  transition: max-height .4s ease, padding .3s;
+  padding: 0 20px;
+}
+.acc-body.open { max-height: 600px; padding: 0 20px 18px; }
+.acc-body p { font-size: 13.5px; color: var(--ink-mid); margin-top: 14px; }
+.acc-body ul { margin: 10px 0 0 16px; }
+.acc-body ul li {
+  font-size: 13.5px; color: var(--ink-mid);
+  margin-bottom: 8px; line-height: 1.65;
+}
+
+/* ── SUMMARY ─── */
+.summary-strip {
+  background: var(--forest);
+  border-radius: 14px;
+  padding: 36px 32px;
+  margin: 32px 0 0;
+  color: var(--white);
+}
+.summary-strip h4 {
+  font-family: 'Noto Serif JP', serif;
+  font-size: 18px; color: #a8d080;
+  margin-bottom: 24px;
+}
+.sum-item {
+  display: flex; gap: 16px; align-items: flex-start;
+  padding: 14px 0;
+  border-bottom: 1px solid rgba(255,255,255,.08);
+  font-size: 14px;
+  color: rgba(255,255,255,.85);
+  line-height: 1.75;
+}
+.sum-item:last-child { border-bottom: none; padding-bottom: 0; }
+.sum-num {
+  font-family: 'Noto Serif JP', serif;
+  font-size: 22px; font-weight: 700;
+  color: rgba(255,255,255,.2);
+  flex-shrink: 0;
+  line-height: 1;
+  margin-top: 2px;
+}
+
+/* ── SOURCES ─── */
+.sources {
+  background: #1a2614;
+  padding: 48px 24px;
+}
+.sources-in {
+  max-width: 840px; margin: 0 auto;
+}
+.sources-in h3 {
+  font-family: 'Noto Serif JP', serif;
+  font-size: 17px; color: #a8d080;
+  margin-bottom: 24px;
+}
+.src {
+  padding: 13px 0;
+  border-bottom: 1px solid rgba(255,255,255,.07);
+  font-size: 13px;
+  color: rgba(255,255,255,.6);
+  line-height: 1.7;
+}
+.src strong { color: rgba(255,255,255,.85); }
+.src a { color: #a8d080; word-break: break-all; text-decoration: underline; }
+.src a:hover { color: var(--white); }
+
+/* ── FOOTER ─── */
+.footer {
+  background: #111a0d;
+  padding: 20px;
+  text-align: center;
+  font-size: 12px;
+  color: rgba(255,255,255,.25);
+}
+
+/* ── RESPONSIVE ─── */
+@media (max-width: 640px) {
+  .edu-two, .model-two, .accom-grid, .scenario-row { grid-template-columns: 1fr; }
+  .spectrum-cards { grid-template-columns: repeat(2, 1fr); }
+  .bridge-table { font-size: 12px; }
+  .bridge-table thead th, .bridge-table tbody td { padding: 10px 12px; }
+  .sr-left { border-right: none; border-bottom: 1px solid var(--rule); }
+}
+</style>
+</head>
+<body>
+<div id="prog"></div>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-eyebrow">考えるための図解</div>
+  <h1>学校でやろうとしていたことを、<br><span class="accent">職場でもやれているか？</span></h1>
+  <p class="hero-sub">インクルーシブ教育のイメージを手がかりに、<br>就労の場でのインクルージョンを考えてみましょう</p>
+  <div class="hero-pills">
+    <span>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+      読了目安 約7分
+    </span>
+    <span>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"/><polyline points="10 17 15 12 10 7"/><line x1="15" y1="12" x2="3" y2="12"/></svg>
+      インタラクティブ
+    </span>
+    <span>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg>
+      出典付き
+    </span>
+  </div>
+</div>
+
+<!-- S2: インクルーシブ教育 -->
+<div class="wrap" id="s2">
+  <div class="sec-label">01 · まず「教育」のおさらい</div>
+  <h2>インクルーシブ教育とは何か — 1分で整理する</h2>
+  <p class="lead">「インクルーシブ教育」は2006年の国連「障害者権利条約」で明確に定義されました。日本では2012年から本格的な導入が進んでいます。まずここを共通理解にします。</p>
+
+  <div class="edu-mini">
+    <h3>インクルーシブ教育が生まれた背景</h3>
+    <p style="font-size:13.5px;color:var(--ink-mid);margin:0 0 4px;">かつての特別支援教育は「障害のある子どもは別の場所で学ぶ」というモデルでした。しかしこの分離が、子どもたちの社会参加を阻むという批判が国際的に高まりました。</p>
+    <div class="edu-two">
+      <div class="edu-card old">
+        <div class="ec-tag">以前のモデル</div>
+        <h4>分離教育</h4>
+        <p>障害のある子どもは特別支援学校・特別支援学級で学ぶ。「専門的な配慮ができる」一方、通常の社会との接点が生まれにくい。</p>
+      </div>
+      <div class="edu-card new">
+        <div class="ec-tag">インクルーシブ教育</div>
+        <h4>ともに学ぶ</h4>
+        <p>障害の有無に関わらず同じ場で学ぶことを原則とする。必要に応じた支援・配慮をしながら、多様性の中で全員が育つ環境を目指す。</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="quote-box">
+    <p>インクルーシブ教育とは「障害のある者が教育制度一般から排除されないこと、自己の生活する地域において初等中等教育の機会が与えられること、個人に必要な『合理的配慮』が提供されること」を求めるものです。</p>
+    <span class="qsrc">— 国連・障害者権利条約 第24条（2006年）日本批准は2014年</span>
+  </div>
+</div>
+
+<hr class="divider-rule">
+
+<!-- S3: ブリッジ（核心） -->
+<div class="wrap" id="s3">
+  <div class="sec-label">02 · 核心の問い</div>
+  <h2>学校でやろうとしていたことを、<br>職場に置き換えてみたら？</h2>
+  <p class="lead">インクルーシブ教育が目指したことと、職場でのインクルージョンが目指すことは、驚くほどよく似ています。学校の文脈で考えたことを、そのまま職場に「翻訳」してみましょう。</p>
+
+  <div class="bridge-intro">
+    <p>「特別支援学級の子が、通常学級にいる子と同じ教室で過ごせているか」</p>
+    <div class="arrow">↕</div>
+    <p>「障害者雇用枠の人が、他の社員と同じように職場に参加できているか」</p>
+  </div>
+
+  <table class="bridge-table">
+    <thead>
+      <tr>
+        <th>問い</th>
+        <th>学校の場合</th>
+        <th>職場の場合</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>「場所」は同じか</td>
+        <td>通常学級に席があるか、別室に隔離されていないか</td>
+        <td>同じフロア・チームに席があるか、別部屋に隔離されていないか</td>
+      </tr>
+      <tr>
+        <td>「参加」できているか</td>
+        <td>授業に参加できているか、発表・グループ活動に入れているか</td>
+        <td>会議・チームの会話に参加できているか、意見を言える場があるか</td>
+      </tr>
+      <tr>
+        <td>「配慮」はあるか</td>
+        <td>テストの時間延長・座席配慮・視覚支援など個別の工夫</td>
+        <td>業務量の調整・指示の文字化・通院休暇など個別の合理的配慮</td>
+      </tr>
+      <tr>
+        <td>「変わるべきは誰」か</td>
+        <td>子どもが学校に合わせる？<br>それとも学校が子どもに合わせる？</td>
+        <td>社員が職場に合わせる？<br>それとも職場が社員に合わせる？</td>
+      </tr>
+      <tr>
+        <td>「将来」につながるか</td>
+        <td>この経験が社会に出てから活きるか</td>
+        <td>この仕事が本人の成長・キャリアにつながるか</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div class="bridge-callout">
+    <strong>ポイント：</strong>学校でも職場でも、「同じ場所にいる」ことと「インクルードされている（包摂されている）」ことは別の話です。席があることと、参加できていることは違います。
+  </div>
+</div>
+
+<hr class="divider-rule">
+
+<!-- S4: スペクトラム -->
+<div class="wrap" id="s4">
+  <div class="sec-label">03 · スペクトラムで考える</div>
+  <h2>「インクルーシブかどうか」は段階がある</h2>
+  <p class="lead">排除かインクルージョンかの二択ではなく、現実には4つの段階があります。学校の例と職場の例を並べて確認してみましょう。各段階をクリックすると詳細が表示されます。</p>
+
+  <div class="spectrum-bar-wrap">
+    <div class="spectrum-gradient"></div>
+    <div class="spectrum-cards">
+      <div class="sc" onclick="toggleSC(0)">
+        <div class="sc-num" style="color:#c0392b;">STAGE 1</div>
+        <h4>排除</h4>
+        <p>そもそも場に入れない</p>
+      </div>
+      <div class="sc" onclick="toggleSC(1)">
+        <div class="sc-num" style="color:#d35400;">STAGE 2</div>
+        <h4>分離</h4>
+        <p>専用の場はあるが<br>切り離されている</p>
+      </div>
+      <div class="sc" onclick="toggleSC(2)">
+        <div class="sc-num" style="color:#b8963e;">STAGE 3</div>
+        <h4>統合</h4>
+        <p>同じ場にいるが<br>本人が合わせる</p>
+      </div>
+      <div class="sc active" onclick="toggleSC(3)">
+        <div class="sc-num" style="color:var(--forest-lt);">STAGE 4</div>
+        <h4>インクルージョン</h4>
+        <p>場の側が変わり<br>誰もが参加できる</p>
+      </div>
+    </div>
+    <div id="sc-detail" class="sc-detail"></div>
+  </div>
+
+  <p style="margin-top:20px;">日本の障害者雇用の現実には、Stage 2〜3が多く存在します。「雇用率を達成した」というのはStage 1（排除）を抜け出したことを意味するに過ぎません。</p>
+</div>
+
+<hr class="divider-rule">
+
+<!-- S5: 医療モデル vs 社会モデル -->
+<div class="wrap" id="s5">
+  <div class="sec-label">04 · 考え方の根本</div>
+  <h2>「障害はどこにあるか」という問い — 二つのモデル</h2>
+  <p class="lead">インクルージョンが目指すものを理解するには、「障害とは何か」についての見方の違いを知っておく必要があります。この違いが、支援の方向性を根本から変えます。</p>
+
+  <div class="model-two">
+    <div class="mc med">
+      <div class="mc-tag">MEDICAL MODEL · 医療モデル</div>
+      <h4>問題はその人の中にある</h4>
+      <ul>
+        <li>障害＝本人の機能的な損傷・欠損</li>
+        <li>解決策は「治療」「訓練」「適応」</li>
+        <li>「本人が環境に合わせる」発想</li>
+        <li>「できないこと」を改善しようとする</li>
+        <li>教育でいえば「この子を通常学級に<br>合わせる訓練をする」</li>
+      </ul>
+    </div>
+    <div class="mc soc">
+      <div class="mc-tag">SOCIAL MODEL · 社会モデル</div>
+      <h4>問題は社会の設計にある</h4>
+      <ul>
+        <li>障害＝社会の構造・環境との不適合</li>
+        <li>解決策は「環境の変更」「制度の整備」</li>
+        <li>「環境が本人に合わせる」発想</li>
+        <li>「何が必要か」を環境に問いかける</li>
+        <li>教育でいえば「通常学級がこの子に<br>合わせる工夫をする」</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="icf-strip">
+    <h4>WHOのICF（国際生活機能分類）はどちらか一方ではない</h4>
+    <p>ICFは「医療モデルか社会モデルか」という二択を超え、健康状態・心身機能・活動・参加・環境因子・個人因子の<strong style="color:#a8d080;">相互作用</strong>で人の生活を捉えます。就労支援でも、この多面的な見方が現場に役立ちます。</p>
+    <div class="icf-nodes">
+      <div class="icf-node"><strong>健康状態</strong>疾患・変調</div>
+      <div class="icf-node"><strong>心身機能</strong>機能・構造</div>
+      <div class="icf-node"><strong>活動</strong>日常的な行為</div>
+      <div class="icf-node"><strong>参加</strong>社会・仕事</div>
+      <div class="icf-node"><strong>環境因子</strong>職場・制度</div>
+      <div class="icf-node"><strong>個人因子</strong>価値観・経験</div>
+    </div>
+  </div>
+</div>
+
+<hr class="divider-rule">
+
+<!-- S6: 法制度 -->
+<div class="wrap" id="s6">
+  <div class="sec-label">05 · 制度の基礎</div>
+  <h2>日本の法制度 — 最低限知っておくこと</h2>
+  <p class="lead">インクルージョンを支える法的な枠組みを確認します。制度の達成はゴールではなく、インクルージョンへの「最低限の土台」です。</p>
+
+  <div class="tl">
+    <div class="tl-row">
+      <div class="tl-year">2006年</div>
+      <h5>国連・障害者権利条約 採択</h5>
+      <p>インクルーシブ教育・インクルーシブ雇用の国際的な規範が定まる。日本は2014年に批准。</p>
+    </div>
+    <div class="tl-row">
+      <div class="tl-year">2016年</div>
+      <h5>障害者差別解消法 施行</h5>
+      <p>不当な差別的取扱いの禁止と、合理的配慮の提供を義務化（官公庁）・努力義務化（民間）。</p>
+    </div>
+    <div class="tl-row">
+      <div class="tl-year">2024年4月</div>
+      <h5>合理的配慮が民間企業にも義務化・法定雇用率2.5%へ</h5>
+      <p>障害者差別解消法の改正により、民間企業（従業員40人以上）も合理的配慮の提供が<strong>義務</strong>に。同時に法定雇用率が2.3%→2.5%に引き上げ。</p>
+    </div>
+    <div class="tl-row">
+      <div class="tl-year">2026年7月（予定）</div>
+      <h5>法定雇用率 2.7%へ</h5>
+      <p>段階的な引き上げが継続。対象規模も従業員37.5人以上に拡大予定。</p>
+    </div>
+  </div>
+
+  <div class="accom-block">
+    <h4>合理的配慮とは何か</h4>
+    <p class="sub">「特別扱い」ではなく、「対等に参加するための調整」です。学校で言えば「テストの時間延長」や「座席配慮」と同じ発想です。</p>
+    <div class="accom-grid">
+      <div class="ag">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 21V9"/></svg>
+        <div>
+          <strong>業務の調整</strong>
+          作業量・手順書の作成・優先順位の整理
+        </div>
+      </div>
+      <div class="ag">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+        <div>
+          <strong>勤務時間・形態</strong>
+          時短勤務・フレックス・通院休暇
+        </div>
+      </div>
+      <div class="ag">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+        <div>
+          <strong>コミュニケーション</strong>
+          口頭指示を文字化・定期面談の設置
+        </div>
+      </div>
+      <div class="ag">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+        <div>
+          <strong>物理的環境</strong>
+          感覚過敏への対応・専用スペースの確保
+        </div>
+      </div>
+    </div>
+    <div class="accom-note">
+      <strong>重要：</strong>合理的配慮は「あらかじめ決まったメニュー」ではありません。<strong>本人との対話</strong>によって決まるものです。学校での個別の教育支援計画（IEP）と同じ発想です。
+    </div>
+  </div>
+</div>
+
+<hr class="divider-rule">
+
+<!-- S7: 職場での具体像 -->
+<div class="wrap" id="s7">
+  <div class="sec-label">06 · 具体的なシーン</div>
+  <h2>「統合」と「インクルージョン」は、<br>職場でどう違うのか</h2>
+  <p class="lead">同じ職場の同じシーンでも、「統合止まり」の対応と「インクルーシブな」対応はまったく異なります。よくある3つのシーンを見てみましょう。</p>
+
+  <div class="scenario-tabs">
+    <button class="stab active" onclick="showTab(0, this)">業務の指示</button>
+    <button class="stab" onclick="showTab(1, this)">チームへの参加</button>
+    <button class="stab" onclick="showTab(2, this)">不調が出たとき</button>
+  </div>
+
+  <div class="scenario-panel show" id="tab0">
+    <div class="scenario-card">
+      <div class="scenario-head">
+        <h4>シーン 1 ― 業務の指示</h4>
+        <p>上司が新しい業務を説明する場面</p>
+      </div>
+      <div class="scenario-body">
+        <div class="scenario-row">
+          <div class="sr-left">
+            <span class="sr-tag">STAGE 3 · 統合</span>
+            口頭で一度だけ説明し、「わかりましたか？」と確認。本人が理解できなければ「もう少し集中して聞いてください」と伝える。<br><br>
+            <em>→ 本人が「職場のやり方」に合わせることを前提にしている</em>
+          </div>
+          <div class="sr-right">
+            <span class="sr-tag">STAGE 4 · インクルージョン</span>
+            文字化した手順書を用意し、口頭説明と組み合わせる。理解の確認を「やってみてもらう」形で行う。この工夫は他の社員にとっても役立つ。<br><br>
+            <em>→ 職場の「伝え方」が多様な人に合うよう変わっている</em>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="scenario-panel" id="tab1">
+    <div class="scenario-card">
+      <div class="scenario-head">
+        <h4>シーン 2 ― チームへの参加</h4>
+        <p>チームミーティングや日常的な雑談の場面</p>
+      </div>
+      <div class="scenario-body">
+        <div class="scenario-row">
+          <div class="sr-left">
+            <span class="sr-tag">STAGE 3 · 統合</span>
+            会議には呼ばれるが、発言しづらい雰囲気がある。昼食は一人で食べることが多い。「慣れれば溶け込めるはず」と周囲は思っている。<br><br>
+            <em>→ 「場にいること」と「参加していること」が混同されている</em>
+          </div>
+          <div class="sr-right">
+            <span class="sr-tag">STAGE 4 · インクルージョン</span>
+            会議では発言しやすい形式（チャットでの意見表明も可）を用意。日常的な関係づくりに上司も意識的に関与する。発言できたことを自然に認める文化がある。<br><br>
+            <em>→ 職場の「参加の仕方」自体が多様化している</em>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="scenario-panel" id="tab2">
+    <div class="scenario-card">
+      <div class="scenario-head">
+        <h4>シーン 3 ― 不調が出たとき</h4>
+        <p>体調・精神的な不調によりミスが増えた場面</p>
+      </div>
+      <div class="scenario-body">
+        <div class="scenario-row">
+          <div class="sr-left">
+            <span class="sr-tag">STAGE 3 · 統合</span>
+            「本人の注意力が足りない」と判断し、本人への指導を強化する。あるいは「やはり障害者には難しかった」と業務を取り上げる。<br><br>
+            <em>→ 問題の原因を「本人の内側」だけに帰す</em>
+          </div>
+          <div class="sr-right">
+            <span class="sr-tag">STAGE 4 · インクルージョン</span>
+            「何がミスを生んでいるか」を環境から問い直す。業務量・指示の明確さ・職場のストレス要因を確認し、調整可能な配慮を本人と一緒に考える。<br><br>
+            <em>→ 問題の原因を「環境との相互作用」から探る</em>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<hr class="divider-rule">
+
+<!-- S8: スタッフできること -->
+<div class="wrap" id="s8">
+  <div class="sec-label">07 · 私たちの実践</div>
+  <h2>就労移行支援スタッフとして、<br>今日から考え始められること</h2>
+  <p class="lead">制度や社会は今すぐ変えられません。でも「見方」と「問い」は今日から変えられます。日常業務の中に持ち込んでほしい問いを整理しました。</p>
+
+  <div class="acc">
+    <button class="acc-btn" onclick="toggleAcc(this)">
+      アセスメントを見直す：「何ができないか」より「何があれば動けるか」
+      <svg class="acc-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+    </button>
+    <div class="acc-body">
+      <p>初期アセスメントの視点を「できないこと」から「必要な環境条件」に切り替えてみましょう。社会モデルの実践的な入り口です。</p>
+      <ul>
+        <li>「集中が続かない」→「何分ごとの休憩があれば持続できるか」</li>
+        <li>「対人緊張が強い」→「どのコミュニケーション手段なら機能するか」</li>
+        <li>「指示が入りにくい」→「どのフォーマットで伝えれば伝わるか」</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="acc">
+    <button class="acc-btn" onclick="toggleAcc(this)">
+      職場開拓を見直す：「受け入れる企業」より「変われる企業」を見る
+      <svg class="acc-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+    </button>
+    <div class="acc-body">
+      <p>「障害者雇用に積極的」かどうかだけでなく、「職場の文化として配慮を柔軟に考えられるか」を評価できる視点を持ちましょう。</p>
+      <ul>
+        <li>「困ったことがあったらどう対応しますか」と企業担当者に聞いてみる</li>
+        <li>実際に職場を訪問して、物理的・心理的な環境を観察する</li>
+        <li>特例子会社かどうかより、「そこで本人がどう参加できるか」で判断する</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="acc">
+    <button class="acc-btn" onclick="toggleAcc(this)">
+      定着支援を見直す：「本人への指導」より先に「環境の問い直し」を
+      <svg class="acc-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+    </button>
+    <div class="acc-body">
+      <p>就職後にトラブルが起きたとき、まず「どの環境要因が困難を生んでいるか」を問う習慣を持ちましょう。社会モデルの実践です。</p>
+      <ul>
+        <li>遅刻が増えた→通勤経路・開始時刻を変えられるか？</li>
+        <li>ミスが増えた→業務量・指示の明確さに問題はないか？</li>
+        <li>関係が悪化した→職場内のコミュニケーション文化に課題はないか？</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="acc">
+    <button class="acc-btn" onclick="toggleAcc(this)">
+      当事者の自己決定を支える：「適切な就職先」を私たちが決めていないか
+      <svg class="acc-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+    </button>
+    <div class="acc-body">
+      <p>インクルージョンの核心は「参加」だけでなく「主体性（agency）」です。本人の希望が、支援者の「現実的な判断」によって早い段階で狭められていないか確認しましょう。</p>
+      <ul>
+        <li>本人の希望と、支援者の見立てのズレはどこから来ているか？</li>
+        <li>「この人には特例子会社が向いている」という判断の根拠は何か？</li>
+        <li>「やってみたい」という声に、どう応えているか？</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="acc">
+    <button class="acc-btn" onclick="toggleAcc(this)">
+      自分たちの支援を問い直す：私たちのプログラムはStage 3止まりではないか
+      <svg class="acc-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+    </button>
+    <div class="acc-body">
+      <p>就労移行支援のプログラム自体が「障害のある人を既存の職場基準に合わせる訓練」になっていないか、定期的に点検することが重要です。これはインクルージョンを支援する機関が必ず直面する内在的な問いです。</p>
+      <ul>
+        <li>「ビジネスマナー訓練」は誰の文化的基準を前提にしているか？</li>
+        <li>コミュニケーション訓練で求めているスタイルは一種類ではないか？</li>
+        <li>就職先を探すとき、「職場を変える」視点は含まれているか？</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<hr class="divider-rule">
+
+<!-- S9: まとめ -->
+<div class="wrap" id="s9">
+  <div class="sec-label">08 · まとめ</div>
+  <h2>「学校でやろうとしていたこと」は、<br>職場でもやれているか</h2>
+  <p class="lead">この図解を通じて伝えたかったことを整理します。知識は問いの道具です。インクルージョンという言葉は、答えを与えるものではなく、問い続けるための枠組みです。</p>
+
+  <div class="summary-strip">
+    <h4>この図解の5つのポイント</h4>
+    <div class="sum-item">
+      <div class="sum-num">01</div>
+      <div>インクルーシブ教育が目指したことと、就労の場でのインクルージョンが目指すことは本質的に同じ。「場にいること」と「参加していること」は違う。</div>
+    </div>
+    <div class="sum-item">
+      <div class="sum-num">02</div>
+      <div>インクルージョンはスペクトラムであり、「障害者雇用枠で就職した」はStage 1（排除）を抜け出したに過ぎない。Stage 3（統合）とStage 4（インクルージョン）の差に目を向けること。</div>
+    </div>
+    <div class="sum-item">
+      <div class="sum-num">03</div>
+      <div>「障害は本人の問題」（医療モデル）から「障害は環境との不適合」（社会モデル）への視点転換が、支援の方向性を変える。ICFはその中間を提案する。</div>
+    </div>
+    <div class="sum-item">
+      <div class="sum-num">04</div>
+      <div>合理的配慮は「特別扱い」ではなく「対等な参加のための調整」。学校の個別支援計画と同じ発想で、本人との対話から生まれるもの。2024年から民間企業にも義務化。</div>
+    </div>
+    <div class="sum-item">
+      <div class="sum-num">05</div>
+      <div>就労移行支援スタッフの役割は「就職させること」だけではない。本人の主体性を支えながら、職場環境の側に働きかける視点を持ち続けること。</div>
+    </div>
+  </div>
+</div>
+
+<!-- SOURCES -->
+<div class="sources">
+  <div class="sources-in">
+    <h3>情報ソース・参考文献</h3>
+    <div class="src">
+      <strong>国連・障害者権利条約 第24条（2006年採択、日本は2014年批准）</strong><br>
+      インクルーシブ教育・合理的配慮の国際的な定義の根拠。<br>
+      <a href="https://www.mofa.go.jp/mofaj/gaiko/jinken/index_shogaisha.html" target="_blank">外務省：障害者権利条約</a>
+    </div>
+    <div class="src">
+      <strong>文部科学省「共生社会の形成に向けたインクルーシブ教育システム構築のための特別支援教育の推進（報告）」（2012年）</strong><br>
+      日本のインクルーシブ教育の政策的定義と枠組み。<br>
+      <a href="https://www.mext.go.jp/b_menu/shingi/chukyo/chukyo3/044/houkoku/1321667.htm" target="_blank">https://www.mext.go.jp/...</a>
+    </div>
+    <div class="src">
+      <strong>WHO「International Classification of Functioning, Disability and Health (ICF)」（2001年）</strong><br>
+      ICF（国際生活機能分類）の定義・構造の出典。<br>
+      <a href="https://www.who.int/standards/classifications/international-classification-of-functioning-disability-and-health" target="_blank">WHO ICF</a>
+    </div>
+    <div class="src">
+      <strong>厚生労働省「令和5年 障害者雇用状況の集計結果」（2023年）</strong><br>
+      法定雇用率・実雇用率・雇用障害者数の数値の出典。<br>
+      <a href="https://www.mhlw.go.jp/stf/newpage_36950.html" target="_blank">https://www.mhlw.go.jp/stf/newpage_36950.html</a>
+    </div>
+    <div class="src">
+      <strong>厚生労働省「障害者雇用促進法・障害者差別解消法の概要」</strong><br>
+      合理的配慮の義務化（2024年改正）、法定雇用率の推移の出典。<br>
+      <a href="https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/koyou_roudou/koyou/shougaishakoyou/index.html" target="_blank">厚労省：障害者雇用対策</a>
+    </div>
+    <div class="src">
+      <strong>UNESCO「Policy Guidelines on Inclusion in Education」（2009年）</strong><br>
+      排除・分離・統合・インクルージョンの4段階スペクトラムの概念的根拠。<br>
+      <a href="https://unesdoc.unesco.org/ark:/48223/pf0000177849" target="_blank">https://unesdoc.unesco.org/ark:/48223/pf0000177849</a>
+    </div>
+    <div class="src">
+      <strong>Oliver, M.「The Politics of Disablement」（1990年）</strong><br>
+      障害の社会モデルの理論的基盤。障害学の古典的文献。
+    </div>
+  </div>
+</div>
+
+<div class="footer">岡村雄一郎</div>
+
+<script>
+// Progress
+window.addEventListener('scroll', () => {
+  const d = document.documentElement;
+  const pct = (d.scrollTop / (d.scrollHeight - d.clientHeight)) * 100;
+  document.getElementById('prog').style.width = pct + '%';
+});
+
+// Scroll reveal
+const obs = new IntersectionObserver(entries => {
+  entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+}, { threshold: 0.07 });
+document.querySelectorAll('.wrap').forEach(w => obs.observe(w));
+
+// Spectrum
+const scData = [
+  {
+    title: 'Stage 1 ― 排除（Exclusion）',
+    body: 'そもそも「場」に入れない状態。教育なら就学免除・施設収容。就労なら「障害者には働けない」という前提で雇用機会がない。',
+    school: '例（学校）：障害を理由に入学を拒否される。「この子は普通学校に来られない」と扱われる。',
+    work: '例（職場）：採用面接の段階で「障害がある」という理由だけで門前払い。職場に障害者が一人もいない状態が当たり前になっている。'
+  },
+  {
+    title: 'Stage 2 ― 分離（Segregation）',
+    body: '専用の「別の場」は提供されるが、主流の場とは切り離されている。専門的な対応ができる一方、社会との接点が生まれにくい。',
+    school: '例（学校）：特別支援学校・特別支援学級で学ぶ。通常学級の子どもたちと交流する機会がほとんどない。',
+    work: '例（職場）：特例子会社（障害者のみで構成）での雇用。一般企業に雇用されるが、業務は完全に切り離された別部署・別フロア。'
+  },
+  {
+    title: 'Stage 3 ― 統合（Integration）',
+    body: '同じ「場」にはいるが、環境や文化は変わらず、障害のある人が「合わせること」を前提にしている。インクルージョンと混同されやすい。',
+    school: '例（学校）：通常学級に籍はあるが、授業についていくための特別な支援はない。「みんなと同じようにできること」が前提になっている。',
+    work: '例（職場）：障害者雇用枠で一般企業に就職。しかし職場のやり方は変わらず、本人が「できる限り合わせる」ことを求められている。昇進機会はない。'
+  },
+  {
+    title: 'Stage 4 ― インクルージョン（Inclusion）',
+    body: '場の側が変わることで、多様な人が対等に参加できる状態。学校でも職場でも、「全員にとってより良い環境」が実現するのが理想。',
+    school: '例（学校）：全員が参加できるユニバーサルな授業設計。必要な人には個別配慮もある。多様性があることが学びの質を高めている。',
+    work: '例（職場）：業務設計・コミュニケーション・評価制度が多様な人に対応できるよう変わっている。障害のある社員が昇進し、意思決定に関与できる。'
+  }
+];
+
+let activeSC = 3;
+function toggleSC(idx) {
+  const cards = document.querySelectorAll('.sc');
+  const det = document.getElementById('sc-detail');
+  if (activeSC === idx) {
+    activeSC = null;
+    cards.forEach(c => c.classList.remove('active'));
+    det.classList.remove('show');
+    return;
+  }
+  activeSC = idx;
+  cards.forEach((c, i) => c.classList.toggle('active', i === idx));
+  const d = scData[idx];
+  det.innerHTML = `<strong style="font-size:14px;font-family:'Noto Serif JP',serif;">${d.title}</strong><br><p style="margin:10px 0 0;">${d.body}</p>
+    <div class="school-eg"><span class="eg-tag school">学校</span><span>${d.school}</span></div>
+    <div class="work-eg"><span class="eg-tag work">職場</span><span>${d.work}</span></div>`;
+  det.classList.add('show');
+}
+toggleSC(3);
+
+// Scenario tabs
+function showTab(idx, btn) {
+  document.querySelectorAll('.scenario-panel').forEach(p => p.classList.remove('show'));
+  document.querySelectorAll('.stab').forEach(b => b.classList.remove('active'));
+  document.getElementById('tab' + idx).classList.add('show');
+  btn.classList.add('active');
+}
+
+// Accordion
+function toggleAcc(btn) {
+  const body = btn.nextElementSibling;
+  const isOpen = body.classList.contains('open');
+  document.querySelectorAll('.acc-body').forEach(b => b.classList.remove('open'));
+  document.querySelectorAll('.acc-btn').forEach(b => b.classList.remove('open'));
+  if (!isOpen) {
+    body.classList.add('open');
+    btn.classList.add('open');
+  }
+}
+</script>
+<p style="margin:0;padding:20px 24px;background:#eff1f1;color:#2c3235;font:15px/1.9 'Hiragino Sans','Noto Sans JP',sans-serif;text-align:center;position:relative;z-index:1"><a href="/zukai/" style="color:#2f5d73;text-decoration:underline;text-underline-offset:4px">図解の一覧へ戻る</a></p></body>
+</html>

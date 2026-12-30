@@ -1,0 +1,515 @@
+- title: 弁証法的行動療法（DBT）
+  category: 支援の技法
+  url: /zukai/dbt/
+  description: 受け入れることと変わることを、両方めざす技法をまとめた図解です。
+  notes:
+  - shounin
+- title: マインドフルネス
+  category: 支援の技法
+  url: /zukai/mindfulness/
+  description: 仕組みと研究でわかっていること、使うときの注意点をまとめています。
+  notes:
+  - mindfulness
+- title: 交流分析
+  category: 支援の技法
+  url: /zukai/transactional-analysis/
+  description: やりとりのくせを読む枠組みです。考え方ごとに根拠の確かさも示しています。
+  notes: []
+- title: ゲシュタルト療法
+  category: 支援の技法
+  url: /zukai/gestalt/
+  description: 「今ここ」の気づきを大切にする心理療法の図解です。
+  notes: []
+- title: 内的家族システム療法（IFS）
+  category: 支援の技法
+  url: /zukai/ifs/
+  description: 心の中にいくつもの「パーツ」があると考える療法の図解です。
+  notes:
+  - card
+  - mode
+- title: ブリーフセラピー
+  category: 支援の技法
+  url: /zukai/brief-therapy/
+  description: 原因よりも、うまくいっている部分に目を向ける進め方です。
+  notes:
+  - naze
+- title: 来談者中心療法
+  category: 支援の技法
+  url: /zukai/person-centered/
+  description: ロジャーズが重んじた、関係のあり方を整理しています。
+  notes:
+  - rogers
+- title: 動機づけ面接
+  category: 支援の技法
+  url: /zukai/motivational-interviewing/
+  description: 説得せずに、本人の「変わりたい」を引き出す面接法です。
+  notes:
+  - douki
+- title: システマティック・インストラクション
+  category: 支援の技法
+  url: /zukai/systematic-instruction/
+  description: 仕事の手順を分けて、援助を減らしながら伝える方法です。
+  notes:
+  - natural-support
+- title: SPELLアプローチ
+  category: 支援の技法
+  url: /zukai/spell/
+  description: 自閉スペクトラム症の支援で使われる、五つの視点の枠組みです。
+  notes:
+  - asd
+- title: サイコロジカル・ファーストエイド
+  category: 支援の技法
+  url: /zukai/psychological-first-aid/
+  description: つらい出来事の直後に、まず何をするかをまとめています。
+  notes:
+  - pfa
+- title: オープンダイアローグ
+  category: 支援の技法
+  url: /zukai/open-dialogue/
+  description: 本人のいないところで話を決めない、対話の進め方です。
+  notes:
+  - open-dialogue
+- title: フォーカシング
+  category: 支援の技法
+  url: /zukai/focusing/
+  description: 言葉になる手前の感覚に、耳を傾ける方法です。
+  notes:
+  - kotoba-no-hako
+- title: ナラティブ・アプローチ
+  category: 支援の技法
+  url: /zukai/narrative/
+  description: 人と問題を切り離して、物語として聴き直す関わり方です。
+  notes:
+  - narrative
+- title: メンタライジング
+  category: 支援の技法
+  url: /zukai/mentalizing/
+  description: 自分と相手の心を思い描く力についての図解です。
+  notes:
+  - mentalizing
+- title: ソクラテス式質問法
+  category: 支援の技法
+  url: /zukai/socratic-method/
+  description: 答えを当てさせずに、一緒に考えるための質問です。
+  notes:
+  - toikake
+- title: 応用行動分析（ABA）
+  category: 支援の技法
+  url: /zukai/aba/
+  description: 行動の前と後を見て、環境を整える枠組みです。
+  notes:
+  - loop
+  - yaruki
+- title: TEACCH
+  category: 支援の技法
+  url: /zukai/teacch/
+  description: 環境のほうを見通しよく整える考え方です。
+  notes:
+  - asd
+  - hairyo
+- title: 傾聴
+  category: 支援の技法
+  url: /zukai/active-listening/
+  description: 相手の世界に橋を架ける聴き方の図解です。
+  notes:
+  - jogen
+  - wakaru
+- title: 悲嘆とグリーフケア
+  category: 支援の技法
+  url: /zukai/grief-care/
+  description: 失うことへの反応と、そばにいる人の関わり方です。
+  notes:
+  - soushitsu
+- title: ゲートキーパー
+  category: 支援の技法
+  url: /zukai/gatekeeper/
+  description: 「死にたい」に気づき、声をかけ、つなぐ役割の図解です。
+  notes:
+  - shi-wo-kikareta
+- title: トラウマインフォームドケア
+  category: 支援の技法
+  url: /zukai/trauma-informed-care/
+  description: 「何が悪いのか」よりも「何があったのか」から考える関わり方です。
+  notes:
+  - trauma-informed
+- title: ラポール形成
+  category: 支援の見方と関わり方
+  url: /zukai/rapport/
+  description: 信頼関係がどのようにできていくのかを図にしました。
+  notes:
+  - kankei
+- title: エンパワメント
+  category: 支援の見方と関わり方
+  url: /zukai/empowerment/
+  description: 本人がもともと持っている力を、どう支えるかの図解です。
+  notes: []
+- title: デマンドとニーズの違い
+  category: 支援の見方と関わり方
+  url: /zukai/demand-needs/
+  description: 「言われたこと」と「必要なこと」を分けて考えるための図解です。
+  notes:
+  - '030000'
+- title: 氷山モデル
+  category: 支援の見方と関わり方
+  url: /zukai/iceberg-model/
+  description: 見えている行動の下に、何があるのかを考える図解です。
+  notes: []
+- title: 国際生活機能分類（ICF）
+  category: 支援の見方と関わり方
+  url: /zukai/icf/
+  description: 生活のしづらさを、環境も含めて捉える枠組みです。
+  notes:
+  - shougai-doko
+- title: 社会モデルと医学モデル
+  category: 支援の見方と関わり方
+  url: /zukai/igaku-shakai/
+  description: 障害の見方を変える、二つのレンズの図解です。
+  notes:
+  - shougai-doko
+- title: 事例性と疾病性
+  category: 支援の見方と関わり方
+  url: /zukai/jiresei-shippeisei/
+  description: 困りごとと病気を切り分けて見立てるための図解です。
+  notes:
+  - itsumo-to-chigau
+- title: 支援における当事者性
+  category: 支援の見方と関わり方
+  url: /zukai/toujishasei/
+  description: 当事者としての経験を、支援でどう扱うかをまとめています。
+  notes:
+  - kaiji
+  - wakaru
+- title: カウンセリングが「すぐには始まらない」理由
+  category: 支援の見方と関わり方
+  url: /zukai/counseling-time/
+  description: 待つ時間が持つ意味を図にしました。
+  notes: []
+- title: エビデンスに基づく実践（EBP）
+  category: 支援の見方と関わり方
+  url: /zukai/ebp/
+  description: 三つの根拠から、一つの判断をつくる仕組みです。
+  notes:
+  - konkyo
+  - kagaku
+- title: SOAP記録法
+  category: 支援の見方と関わり方
+  url: /zukai/soap/
+  description: 聞いたこと、見たこと、考えたことを分けて書く記録の方法です。
+  notes: []
+- title: バーンアウト
+  category: 支援の見方と関わり方
+  url: /zukai/burnout/
+  description: 支える側が燃え尽きる仕組みと、その備えについての図解です。
+  notes:
+  - moetsuki
+- title: バイスティックの7原則
+  category: 支援の見方と関わり方
+  url: /zukai/biestek/
+  description: 対人援助の基本になる七つの原則です。
+  notes:
+  - biestek
+- title: 支援の効果を生むもの
+  category: 支援の見方と関わり方
+  url: /zukai/therapeutic-factors/
+  description: 技法のほかに何が効いているのかを、研究から整理しています。
+  notes:
+  - kankei
+- title: 面談時間を守ることの意味
+  category: 支援の見方と関わり方
+  url: /zukai/mendan-jikan/
+  description: 時間の枠が、なぜ関係を守るのかの図解です。
+  notes:
+  - ichitaiichi
+  - genkai
+- title: 全般性不安症
+  category: 障害と心の仕組み
+  url: /zukai/gad/
+  description: 心配が止まらなくなる仕組みをまとめています。
+  notes:
+  - shinpai
+- title: 双極症
+  category: 障害と心の仕組み
+  url: /zukai/bipolar/
+  description: 気分の波の特徴と、支援で気をつけたい点をまとめています。
+  notes: []
+- title: パーソナリティ症
+  category: 障害と心の仕組み
+  url: /zukai/personality-disorders/
+  description: 特徴と関わり方を整理した図解です。
+  notes: []
+- title: 愛着スタイル
+  category: 障害と心の仕組み
+  url: /zukai/attachment-styles/
+  description: 人との距離のとり方の違いを、研究の限界も含めて整理しています。
+  notes:
+  - aichaku
+- title: 心的外傷後成長（PTG）
+  category: 障害と心の仕組み
+  url: /zukai/ptg/
+  description: つらい出来事のあとの変化を扱う研究の図解です。
+  notes:
+  - kizu-to-seichou
+- title: 耐性の窓
+  category: 障害と心の仕組み
+  url: /zukai/window-of-tolerance/
+  description: 落ち着いていられる範囲と、そこから外れたときの図解です。
+  notes:
+  - mado
+- title: ポリヴェーガル理論
+  category: 障害と心の仕組み
+  url: /zukai/polyvagal-theory/
+  description: 体が先に反応する仕組みの仮説です。解釈には研究者の間で違いがあります。
+  notes:
+  - mado
+- title: 自閉症とコミュニケーションの研究
+  category: 障害と心の仕組み
+  url: /zukai/autism-communication/
+  description: 伝わりにくさは誰の側にあるのか。大規模な追試の結果を図にしました。
+  notes:
+  - double-empathy
+- title: WAIS-IVを読み、支援につなぐ
+  category: 障害と心の仕組み
+  url: /zukai/wais/
+  description: 検査の結果を、数字だけで終わらせないための図解です。
+  notes:
+  - wais
+- title: 「障害」の「害」の字
+  category: 障害と心の仕組み
+  url: /zukai/shougai-hyouki/
+  description: 表記をどう考えるか、それぞれの立場を整理しています。
+  notes:
+  - hyouki
+- title: ヘルプマークを考える
+  category: 障害と心の仕組み
+  url: /zukai/help-mark/
+  description: 仕組みと、使い方をめぐる議論を整理しています。
+  notes:
+  - help-mark
+- title: 自閉スペクトラム症（ASD）
+  category: 障害と心の仕組み
+  url: /zukai/asd/
+  description: 特性と背景、職場での工夫をまとめています。
+  notes:
+  - asd
+  - josei-asd
+  - kankaku
+- title: 自閉症の男女比
+  category: 障害と心の仕組み
+  url: /zukai/autism-gender-ratio/
+  description: 見つかりにくかった女性たちについての、大規模な研究の図解です。
+  notes:
+  - josei-asd
+- title: ADHD
+  category: 障害と心の仕組み
+  url: /zukai/adhd/
+  description: 仕組みと困りごと、使える工夫をまとめています。
+  notes:
+  - adhd
+  - atomawashi
+- title: 限局性学習症（LD）
+  category: 障害と心の仕組み
+  url: /zukai/ld/
+  description: 読む・書く・計算することの困難を、仕組みから整理しています。
+  notes:
+  - miss-wa-shikumi
+- title: 発達性協調運動症（DCD）
+  category: 障害と心の仕組み
+  url: /zukai/dcd/
+  description: 「不器用」の奥にある仕組みの図解です。
+  notes: []
+- title: ギフテッド
+  category: 障害と心の仕組み
+  url: /zukai/gifted/
+  description: 診断名ではない言葉を、どう扱うかの図解です。
+  notes:
+  - gifted-hsp
+- title: 統合失調症
+  category: 障害と心の仕組み
+  url: /zukai/schizophrenia/
+  description: 症状と経過、支援で気をつけたい点をまとめています。
+  notes: []
+- title: てんかん
+  category: 障害と心の仕組み
+  url: /zukai/epilepsy/
+  description: 発作の種類と、起きたときの対応をまとめています。
+  notes: []
+- title: 高次脳機能障害
+  category: 障害と心の仕組み
+  url: /zukai/koujinou/
+  description: 外から見えにくい困りごとの図解です。
+  notes: []
+- title: 依存症
+  category: 障害と心の仕組み
+  url: /zukai/substance-use-disorder/
+  description: 意志の弱さでは説明できない仕組みをまとめています。
+  notes:
+  - izonshou
+- title: 愛着障害
+  category: 障害と心の仕組み
+  url: /zukai/attachment-disorder/
+  description: 診断としての意味と、よくある誤解を整理しています。
+  notes:
+  - aichaku
+- title: 過剰適応
+  category: 障害と心の仕組み
+  url: /zukai/tekiou/
+  description: 「よくやっている」の内側で起きていることの図解です。
+  notes:
+  - sawamura
+  - mittsu-no-hannou
+- title: DSMとICD
+  category: 障害と心の仕組み
+  url: /zukai/dsm-icd/
+  description: 診断の分類が何のためにあるのかを整理しています。
+  notes:
+  - itsumo-to-chigau
+- title: 精神科の薬
+  category: 障害と心の仕組み
+  url: /zukai/psychiatric-meds/
+  description: 薬の種類と働きの基礎です。薬の判断は主治医に相談してください。
+  notes: []
+- title: 精神科はなぜ「5分診療」なのか
+  category: 障害と心の仕組み
+  url: /zukai/gofun-shinryo/
+  description: 診察が短くなる背景の図解です。
+  notes:
+  - gofun
+- title: LGBTQ+
+  category: 障害と心の仕組み
+  url: /zukai/lgbtq/
+  description: 言葉の意味と、ふだんの関わりで気をつけたいことです。
+  notes: []
+- title: 自己肯定感と自己効力感
+  category: 障害と心の仕組み
+  url: /zukai/self-esteem-efficacy/
+  description: 似た言葉の違いを整理しています。
+  notes:
+  - jishin
+  - sukininaranakutemo
+- title: 原因帰属とマインドセット
+  category: 障害と心の仕組み
+  url: /zukai/attribution-mindset/
+  description: うまくいかなかった理由の捉え方についての図解です。
+  notes:
+  - genin
+  - jiseki
+- title: ポジティブ心理学
+  category: 障害と心の仕組み
+  url: /zukai/positive-psychology/
+  description: 強みに目を向ける研究と、その限界の図解です。
+  notes:
+  - mainichi-present
+  - bluelock-tsuyomi
+- title: ジョブ・クラフティング
+  category: 仕事と働き方
+  url: /zukai/job-crafting/
+  description: 今の仕事を、自分に合うように組み替える考え方です。
+  notes:
+  - basho
+- title: コーチャビリティ
+  category: 仕事と働き方
+  url: /zukai/coachability/
+  description: フィードバックを力に変える構造の図解です。
+  notes:
+  - feedback
+- title: バレットジャーナル
+  category: 仕事と働き方
+  url: /zukai/bullet-journal/
+  description: 書くことが、なぜ頭を整理するのかを図にしました。
+  notes:
+  - kaku-koto
+- title: 人的資本経営
+  category: 仕事と働き方
+  url: /zukai/human-capital/
+  description: 人を費用ではなく資本と見る考え方の図解です。
+  notes: []
+- title: トライアル雇用
+  category: 仕事と働き方
+  url: /zukai/trial-koyou/
+  description: 制度の仕組みと、使うときに確かめたい点をまとめています。
+  notes:
+  - trial
+- title: 学校から職場へ
+  category: 仕事と働き方
+  url: /zukai/inclusive/
+  description: インクルージョンを、学校と職場のつながりから考えています。
+  notes: []
+- title: 契約社員・無期雇用・正社員
+  category: 仕事と働き方
+  url: /zukai/employment-types/
+  description: 雇用の形の違いを整理しています。
+  notes: []
+- title: 休職・傷病手当金・リワーク
+  category: 仕事と働き方
+  url: /zukai/kyushoku/
+  description: 休むと決めたあとの流れとお金の図解です。
+  notes:
+  - kyushoku
+  - modotta-hi
+- title: 障害者雇用の代行ビジネス
+  category: 仕事と働き方
+  url: /zukai/daiko-business/
+  description: 仕組みと批判、これからの課題を整理しています。
+  notes:
+  - koyouritsu
+- title: 障害者手帳
+  category: 制度
+  url: /zukai/disability-handbook/
+  description: 種類と申請の流れをまとめています。
+  notes:
+  - techou
+- title: 療育手帳
+  category: 制度
+  url: /zukai/ryoiku-techo/
+  description: 対象と使えるサービスの基礎です。
+  notes:
+  - techou
+- title: 相談支援事業所
+  category: 制度
+  url: /zukai/soudan-shien/
+  description: 計画をつくる事業所の役割と連携の図解です。
+  notes:
+  - seido-chizu
+- title: ネガティヴ・ケイパビリティ
+  category: 哲学と考え方
+  url: /zukai/negative-capability/
+  description: 答えの出ない状態に、とどまる力についての図解です。
+  notes:
+  - negative-capability
+- title: ネガティヴ・ケイパビリティを育てる
+  category: 哲学と考え方
+  url: /zukai/negative-capability-skill/
+  description: 答えの出ない状態にとどまる力を、どう育てるかの図解です。
+  notes:
+  - negative-capability
+- title: ニーチェと心理支援
+  category: 哲学と考え方
+  url: /zukai/nietzsche/
+  description: ものの見方を変えることを、山道にたとえた図解です。
+  notes:
+  - ressentiment
+- title: アドラー心理学
+  category: 哲学と考え方
+  url: /zukai/adler/
+  description: 考え方の基本をまとめた図解です。
+  notes:
+  - kadai-no-bunri
+- title: アドラー心理学を批判的に読む
+  category: 哲学と考え方
+  url: /zukai/adler-critical/
+  description: どこまで根拠があるのかを確かめた図解です。
+  notes:
+  - kadai-no-bunri
+- title: 流れをみる、流れに乗る、流れを変える
+  category: 哲学と考え方
+  url: /zukai/nagare/
+  description: 変化のタイミングをどう捉えるかの図解です。
+  notes:
+  - nagare
+- title: デューイの道具主義
+  category: 哲学と考え方
+  url: /zukai/dewey/
+  description: 考えることを、問いを解く道具として捉える図解です。
+  notes:
+  - dewey
+  - mondai-toha

@@ -1,0 +1,1128 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>自己肯定感と自己効力感</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@300;400;600;700&family=Noto+Sans+JP:wght@300;400;500;700&family=DM+Serif+Display&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: #1a1a2e;
+    --deep: #16213e;
+    --primary: #e07b54;
+    --secondary: #4a90d9;
+    --accent: #f5c842;
+    --teal: #2ec4b6;
+    --soft-bg: #fdf8f3;
+    --card: #ffffff;
+    --border: #e8e0d6;
+    --text: #2d2d2d;
+    --muted: #7a7a8a;
+    --efficacy: #4a90d9;
+    --esteem: #e07b54;
+    --gradient-esteem: linear-gradient(135deg, #e07b54, #f5a27a);
+    --gradient-efficacy: linear-gradient(135deg, #4a90d9, #74b3ef);
+    --gradient-both: linear-gradient(135deg, #2ec4b6, #4a90d9);
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'Noto Sans JP', sans-serif;
+    background: var(--soft-bg);
+    color: var(--text);
+    line-height: 1.8;
+    font-size: 15px;
+  }
+
+  /* ── HEADER ── */
+  .hero {
+    background: var(--deep);
+    color: white;
+    padding: 60px 40px 50px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute; inset: 0;
+    background: radial-gradient(ellipse at 30% 50%, rgba(224,123,84,0.25) 0%, transparent 60%),
+                radial-gradient(ellipse at 70% 50%, rgba(74,144,217,0.25) 0%, transparent 60%);
+  }
+  .hero-eyebrow {
+    font-size: 11px;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 16px;
+    font-weight: 500;
+    position: relative;
+  }
+  .hero h1 {
+    font-family: 'Noto Serif JP', serif;
+    font-size: clamp(24px, 4vw, 42px);
+    font-weight: 700;
+    line-height: 1.3;
+    margin-bottom: 16px;
+    position: relative;
+  }
+  .hero h1 span.orange { color: var(--primary); }
+  .hero h1 span.blue { color: #74b3ef; }
+  .hero-sub {
+    font-size: 14px;
+    color: rgba(255,255,255,0.65);
+    position: relative;
+    max-width: 540px;
+    margin: 0 auto;
+  }
+  .hero-tag {
+    display: inline-block;
+    margin-top: 20px;
+    background: rgba(255,255,255,0.1);
+    border: 1px solid rgba(255,255,255,0.2);
+    border-radius: 20px;
+    padding: 6px 16px;
+    font-size: 12px;
+    color: rgba(255,255,255,0.7);
+    position: relative;
+  }
+
+  /* ── LAYOUT ── */
+  .container { max-width: 960px; margin: 0 auto; padding: 0 24px; }
+
+  .section {
+    padding: 56px 0 40px;
+  }
+  .section + .section {
+    border-top: 1px solid var(--border);
+  }
+
+  .section-label {
+    font-size: 10px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--muted);
+    font-weight: 500;
+    margin-bottom: 8px;
+  }
+  .section-title {
+    font-family: 'Noto Serif JP', serif;
+    font-size: clamp(20px, 3vw, 28px);
+    font-weight: 700;
+    color: var(--ink);
+    margin-bottom: 8px;
+    line-height: 1.4;
+  }
+  .section-desc {
+    color: var(--muted);
+    font-size: 14px;
+    margin-bottom: 36px;
+    max-width: 600px;
+  }
+
+  /* ── DUAL CARD DEFINITIONS ── */
+  .dual-cards {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 24px;
+    margin-bottom: 32px;
+  }
+  @media (max-width: 640px) { .dual-cards { grid-template-columns: 1fr; } }
+
+  .def-card {
+    border-radius: 16px;
+    padding: 32px 28px;
+    color: white;
+    position: relative;
+    overflow: hidden;
+  }
+  .def-card::after {
+    content: '';
+    position: absolute;
+    top: -40px; right: -40px;
+    width: 120px; height: 120px;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.08);
+  }
+  .def-card.esteem { background: var(--gradient-esteem); }
+  .def-card.efficacy { background: var(--gradient-efficacy); }
+
+  .def-card-icon { font-size: 36px; margin-bottom: 12px; }
+  .def-card-en {
+    font-size: 11px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    opacity: 0.75;
+    margin-bottom: 6px;
+  }
+  .def-card h3 {
+    font-family: 'Noto Serif JP', serif;
+    font-size: 22px;
+    font-weight: 700;
+    margin-bottom: 14px;
+  }
+  .def-card p {
+    font-size: 14px;
+    line-height: 1.8;
+    opacity: 0.92;
+    margin-bottom: 16px;
+  }
+  .def-card-quote {
+    background: rgba(255,255,255,0.15);
+    border-radius: 10px;
+    padding: 12px 14px;
+    font-size: 13px;
+    line-height: 1.7;
+    font-style: italic;
+  }
+  .def-card-ref {
+    margin-top: 10px;
+    font-size: 11px;
+    opacity: 0.65;
+  }
+
+  /* ── COMPARISON TABLE ── */
+  .compare-wrap {
+    background: white;
+    border-radius: 16px;
+    overflow: hidden;
+    border: 1px solid var(--border);
+    margin-bottom: 16px;
+  }
+  .compare-table { width: 100%; border-collapse: collapse; }
+  .compare-table th {
+    padding: 14px 20px;
+    font-size: 13px;
+    font-weight: 600;
+    text-align: left;
+  }
+  .compare-table th.label { background: #f5f0ea; color: var(--muted); width: 22%; }
+  .compare-table th.esteem { background: #fef0ea; color: var(--esteem); }
+  .compare-table th.efficacy { background: #eaf3fd; color: var(--efficacy); }
+  .compare-table td {
+    padding: 13px 20px;
+    font-size: 13.5px;
+    border-top: 1px solid #f0ece6;
+    vertical-align: top;
+  }
+  .compare-table tr:hover td { background: #fafaf8; }
+  .compare-table td.label { color: var(--muted); font-size: 12.5px; font-weight: 500; }
+
+  /* ── THEORY ── */
+  .theory-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 20px;
+  }
+  .theory-card {
+    background: white;
+    border-radius: 14px;
+    padding: 24px;
+    border: 1px solid var(--border);
+    position: relative;
+  }
+  .theory-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0;
+    width: 4px; height: 100%;
+    border-radius: 14px 0 0 14px;
+  }
+  .theory-card.orange::before { background: var(--gradient-esteem); }
+  .theory-card.blue::before { background: var(--gradient-efficacy); }
+  .theory-card.teal::before { background: linear-gradient(to bottom, var(--teal), #4a90d9); }
+
+  .theory-who {
+    font-size: 11px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 4px;
+    font-weight: 500;
+  }
+  .theory-name {
+    font-family: 'Noto Serif JP', serif;
+    font-size: 17px;
+    font-weight: 700;
+    color: var(--ink);
+    margin-bottom: 10px;
+  }
+  .theory-body {
+    font-size: 13.5px;
+    line-height: 1.8;
+    color: var(--text);
+    margin-bottom: 14px;
+  }
+  .theory-ref {
+    font-size: 11px;
+    color: var(--muted);
+    background: #f7f5f2;
+    padding: 8px 12px;
+    border-radius: 8px;
+    line-height: 1.6;
+  }
+
+  /* ── BANDURA 4 SOURCES ── */
+  .sources-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 16px;
+  }
+  @media (max-width: 500px) { .sources-grid { grid-template-columns: 1fr; } }
+
+  .source-card {
+    background: white;
+    border-radius: 14px;
+    padding: 22px;
+    border: 1px solid var(--border);
+    display: flex;
+    gap: 16px;
+    align-items: flex-start;
+  }
+  .source-num {
+    width: 40px; height: 40px;
+    border-radius: 10px;
+    background: var(--gradient-efficacy);
+    color: white;
+    font-size: 18px;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    font-family: 'DM Serif Display', serif;
+  }
+  .source-content h4 {
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--ink);
+    margin-bottom: 6px;
+  }
+  .source-content p { font-size: 13px; color: var(--muted); line-height: 1.7; }
+  .source-content .example {
+    margin-top: 8px;
+    background: #eaf3fd;
+    border-radius: 8px;
+    padding: 8px 12px;
+    font-size: 12.5px;
+    color: var(--efficacy);
+    line-height: 1.7;
+  }
+
+  /* ── HIERARCHY / PYRAMID ── */
+  .pyramid-wrap {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0;
+    margin: 20px 0;
+  }
+  .pyramid-row {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0;
+  }
+  .pyramid-block {
+    padding: 14px 0;
+    text-align: center;
+    color: white;
+    font-weight: 600;
+    font-size: 13.5px;
+    position: relative;
+  }
+
+  /* ── RELATIONSHIP DIAGRAM ── */
+  .relation-box {
+    background: white;
+    border-radius: 16px;
+    padding: 32px;
+    border: 1px solid var(--border);
+    margin-bottom: 20px;
+  }
+  .relation-diagram {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0;
+    flex-wrap: wrap;
+    row-gap: 16px;
+  }
+  .rel-node {
+    border-radius: 12px;
+    padding: 20px 24px;
+    text-align: center;
+    color: white;
+    min-width: 150px;
+  }
+  .rel-node.esteem { background: var(--gradient-esteem); }
+  .rel-node.efficacy { background: var(--gradient-efficacy); }
+  .rel-node.outcome { background: linear-gradient(135deg, var(--teal), #2e86ab); }
+  .rel-node h4 {
+    font-family: 'Noto Serif JP', serif;
+    font-size: 15px;
+    font-weight: 700;
+    margin-bottom: 6px;
+  }
+  .rel-node p { font-size: 12px; opacity: 0.85; line-height: 1.6; }
+  .rel-arrow {
+    font-size: 22px;
+    color: var(--muted);
+    margin: 0 12px;
+  }
+  .rel-loop {
+    background: #f7f5f2;
+    border: 2px dashed var(--border);
+    border-radius: 12px;
+    padding: 16px 20px;
+    font-size: 13px;
+    color: var(--muted);
+    line-height: 1.7;
+    text-align: center;
+    margin-top: 20px;
+    width: 100%;
+  }
+
+  /* ── PRACTICE SECTION ── */
+  .practice-tabs {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 20px;
+    flex-wrap: wrap;
+  }
+  .tab-btn {
+    padding: 8px 18px;
+    border-radius: 20px;
+    border: 2px solid var(--border);
+    background: white;
+    font-size: 13px;
+    cursor: pointer;
+    color: var(--muted);
+    font-family: 'Noto Sans JP', sans-serif;
+    font-weight: 500;
+    transition: all .2s;
+  }
+  .tab-btn.active.esteem-tab { border-color: var(--esteem); background: var(--esteem); color: white; }
+  .tab-btn.active.efficacy-tab { border-color: var(--efficacy); background: var(--efficacy); color: white; }
+  .tab-btn.active.joint-tab { border-color: var(--teal); background: var(--teal); color: white; }
+
+  .tab-content { display: none; }
+  .tab-content.active { display: block; }
+
+  .practice-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 16px;
+  }
+  .practice-card {
+    background: white;
+    border-radius: 14px;
+    padding: 22px;
+    border: 1px solid var(--border);
+  }
+  .practice-card .p-icon { font-size: 28px; margin-bottom: 10px; }
+  .practice-card h4 { font-size: 14px; font-weight: 700; color: var(--ink); margin-bottom: 8px; }
+  .practice-card p { font-size: 13px; color: var(--muted); line-height: 1.7; }
+  .practice-card .evidence-badge {
+    display: inline-block;
+    margin-top: 10px;
+    background: #f0f7e6;
+    color: #4a8c2a;
+    font-size: 11px;
+    padding: 3px 10px;
+    border-radius: 10px;
+    font-weight: 500;
+  }
+
+  /* ── ASSESSMENT ── */
+  .assess-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+  }
+  @media (max-width: 620px) { .assess-grid { grid-template-columns: 1fr; } }
+
+  .assess-card {
+    background: white;
+    border-radius: 14px;
+    overflow: hidden;
+    border: 1px solid var(--border);
+  }
+  .assess-head {
+    padding: 14px 20px;
+    color: white;
+    font-size: 13px;
+    font-weight: 600;
+  }
+  .assess-head.esteem { background: var(--gradient-esteem); }
+  .assess-head.efficacy { background: var(--gradient-efficacy); }
+  .assess-body { padding: 18px 20px; }
+  .assess-item {
+    padding: 10px 0;
+    border-bottom: 1px solid #f0ece6;
+    font-size: 13px;
+    line-height: 1.7;
+  }
+  .assess-item:last-child { border-bottom: none; }
+  .assess-item strong { color: var(--ink); font-weight: 600; display: block; margin-bottom: 2px; }
+
+  /* ── WARNING BOX ── */
+  .caution-box {
+    background: #fff8ee;
+    border-left: 4px solid var(--accent);
+    border-radius: 0 12px 12px 0;
+    padding: 18px 20px;
+    margin: 20px 0;
+    font-size: 13.5px;
+    line-height: 1.8;
+  }
+  .caution-box strong { color: #c87800; }
+
+  /* ── CASE ── */
+  .case-flow {
+    display: flex;
+    gap: 0;
+    overflow-x: auto;
+    padding-bottom: 8px;
+  }
+  .case-step {
+    flex: 1;
+    min-width: 160px;
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 18px 16px;
+    position: relative;
+    font-size: 13px;
+  }
+  .case-step + .case-step {
+    margin-left: -1px;
+    border-radius: 0 12px 12px 0;
+  }
+  .case-step:first-child { border-radius: 12px 0 0 12px; }
+  .case-step-num {
+    width: 26px; height: 26px;
+    border-radius: 50%;
+    background: var(--gradient-both);
+    color: white;
+    font-size: 13px;
+    font-weight: 700;
+    display: flex; align-items: center; justify-content: center;
+    margin-bottom: 10px;
+  }
+  .case-step h5 { font-size: 12.5px; font-weight: 700; color: var(--ink); margin-bottom: 6px; }
+  .case-step p { font-size: 12px; color: var(--muted); line-height: 1.6; }
+  .case-arrow {
+    display: flex; align-items: center;
+    color: var(--muted); font-size: 18px;
+    padding: 0 4px; margin-top: 36px;
+    flex-shrink: 0;
+  }
+
+  /* ── INFO CHIPS ── */
+  .chip-list { display: flex; flex-wrap: wrap; gap: 8px; }
+  .chip {
+    padding: 6px 14px;
+    border-radius: 20px;
+    font-size: 13px;
+    font-weight: 500;
+  }
+  .chip.blue { background: #eaf3fd; color: var(--efficacy); }
+  .chip.orange { background: #fef0ea; color: var(--esteem); }
+  .chip.green { background: #f0f7e6; color: #3a7a1e; }
+
+  /* ── REFERENCES ── */
+  .refs {
+    background: var(--deep);
+    color: rgba(255,255,255,0.75);
+    padding: 40px;
+    margin-top: 0;
+  }
+  .refs h3 {
+    font-family: 'Noto Serif JP', serif;
+    color: white;
+    font-size: 18px;
+    margin-bottom: 20px;
+  }
+  .ref-item {
+    font-size: 12.5px;
+    line-height: 1.8;
+    padding: 10px 0;
+    border-bottom: 1px solid rgba(255,255,255,0.08);
+  }
+  .ref-item:last-child { border-bottom: none; }
+
+  /* ── PROGRESS BARS ── */
+  .bar-row { margin-bottom: 14px; }
+  .bar-label { font-size: 13px; margin-bottom: 5px; font-weight: 500; color: var(--ink); display: flex; justify-content: space-between; }
+  .bar-track { height: 10px; background: #eee; border-radius: 10px; overflow: hidden; }
+  .bar-fill { height: 100%; border-radius: 10px; animation: growBar 1.2s ease forwards; }
+  @keyframes growBar { from { width: 0; } }
+
+  /* ── DIVIDER ── */
+  .section-divider {
+    height: 4px;
+    border: none;
+    background: linear-gradient(to right, var(--esteem), var(--teal), var(--efficacy));
+    opacity: 0.3;
+    margin: 0;
+  }
+
+  /* ── FOOTER ── */
+  .footer-note {
+    text-align: center;
+    padding: 20px;
+    font-size: 12px;
+    color: rgba(255,255,255,0.4);
+    background: var(--deep);
+  }
+
+  /* ── ICON NUMBERS ── */
+  .big-number {
+    font-family: 'DM Serif Display', serif;
+    font-size: 56px;
+    line-height: 1;
+    opacity: 0.08;
+    position: absolute;
+    right: 20px;
+    bottom: 10px;
+    color: var(--ink);
+  }
+
+  .highlight-box {
+    background: linear-gradient(135deg, #f0f7e6, #e8f4fd);
+    border-radius: 14px;
+    padding: 24px 28px;
+    margin: 20px 0;
+    border: 1px solid #d0e8d0;
+  }
+  .highlight-box h4 {
+    font-family: 'Noto Serif JP', serif;
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--ink);
+    margin-bottom: 10px;
+  }
+  .highlight-box p { font-size: 13.5px; line-height: 1.8; color: var(--text); }
+
+  /* ── SCALE VIZ ── */
+  .scale-viz {
+    display: flex;
+    gap: 6px;
+    flex-wrap: wrap;
+    margin-top: 12px;
+  }
+  .scale-item {
+    flex: 1;
+    min-width: 100px;
+    background: #f7f5f2;
+    border-radius: 10px;
+    padding: 12px;
+    text-align: center;
+    border: 1px solid var(--border);
+  }
+  .scale-item .score { font-size: 22px; font-weight: 700; color: var(--ink); font-family: 'DM Serif Display', serif; }
+  .scale-item .desc { font-size: 11px; color: var(--muted); margin-top: 4px; line-height: 1.5; }
+
+  .sticker {
+    display: inline-block;
+    background: var(--accent);
+    color: var(--ink);
+    font-size: 11px;
+    font-weight: 700;
+    padding: 3px 10px;
+    border-radius: 4px;
+    margin-bottom: 8px;
+    letter-spacing: 1px;
+  }
+
+  /* Subtle page background pattern */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image: radial-gradient(circle, rgba(0,0,0,0.025) 1px, transparent 1px);
+    background-size: 28px 28px;
+    pointer-events: none;
+    z-index: 0;
+  }
+  .hero, .refs { position: relative; z-index: 1; }
+  .container { position: relative; z-index: 1; }
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-eyebrow">図解</div>
+  <h1><span class="orange">自己肯定感</span>と<span class="blue">自己効力感</span><br>― 理論と実践の手引き ―</h1>
+  <p class="hero-sub">心理学的エビデンスに基づき、支援現場で使える知識と技法を体系的に整理した学習資料です。</p>
+  <span class="hero-tag">Rosenberg 1965 ／ Bandura 1977, 1997 ／ Coopersmith 1967 ほか</span>
+</div>
+<hr class="section-divider">
+
+
+<!-- SECTION 1 : 定義 -->
+<div class="container">
+<div class="section">
+  <div class="section-label">Section 01</div>
+  <div class="section-title">まず「言葉」を正確に区別する</div>
+  <p class="section-desc">混同されがちな２つの概念ですが、対象・生まれ方・変化のしやすさが異なります。それぞれの定義を確認しましょう。</p>
+
+  <div class="dual-cards">
+    <div class="def-card esteem">
+      <div class="def-card-icon">🪞</div>
+      <div class="def-card-en">Self-Esteem / Self-Affirmation</div>
+      <h3>自己肯定感</h3>
+      <p>「自分という存在全体」に対して抱く、<strong>全体的・包括的な価値評価</strong>。能力や成果に関わらず「自分はここにいていい」という感覚。</p>
+      <div class="def-card-quote">
+        "The individual's overall evaluation or sense of worth of the self."<br>
+        ― Rosenberg (1965)
+      </div>
+      <div class="def-card-ref">📚 Rosenberg, M. (1965). Society and the adolescent self-image.</div>
+    </div>
+    <div class="def-card efficacy">
+      <div class="def-card-icon">🎯</div>
+      <div class="def-card-en">Self-Efficacy</div>
+      <h3>自己効力感</h3>
+      <p>「特定の課題・状況」に対して「自分はうまくやれる」という<strong>課題特定的な遂行可能性の信念</strong>。"できる"という予測的確信。</p>
+      <div class="def-card-quote">
+        "Beliefs in one's capabilities to organize and execute the courses of action required to produce given attainments."<br>
+        ― Bandura (1997)
+      </div>
+      <div class="def-card-ref">📚 Bandura, A. (1997). Self-efficacy: The exercise of control.</div>
+    </div>
+  </div>
+
+  <div class="compare-wrap">
+    <table class="compare-table">
+      <thead>
+        <tr>
+          <th class="label">比較軸</th>
+          <th class="esteem">🪞 自己肯定感</th>
+          <th class="efficacy">🎯 自己効力感</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td class="label">対象・範囲</td>
+          <td>自分全体への評価（広い・包括的）</td>
+          <td>特定の課題・文脈（狭い・領域特定）</td>
+        </tr>
+        <tr>
+          <td class="label">核心の問い</td>
+          <td>「自分には価値があるか？」</td>
+          <td>「この課題をうまくできるか？」</td>
+        </tr>
+        <tr>
+          <td class="label">感情との関係</td>
+          <td>抑うつ・不安の根底にある全般的感情</td>
+          <td>行動開始・努力持続・回避行動に直結</td>
+        </tr>
+        <tr>
+          <td class="label">変化のしやすさ</td>
+          <td>比較的安定（気質・愛着スタイルの影響大）</td>
+          <td>経験・フィードバックで変わりやすい</td>
+        </tr>
+        <tr>
+          <td class="label">主要理論家</td>
+          <td>Rosenberg, Coopersmith, Harter</td>
+          <td>Bandura（社会的認知理論）</td>
+        </tr>
+        <tr>
+          <td class="label">代表尺度</td>
+          <td>Rosenberg Self-Esteem Scale (RSES)<br>日本語版：山本ら (1982)</td>
+          <td>General Self-Efficacy Scale (GSE)<br>日本語版：坂野・東條 (1986)</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="caution-box">
+    <strong>⚠️ 支援現場での注意：</strong>「自己肯定感が低い利用者」と「自己効力感が低い利用者」では、<strong>必要な支援の方向性が異なります</strong>。前者には「存在承認」が、後者には「成功体験の積み重ね」が優先されます。ひとくくりに「自信がない」と判断しないことが重要です。
+  </div>
+</div>
+</div>
+
+<hr class="section-divider">
+
+<!-- SECTION 2 : THEORY -->
+<div class="container">
+<div class="section">
+  <div class="section-label">Section 02</div>
+  <div class="section-title">理論的背景 ― どこから来た概念か</div>
+  <p class="section-desc">支援に応用するためには、各理論の文脈を押さえておく必要があります。</p>
+
+  <div class="theory-grid">
+    <div class="theory-card orange">
+      <div class="theory-who">Rosenberg (1965)</div>
+      <div class="theory-name">自己肯定感の測定と概念化</div>
+      <div class="theory-body">社会学者 Morris Rosenberg が青年期の自尊感情研究で体系化。RSESは10項目の尺度で、50年以上にわたり世界中で使用されている最も引用数の多い自己概念尺度のひとつ。<strong>「条件なく自分を価値ある存在と捉えられるか」</strong>を測定する。</div>
+      <div class="theory-ref">📌 Rosenberg (1965) Society and the adolescent self-image. Princeton Univ. Press. <br>🇯🇵 日本語版：山本・松井・山成 (1982) 教育心理学研究</div>
+    </div>
+    <div class="theory-card blue">
+      <div class="theory-who">Bandura (1977, 1986, 1997)</div>
+      <div class="theory-name">社会的認知理論と自己効力感</div>
+      <div class="theory-body">Albert Bandura が社会的学習理論（後に社会的認知理論へ）の中核概念として提唱。<strong>行動・認知・環境が相互に影響し合う「相互決定論」</strong>の枠組みで自己効力感を位置づけた。「できると信じることが実際の行動・成果を変える」という実証的知見が蓄積されている。</div>
+      <div class="theory-ref">📌 Bandura (1977) Psychological Review, 84(2), 191-215.<br>📌 Bandura (1997) Self-efficacy: The exercise of control. W.H. Freeman.<br>🇯🇵 日本語版：坂野・東條 (1986) 行動療法研究</div>
+    </div>
+    <div class="theory-card teal">
+      <div class="theory-who">Coopersmith (1967)</div>
+      <div class="theory-name">自尊感情の発達と養育環境</div>
+      <div class="theory-body">Stanley Coopersmith は児童を対象とした縦断研究で、<strong>高い自尊感情をもつ子どもの養育環境には①無条件の受容、②明確なルールと一貫性、③民主的なコミュニケーション</strong>の3要素があることを示した。就労移行支援における「心理的安全性の確保」の理論的根拠となる。</div>
+      <div class="theory-ref">📌 Coopersmith, S. (1967) The antecedents of self-esteem. W.H. Freeman.</div>
+    </div>
+    <div class="theory-card orange">
+      <div class="theory-who">Harter (1985, 1999)</div>
+      <div class="theory-name">多次元的自己概念モデル</div>
+      <div class="theory-body">Susan Harter は自尊感情が<strong>複数の領域（学業・スポーツ・社会性・外見など）</strong>から構成されると主張。「ある領域での有能さ」×「その領域の重要度認知」が全体的自尊感情を規定する。<strong>就労支援では「仕事領域」の有能感向上が自尊感情全体に波及し得る</strong>。</div>
+      <div class="theory-ref">📌 Harter, S. (1999) The construction of the self. Guilford Press.</div>
+    </div>
+    <div class="theory-card blue">
+      <div class="theory-who">Schwarzer & Jerusalem (1995)</div>
+      <div class="theory-name">一般的自己効力感スケール</div>
+      <div class="theory-body">Bandura の概念を「一般的（general）な自己効力感」として測定可能にした10項目尺度。就労支援分野の研究でも広く使用され、<strong>一般的自己効力感が高いと職場への適応・復職支援の成果が改善</strong>することが示されている。</div>
+      <div class="theory-ref">📌 Schwarzer & Jerusalem (1995) Generalized Self-Efficacy scale. In J. Weinman et al. (Eds.), Measures in health psychology.</div>
+    </div>
+    <div class="theory-card teal">
+      <div class="theory-who">Dweck (2006)</div>
+      <div class="theory-name">成長マインドセットと効力感</div>
+      <div class="theory-body">Carol Dweck の「マインドセット」研究は、自己効力感と密接に関連。<strong>「知能・能力は努力で伸びる」という成長マインドセット（growth mindset）を持つ人は困難への挑戦を継続し、自己効力感が高まりやすい</strong>。逆に「能力は固定」と思う固定マインドセットでは失敗が自己肯定感を直撃しやすい。</div>
+      <div class="theory-ref">📌 Dweck, C.S. (2006) Mindset: The New Psychology of Success. Random House.<br>📌 Dweck (2008) 日本語版 今西康子訳「マインドセット」草思社</div>
+    </div>
+  </div>
+</div>
+</div>
+
+<hr class="section-divider">
+
+<!-- SECTION 3 : BANDURA 4 SOURCES -->
+<div class="container">
+<div class="section">
+  <div class="section-label">Section 03</div>
+  <div class="section-title">自己効力感の「4つの情報源」― Bandura モデル</div>
+  <p class="section-desc">Bandura (1977, 1997) は自己効力感が以下4つの経験・情報から形成・更新されると説明しました。支援介入のターゲットになります。</p>
+
+  <div class="sources-grid">
+    <div class="source-card">
+      <div class="source-num">①</div>
+      <div class="source-content">
+        <h4>遂行経験（Mastery Experiences）</h4>
+        <p>自分自身が実際に<strong>「やり遂げた」経験</strong>。最も強力な情報源。成功体験は効力感を高め、失敗体験は下げる（ただし困難を乗り越えた経験は逆に高める）。</p>
+        <div class="example">💡 就労支援例：段階的な課題設定でスモールステップの成功を積む。「難しすぎず、簡単すぎない」適度な挑戦水準が重要（Vygotsky の ZPD とも接続）。</div>
+      </div>
+    </div>
+    <div class="source-card">
+      <div class="source-num">②</div>
+      <div class="source-content">
+        <h4>代理経験（Vicarious Experiences）</h4>
+        <p>自分に<strong>似た他者の成功・失敗を観察</strong>することで「あの人にできるなら私にも」という効力感更新が起こる。モデリング（modeling）とも呼ばれる。</p>
+        <div class="example">💡 就労支援例：先輩利用者との交流・ロールモデル紹介・グループワーク内でのピア学習。「似たような背景の人の成功談」が特に効果的。</div>
+      </div>
+    </div>
+    <div class="source-card">
+      <div class="source-num">③</div>
+      <div class="source-content">
+        <h4>言語的説得（Verbal Persuasion）</h4>
+        <p>他者から<strong>「あなたならできる」と言われる</strong>こと。効果はやや弱いが、信頼できる人物からの説得・フィードバックは無視できない。</p>
+        <div class="example">💡 就労支援例：根拠のある具体的フィードバック（「今の報告書は論理構成がよかった」）。漠然とした励ましより<strong>行動に基づく具体的称賛</strong>が効果的（Henderlong & Lepper, 2002）。</div>
+      </div>
+    </div>
+    <div class="source-card">
+      <div class="source-num">④</div>
+      <div class="source-content">
+        <h4>生理的・感情的喚起（Physiological & Affective States）</h4>
+        <p>緊張・不安・疲労などの<strong>身体感覚・感情状態</strong>を「自分には無理な証拠」と解釈すると効力感が低下。同じ緊張を「やる気の証拠」と再解釈できると逆効果になる。</p>
+        <div class="example">💡 就労支援例：リラクセーション技法・心拍数などのバイオフィードバック・認知的再評価（緊張の意味づけ変換）。</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="highlight-box" style="margin-top:20px">
+    <h4>📊 研究上のエビデンス：4つの情報源の効果量</h4>
+    <p>Usher & Pajares (2008) のメタ分析（N=21,000超）では、遂行経験が最も強いβ係数（β≈.40〜.50）を示し、次いで代理経験・言語的説得・生理的状態の順だった。ただし生理的状態の効果は文脈依存性が高い。</p>
+    <div style="margin-top:16px">
+      <div class="bar-row"><div class="bar-label"><span>① 遂行経験</span><span>最強</span></div><div class="bar-track"><div class="bar-fill" style="width:88%;background:var(--gradient-efficacy)"></div></div></div>
+      <div class="bar-row"><div class="bar-label"><span>② 代理経験</span><span>強い</span></div><div class="bar-track"><div class="bar-fill" style="width:62%;background:var(--gradient-efficacy)"></div></div></div>
+      <div class="bar-row"><div class="bar-label"><span>③ 言語的説得</span><span>中程度</span></div><div class="bar-track"><div class="bar-fill" style="width:45%;background:var(--gradient-efficacy)"></div></div></div>
+      <div class="bar-row"><div class="bar-label"><span>④ 生理的喚起</span><span>文脈依存</span></div><div class="bar-track"><div class="bar-fill" style="width:30%;background:var(--gradient-efficacy)"></div></div></div>
+    </div>
+    <div style="font-size:11px;color:var(--muted);margin-top:8px">📚 Usher, E.L., & Pajares, F. (2008). Sources of self-efficacy in school: Critical review of the literature and future directions. Review of Educational Research, 78(4), 751-796.</div>
+  </div>
+</div>
+</div>
+
+<hr class="section-divider">
+
+<!-- SECTION 4 : RELATIONSHIP -->
+<div class="container">
+<div class="section">
+  <div class="section-label">Section 04</div>
+  <div class="section-title">両概念の関係性と相互影響</div>
+  <p class="section-desc">自己肯定感と自己効力感は独立していますが、互いに影響し合っています。その構造を理解することで支援の優先順位が立てやすくなります。</p>
+
+  <div class="relation-box">
+    <div class="relation-diagram">
+      <div class="rel-node esteem">
+        <h4>自己肯定感</h4>
+        <p>「自分はここに<br>いていい」<br>存在承認の基盤</p>
+      </div>
+      <div class="rel-arrow">⇄</div>
+      <div class="rel-node efficacy">
+        <h4>自己効力感</h4>
+        <p>「この課題を<br>やり遂げられる」<br>行動推進力</p>
+      </div>
+      <div class="rel-arrow">→</div>
+      <div class="rel-node outcome">
+        <h4>行動・成果</h4>
+        <p>挑戦・継続・<br>回避低減・<br>就労定着</p>
+      </div>
+    </div>
+    <div class="rel-loop">
+      <strong>ポジティブ・スパイラル：</strong>自己効力感の高まり（小さな成功体験）→ 行動が増える → 成果が積み重なる → 自己肯定感が向上 → さらに行動リスクを取れるようになる<br>
+      <strong>ネガティブ・スパイラル：</strong>失敗 → 自己効力感低下 → 回避行動 → 経験の機会消失 → 自己肯定感が低下 → さらに挑戦できなくなる
+    </div>
+  </div>
+
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:16px">
+    <div class="caution-box" style="margin:0">
+      <strong>🔍 ケース①：自己肯定感◎ × 自己効力感△</strong><br>
+      「自分自身は好き。でもこの仕事は無理かも」<br>
+      → <strong>介入：スモールステップでの成功体験提供。技能トレーニング。</strong>
+    </div>
+    <div class="caution-box" style="margin:0;background:#eaf8fd;border-color:#4a90d9">
+      <strong>🔍 ケース②：自己肯定感△ × 自己効力感◎</strong><br>
+      「できることはある。でも自分には価値がない」<br>
+      → <strong>介入：存在承認・共感的コミュニケーション・無条件の受容。</strong>
+    </div>
+  </div>
+
+  <div class="highlight-box" style="margin-top:16px">
+    <h4>📖 エビデンス：両概念の相関関係</h4>
+    <p>Judge et al. (2004) は自己効力感・自尊感情・統制の所在・情緒安定性の4変数が「中核的自己評価 (Core Self-Evaluations: CSE)」という上位概念を形成し、CSEが就労パフォーマンス・職務満足を予測することを示した（就労移行支援の成果指標としても注目）。</p>
+    <div style="font-size:11px;color:var(--muted);margin-top:8px">📚 Judge, T.A., Erez, A., Bono, J.E., & Thoresen, C.J. (2004). The core self-evaluations scale: Development of a measure. Personnel Psychology, 56(2), 303-331.</div>
+  </div>
+</div>
+</div>
+
+<hr class="section-divider">
+
+<!-- SECTION 5 : PRACTICE -->
+<div class="container">
+<div class="section">
+  <div class="section-label">Section 05</div>
+  <div class="section-title">支援現場での実践的アプローチ</div>
+  <p class="section-desc">就労移行支援の文脈でエビデンスに基づいた介入方法を整理します。</p>
+
+  <div class="practice-tabs">
+    <button class="tab-btn active esteem-tab" onclick="switchTab('esteem-tab', this)">🪞 自己肯定感へのアプローチ</button>
+    <button class="tab-btn efficacy-tab" onclick="switchTab('efficacy-tab', this)">🎯 自己効力感へのアプローチ</button>
+    <button class="tab-btn joint-tab" onclick="switchTab('joint-tab', this)">🔗 両方に効くアプローチ</button>
+  </div>
+
+  <div id="esteem-tab" class="tab-content active">
+    <div class="practice-grid">
+      <div class="practice-card">
+        <div class="p-icon">💬</div>
+        <h4>無条件の積極的関心 (UPR)</h4>
+        <p>Rogers (1957) の来談者中心療法から。<strong>成果や行動に関わらず、存在そのものを承認する</strong>関わりが自己肯定感の土台を作る。「～ができたから偉い」ではなく「ここに来ていること自体が大切」。</p>
+        <span class="evidence-badge">Level A：RCT多数</span>
+      </div>
+      <div class="practice-card">
+        <div class="p-icon">📔</div>
+        <h4>自己開示と内省の促進</h4>
+        <p>日記・ライティング療法（Pennebaker, 1997）。感情的な経験を言語化することで自己への理解と受容が深まる。<strong>週1回15分程度の振り返りジャーナルが自尊感情を有意に高める</strong>ことが示されている。</p>
+        <span class="evidence-badge">Level B：複数RCT</span>
+      </div>
+      <div class="practice-card">
+        <div class="p-icon">🤝</div>
+        <h4>共感的コミュニケーション</h4>
+        <p>Eisenberg & Miller (1987) の共感研究。スタッフの共感的態度（認知的共感＋感情的共感）が利用者の自己開示を促し、自己概念の安定につながる。<strong>「気持ちを評価せず、ありのままに映す」</strong>応答が鍵。</p>
+        <span class="evidence-badge">Level B：観察研究・RCT</span>
+      </div>
+      <div class="practice-card">
+        <div class="p-icon">🌱</div>
+        <h4>ストレングス（強み）焦点アプローチ</h4>
+        <p>Seligman (2011) のポジティブ心理学から。問題でなく<strong>強みを探索・命名・活用する</strong>支援が自尊感情と well-being を高める（VIA Strengths 活用）。就労支援での強み発見ワークは定着率向上とも相関。</p>
+        <span class="evidence-badge">Level A：メタ分析あり</span>
+      </div>
+      <div class="practice-card">
+        <div class="p-icon">🧘</div>
+        <h4>自己批判への対処：セルフ・コンパッション</h4>
+        <p>Neff (2003) のセルフ・コンパッション（自己への思いやり）は自尊感情の不安定性を補完する。<strong>自己批判が強い利用者への介入</strong>として、マインドフルネスベースのセルフコンパッションが有効（MBSR と組み合わせ可）。</p>
+        <span class="evidence-badge">Level A：複数メタ分析</span>
+      </div>
+      <div class="practice-card">
+        <div class="p-icon">🧩</div>
+        <h4>社会的比較への介入</h4>
+        <p>Festinger (1954) の社会的比較理論。<strong>上方比較（自分より優れた他者との比較）が自尊感情を傷つける</strong>。「過去の自分との比較（自己内比較）」へのシフトを促すコーチング的関わりが有効。</p>
+        <span class="evidence-badge">Level B：準実験研究</span>
+      </div>
+    </div>
+  </div>
+
+  <div id="efficacy-tab" class="tab-content">
+    <div class="practice-grid">
+      <div class="practice-card">
+        <div class="p-icon">🪜</div>
+        <h4>スモールステップ法（段階的課題提示）</h4>
+        <p>Bandura の遂行経験を最大化する。<strong>スキルを細分化し、達成可能な課題から順に提示</strong>。Vygotsky の「最近接発達領域（ZPD）」の概念と統合し、「現在できること」のすぐ上の課題を設定。</p>
+        <span class="evidence-badge">Level A：行動療法エビデンス</span>
+      </div>
+      <div class="practice-card">
+        <div class="p-icon">🎭</div>
+        <h4>ロールプレイ・行動リハーサル</h4>
+        <p>仮想的な遂行経験を提供。面接練習・電話対応練習・職場場面のシミュレーション。<strong>本番前のリハーサルが自己効力感と実際のパフォーマンスを両方高める</strong>（Bandura & Adams, 1977）。</p>
+        <span class="evidence-badge">Level A：CBT研究蓄積</span>
+      </div>
+      <div class="practice-card">
+        <div class="p-icon">🏅</div>
+        <h4>具体的・過程中心のフィードバック</h4>
+        <p>Mueller & Dweck (1998) の研究：<strong>「頭いい」等の人物ほめより「頑張り方・過程をほめる」フィードバックが効力感と粘り強さを高める</strong>。「この企画書、情報の並べ方の工夫が良かった」などの行動特定型称賛。</p>
+        <span class="evidence-badge">Level A：実験研究</span>
+      </div>
+      <div class="practice-card">
+        <div class="p-icon">👥</div>
+        <h4>ピア学習・グループ支援</h4>
+        <p>代理経験（Bandura の情報源②）の活用。<strong>同じような状況から就労した先輩や仲間の体験談共有</strong>がモデリングとして機能。グループワークは社会的サポートと自己効力感を同時に高める。</p>
+        <span class="evidence-badge">Level B：観察・準実験</span>
+      </div>
+      <div class="practice-card">
+        <div class="p-icon">🧠</div>
+        <h4>認知的再評価（Cognitive Reappraisal）</h4>
+        <p>Gross (1998) の感情調整モデル。緊張・不安を「失敗の前兆」でなく<strong>「全力を出そうとしているサイン」と再解釈</strong>させる。Jamieson et al. (2012) の研究では、ストレス反応の再評価がパフォーマンスを有意に改善。</p>
+        <span class="evidence-badge">Level A：RCT複数</span>
+      </div>
+      <div class="practice-card">
+        <div class="p-icon">📋</div>
+        <h4>目標設定の適正化（Goal Setting Theory）</h4>
+        <p>Locke & Latham (2002)：<strong>SMART目標（具体的・測定可能・達成可能・関連性・期限）</strong>の設定が自己効力感と課題成果を高める。漠然とした「頑張る」より「毎日15分メール返信練習をする」の方が自己効力感形成に有効。</p>
+        <span class="evidence-badge">Level A：メタ分析多数</span>
+      </div>
+    </div>
+  </div>
+
+  <div id="joint-tab" class="tab-content">
+    <div class="practice-grid">
+      <div class="practice-card">
+        <div class="p-icon">🔄</div>
+        <h4>動機づけ面接（Motivational Interviewing）</h4>
+        <p>Miller & Rollnick (2002) のMI。<strong>変化への両価性を探索しながら、本人の内発的動機と自己効力感を引き出す</strong>手法。共感的反映・是認（Affirmation）・要約・オープンクエスチョンの4技法（OARS）が核心。メタ分析でMIが自尊感情・効力感・行動変容の3つを向上させることが示されている。</p>
+        <span class="evidence-badge">Level A：Cochrane レビューあり</span>
+      </div>
+      <div class="practice-card">
+        <div class="p-icon">🧘</div>
+        <h4>マインドフルネスベース介入（MBI）</h4>
+        <p>Kabat-Zinn (1990) のMBSR・Hayes (2004) のACT。<strong>思考・感情を評価せずに観察する能力が自己批判を緩め（自己肯定感↑）、不安による回避を減らす（自己効力感↑）</strong>。就労支援でのACT適用研究（Ruiz, 2012 レビュー）で両指標の改善が報告。</p>
+        <span class="evidence-badge">Level A：多数のRCT</span>
+      </div>
+      <div class="practice-card">
+        <div class="p-icon">🌟</div>
+        <h4>ポジティブ感情の意図的促進</h4>
+        <p>Fredrickson (2001) の「拡張・形成理論（Broaden-and-Build）」：<strong>ポジティブ感情は注意・思考・行動のレパートリーを広げ、長期的に心理的資源（効力感・自尊感情含む）を形成する</strong>。達成ノート・感謝日記・強みの発揮機会創出などが有効。</p>
+        <span class="evidence-badge">Level A：実験・縦断研究</span>
+      </div>
+      <div class="practice-card">
+        <div class="p-icon">🏗️</div>
+        <h4>心理的安全性（Psychological Safety）の確保</h4>
+        <p>Edmondson (1999) の組織研究から。<strong>「失敗しても批判されない」安全な環境が挑戦行動を促進し、自己効力感・自尊感情の両方を保護・育成する</strong>。就労移行支援の場そのものをpsy-safe にするスタッフの関わり方の重要性。</p>
+        <span class="evidence-badge">Level A：組織心理学エビデンス</span>
+      </div>
+    </div>
+  </div>
+</div>
+</div>
+
+<hr class="section-divider">
+
+<!-- SECTION 6 : KEYWORDS -->
+<div class="container">
+<div class="section">
+  <div class="section-label">Section 06</div>
+  <div class="section-title">関連概念マップ</div>
+  <p class="section-desc">自己肯定感・自己効力感と隣接する概念を整理します。混同や誤用を防ぐために。</p>
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px">
+    <div>
+      <p style="font-size:12px;color:var(--muted);margin-bottom:10px;font-weight:600;">自己肯定感と関連する概念</p>
+      <div class="chip-list">
+        <span class="chip orange">自尊感情（self-esteem）</span>
+        <span class="chip orange">自己受容（self-acceptance）</span>
+        <span class="chip orange">存在承認</span>
+        <span class="chip orange">愛着スタイル</span>
+        <span class="chip orange">セルフコンパッション</span>
+        <span class="chip orange">自己概念（self-concept）</span>
+        <span class="chip orange">自己嫌悪 ←対義</span>
+      </div>
+    </div>
+    <div>
+      <p style="font-size:12px;color:var(--muted);margin-bottom:10px;font-weight:600;">自己効力感と関連する概念</p>
+      <div class="chip-list">
+        <span class="chip blue">自己効力感（self-efficacy）</span>
+        <span class="chip blue">統制の所在（locus of control）</span>
+        <span class="chip blue">レジリエンス</span>
+        <span class="chip blue">成長マインドセット</span>
+        <span class="chip blue">自己調整学習</span>
+        <span class="chip blue">動機づけ</span>
+        <span class="chip blue">学習性無力感 ←対義</span>
+      </div>
+    </div>
+  </div>
+  <div style="margin-top:16px">
+    <p style="font-size:12px;color:var(--muted);margin-bottom:10px;font-weight:600;">両方に関連 / 上位概念</p>
+    <div class="chip-list">
+      <span class="chip green">中核的自己評価（CSE）</span>
+      <span class="chip green">心理的資本（Psychological Capital）</span>
+      <span class="chip green">well-being</span>
+      <span class="chip green">ポジティブ心理学</span>
+      <span class="chip green">メンタルヘルス</span>
+      <span class="chip green">就労定着率</span>
+    </div>
+  </div>
+</div>
+</div>
+
+<hr class="section-divider">
+
+<!-- REFERENCES -->
+<div class="refs">
+  <div class="container">
+  <h3>📚 主要参考文献 (References)</h3>
+
+  <div class="ref-item">Bandura, A. (1977). Self-efficacy: Toward a unifying theory of behavioral change. <em>Psychological Review</em>, 84(2), 191–215.</div>
+  <div class="ref-item">Bandura, A. (1986). <em>Social foundations of thought and action: A social cognitive theory.</em> Prentice-Hall.</div>
+  <div class="ref-item">Bandura, A. (1997). <em>Self-efficacy: The exercise of control.</em> W.H. Freeman.</div>
+  <div class="ref-item">Coopersmith, S. (1967). <em>The antecedents of self-esteem.</em> W.H. Freeman.</div>
+  <div class="ref-item">Dweck, C.S. (2006). <em>Mindset: The New Psychology of Success.</em> Random House.（今西康子訳『マインドセット』草思社, 2016）</div>
+  <div class="ref-item">Edmondson, A.C. (1999). Psychological safety and learning behavior in work teams. <em>Administrative Science Quarterly</em>, 44(2), 350–383.</div>
+  <div class="ref-item">Fredrickson, B.L. (2001). The role of positive emotions in positive psychology. <em>American Psychologist</em>, 56(3), 218–226.</div>
+  <div class="ref-item">Harter, S. (1999). <em>The construction of the self.</em> Guilford Press.</div>
+  <div class="ref-item">Hayes, S.C., Strosahl, K.D., & Wilson, K.G. (2004). <em>Acceptance and Commitment Therapy.</em> Guilford Press.</div>
+  <div class="ref-item">Judge, T.A., Erez, A., Bono, J.E., & Thoresen, C.J. (2004). The core self-evaluations scale. <em>Personnel Psychology</em>, 56(2), 303–331.</div>
+  <div class="ref-item">Locke, E.A., & Latham, G.P. (2002). Building a practically useful theory of goal setting and task motivation. <em>American Psychologist</em>, 57(9), 705–717.</div>
+  <div class="ref-item">Miller, W.R., & Rollnick, S. (2002). <em>Motivational Interviewing (2nd ed.).</em> Guilford Press.</div>
+  <div class="ref-item">Mueller, C.M., & Dweck, C.S. (1998). Praise for intelligence can undermine children's motivation and performance. <em>Journal of Personality and Social Psychology</em>, 75(1), 33–52.</div>
+  <div class="ref-item">Neff, K.D. (2003). Self-compassion: An alternative conceptualization of a healthy attitude toward oneself. <em>Self and Identity</em>, 2(2), 85–101.</div>
+  <div class="ref-item">Pennebaker, J.W. (1997). Writing about emotional experiences as a therapeutic process. <em>Psychological Science</em>, 8(3), 162–166.</div>
+  <div class="ref-item">Rogers, C.R. (1957). The necessary and sufficient conditions of therapeutic personality change. <em>Journal of Consulting Psychology</em>, 21(2), 95–103.</div>
+  <div class="ref-item">Rosenberg, M. (1965). <em>Society and the adolescent self-image.</em> Princeton University Press.</div>
+  <div class="ref-item">Schwarzer, R., & Jerusalem, M. (1995). Generalized Self-Efficacy scale. In J. Weinman, S. Wright, & M. Johnston (Eds.), <em>Measures in health psychology</em> (pp. 35–37). NFER-NELSON.</div>
+  <div class="ref-item">Seligman, M.E.P. (2011). <em>Flourish.</em> Free Press.（宇野カオリ訳『ポジティブ心理学の挑戦』ディスカヴァー, 2014）</div>
+  <div class="ref-item">Usher, E.L., & Pajares, F. (2008). Sources of self-efficacy in school: Critical review of the literature and future directions. <em>Review of Educational Research</em>, 78(4), 751–796.</div>
+  <div class="ref-item">坂野雄二・東條光彦 (1986). 一般性セルフ・エフィカシー尺度作成の試み. <em>行動療法研究</em>, 12(1), 73–82.</div>
+  <div class="ref-item">山本真理子・松井豊・山成由紀子 (1982). 認知された自己の諸側面の構造. <em>教育心理学研究</em>, 30(1), 64–68.</div>
+  <div class="ref-item">浦上昌則 (1995). 就職活動中の大学生の自己効力感の変化. <em>教育心理学研究</em>, 43(2), 149–157.</div>
+  </div>
+</div>
+<div class="footer-note">資料 ／ © 2025</div>
+
+<script>
+function switchTab(tabId, btn) {
+  document.querySelectorAll('.tab-content').forEach(t => t.classList.remove('active'));
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active','esteem-tab','efficacy-tab','joint-tab'));
+  document.getElementById(tabId).classList.add('active');
+  btn.classList.add('active', tabId);
+}
+</script>
+<p style="margin:0;padding:20px 24px;background:#eff1f1;color:#2c3235;font:15px/1.9 'Hiragino Sans','Noto Sans JP',sans-serif;text-align:center;position:relative;z-index:1"><a href="/zukai/" style="color:#2f5d73;text-decoration:underline;text-underline-offset:4px">図解の一覧へ戻る</a></p></body>
+</html>

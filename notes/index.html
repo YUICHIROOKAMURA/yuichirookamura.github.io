@@ -1,0 +1,17 @@
+---
+layout: default
+title: ノート
+permalink: /notes/
+---
+{% assign cats = "考え方,哲学,心理学,仕事,マネジメント,支援,支援技法,障害,制度,アニメ・本・音楽,日々のこと" | split: "," %}
+<div class="in wide">
+  <h1>ノート</h1>
+  <nav class="cats" aria-label="分類">{% for c in cats %}{% assign ps = site.posts | where: "category", c %}{% if ps.size > 0 %}<a href="#c{{ forloop.index }}">{{ c }}<small>{{ ps.size }}</small></a>{% endif %}{% endfor %}</nav>
+  {% for c in cats %}{% assign ps = site.posts | where: "category", c %}{% if ps.size > 0 %}
+  <section class="cat" id="c{{ forloop.index }}"><h2>{{ c }}</h2>
+  <ul class="notes">{% for p in ps %}{% include note.html p=p %}{% endfor %}</ul></section>
+  {% endif %}{% endfor %}
+  {% assign rest = "" | split: "" %}{% for p in site.posts %}{% unless p.category and p.category != "" %}{% assign rest = rest | push: p %}{% endunless %}{% endfor %}{% if rest.size > 0 %}
+  <section class="cat"><h2>そのほか</h2>
+  <ul class="notes">{% for p in rest %}{% include note.html p=p %}{% endfor %}</ul></section>{% endif %}
+</div>

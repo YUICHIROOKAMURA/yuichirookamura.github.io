@@ -1,0 +1,1829 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ソクラテス式質問法 — 図解</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@300;400;500;700&family=Noto+Sans+JP:wght@300;400;500;700&family=DM+Serif+Display:ital@0;1&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<style>
+  :root {
+    --ink: #1a1a2e;
+    --teal: #0d7377;
+    --teal-light: #14a085;
+    --teal-pale: #e8f5f4;
+    --indigo: #2d4a7a;
+    --indigo-light: #3d6099;
+    --amber: #c8833a;
+    --amber-light: #e8a24a;
+    --cream: #faf7f2;
+    --cream-dark: #f0ebe0;
+    --red-warn: #c0392b;
+    --red-pale: #fdf0ee;
+    --text-main: #1a1a2e;
+    --text-muted: #5a6070;
+    --border: #ddd8cc;
+    --white: #ffffff;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Noto Sans JP', sans-serif;
+    background: var(--cream);
+    color: var(--text-main);
+    line-height: 1.8;
+    font-size: 15px;
+  }
+
+  /* ===== PROGRESS BAR ===== */
+  #progress-bar {
+    position: fixed;
+    top: 0; left: 0;
+    height: 3px;
+    background: linear-gradient(90deg, var(--teal), var(--amber));
+    width: 0%;
+    z-index: 1000;
+    transition: width 0.1s;
+  }
+
+  /* ===== NAV ===== */
+  #sticky-nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    background: rgba(250,247,242,0.95);
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid var(--border);
+    z-index: 900;
+    padding: 0 24px;
+    display: flex;
+    align-items: center;
+    height: 52px;
+    gap: 0;
+  }
+  #sticky-nav .nav-title {
+    font-family: 'Noto Serif JP', serif;
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--teal);
+    white-space: nowrap;
+    margin-right: 20px;
+    flex-shrink: 0;
+  }
+  #sticky-nav .nav-links {
+    display: flex;
+    gap: 4px;
+    overflow-x: auto;
+    scrollbar-width: none;
+    flex: 1;
+  }
+  #sticky-nav .nav-links::-webkit-scrollbar { display: none; }
+  #sticky-nav .nav-links a {
+    font-size: 11px;
+    color: var(--text-muted);
+    text-decoration: none;
+    padding: 4px 10px;
+    border-radius: 20px;
+    white-space: nowrap;
+    transition: all 0.2s;
+    border: 1px solid transparent;
+  }
+  #sticky-nav .nav-links a:hover,
+  #sticky-nav .nav-links a.active {
+    color: var(--teal);
+    background: var(--teal-pale);
+    border-color: var(--teal);
+  }
+
+  /* ===== LAYOUT ===== */
+  .page-wrapper {
+    max-width: 860px;
+    margin: 0 auto;
+    padding: 80px 24px 80px;
+  }
+
+  /* ===== HERO ===== */
+  .hero {
+    padding: 80px 0 60px;
+    text-align: center;
+    position: relative;
+  }
+  .hero-eyebrow {
+    font-size: 11px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--teal);
+    font-weight: 700;
+    margin-bottom: 20px;
+  }
+  .hero h1 {
+    font-family: 'DM Serif Display', 'Noto Serif JP', serif;
+    font-size: clamp(32px, 6vw, 54px);
+    line-height: 1.2;
+    color: var(--ink);
+    margin-bottom: 12px;
+  }
+  .hero h1 em {
+    color: var(--teal);
+    font-style: italic;
+  }
+  .hero-sub {
+    font-size: 16px;
+    color: var(--text-muted);
+    max-width: 520px;
+    margin: 0 auto 32px;
+    line-height: 1.7;
+  }
+  .hero-meta {
+    display: flex;
+    justify-content: center;
+    gap: 24px;
+    flex-wrap: wrap;
+  }
+  .hero-meta span {
+    font-size: 12px;
+    color: var(--text-muted);
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .hero-meta i { color: var(--teal); }
+
+  /* ===== SECTION ===== */
+  .section {
+    margin-bottom: 80px;
+    opacity: 0;
+    transform: translateY(28px);
+    transition: opacity 0.6s ease, transform 0.6s ease;
+  }
+  .section.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  .section-label {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--teal);
+    margin-bottom: 16px;
+  }
+  .section-label .num {
+    width: 22px; height: 22px;
+    background: var(--teal);
+    color: white;
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 11px;
+    flex-shrink: 0;
+  }
+
+  .section h2 {
+    font-family: 'Noto Serif JP', serif;
+    font-size: clamp(22px, 4vw, 30px);
+    font-weight: 700;
+    color: var(--ink);
+    margin-bottom: 20px;
+    line-height: 1.4;
+  }
+
+  .section p {
+    color: var(--text-main);
+    margin-bottom: 16px;
+    line-height: 1.9;
+  }
+
+  /* ===== CARD ===== */
+  .card {
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 28px;
+    margin-bottom: 16px;
+  }
+  .card-teal {
+    background: var(--teal-pale);
+    border-color: var(--teal);
+    border-left: 4px solid var(--teal);
+  }
+  .card-amber {
+    background: #fdf6ed;
+    border-color: var(--amber);
+    border-left: 4px solid var(--amber);
+  }
+  .card-warn {
+    background: var(--red-pale);
+    border-left: 4px solid var(--red-warn);
+    border-color: var(--red-warn);
+  }
+  .card-ink {
+    background: var(--ink);
+    color: white;
+    border-color: var(--ink);
+  }
+  .card-ink p, .card-ink h3 { color: white; }
+
+  /* ===== DIVIDER ===== */
+  .divider {
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--border), transparent);
+    margin: 60px 0;
+  }
+
+  /* ===== OPENING TRAP SECTION ===== */
+  .trap-demo {
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    overflow: hidden;
+    margin-top: 24px;
+  }
+  .trap-header {
+    background: var(--ink);
+    color: white;
+    padding: 16px 24px;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+  }
+  .trap-header.good { background: var(--teal); }
+  .chat-messages {
+    padding: 20px 24px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+  .chat-bubble {
+    max-width: 80%;
+    padding: 12px 16px;
+    border-radius: 12px;
+    font-size: 14px;
+    line-height: 1.6;
+    position: relative;
+  }
+  .chat-bubble.staff {
+    background: var(--ink);
+    color: white;
+    align-self: flex-end;
+    border-bottom-right-radius: 4px;
+  }
+  .chat-bubble.staff.good-staff {
+    background: var(--teal);
+  }
+  .chat-bubble.client {
+    background: var(--cream-dark);
+    color: var(--text-main);
+    align-self: flex-start;
+    border-bottom-left-radius: 4px;
+  }
+  .chat-label {
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    margin-bottom: 4px;
+    opacity: 0.7;
+    text-transform: uppercase;
+  }
+  .chat-label.staff-label { text-align: right; color: var(--indigo); }
+  .chat-label.client-label { color: var(--text-muted); }
+
+  /* ===== COMPARE TOGGLE ===== */
+  .compare-wrapper { margin-top: 24px; }
+  .compare-tabs {
+    display: flex;
+    border-radius: 8px;
+    overflow: hidden;
+    border: 1px solid var(--border);
+    background: var(--cream-dark);
+    margin-bottom: 0;
+  }
+  .compare-tab {
+    flex: 1;
+    padding: 12px;
+    text-align: center;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.2s;
+    color: var(--text-muted);
+    border: none;
+    background: transparent;
+  }
+  .compare-tab.active-bad { background: #c0392b; color: white; }
+  .compare-tab.active-good { background: var(--teal); color: white; }
+  .compare-panel { display: none; }
+  .compare-panel.active { display: block; }
+
+  /* ===== DEFINITION BOX ===== */
+  .def-box {
+    background: var(--ink);
+    color: white;
+    border-radius: 16px;
+    padding: 36px;
+    text-align: center;
+    margin: 24px 0;
+    position: relative;
+    overflow: hidden;
+  }
+  .def-box::before {
+    content: '"';
+    font-family: 'DM Serif Display', serif;
+    font-size: 200px;
+    position: absolute;
+    top: -40px; left: 16px;
+    opacity: 0.06;
+    line-height: 1;
+    color: var(--teal-light);
+  }
+  .def-box .def-text {
+    font-family: 'Noto Serif JP', serif;
+    font-size: clamp(15px, 2.5vw, 19px);
+    line-height: 1.8;
+    color: white;
+    position: relative;
+    z-index: 1;
+  }
+  .def-box .def-source {
+    font-size: 12px;
+    color: rgba(255,255,255,0.5);
+    margin-top: 16px;
+    position: relative;
+    z-index: 1;
+  }
+
+  /* ===== MECHANISM FLOW ===== */
+  .mechanism-flow {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+    margin: 24px 0;
+  }
+  .mechanism-step {
+    display: flex;
+    gap: 20px;
+    align-items: flex-start;
+  }
+  .mstep-left {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    flex-shrink: 0;
+    width: 48px;
+  }
+  .mstep-icon {
+    width: 48px; height: 48px;
+    background: var(--teal);
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    color: white;
+    font-size: 18px;
+    flex-shrink: 0;
+  }
+  .mstep-line {
+    width: 2px;
+    flex: 1;
+    min-height: 32px;
+    background: linear-gradient(to bottom, var(--teal), var(--teal-pale));
+    margin: 4px 0;
+  }
+  .mstep-content {
+    padding-top: 10px;
+    padding-bottom: 28px;
+  }
+  .mstep-content h4 {
+    font-family: 'Noto Serif JP', serif;
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--ink);
+    margin-bottom: 8px;
+  }
+  .mstep-content p {
+    font-size: 14px;
+    color: var(--text-muted);
+    line-height: 1.7;
+  }
+  .mstep-content .mstep-tag {
+    display: inline-block;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    background: var(--teal-pale);
+    color: var(--teal);
+    padding: 3px 10px;
+    border-radius: 20px;
+    margin-bottom: 8px;
+    text-transform: uppercase;
+  }
+
+  /* ===== 6 TYPES GRID ===== */
+  .types-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 16px;
+    margin: 24px 0;
+  }
+  .type-card {
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 20px;
+    cursor: pointer;
+    transition: all 0.25s;
+    border-top: 4px solid var(--teal);
+  }
+  .type-card:hover {
+    box-shadow: 0 8px 24px rgba(13,115,119,0.12);
+    transform: translateY(-2px);
+  }
+  .type-card .type-num {
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--teal);
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    margin-bottom: 8px;
+  }
+  .type-card h4 {
+    font-family: 'Noto Serif JP', serif;
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--ink);
+    margin-bottom: 6px;
+  }
+  .type-card .type-purpose {
+    font-size: 12px;
+    color: var(--text-muted);
+    margin-bottom: 12px;
+    line-height: 1.5;
+  }
+  .type-card .type-examples {
+    display: none;
+    border-top: 1px solid var(--border);
+    padding-top: 12px;
+    margin-top: 4px;
+  }
+  .type-card.expanded .type-examples {
+    display: block;
+  }
+  .type-card .example-q {
+    font-size: 13px;
+    color: var(--teal);
+    font-style: italic;
+    margin-bottom: 6px;
+    line-height: 1.6;
+    padding-left: 12px;
+    border-left: 2px solid var(--teal);
+  }
+  .type-card .example-q + .example-q {
+    margin-top: 8px;
+  }
+  .expand-hint {
+    font-size: 11px;
+    color: var(--teal);
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+  }
+  .type-card.expanded .expand-hint .fa-chevron-down { display: none; }
+  .type-card.expanded .expand-hint::after { content: '▲ 閉じる'; font-size: 11px; }
+  .type-card:not(.expanded) .expand-hint::after { content: '▼ 例文を見る'; font-size: 11px; }
+  .expand-hint i { font-size: 10px; }
+
+  /* ===== DIALOGUE FLOW ===== */
+  .dialogue-flow {
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    overflow: hidden;
+    margin: 24px 0;
+  }
+  .dialogue-header {
+    background: var(--indigo);
+    color: white;
+    padding: 16px 24px;
+    font-size: 13px;
+    font-weight: 700;
+  }
+  .dialogue-steps {
+    padding: 24px;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+  }
+  .dialogue-step {
+    display: flex;
+    gap: 16px;
+  }
+  .dstep-icon {
+    width: 36px; height: 36px;
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 14px;
+    flex-shrink: 0;
+    margin-top: 2px;
+  }
+  .dstep-icon.q { background: var(--teal-pale); color: var(--teal); }
+  .dstep-icon.a { background: var(--cream-dark); color: var(--text-muted); }
+  .dstep-content {}
+  .dstep-role {
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    margin-bottom: 4px;
+  }
+  .dstep-text {
+    font-size: 14px;
+    line-height: 1.7;
+    color: var(--text-main);
+  }
+  .dstep-note {
+    font-size: 11px;
+    color: var(--teal);
+    font-weight: 700;
+    margin-top: 4px;
+  }
+  .dstep-type-badge {
+    display: inline-block;
+    font-size: 10px;
+    background: var(--indigo);
+    color: white;
+    padding: 2px 8px;
+    border-radius: 4px;
+    margin-top: 4px;
+    font-weight: 700;
+  }
+
+  /* ===== CBT INTEGRATION ===== */
+  .integration-row {
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    gap: 16px;
+    align-items: center;
+    margin: 16px 0;
+  }
+  .int-card {
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 20px;
+    text-align: center;
+  }
+  .int-card h4 {
+    font-family: 'Noto Serif JP', serif;
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--ink);
+    margin-bottom: 8px;
+  }
+  .int-card p {
+    font-size: 12px;
+    color: var(--text-muted);
+    line-height: 1.6;
+    margin: 0;
+  }
+  .int-arrow {
+    font-size: 20px;
+    color: var(--teal);
+    text-align: center;
+  }
+  .int-card.highlight {
+    background: var(--teal-pale);
+    border-color: var(--teal);
+  }
+
+  /* ===== SCENE ACCORDION ===== */
+  .scene-accordion {}
+  .scene-item {
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    margin-bottom: 10px;
+    overflow: hidden;
+  }
+  .scene-header {
+    padding: 18px 20px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    transition: background 0.2s;
+  }
+  .scene-header:hover { background: var(--cream-dark); }
+  .scene-icon {
+    width: 40px; height: 40px;
+    background: var(--teal-pale);
+    border-radius: 10px;
+    display: flex; align-items: center; justify-content: center;
+    color: var(--teal);
+    font-size: 16px;
+    flex-shrink: 0;
+  }
+  .scene-title-block { flex: 1; }
+  .scene-title {
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--ink);
+    margin-bottom: 2px;
+  }
+  .scene-subtitle {
+    font-size: 12px;
+    color: var(--text-muted);
+  }
+  .scene-chevron {
+    color: var(--text-muted);
+    transition: transform 0.2s;
+    font-size: 13px;
+  }
+  .scene-item.open .scene-chevron { transform: rotate(180deg); }
+  .scene-body {
+    display: none;
+    padding: 0 20px 20px;
+    border-top: 1px solid var(--border);
+    background: #fafaf8;
+  }
+  .scene-item.open .scene-body { display: block; }
+  .scene-body .context {
+    font-size: 13px;
+    color: var(--text-muted);
+    margin: 16px 0 12px;
+    padding: 10px 14px;
+    background: var(--cream-dark);
+    border-radius: 8px;
+    line-height: 1.6;
+  }
+  .scene-chat {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .scene-bubble {
+    max-width: 85%;
+    padding: 10px 14px;
+    border-radius: 10px;
+    font-size: 13px;
+    line-height: 1.6;
+  }
+  .scene-bubble.staff {
+    background: var(--teal);
+    color: white;
+    align-self: flex-end;
+  }
+  .scene-bubble.client {
+    background: var(--cream-dark);
+    color: var(--text-main);
+    align-self: flex-start;
+  }
+  .scene-bubble .qtype {
+    font-size: 10px;
+    font-weight: 700;
+    opacity: 0.7;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    display: block;
+    margin-bottom: 4px;
+  }
+
+  /* ===== WARNING CARDS ===== */
+  .warning-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 16px;
+    margin: 24px 0;
+  }
+  .warning-card {
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 20px;
+    border-top: 4px solid var(--red-warn);
+  }
+  .warning-card .w-icon {
+    width: 36px; height: 36px;
+    background: var(--red-pale);
+    border-radius: 8px;
+    display: flex; align-items: center; justify-content: center;
+    color: var(--red-warn);
+    font-size: 16px;
+    margin-bottom: 12px;
+  }
+  .warning-card h4 {
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--ink);
+    margin-bottom: 8px;
+  }
+  .warning-card p {
+    font-size: 13px;
+    color: var(--text-muted);
+    line-height: 1.6;
+    margin: 0;
+  }
+
+  /* ===== PRINCIPLE BOX ===== */
+  .principle-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin: 20px 0;
+  }
+  .principle-item {
+    display: flex;
+    gap: 14px;
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 16px;
+    align-items: flex-start;
+  }
+  .principle-item .pi-icon {
+    width: 32px; height: 32px;
+    background: var(--teal-pale);
+    border-radius: 8px;
+    display: flex; align-items: center; justify-content: center;
+    color: var(--teal);
+    font-size: 14px;
+    flex-shrink: 0;
+  }
+  .principle-item .pi-text { font-size: 14px; line-height: 1.7; }
+  .principle-item .pi-text strong { color: var(--teal); font-weight: 700; }
+
+  /* ===== EVIDENCE BOX ===== */
+  .evidence-box {
+    background: var(--indigo);
+    color: white;
+    border-radius: 12px;
+    padding: 24px;
+    margin: 20px 0;
+  }
+  .evidence-box h4 {
+    font-family: 'Noto Serif JP', serif;
+    font-size: 14px;
+    font-weight: 700;
+    color: rgba(255,255,255,0.7);
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    margin-bottom: 12px;
+  }
+  .evidence-box p {
+    color: rgba(255,255,255,0.85);
+    font-size: 13px;
+    line-height: 1.7;
+    margin-bottom: 8px;
+  }
+  .evidence-box p:last-child { margin-bottom: 0; }
+  .evidence-cite {
+    font-size: 11px;
+    color: rgba(255,255,255,0.5);
+    margin-top: 12px;
+    border-top: 1px solid rgba(255,255,255,0.1);
+    padding-top: 12px;
+  }
+
+  /* ===== FOOTER / REFS ===== */
+  .refs-section {
+    background: var(--ink);
+    border-radius: 16px;
+    padding: 40px;
+    margin-top: 60px;
+  }
+  .refs-section h3 {
+    font-family: 'Noto Serif JP', serif;
+    font-size: 18px;
+    font-weight: 700;
+    color: white;
+    margin-bottom: 24px;
+    border-bottom: 1px solid rgba(255,255,255,0.1);
+    padding-bottom: 12px;
+  }
+  .ref-item {
+    display: flex;
+    gap: 12px;
+    padding: 12px 0;
+    border-bottom: 1px solid rgba(255,255,255,0.07);
+    align-items: flex-start;
+  }
+  .ref-item:last-child { border-bottom: none; }
+  .ref-num {
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--teal-light);
+    flex-shrink: 0;
+    padding-top: 2px;
+  }
+  .ref-content { flex: 1; }
+  .ref-content p {
+    font-size: 13px;
+    color: rgba(255,255,255,0.75);
+    line-height: 1.6;
+    margin-bottom: 4px;
+  }
+  .ref-content a {
+    font-size: 12px;
+    color: var(--teal-light);
+    text-decoration: none;
+    word-break: break-all;
+  }
+  .ref-content a:hover { text-decoration: underline; }
+  .page-credit {
+    text-align: center;
+    padding-top: 32px;
+    font-size: 12px;
+    color: rgba(255,255,255,0.35);
+  }
+
+  /* ===== HIGHLIGHT PHRASE ===== */
+  .highlight {
+    background: linear-gradient(to bottom, transparent 60%, rgba(13,115,119,0.25) 60%);
+  }
+  .badge {
+    display: inline-block;
+    font-size: 11px;
+    font-weight: 700;
+    padding: 3px 10px;
+    border-radius: 20px;
+    margin: 0 2px;
+  }
+  .badge-teal { background: var(--teal); color: white; }
+  .badge-amber { background: var(--amber); color: white; }
+  .badge-indigo { background: var(--indigo); color: white; }
+
+  /* ===== TOOLTIP ===== */
+  .tooltip-wrap {
+    position: relative;
+    display: inline-block;
+    cursor: help;
+    border-bottom: 1px dashed var(--teal);
+    color: var(--teal);
+  }
+  .tooltip-box {
+    display: none;
+    position: absolute;
+    bottom: 125%;
+    left: 50%;
+    transform: translateX(-50%);
+    background: var(--ink);
+    color: white;
+    font-size: 12px;
+    padding: 8px 12px;
+    border-radius: 8px;
+    white-space: nowrap;
+    z-index: 100;
+    line-height: 1.5;
+  }
+  .tooltip-wrap:hover .tooltip-box { display: block; }
+
+  /* ===== COMPARISON TABLE ===== */
+  .compare-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 20px 0;
+    font-size: 13px;
+  }
+  .compare-table th {
+    background: var(--ink);
+    color: white;
+    padding: 12px 16px;
+    text-align: left;
+    font-weight: 700;
+    font-size: 12px;
+    letter-spacing: 0.05em;
+  }
+  .compare-table th:first-child { border-radius: 8px 0 0 0; }
+  .compare-table th:last-child { border-radius: 0 8px 0 0; }
+  .compare-table td {
+    padding: 12px 16px;
+    border-bottom: 1px solid var(--border);
+    vertical-align: top;
+    line-height: 1.6;
+  }
+  .compare-table tr:nth-child(even) td { background: var(--cream-dark); }
+  .compare-table .good-cell { color: var(--teal); font-weight: 700; }
+  .compare-table .bad-cell { color: var(--red-warn); }
+
+  /* ===== SDT BOX ===== */
+  .sdt-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+    margin: 20px 0;
+  }
+  .sdt-card {
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 18px 16px;
+    text-align: center;
+  }
+  .sdt-card .sdt-icon {
+    font-size: 24px;
+    color: var(--teal);
+    margin-bottom: 10px;
+  }
+  .sdt-card h4 {
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--ink);
+    margin-bottom: 6px;
+  }
+  .sdt-card p {
+    font-size: 12px;
+    color: var(--text-muted);
+    line-height: 1.5;
+    margin: 0;
+  }
+
+  @media (max-width: 600px) {
+    .types-grid { grid-template-columns: 1fr; }
+    .warning-grid { grid-template-columns: 1fr; }
+    .sdt-grid { grid-template-columns: 1fr; }
+    .integration-row { grid-template-columns: 1fr; }
+    .int-arrow { transform: rotate(90deg); }
+    #sticky-nav .nav-links { display: none; }
+    .page-wrapper { padding: 70px 16px 60px; }
+  }
+</style>
+</head>
+<body>
+
+<div id="progress-bar"></div>
+
+<nav id="sticky-nav">
+  <div class="nav-title">ソクラテス式質問法</div>
+  <div class="nav-links">
+    <a href="#trap">落とし穴</a>
+    <a href="#definition">定義と起源</a>
+    <a href="#mechanism">機能する理由</a>
+    <a href="#types">6つの類型</a>
+    <a href="#flow">対話の流れ</a>
+    <a href="#cbt">CBTとの接続</a>
+    <a href="#practice">就労移行での活用</a>
+    <a href="#caution">限界と注意点</a>
+    <a href="#refs">参考文献</a>
+  </div>
+</nav>
+
+<div class="page-wrapper">
+
+  <!-- HERO -->
+  <div class="hero section">
+    <div class="hero-eyebrow">実践ガイド</div>
+    <h1>ソクラテス式<em>質問法</em></h1>
+    <p class="hero-sub">「答えを言わない」ことが、なぜ最も深く相手の理解を育てるのか。2400年前の哲学的手法が、現代の支援実践に与える示唆を体系的に解説します。</p>
+    <div class="hero-meta">
+      <span><i class="fa-regular fa-clock"></i> 読了目安 10〜15分</span>
+      <span><i class="fa-solid fa-graduation-cap"></i> 支援に関わる人へ</span>
+      <span><i class="fa-solid fa-flask"></i> エビデンスベース</span>
+    </div>
+  </div>
+
+  <div class="divider"></div>
+
+  <!-- SECTION 1: 落とし穴 -->
+  <div class="section" id="trap">
+    <div class="section-label">
+      <div class="num">1</div>
+      はじめに
+    </div>
+    <h2>あなたは、答えを言いすぎていないか？</h2>
+
+    <p>利用者の方が「仕事が続かなくて…」と話してくる。あなたはどう返しますか？</p>
+    <p>善意のある支援者ほど、アドバイスや提案を早く伝えようとする傾向があります。しかしそれは、<strong class="highlight">相手の「考える機会」を奪っている</strong>かもしれません。</p>
+
+    <p>以下の2つの対話を比べてみてください。</p>
+
+    <div class="compare-wrapper">
+      <div class="compare-tabs">
+        <button class="compare-tab active-bad" onclick="switchCompare('bad', this)">よくある対話（答えを言う）</button>
+        <button class="compare-tab" onclick="switchCompare('good', this)">ソクラテス式対話（問いで深める）</button>
+      </div>
+
+      <!-- BAD -->
+      <div class="compare-panel active" id="panel-bad">
+        <div class="trap-demo">
+          <div class="trap-header">❌ アドバイス先行型の対話</div>
+          <div class="chat-messages">
+            <div>
+              <div class="chat-label client-label">利用者</div>
+              <div class="chat-bubble client">仕事が長続きしないんですよね。すぐ辞めたくなってしまって。</div>
+            </div>
+            <div>
+              <div class="chat-label staff-label">スタッフ</div>
+              <div class="chat-bubble staff">それは、最初の職場環境が合っていなかったのかもしれません。次は自分の特性に合った職場を選ぶことが大事ですよ。合理的配慮の申請もできますし、まず自己分析から始めてみましょうか？</div>
+            </div>
+            <div>
+              <div class="chat-label client-label">利用者</div>
+              <div class="chat-bubble client">…そうですね。（あまり腑に落ちていない様子）</div>
+            </div>
+          </div>
+        </div>
+        <div class="card card-warn" style="margin-top:12px;">
+          <strong>何が起きているか：</strong>スタッフが「正しい答え」を提供したことで、対話は終了しました。利用者は自分で考えることなく、外から与えられた答えに「そうですね」と合わせた状態です。この理解は本人の内側から生まれたものではないため、定着しにくく、行動変容にもつながりにくいことが分かっています。
+        </div>
+      </div>
+
+      <!-- GOOD -->
+      <div class="compare-panel" id="panel-good">
+        <div class="trap-demo">
+          <div class="trap-header good">✓ ソクラテス式の対話</div>
+          <div class="chat-messages">
+            <div>
+              <div class="chat-label client-label">利用者</div>
+              <div class="chat-bubble client">仕事が長続きしないんですよね。すぐ辞めたくなってしまって。</div>
+            </div>
+            <div>
+              <div class="chat-label staff-label">スタッフ</div>
+              <div class="chat-bubble good-staff">「辞めたくなる」と感じるのは、どんなタイミングのことが多いですか？</div>
+            </div>
+            <div>
+              <div class="chat-label client-label">利用者</div>
+              <div class="chat-bubble client">…うーん、大体、周りの人のペースについていけないと感じたとき、ですかね。</div>
+            </div>
+            <div>
+              <div class="chat-label staff-label">スタッフ</div>
+              <div class="chat-bubble good-staff">「ついていけない」という感覚、もう少し具体的にはどういうことが起きていますか？</div>
+            </div>
+            <div>
+              <div class="chat-label client-label">利用者</div>
+              <div class="chat-bubble client">会議の速さとか、急な変更への対応とか…。あ、もしかして処理速度の問題かな、私。</div>
+            </div>
+          </div>
+        </div>
+        <div class="card card-teal" style="margin-top:12px;">
+          <strong>何が起きているか：</strong>スタッフは何も「教えていない」にもかかわらず、利用者が自分で「処理速度の問題かもしれない」という洞察に辿り着きました。この理解は本人の言葉で語られた、本人の内側から生まれたものです。
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="divider"></div>
+
+  <!-- SECTION 2: 定義と起源 -->
+  <div class="section" id="definition">
+    <div class="section-label">
+      <div class="num">2</div>
+      定義と起源
+    </div>
+    <h2>ソクラテス式質問法とは何か</h2>
+
+    <div class="def-box">
+      <div class="def-text">ソクラテス式質問法（Socratic Questioning）とは、<br>一方的に知識を伝えるのではなく、<br><strong>体系的・意図的な問いを重ねることで</strong>、<br>相手が自らの思考を深め、<br>前提を検証し、新たな理解へと到達するよう促す<br>対話的手法である。</div>
+      <div class="def-source">Paul, R. & Elder, L.（2006）. The Thinker's Guide to the Art of Socratic Questioning をもとに</div>
+    </div>
+
+    <p>この手法の名前の由来は、古代ギリシアの哲学者<strong>ソクラテス（470〜399 BC）</strong>です。彼はアテネの広場で市民に対し、「あなたが「正義」と呼ぶものは、具体的にどういうことですか？」「では、その場合はどうなりますか？」と問いを積み重ね、人々が「自分は知っているつもりだった」ことに気づく体験を促しました。</p>
+
+    <p>ソクラテス自身はこれを「産婆術（maieutics）」と呼びました。産婆が赤ちゃんを産み出すのを助けるように、<strong>知識を「産み出す」のを助ける</strong>手法という意味です。</p>
+
+    <div class="card card-teal">
+      <strong>現代への応用：</strong>この手法は哲学の世界を超え、現在では<span class="badge badge-teal">認知行動療法（CBT）</span>の中核技法、<span class="badge badge-indigo">ハーバード大のロースクール教育</span>、<span class="badge badge-amber">コーチング</span>など、多くの実践領域で体系化されています。ソクラテス自身が残した書物は現存せず、弟子プラトンの「対話篇」から再構成されています。
+    </div>
+
+    <div class="evidence-box" style="margin-top:20px;">
+      <h4>エビデンスの位置づけ</h4>
+      <p>ソクラテス式質問法それ自体のRCT研究は少ないのが現実です。ただし、関連する概念として<strong>「誘導的発見（Guided Discovery）」</strong>は認知行動療法の有効な要素として複数のメタ分析で支持されています。</p>
+      <p>Kazantzis et al.（2018）のメタ分析では、CBTにおける誘導的発見の活用と治療成果の間に有意な正の関連が示されています。また教育分野では、「発見学習（Discovery Learning）」の効果が確認されており、ソクラテス式問答との理論的接続は強固です。</p>
+      <div class="evidence-cite">Kazantzis, N., et al. (2018). Guided discovery in CBT. Cognitive Therapy and Research, 42(3), 314–323.</div>
+    </div>
+  </div>
+
+  <div class="divider"></div>
+
+  <!-- SECTION 3: なぜ機能するか -->
+  <div class="section" id="mechanism">
+    <div class="section-label">
+      <div class="num">3</div>
+      機能する理由
+    </div>
+    <h2>「問い」が「説明」より深く届く心理的メカニズム</h2>
+
+    <p>「答えを教える」より「問いかける」方が、なぜ理解の定着と行動変容に有効なのか。複数の心理学的根拠があります。</p>
+
+    <div class="mechanism-flow">
+      <div class="mechanism-step">
+        <div class="mstep-left">
+          <div class="mstep-icon"><i class="fa-solid fa-brain"></i></div>
+          <div class="mstep-line"></div>
+        </div>
+        <div class="mstep-content">
+          <div class="mstep-tag">認知心理学</div>
+          <h4>精緻化処理（Elaborative Interrogation）</h4>
+          <p>「なぜ？」「どのように？」という問いへの回答を試みる過程で、人は既存の記憶と新情報を結びつけます。これを<strong>精緻化処理</strong>と呼び、受動的な説明を聞くより深い記憶痕跡が残ることが知られています（Pressley et al., 1992）。支援者に答えを言われた場合、利用者は「聞く」だけでよく、この精緻化が起きません。</p>
+        </div>
+      </div>
+
+      <div class="mechanism-step">
+        <div class="mstep-left">
+          <div class="mstep-icon"><i class="fa-solid fa-seedling"></i></div>
+          <div class="mstep-line"></div>
+        </div>
+        <div class="mstep-content">
+          <div class="mstep-tag">自己決定理論（SDT）</div>
+          <h4>自律性の欲求と内発的動機づけ</h4>
+          <p>Deci & Ryan（2000）の自己決定理論は、人には<strong>自律性（autonomy）・有能感（competence）・関係性（relatedness）</strong>という3つの基本的欲求があることを示しています。支援者が答えを与え続ける関係は、自律性を阻害し、外発的動機づけを強化します。問いを通じて「自分で考えた」体験が積み重なることで、内発的動機づけが育ちます。</p>
+        </div>
+      </div>
+
+      <div class="mechanism-step">
+        <div class="mstep-left">
+          <div class="mstep-icon"><i class="fa-solid fa-magnifying-glass"></i></div>
+          <div class="mstep-line"></div>
+        </div>
+        <div class="mstep-content">
+          <div class="mstep-tag">CBT・メタ認知</div>
+          <h4>前提の検証とメタ認知の促進</h4>
+          <p>私たちは多くの場合、自分の思考の「前提」に気づいていません。「仕事は続けなければならない」「迷惑をかけてはいけない」といった前提（スキーマ）は、問われることではじめて意識化されます。CBTにおける<strong>ソクラテス的対話（Socratic Dialogue）</strong>は、認知の歪みを直接指摘するのではなく、問いを通じてクライアント自身が気づくよう促します（Beck, 1979; Padesky, 1993）。</p>
+        </div>
+      </div>
+
+      <div class="mechanism-step">
+        <div class="mstep-left">
+          <div class="mstep-icon"><i class="fa-solid fa-shield-halved"></i></div>
+          <div class="mstep-line"></div>
+        </div>
+        <div class="mstep-content">
+          <div class="mstep-tag">動機づけ面接（MI）</div>
+          <h4>抵抗（アンビバレンス）を生まない</h4>
+          <p>人は他者から「こうすべきだ」と言われると、心理的リアクタンス（反発）が起きやすくなります（Brehm, 1966）。一方、問いによって自分自身が「こうした方がいいかもしれない」と気づいた場合、それは外部からの押しつけではなく<strong>自らの内から来た気づき</strong>です。動機づけ面接の核心もここにあります（Miller & Rollnick, 2013）。</p>
+        </div>
+      </div>
+
+      <div class="mechanism-step">
+        <div class="mstep-left">
+          <div class="mstep-icon"><i class="fa-solid fa-users"></i></div>
+        </div>
+        <div class="mstep-content">
+          <div class="mstep-tag">関係性・同盟</div>
+          <h4>対等な関係性が治療同盟を強める</h4>
+          <p>支援者が「答えを知っている専門家」として一方的に教える関係より、「一緒に考えるパートナー」としての関係性の方が、治療同盟（therapeutic alliance）が強まることが示されています（Horvath & Symonds, 1991）。良い問いは、この対等な関係を実現するための手段でもあります。</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="sdt-grid">
+      <div class="sdt-card">
+        <div class="sdt-icon"><i class="fa-solid fa-person-walking"></i></div>
+        <h4>自律性</h4>
+        <p>自分で選び、自分で考えた感覚</p>
+      </div>
+      <div class="sdt-card">
+        <div class="sdt-icon"><i class="fa-solid fa-star"></i></div>
+        <h4>有能感</h4>
+        <p>「自分で気づけた」という体験</p>
+      </div>
+      <div class="sdt-card">
+        <div class="sdt-icon"><i class="fa-solid fa-handshake"></i></div>
+        <h4>関係性</h4>
+        <p>共に考える対等なパートナー</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="divider"></div>
+
+  <!-- SECTION 4: 6類型 -->
+  <div class="section" id="types">
+    <div class="section-label">
+      <div class="num">4</div>
+      6つの質問類型
+    </div>
+    <h2>Paul & Elderによる体系：目的別に問いを使い分ける</h2>
+
+    <p>教育学者Richard PaulとLinda Elderは、ソクラテス式の問いを6つの類型に整理しました（2006）。これは「どんな問いをすればよいか分からない」という実践家の困難に応えるための道具箱です。</p>
+    <p style="font-size:13px; color: var(--text-muted);">各カードをクリックすると、就労移行支援での具体的な問いの例が展開されます。</p>
+
+    <div class="types-grid">
+
+      <div class="type-card" onclick="toggleType(this)">
+        <div class="type-num">Type 01</div>
+        <h4><i class="fa-solid fa-magnifying-glass" style="color:var(--teal);margin-right:6px;"></i>明確化の問い</h4>
+        <div class="type-purpose">「何を言っているのか」を明確にする。曖昧な言葉や概念を具体化させる問い。</div>
+        <div class="expand-hint"><i class="fa-solid fa-chevron-down"></i></div>
+        <div class="type-examples">
+          <div class="example-q">「『人と合わない』とおっしゃっているのは、具体的にどういう場面のことですか？」</div>
+          <div class="example-q">「『うまくやりたい』というのは、どんな状態になることを指していますか？」</div>
+          <div class="example-q">「今おっしゃった『プレッシャー』というのを、もう少し言葉にするとどうなりますか？」</div>
+        </div>
+      </div>
+
+      <div class="type-card" onclick="toggleType(this)">
+        <div class="type-num">Type 02</div>
+        <h4><i class="fa-solid fa-circle-question" style="color:var(--teal);margin-right:6px;"></i>前提を探る問い</h4>
+        <div class="type-purpose">「なぜそう思っているのか」という根拠・前提に気づかせる問い。</div>
+        <div class="expand-hint"></div>
+        <div class="type-examples">
+          <div class="example-q">「『続けなければならない』という気持ちは、どこからきていると思いますか？」</div>
+          <div class="example-q">「それを『失敗』と感じているのはなぜだと思いますか？」</div>
+          <div class="example-q">「その考えが正しいとしたら、どんなことが前提になっていますか？」</div>
+        </div>
+      </div>
+
+      <div class="type-card" onclick="toggleType(this)">
+        <div class="type-num">Type 03</div>
+        <h4><i class="fa-solid fa-file-lines" style="color:var(--teal);margin-right:6px;"></i>根拠・証拠の問い</h4>
+        <div class="type-purpose">「その考えを支える根拠は何か」を検討させる問い。</div>
+        <div class="expand-hint"></div>
+        <div class="type-examples">
+          <div class="example-q">「『自分には無理』と感じているのですが、そう思う根拠はどんなことですか？」</div>
+          <div class="example-q">「これまでうまくいったことは何かありましたか？」</div>
+          <div class="example-q">「逆に、それが難しくなかった場面はありましたか？」</div>
+        </div>
+      </div>
+
+      <div class="type-card" onclick="toggleType(this)">
+        <div class="type-num">Type 04</div>
+        <h4><i class="fa-solid fa-arrows-turn-right" style="color:var(--teal);margin-right:6px;"></i>視点・観点の問い</h4>
+        <div class="type-purpose">「別の角度から見るとどうか」と、異なる視点を促す問い。</div>
+        <div class="expand-hint"></div>
+        <div class="type-examples">
+          <div class="example-q">「もし友人が同じ状況にいたとしたら、あなたはどう声をかけますか？」</div>
+          <div class="example-q">「5年後の自分が今の自分を見たら、どう思うでしょうか？」</div>
+          <div class="example-q">「上司の立場から見ると、この状況はどう見えているでしょうか？」</div>
+        </div>
+      </div>
+
+      <div class="type-card" onclick="toggleType(this)">
+        <div class="type-num">Type 05</div>
+        <h4><i class="fa-solid fa-link" style="color:var(--teal);margin-right:6px;"></i>含意・結果の問い</h4>
+        <div class="type-purpose">「その考えを続けるとどうなるか」、論理的帰結を考えさせる問い。</div>
+        <div class="expand-hint"></div>
+        <div class="type-examples">
+          <div class="example-q">「もし今のままの状態が続くとしたら、どうなっていくと思いますか？」</div>
+          <div class="example-q">「それが実現したとすると、次に何が変わりますか？」</div>
+          <div class="example-q">「この選択をしないとしたら、どんな影響がありますか？」</div>
+        </div>
+      </div>
+
+      <div class="type-card" onclick="toggleType(this)">
+        <div class="type-num">Type 06</div>
+        <h4><i class="fa-solid fa-rotate" style="color:var(--teal);margin-right:6px;"></i>問い自体への問い</h4>
+        <div class="type-purpose">「なぜその問いが大事なのか」「私はなぜそれを問うているのか」を問う、メタレベルの問い。</div>
+        <div class="expand-hint"></div>
+        <div class="type-examples">
+          <div class="example-q">「今日一番話したいことは何でしょうか？」</div>
+          <div class="example-q">「この面談で、どんなことが分かるといいですか？」</div>
+          <div class="example-q">「今の問いは、あなたにとってどう感じましたか？」</div>
+        </div>
+      </div>
+
+    </div>
+
+    <div class="card card-amber">
+      <strong>実践上の注意：</strong>6類型は「全て使う」必要はありません。一度の面談で1〜2類型を深く使うだけで十分な効果があります。「今どの類型の問いをしているか」を意識するだけでも、問いの質が向上します。
+    </div>
+  </div>
+
+  <div class="divider"></div>
+
+  <!-- SECTION 5: 対話フロー -->
+  <div class="section" id="flow">
+    <div class="section-label">
+      <div class="num">5</div>
+      対話の実際の流れ
+    </div>
+    <h2>問いはどのように積み重なるのか</h2>
+
+    <p>ソクラテス式の対話は「一問一答」ではありません。問いへの答えに、さらに問いを返す。その積み重なりによって、利用者が自らの思考の地図を描いていくプロセスです。</p>
+
+    <div class="dialogue-flow">
+      <div class="dialogue-header">対話の流れ：「頑張れない自分が嫌い」から始まるセッション</div>
+      <div class="dialogue-steps">
+
+        <div class="dialogue-step">
+          <div class="dstep-icon a"><i class="fa-solid fa-user"></i></div>
+          <div class="dstep-content">
+            <div class="dstep-role">利用者</div>
+            <div class="dstep-text">「最近、何もやる気が出なくて。頑張れない自分が嫌いで…」</div>
+          </div>
+        </div>
+
+        <div class="dialogue-step">
+          <div class="dstep-icon q"><i class="fa-solid fa-comment-dots"></i></div>
+          <div class="dstep-content">
+            <div class="dstep-role">スタッフ</div>
+            <div class="dstep-text">「『頑張れない』というのは、具体的にどんな状況のことを指していますか？」</div>
+            <div class="dstep-type-badge">Type 01：明確化</div>
+          </div>
+        </div>
+
+        <div class="dialogue-step">
+          <div class="dstep-icon a"><i class="fa-solid fa-user"></i></div>
+          <div class="dstep-content">
+            <div class="dstep-role">利用者</div>
+            <div class="dstep-text">「朝、起きられないし、訓練に来るのも億劫で…でも来ないのもダメだと思って。」</div>
+          </div>
+        </div>
+
+        <div class="dialogue-step">
+          <div class="dstep-icon q"><i class="fa-solid fa-comment-dots"></i></div>
+          <div class="dstep-content">
+            <div class="dstep-role">スタッフ</div>
+            <div class="dstep-text">「『来ないのはダメ』という気持ち、それはどこからきていると思いますか？」</div>
+            <div class="dstep-type-badge">Type 02：前提を探る</div>
+          </div>
+        </div>
+
+        <div class="dialogue-step">
+          <div class="dstep-icon a"><i class="fa-solid fa-user"></i></div>
+          <div class="dstep-content">
+            <div class="dstep-role">利用者</div>
+            <div class="dstep-text">「休んだら、またどんどん来られなくなる気がして。昔もそうだったから。」</div>
+          </div>
+        </div>
+
+        <div class="dialogue-step">
+          <div class="dstep-icon q"><i class="fa-solid fa-comment-dots"></i></div>
+          <div class="dstep-content">
+            <div class="dstep-role">スタッフ</div>
+            <div class="dstep-text">「『昔もそうだった』とのことですが、今回と似ているところ・違うところはありますか？」</div>
+            <div class="dstep-type-badge">Type 03：根拠・証拠</div>
+          </div>
+        </div>
+
+        <div class="dialogue-step">
+          <div class="dstep-icon a"><i class="fa-solid fa-user"></i></div>
+          <div class="dstep-content">
+            <div class="dstep-role">利用者</div>
+            <div class="dstep-text">「うーん…今回は、来たいという気持ちは一応あります。前は全くなかったので。」</div>
+          </div>
+        </div>
+
+        <div class="dialogue-step">
+          <div class="dstep-icon q"><i class="fa-solid fa-comment-dots"></i></div>
+          <div class="dstep-content">
+            <div class="dstep-role">スタッフ</div>
+            <div class="dstep-text">「『来たい気持ちはある』という状態を、どうやって大事にしていくことができそうですか？」</div>
+            <div class="dstep-type-badge">Type 05：含意・結果</div>
+            <div class="dstep-note">→ 利用者が自分のリソース（来たい気持ち）に気づき、それを活かす方法を自分で考え始める</div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <div class="card">
+      <h3 style="font-family:'Noto Serif JP',serif; font-size:16px; margin-bottom:12px; color:var(--ink);">重要な技術：「沈黙を待つ」</h3>
+      <p>問いを投げかけた後、利用者が考えている沈黙をすぐに埋めようとしないことが重要です。Rowe（1986）の研究によれば、教師が生徒の回答を待つ時間（wait time）は平均1秒未満であり、それを3秒以上に延ばすだけで、回答の長さ・質・自発的発言が有意に改善しました。支援面談でも同様に、問いを投げかけた後の沈黙を意識的に保つことが、思考を深める機会を生みます。</p>
+    </div>
+  </div>
+
+  <div class="divider"></div>
+
+  <!-- SECTION 6: CBTとの接続 -->
+  <div class="section" id="cbt">
+    <div class="section-label">
+      <div class="num">6</div>
+      理論的背景
+    </div>
+    <h2>CBT・動機づけ面接との接続</h2>
+
+    <p>ソクラテス式質問法は孤立した技法ではなく、現代の主要な支援理論の中核に組み込まれています。</p>
+
+    <div class="card" style="margin:24px 0;">
+      <h3 style="font-family:'Noto Serif JP',serif; font-size:16px; margin-bottom:16px; color:var(--indigo);">認知行動療法（CBT）における位置づけ</h3>
+      <div class="integration-row">
+        <div class="int-card">
+          <h4>自動思考の同定</h4>
+          <p>「そのとき、頭にどんな考えが浮かんでいましたか？」</p>
+        </div>
+        <div class="int-arrow"><i class="fa-solid fa-arrow-right"></i></div>
+        <div class="int-card highlight">
+          <h4>ソクラテス的問いによる検証</h4>
+          <p>「その考えを支持する証拠と、反証は何がありますか？」</p>
+        </div>
+      </div>
+      <div class="integration-row" style="margin-top:12px;">
+        <div class="int-card highlight">
+          <h4>ソクラテス的問いによる検証</h4>
+          <p>誘導的発見（Guided Discovery）として機能</p>
+        </div>
+        <div class="int-arrow"><i class="fa-solid fa-arrow-right"></i></div>
+        <div class="int-card">
+          <h4>認知の修正</h4>
+          <p>クライアント自身が新しい見方に到達する</p>
+        </div>
+      </div>
+      <p style="margin-top:16px; font-size:13px; color:var(--text-muted);">CBTの創始者Aaron Beckは、セラピストが正しい考えを「教える」のではなく、クライアント自身が新しい視点に「気づく」よう促すことを重視しました。これを<strong>誘導的発見（Guided Discovery）</strong>と呼び、ソクラテス式問答は中心的役割を担います。</p>
+    </div>
+
+    <div class="card" style="margin:24px 0;">
+      <h3 style="font-family:'Noto Serif JP',serif; font-size:16px; margin-bottom:16px; color:var(--indigo);">動機づけ面接（MI）との親和性</h3>
+      <table class="compare-table">
+        <thead>
+          <tr>
+            <th>動機づけ面接の原則</th>
+            <th>ソクラテス式質問法との接続</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>開かれた質問（Open Questions）</td>
+            <td class="good-cell">問いの出発点はすべて開かれた質問</td>
+          </tr>
+          <tr>
+            <td>是認（Affirmation）</td>
+            <td>考える過程をそのまま肯定する</td>
+          </tr>
+          <tr>
+            <td>聞き返し（Reflection）</td>
+            <td>答えを反映して次の問いに繋げる</td>
+          </tr>
+          <tr>
+            <td>変化チョーク（Change Talk）の引き出し</td>
+            <td class="good-cell">前提・含意の問いがチェンジトークを引き出す</td>
+          </tr>
+          <tr>
+            <td>自律性の尊重</td>
+            <td class="good-cell">答えを言わず、本人の気づきを待つ姿勢と一致</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="card card-teal">
+      <strong>就労移行支援との接点：</strong>「デマンド（本人が口頭で表明している希望）」と「ニーズ（客観的に必要とされていること）」の乖離を探るプロセスにも、ソクラテス式の問いは有効です。本人の発言を入り口に、問いを重ねることで、本人自身が自分のニーズに気づいていくプロセスを支援できます。
+    </div>
+  </div>
+
+  <div class="divider"></div>
+
+  <!-- SECTION 7: 就労移行での活用 -->
+  <div class="section" id="practice">
+    <div class="section-label">
+      <div class="num">7</div>
+      就労移行支援での具体的活用
+    </div>
+    <h2>どの場面で、どう使うか</h2>
+
+    <p>就労支援の実践に即した活用シーンを整理します。各シーンをクリックして展開してください。</p>
+
+    <div class="scene-accordion">
+
+      <div class="scene-item">
+        <div class="scene-header" onclick="toggleScene(this.parentElement)">
+          <div class="scene-icon"><i class="fa-solid fa-person-rays"></i></div>
+          <div class="scene-title-block">
+            <div class="scene-title">過去の経験を振り返る面談</div>
+            <div class="scene-subtitle">これまでの体験から自分の特性・傾向への気づきを引き出す</div>
+          </div>
+          <i class="fa-solid fa-chevron-down scene-chevron"></i>
+        </div>
+        <div class="scene-body">
+          <div class="context">場面：過去の学校・アルバイト・仕事などの経験を振り返る面談。「自分の強みが分からない」という利用者と、過去の具体的なエピソードを辿りながら対話している。</div>
+          <div class="scene-chat">
+            <div class="scene-bubble staff"><span class="qtype">明確化の問い</span>「今まで生きてきて、『これは比較的うまくできたな』と感じたことはありますか？仕事でなくても構いません。」</div>
+            <div class="scene-bubble client">「うーん…細かい作業は続けられます。工作とか、パソコンで表を整えるとか。」</div>
+            <div class="scene-bubble staff"><span class="qtype">前提を探る問い</span>「その『細かい作業が続けられる』というのは、なぜできていると思いますか？」</div>
+            <div class="scene-bubble client">「正確にやらないと気になってしまうからかな…でもそれって、こだわりが強すぎるってことですよね？」</div>
+            <div class="scene-bubble staff"><span class="qtype">視点の問い</span>「同じ特徴を、職場の品質管理担当者の目線から見たら、どう見えますか？」</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="scene-item">
+        <div class="scene-header" onclick="toggleScene(this.parentElement)">
+          <div class="scene-icon"><i class="fa-solid fa-fire-flame-curved"></i></div>
+          <div class="scene-title-block">
+            <div class="scene-title">就職活動の意欲が下がっているとき</div>
+            <div class="scene-subtitle">「どうせ無理」という思考に働きかける</div>
+          </div>
+          <i class="fa-solid fa-chevron-down scene-chevron"></i>
+        </div>
+        <div class="scene-body">
+          <div class="context">場面：複数の応募で書類選考が通らず、「もう就職できない気がする」と話す利用者。</div>
+          <div class="scene-chat">
+            <div class="scene-bubble staff"><span class="qtype">根拠・証拠の問い</span>「書類で通らないことが続いているんですね。『就職できない』という気持ち、どんな根拠からきていると思いますか？」</div>
+            <div class="scene-bubble client">「4社連続で落ちたので…もう向いていないんじゃないかと。」</div>
+            <div class="scene-bubble staff"><span class="qtype">根拠・反証の問い</span>「4社落ちたことは事実ですね。一方で、面接まで進めた経験はありますか？または、他の方の就職活動でどのくらい時間がかかるか、知っていますか？」</div>
+            <div class="scene-bubble client">「あ、面接は1社ありました。平均で30〜40社応募すると聞いたことがあります。」</div>
+            <div class="scene-bubble staff"><span class="qtype">含意の問い</span>「それを踏まえると、今の状況はどう見えますか？」</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="scene-item">
+        <div class="scene-header" onclick="toggleScene(this.parentElement)">
+          <div class="scene-icon"><i class="fa-solid fa-handshake-angle"></i></div>
+          <div class="scene-title-block">
+            <div class="scene-title">ニーズとデマンドの乖離を探るとき</div>
+            <div class="scene-subtitle">本人の言葉の奥にあるものを丁寧に引き出す</div>
+          </div>
+          <i class="fa-solid fa-chevron-down scene-chevron"></i>
+        </div>
+        <div class="scene-body">
+          <div class="context">場面：「早く就職したい（デマンド）」と繰り返す利用者。訓練開始から2ヶ月で、スタッフはまだ準備段階にあると見ている。</div>
+          <div class="scene-chat">
+            <div class="scene-bubble staff"><span class="qtype">明確化の問い</span>「早く就職したいとのこと、それはどれくらい早くというイメージですか？」</div>
+            <div class="scene-bubble client">「できれば1ヶ月以内に。」</div>
+            <div class="scene-bubble staff"><span class="qtype">前提を探る問い</span>「1ヶ月という気持ちになっているのは、何か事情や理由がありますか？」</div>
+            <div class="scene-bubble client">「親に心配かけているし、お金も…早く自立しなければという感じで。」</div>
+            <div class="scene-bubble staff"><span class="qtype">含意の問い</span>「今の状態で就職した場合と、もう少し準備してから就職した場合、それぞれどんな未来が想像できますか？」</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="scene-item">
+        <div class="scene-header" onclick="toggleScene(this.parentElement)">
+          <div class="scene-icon"><i class="fa-solid fa-rotate-left"></i></div>
+          <div class="scene-title-block">
+            <div class="scene-title">職場で同じ問題を繰り返しているとき</div>
+            <div class="scene-subtitle">パターンへの気づきを本人自身が得るよう促す</div>
+          </div>
+          <i class="fa-solid fa-chevron-down scene-chevron"></i>
+        </div>
+        <div class="scene-body">
+          <div class="context">場面：インターン先で「また上司に怒られた」と落ち込む利用者。以前も同様のエピソードがあった。</div>
+          <div class="scene-chat">
+            <div class="scene-bubble staff"><span class="qtype">明確化の問い</span>「今日はどんな状況で怒られたと感じましたか？」</div>
+            <div class="scene-bubble client">「確認せずに進めたら違うやり方だったみたいで…」</div>
+            <div class="scene-bubble staff"><span class="qtype">根拠・パターンの問い</span>「似たようなことが以前にもあったと思うのですが、それと今回、共通していることはありますか？」</div>
+            <div class="scene-bubble client">「…確認しないで進めてしまうこと、ですかね。分からなくても聞けないんです。」</div>
+            <div class="scene-bubble staff"><span class="qtype">前提を探る問い</span>「聞けないというのは、何か理由がありますか？」</div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <div class="divider"></div>
+
+  <!-- SECTION 8: 限界と注意点 -->
+  <div class="section" id="caution">
+    <div class="section-label">
+      <div class="num">8</div>
+      批判的視点
+    </div>
+    <h2>限界と注意点：万能ではない</h2>
+
+    <p>ソクラテス式質問法は強力なツールですが、適切でない状況や使い方を誤ると支援の障壁になります。以下は実践上の重要な注意点です。</p>
+
+    <div class="warning-grid">
+
+      <div class="warning-card">
+        <div class="w-icon"><i class="fa-solid fa-scale-unbalanced"></i></div>
+        <h4>権力勾配の問題</h4>
+        <p>支援者が「正しい答えを知っていて、利用者を誘導している」場合、それは本来のソクラテス式ではなく「偽ソクラテス的問答」です。これは、支援者の見立てに誘導するためのツールになり得ます。問いは「利用者の理解を深めるため」であり、「スタッフの答えに誘導するため」であってはなりません。</p>
+      </div>
+
+      <div class="warning-card">
+        <div class="w-icon"><i class="fa-solid fa-bolt"></i></div>
+        <h4>認知負荷の問題</h4>
+        <p>発達障害・精神障害のある方の中には、抽象的な問いの処理に認知負荷が高くかかる場合があります。「なぜ？」「どう思う？」という問いが、責められているように感じられたり、答えられないことで自己効力感を低下させる場合があります。具体的・閉じた問いの方が有効なケースもあります。</p>
+      </div>
+
+      <div class="warning-card">
+        <div class="w-icon"><i class="fa-solid fa-triangle-exclamation"></i></div>
+        <h4>危機状況では不適切</h4>
+        <p>自傷・希死念慮・急性の精神症状など、安全に関わる危機状況では、ソクラテス式の問いより、明確な情報提供と安全確認が優先されます。問いを重ねることが、かえって混乱を招く場合があります。</p>
+      </div>
+
+      <div class="warning-card">
+        <div class="w-icon"><i class="fa-solid fa-globe"></i></div>
+        <h4>文化的文脈の限界</h4>
+        <p>ソクラテス式の問答は、欧米的な論理的討論の文化を前提としている側面があります。「問いに答える」ことへの心理的抵抗、「沈黙＝不快」の解釈、直接的な自己開示の困難など、文化的・個人的差異に配慮が必要です。</p>
+      </div>
+
+      <div class="warning-card">
+        <div class="w-icon"><i class="fa-solid fa-clock"></i></div>
+        <h4>時間コストと文脈</h4>
+        <p>ソクラテス式の対話は時間がかかります。短時間の相談対応や事務的な手続きの説明には不向きです。「今この場面で問いを使うことが適切か」を判断する文脈読みが必要です。</p>
+      </div>
+
+      <div class="warning-card">
+        <div class="w-icon"><i class="fa-solid fa-eye-slash"></i></div>
+        <h4>エビデンスの限界</h4>
+        <p>「ソクラテス式質問法」それ自体を検証したRCTは限られています。効果の根拠の多くは誘導的発見（CBT内）や動機づけ面接の研究から類推されます。手法の有効性を過大に語ることには注意が必要です。</p>
+      </div>
+
+    </div>
+
+    <div class="card card-teal" style="margin-top:8px;">
+      <h3 style="font-family:'Noto Serif JP',serif; font-size:16px; margin-bottom:12px; color:var(--teal);">使い分けの目安</h3>
+      <table class="compare-table">
+        <thead>
+          <tr>
+            <th>状況</th>
+            <th>ソクラテス式が有効</th>
+            <th>別のアプローチを検討</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>安全・危機状況</td>
+            <td class="bad-cell">✗</td>
+            <td>直接的な安全確認・情報提供</td>
+          </tr>
+          <tr>
+            <td>自己理解の深化</td>
+            <td class="good-cell">✓ 特に有効</td>
+            <td>—</td>
+          </tr>
+          <tr>
+            <td>認知の歪みへの気づき</td>
+            <td class="good-cell">✓ 有効</td>
+            <td>—</td>
+          </tr>
+          <tr>
+            <td>具体的手続きの説明</td>
+            <td class="bad-cell">✗</td>
+            <td>直接的な情報提供</td>
+          </tr>
+          <tr>
+            <td>変化への動機づけ</td>
+            <td class="good-cell">✓ 有効</td>
+            <td>—</td>
+          </tr>
+          <tr>
+            <td>認知負荷が高い方</td>
+            <td>△ 問いを具体化・単純化</td>
+            <td>行動的アプローチも検討</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="divider"></div>
+
+  <!-- SECTION: まとめ -->
+  <div class="section">
+    <div class="section-label">
+      <div class="num">9</div>
+      まとめ
+    </div>
+    <h2>支援者が「知らない」でいる勇気</h2>
+
+    <div class="def-box">
+      <div class="def-text">ソクラテス式質問法の核心は、<br>支援者が「答えを知っている」という立場を<br>一時的に手放す勇気にある。<br><br>最も深い理解は、与えられた知識ではなく、<br>自ら辿り着いた気づきから生まれる。</div>
+    </div>
+
+    <div class="principle-list">
+      <div class="principle-item">
+        <div class="pi-icon"><i class="fa-solid fa-1"></i></div>
+        <div class="pi-text"><strong>問いは「引き出す」ための道具</strong>であり、「誘導する」ための道具ではない。</div>
+      </div>
+      <div class="principle-item">
+        <div class="pi-icon"><i class="fa-solid fa-2"></i></div>
+        <div class="pi-text"><strong>利用者の言葉を入り口に</strong>、明確化→前提→根拠→視点の順に深めていく。</div>
+      </div>
+      <div class="principle-item">
+        <div class="pi-icon"><i class="fa-solid fa-3"></i></div>
+        <div class="pi-text"><strong>沈黙を待つ</strong>。7〜10秒は利用者が考えている時間であり、埋める必要はない。</div>
+      </div>
+      <div class="principle-item">
+        <div class="pi-icon"><i class="fa-solid fa-4"></i></div>
+        <div class="pi-text"><strong>全場面で使う必要はない</strong>。危機介入・事務的説明には不向き。文脈を読む判断が重要。</div>
+      </div>
+      <div class="principle-item">
+        <div class="pi-icon"><i class="fa-solid fa-5"></i></div>
+        <div class="pi-text"><strong>権力勾配に自覚的に</strong>。「誰のための問いか」を常に自問し続ける姿勢が必要。</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- REFS -->
+  <div class="refs-section" id="refs">
+    <h3><i class="fa-solid fa-book" style="color:var(--teal-light);margin-right:10px;"></i>参考文献・情報源</h3>
+
+    <div class="ref-item">
+      <div class="ref-num">[1]</div>
+      <div class="ref-content">
+        <p>Paul, R., & Elder, L. (2006). <em>The Thinker's Guide to the Art of Socratic Questioning.</em> Foundation for Critical Thinking.</p>
+        <a href="https://www.criticalthinking.org/pages/the-art-of-socratic-questioning/478" target="_blank">criticalthinking.org → Socratic Questioning</a>
+      </div>
+    </div>
+
+    <div class="ref-item">
+      <div class="ref-num">[2]</div>
+      <div class="ref-content">
+        <p>Beck, A. T. (1979). <em>Cognitive Therapy of Depression.</em> Guilford Press. ／ Padesky, C. A. (1993). Socratic Questioning: Changing Minds or Guiding Discovery? <em>European Congress of Behavioural and Cognitive Therapies.</em></p>
+        <a href="https://www.padesky.com/clinical-corner/publications/" target="_blank">padesky.com → Publications（Padesky論文一覧）</a>
+      </div>
+    </div>
+
+    <div class="ref-item">
+      <div class="ref-num">[3]</div>
+      <div class="ref-content">
+        <p>Kazantzis, N., Luong, H. K., Usatoff, A. S., Impala, T., Yew, R. Y., & Hofmann, S. G. (2018). The processes of cognitive behavioral therapy: A review of meta-analyses. <em>Cognitive Therapy and Research, 42</em>(4), 349–357.</p>
+        <a href="https://link.springer.com/article/10.1007/s10608-018-9920-y" target="_blank">Springer → Cognitive Therapy and Research（DOI:10.1007/s10608-018-9920-y）</a>
+      </div>
+    </div>
+
+    <div class="ref-item">
+      <div class="ref-num">[4]</div>
+      <div class="ref-content">
+        <p>Deci, E. L., & Ryan, R. M. (2000). The "what" and "why" of goal pursuits: Human needs and the self-determination of behavior. <em>Psychological Inquiry, 11</em>(4), 227–268.</p>
+        <a href="https://selfdeterminationtheory.org/SDT/documents/2000_DeciRyan_PIWhatWhy.pdf" target="_blank">selfdeterminationtheory.org → 論文PDF（公式サイト）</a>
+      </div>
+    </div>
+
+    <div class="ref-item">
+      <div class="ref-num">[5]</div>
+      <div class="ref-content">
+        <p>Miller, W. R., & Rollnick, S. (2013). <em>Motivational Interviewing: Helping People Change</em> (3rd ed.). Guilford Press.</p>
+        <a href="https://www.guilford.com/books/Motivational-Interviewing/Miller-Rollnick/9781609182274" target="_blank">guilford.com → 動機づけ面接 第3版</a>
+      </div>
+    </div>
+
+    <div class="ref-item">
+      <div class="ref-num">[6]</div>
+      <div class="ref-content">
+        <p>Pressley, M., et al. (1992). Elaborative interrogation and prior knowledge. <em>Contemporary Educational Psychology, 17</em>(3), 253–268. ／ Rowe, M. B. (1986). Wait time: Slowing down may be a way of speeding up. <em>Journal of Teacher Education, 37</em>(1), 43–50.</p>
+        <a href="https://journals.sagepub.com/doi/10.1177/002248718603700110" target="_blank">SAGE Journals → Rowe (1986) Wait time（DOI）</a>
+      </div>
+    </div>
+
+    <div class="ref-item">
+      <div class="ref-num">[7]</div>
+      <div class="ref-content">
+        <p>Horvath, A. O., & Symonds, B. D. (1991). Relation between working alliance and outcome in psychotherapy: A meta-analysis. <em>Journal of Counseling Psychology, 38</em>(2), 139–149.</p>
+        <a href="https://psycnet.apa.org/doi/10.1037/0022-0167.38.2.139" target="_blank">APA PsycNet → Horvath & Symonds (1991)</a>
+      </div>
+    </div>
+
+    <div class="ref-item">
+      <div class="ref-num">[8]</div>
+      <div class="ref-content">
+        <p>Brehm, J. W. (1966). <em>A Theory of Psychological Reactance.</em> Academic Press. ／ 心理的リアクタンスと支援実践の関係については：Fogarty, J. S. (1997). Reactance theory and patient noncompliance. <em>Social Science & Medicine, 45</em>(8), 1277–1288.</p>
+        <a href="https://www.sciencedirect.com/science/article/pii/S0277953697000252" target="_blank">ScienceDirect → Fogarty (1997) リアクタンスと患者</a>
+      </div>
+    </div>
+
+    <div class="page-credit">作成：岡村雄一郎 ｜ 教育資料</div>
+  </div>
+
+</div><!-- end page-wrapper -->
+
+<script>
+// Progress bar
+window.addEventListener('scroll', () => {
+  const scrollTop = document.documentElement.scrollTop;
+  const docHeight = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+  const pct = (scrollTop / docHeight) * 100;
+  document.getElementById('progress-bar').style.width = pct + '%';
+});
+
+// Scroll animations
+const sections = document.querySelectorAll('.section');
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.classList.add('visible');
+    }
+  });
+}, { threshold: 0.05 });
+sections.forEach(s => observer.observe(s));
+
+// Nav active
+const navLinks = document.querySelectorAll('#sticky-nav .nav-links a');
+const sectionEls = document.querySelectorAll('[id]');
+window.addEventListener('scroll', () => {
+  let current = '';
+  sectionEls.forEach(s => {
+    if (s.getBoundingClientRect().top < 120) current = s.id;
+  });
+  navLinks.forEach(a => {
+    a.classList.remove('active');
+    if (a.getAttribute('href') === '#' + current) a.classList.add('active');
+  });
+});
+
+// Compare tabs
+function switchCompare(mode, btn) {
+  document.querySelectorAll('.compare-tab').forEach(t => {
+    t.classList.remove('active-bad', 'active-good');
+  });
+  document.querySelectorAll('.compare-panel').forEach(p => p.classList.remove('active'));
+
+  if (mode === 'bad') {
+    btn.classList.add('active-bad');
+    document.getElementById('panel-bad').classList.add('active');
+  } else {
+    btn.classList.add('active-good');
+    document.getElementById('panel-good').classList.add('active');
+  }
+}
+
+// Type card expand
+function toggleType(card) {
+  card.classList.toggle('expanded');
+}
+
+// Scene accordion
+function toggleScene(item) {
+  item.classList.toggle('open');
+}
+</script>
+<p style="margin:0;padding:20px 24px;background:#eff1f1;color:#2c3235;font:15px/1.9 'Hiragino Sans','Noto Sans JP',sans-serif;text-align:center;position:relative;z-index:1"><a href="/zukai/" style="color:#2f5d73;text-decoration:underline;text-underline-offset:4px">図解の一覧へ戻る</a></p></body>
+</html>

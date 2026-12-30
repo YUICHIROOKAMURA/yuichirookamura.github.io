@@ -1,0 +1,1476 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ニーチェと心理支援 - 視点変容の山道</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Helvetica Neue', Arial, 'Hiragino Kaku Gothic ProN', 'Hiragino Sans', Meiryo, sans-serif;
+            line-height: 1.8;
+            color: #2d3748;
+            background: linear-gradient(to bottom, #faf8f3 0%, #f7f5ef 100%);
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        /* ヘッダー */
+        header {
+            text-align: center;
+            padding: 60px 20px 40px;
+            background: linear-gradient(135deg, #1a365d 0%, #2d4a7c 100%);
+            color: white;
+            position: relative;
+            overflow: hidden;
+        }
+
+        header::before {
+            content: '⛰️';
+            position: absolute;
+            font-size: 200px;
+            opacity: 0.1;
+            top: -50px;
+            right: -30px;
+        }
+
+        h1 {
+            font-size: 2.5em;
+            margin-bottom: 15px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .subtitle {
+            font-size: 1.2em;
+            opacity: 0.9;
+            font-weight: 300;
+        }
+
+        /* プログレスバー */
+        .progress-container {
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            background: white;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        .progress-bar {
+            height: 6px;
+            background: linear-gradient(to right, #1a365d, #d4af37);
+            width: 0%;
+            transition: width 0.3s ease;
+        }
+
+        /* セクション共通 */
+        section {
+            background: white;
+            margin: 40px 0;
+            padding: 50px 40px;
+            border-radius: 12px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+            position: relative;
+        }
+
+        section::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 0;
+            width: 6px;
+            height: 100%;
+            border-radius: 12px 0 0 12px;
+        }
+
+        section.prologue::before { background: #d97706; }
+        section.chapter1::before { background: #1a365d; }
+        section.chapter2::before { background: #2f5233; }
+        section.chapter3::before { background: #d4af37; }
+        section.chapter4::before { background: #7c3aed; }
+        section.chapter5::before { background: #dc2626; }
+        section.epilogue::before { background: linear-gradient(to bottom, #1a365d, #d4af37); }
+
+        h2 {
+            font-size: 2em;
+            color: #1a365d;
+            margin-bottom: 30px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        h2 i {
+            color: #d4af37;
+        }
+
+        h3 {
+            font-size: 1.5em;
+            color: #2d4a7c;
+            margin: 40px 0 20px;
+            border-left: 4px solid #d4af37;
+            padding-left: 15px;
+        }
+
+        /* カード */
+        .card-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin: 30px 0;
+        }
+
+        .card {
+            background: #f8fafc;
+            padding: 25px;
+            border-radius: 10px;
+            border: 2px solid #e2e8f0;
+            transition: all 0.3s ease;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(26, 54, 93, 0.15);
+            border-color: #d4af37;
+        }
+
+        .card-icon {
+            font-size: 2.5em;
+            margin-bottom: 15px;
+            color: #d4af37;
+        }
+
+        .card-title {
+            font-size: 1.2em;
+            font-weight: 600;
+            color: #1a365d;
+            margin-bottom: 10px;
+        }
+
+        /* 対比表 */
+        .comparison {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            margin: 30px 0;
+        }
+
+        .comparison-side {
+            padding: 25px;
+            border-radius: 10px;
+        }
+
+        .comparison-old {
+            background: linear-gradient(135deg, #fee2e2 0%, #fecaca 100%);
+            border: 2px solid #ef4444;
+        }
+
+        .comparison-new {
+            background: linear-gradient(135deg, #d1fae5 0%, #a7f3d0 100%);
+            border: 2px solid #10b981;
+        }
+
+        .comparison-label {
+            font-weight: 600;
+            font-size: 1.1em;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .comparison-old .comparison-label {
+            color: #dc2626;
+        }
+
+        .comparison-new .comparison-label {
+            color: #059669;
+        }
+
+        /* フロー図 */
+        .flow {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+            margin: 30px 0;
+            padding: 30px;
+            background: #f1f5f9;
+            border-radius: 10px;
+        }
+
+        .flow-item {
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            border-left: 4px solid #d4af37;
+            position: relative;
+        }
+
+        .flow-item::after {
+            content: '↓';
+            position: absolute;
+            bottom: -25px;
+            left: 50%;
+            transform: translateX(-50%);
+            font-size: 1.5em;
+            color: #d4af37;
+        }
+
+        .flow-item:last-child::after {
+            content: '';
+        }
+
+        .flow-label {
+            font-size: 0.9em;
+            color: #64748b;
+            margin-bottom: 5px;
+        }
+
+        .flow-content {
+            font-weight: 600;
+            color: #1a365d;
+        }
+
+        /* 引用ボックス */
+        .quote {
+            background: linear-gradient(135deg, #ede9fe 0%, #ddd6fe 100%);
+            border-left: 6px solid #7c3aed;
+            padding: 25px 30px;
+            margin: 30px 0;
+            border-radius: 0 10px 10px 0;
+            font-style: italic;
+            position: relative;
+        }
+
+        .quote::before {
+            content: '"';
+            font-size: 4em;
+            position: absolute;
+            top: -10px;
+            left: 10px;
+            color: #7c3aed;
+            opacity: 0.3;
+        }
+
+        .quote-text {
+            font-size: 1.1em;
+            color: #5b21b6;
+            margin-bottom: 10px;
+        }
+
+        .quote-author {
+            text-align: right;
+            font-size: 0.9em;
+            color: #7c3aed;
+            font-weight: 600;
+        }
+
+        /* インタラクティブチェックリスト */
+        .checklist {
+            background: #fffbeb;
+            padding: 30px;
+            border-radius: 10px;
+            border: 2px solid #fbbf24;
+            margin: 30px 0;
+        }
+
+        .checklist-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 15px;
+            padding: 15px;
+            margin: 10px 0;
+            background: white;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .checklist-item:hover {
+            background: #fef3c7;
+        }
+
+        .checklist-item input[type="checkbox"] {
+            width: 20px;
+            height: 20px;
+            cursor: pointer;
+            margin-top: 3px;
+        }
+
+        .checklist-item label {
+            cursor: pointer;
+            flex: 1;
+        }
+
+        /* 警告ボックス */
+        .warning {
+            background: linear-gradient(135deg, #fef3c7 0%, #fde68a 100%);
+            border: 2px solid #f59e0b;
+            padding: 25px;
+            border-radius: 10px;
+            margin: 30px 0;
+        }
+
+        .warning-title {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-weight: 600;
+            color: #b45309;
+            margin-bottom: 15px;
+            font-size: 1.1em;
+        }
+
+        .warning-title i {
+            font-size: 1.3em;
+        }
+
+        /* 対話ボックス */
+        .dialogue {
+            margin: 30px 0;
+        }
+
+        .dialogue-bubble {
+            background: white;
+            padding: 20px 25px;
+            border-radius: 20px;
+            margin: 15px 0;
+            position: relative;
+            border: 2px solid #e2e8f0;
+            max-width: 80%;
+        }
+
+        .dialogue-supporter {
+            margin-left: auto;
+            background: linear-gradient(135deg, #dbeafe 0%, #bfdbfe 100%);
+            border-color: #3b82f6;
+        }
+
+        .dialogue-client {
+            margin-right: auto;
+            background: linear-gradient(135deg, #f3e8ff 0%, #e9d5ff 100%);
+            border-color: #a855f7;
+        }
+
+        .dialogue-label {
+            font-size: 0.85em;
+            font-weight: 600;
+            margin-bottom: 8px;
+            opacity: 0.8;
+        }
+
+        /* アクションカード */
+        .action-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 25px;
+            margin: 30px 0;
+        }
+
+        .action-card {
+            background: linear-gradient(135deg, #1a365d 0%, #2d4a7c 100%);
+            color: white;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 10px 30px rgba(26, 54, 93, 0.3);
+            transition: transform 0.3s ease;
+        }
+
+        .action-card:hover {
+            transform: translateY(-8px);
+        }
+
+        .action-number {
+            width: 50px;
+            height: 50px;
+            background: #d4af37;
+            color: #1a365d;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5em;
+            font-weight: 700;
+            margin-bottom: 20px;
+        }
+
+        .action-title {
+            font-size: 1.3em;
+            font-weight: 600;
+            margin-bottom: 15px;
+        }
+
+        .action-description {
+            line-height: 1.7;
+            opacity: 0.95;
+        }
+
+        /* リソースリンク */
+        .resources {
+            background: #f8fafc;
+            padding: 30px;
+            border-radius: 10px;
+            margin: 40px 0;
+        }
+
+        .resources h3 {
+            border-left-color: #1a365d;
+            color: #1a365d;
+        }
+
+        .resource-links {
+            display: grid;
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .resource-link {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            padding: 15px 20px;
+            background: white;
+            border-radius: 8px;
+            border: 2px solid #e2e8f0;
+            text-decoration: none;
+            color: #1a365d;
+            transition: all 0.3s ease;
+        }
+
+        .resource-link:hover {
+            border-color: #d4af37;
+            background: #fffbeb;
+            transform: translateX(5px);
+        }
+
+        .resource-link i {
+            font-size: 1.5em;
+            color: #d4af37;
+        }
+
+        /* フッター */
+        footer {
+            text-align: center;
+            padding: 40px 20px;
+            color: #64748b;
+            font-size: 0.9em;
+        }
+
+        /* レスポンシブ */
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 1.8em;
+            }
+
+            h2 {
+                font-size: 1.5em;
+            }
+
+            section {
+                padding: 30px 20px;
+            }
+
+            .comparison {
+                grid-template-columns: 1fr;
+            }
+
+            .dialogue-bubble {
+                max-width: 95%;
+            }
+
+            .action-cards {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* 印刷用 */
+        @media print {
+            body {
+                background: white;
+            }
+
+            section {
+                page-break-inside: avoid;
+                box-shadow: none;
+                border: 1px solid #e2e8f0;
+            }
+
+            .progress-container {
+                display: none;
+            }
+
+            .card:hover,
+            .action-card:hover,
+            .checklist-item:hover {
+                transform: none;
+            }
+        }
+
+        /* アニメーション */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .fade-in {
+            animation: fadeInUp 0.6s ease-out;
+        }
+
+        /* 循環図 */
+        .cycle {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 40px 0;
+            position: relative;
+            min-height: 300px;
+        }
+
+        .cycle-items {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 40px;
+            position: relative;
+        }
+
+        .cycle-item {
+            background: white;
+            padding: 25px;
+            border-radius: 12px;
+            border: 3px solid #d4af37;
+            text-align: center;
+            position: relative;
+        }
+
+        .cycle-arrow {
+            position: absolute;
+            font-size: 2em;
+            color: #d4af37;
+        }
+
+        .cycle-center {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            background: #1a365d;
+            color: white;
+            padding: 20px;
+            border-radius: 50%;
+            width: 120px;
+            height: 120px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            font-weight: 600;
+            box-shadow: 0 10px 30px rgba(26, 54, 93, 0.4);
+        }
+    </style>
+</head>
+<body>
+    <div class="progress-container">
+        <div class="progress-bar" id="progressBar"></div>
+    </div>
+
+    <header>
+        <h1><i class="fas fa-mountain"></i> ニーチェと心理支援</h1>
+        <p class="subtitle">視点変容の山道 - 支援者のための実存的アプローチ</p>
+    </header>
+
+    <div class="container">
+        <!-- プロローグ -->
+        <section class="prologue fade-in">
+            <h2><i class="fas fa-compass"></i> プロローグ：支援現場の3つの違和感</h2>
+            
+            <p style="font-size: 1.1em; margin-bottom: 30px;">
+                あなたは真摯に支援に取り組んでいる。でも、ふとした瞬間に感じる違和感があるかもしれません。
+            </p>
+
+            <div class="card-grid">
+                <div class="card">
+                    <div class="card-icon"><i class="fas fa-hand-holding-heart"></i></div>
+                    <div class="card-title">「助けてあげたい」の罠</div>
+                    <p>一生懸命支援しているのに、利用者が受け身になっていく。「支援する/される」という関係が固定化し、利用者の主体性が見えなくなっている。</p>
+                </div>
+
+                <div class="card">
+                    <div class="card-icon"><i class="fas fa-bullseye"></i></div>
+                    <div class="card-title">「普通」という目標の息苦しさ</div>
+                    <p>「社会に適応できるように」と支援していると、利用者独自の価値や強みが見えなくなる。誰の「普通」に合わせようとしているのか？</p>
+                </div>
+
+                <div class="card">
+                    <div class="card-icon"><i class="fas fa-battery-empty"></i></div>
+                    <div class="card-title">支援者自身の消耗</div>
+                    <p>「こんなに頑張っているのに」という思いと、「これで良いのか」という疑問。支援者自身が燃え尽きそうになっている。</p>
+                </div>
+            </div>
+
+            <div class="quote">
+                <p class="quote-text">
+                    これらの違和感は、あなたが誠実だからこそ感じるものです。そして、これこそがニーチェ哲学が私たちに問いかける出発点なのです。
+                </p>
+            </div>
+        </section>
+
+        <!-- 第1章 -->
+        <section class="chapter1 fade-in">
+            <h2><i class="fas fa-eye"></i> 第1章：ニーチェが暴く「善意の罠」</h2>
+
+            <h3>問い：あなたは誰の価値観で支援していますか？</h3>
+            
+            <p style="font-size: 1.05em; margin: 20px 0;">
+                ニーチェは19世紀、「神は死んだ」と宣言しました。これは宗教批判ではなく、<strong>「絶対的な価値基準が崩壊した」</strong>という認識です。ならば私たちは何を基準に生きるのか？支援するのか？
+            </p>
+
+            <div class="warning">
+                <div class="warning-title">
+                    <i class="fas fa-exclamation-triangle"></i>
+                    ニーチェの中心概念：ルサンチマン
+                </div>
+                <p><strong>ルサンチマン（怨恨）</strong>とは、弱者が強者に対して抱く恨みの感情から生まれる「価値の転倒」です。</p>
+                <p style="margin-top: 15px;">
+                    ニーチェは、キリスト教道徳の「憐れみ」や「同情」の中に、実は弱者が強者を道徳的に支配しようとする隠れた権力構造を見抜きました。
+                </p>
+            </div>
+
+            <h3>支援関係に潜むルサンチマンの構造</h3>
+
+            <div class="comparison">
+                <div class="comparison-side comparison-old">
+                    <div class="comparison-label">
+                        <i class="fas fa-times-circle"></i> ルサンチマン型支援
+                    </div>
+                    <ul style="list-style: none; padding: 0;">
+                        <li style="margin: 10px 0;">❌ 「かわいそうだから助けてあげる」</li>
+                        <li style="margin: 10px 0;">❌ 「普通の人になれるように頑張ろう」</li>
+                        <li style="margin: 10px 0;">❌ 「私たちが教えてあげる」</li>
+                        <li style="margin: 10px 0;">❌ 「できないことを補ってあげる」</li>
+                    </ul>
+                    <p style="margin-top: 20px; font-weight: 600; color: #dc2626;">
+                        → 無意識の上下関係・依存の固定化
+                    </p>
+                </div>
+
+                <div class="comparison-side comparison-new">
+                    <div class="comparison-label">
+                        <i class="fas fa-check-circle"></i> ニーチェ的視点
+                    </div>
+                    <ul style="list-style: none; padding: 0;">
+                        <li style="margin: 10px 0;">✅ 「この人の力への意志は何か？」</li>
+                        <li style="margin: 10px 0;">✅ 「独自の価値を共に創る」</li>
+                        <li style="margin: 10px 0;">✅ 「共に学び合う対等な関係」</li>
+                        <li style="margin: 10px 0;">✅ 「強みを発見し伸ばす」</li>
+                    </ul>
+                    <p style="margin-top: 20px; font-weight: 600; color: #059669;">
+                        → 主体性の尊重・相互成長
+                    </p>
+                </div>
+            </div>
+
+            <div class="quote">
+                <p class="quote-text">
+                    「憐れみは、力を奪う。憐れまれた者はより一層無力感を味わい、遂には自分自身を軽蔑するようになる」
+                </p>
+                <p class="quote-author">— フリードリヒ・ニーチェ『アンチクリスト』</p>
+            </div>
+
+            <h3>「普通」という幻想を問い直す</h3>
+
+            <p style="margin: 20px 0;">
+                社会の「普通」とは何でしょうか？それは誰が決めたのでしょうか？
+            </p>
+
+            <div class="flow">
+                <div class="flow-item">
+                    <div class="flow-label">社会の価値観</div>
+                    <div class="flow-content">「働く」「自立する」「結婚する」が正しい人生</div>
+                </div>
+                <div class="flow-item">
+                    <div class="flow-label">支援者の無意識</div>
+                    <div class="flow-content">この「普通」に利用者を適応させることが支援</div>
+                </div>
+                <div class="flow-item">
+                    <div class="flow-label">利用者の経験</div>
+                    <div class="flow-content">「できない自分」「劣った自分」という自己イメージの強化</div>
+                </div>
+                <div class="flow-item">
+                    <div class="flow-label">ニーチェの問い</div>
+                    <div class="flow-content">この「普通」は、本当にその人の幸福につながるのか？</div>
+                </div>
+            </div>
+
+            <p style="background: #fffbeb; padding: 20px; border-radius: 8px; border-left: 4px solid #f59e0b;">
+                <strong>実践的気づき：</strong>支援者は「社会適応」という名目で、無意識に社会の価値観を押し付けていないか？利用者自身が望む人生の形を、本当に聴けているか？
+            </p>
+
+            <h3>実践例：価値観の問い直しワーク</h3>
+
+            <div class="card" style="background: #f1f5f9; border: 2px solid #64748b;">
+                <div class="card-title" style="color: #1e293b;">
+                    <i class="fas fa-clipboard-list"></i> 支援会議での活用例
+                </div>
+                <p style="margin: 15px 0;"><strong>従来の会議：</strong>「Cさんは時間が守れないので、時間管理の訓練が必要です」</p>
+                <p style="margin: 15px 0;"><strong>ニーチェ的問い直し：</strong></p>
+                <ul style="margin: 15px 0; padding-left: 20px;">
+                    <li>「『時間を守る』は誰にとっての価値か？」</li>
+                    <li>「Cさんが本当に大切にしたい働き方は何か？」</li>
+                    <li>「時間の使い方に、Cさんなりの意味や価値があるのでは？」</li>
+                </ul>
+                <p style="margin: 15px 0; padding: 15px; background: white; border-radius: 6px;">
+                    <strong>新しい支援：</strong>結果として、Cさんはクリエイティブな仕事では締切前に集中する「追い込み型」のスタイルが最も成果を出せることが判明。フレックスタイム制度のある職場をマッチングすることで、特性が強みに変わった。
+                </p>
+            </div>
+        </section>
+
+        <!-- 第2章 -->
+        <section class="chapter2 fade-in">
+            <h2><i class="fas fa-seedling"></i> 第2章：「できない」を「力への意志」として読む</h2>
+
+            <h3>ニーチェの核心概念：力への意志（Wille zur Macht）</h3>
+
+            <p style="font-size: 1.05em; margin: 20px 0;">
+                <strong>力への意志</strong>とは、全ての生命が持つ根本的な衝動です。これは「他者を支配したい」という意味ではなく、<strong>「自己を超えて成長したい」「自分の可能性を実現したい」</strong>という生の根源的なエネルギーです。
+            </p>
+
+            <div class="warning">
+                <div class="warning-title">
+                    <i class="fas fa-lightbulb"></i>
+                    重要な視点転換
+                </div>
+                <p>「問題行動」「症状」「できないこと」の裏には、必ず<strong>歪められた・表現できていない力への意志</strong>があります。</p>
+            </div>
+
+            <h3>症状を「意志のメッセージ」として読む</h3>
+
+            <div class="flow">
+                <div class="flow-item">
+                    <div class="flow-label">表面的な「問題」</div>
+                    <div class="flow-content">遅刻が多い / コミュニケーションを避ける / 作業が遅い</div>
+                </div>
+                <div class="flow-item">
+                    <div class="flow-label">従来の見方</div>
+                    <div class="flow-content">「直すべき問題」「訓練で改善すべき欠点」</div>
+                </div>
+                <div class="flow-item">
+                    <div class="flow-label">ニーチェ的な問い</div>
+                    <div class="flow-content">この行動を通じて、何を守ろうとしている？何を求めている？</div>
+                </div>
+                <div class="flow-item">
+                    <div class="flow-label">力への意志として読む</div>
+                    <div class="flow-content">
+                        遅刻 → 自分のペースを守りたい意志<br>
+                        回避 → 傷つきたくない・尊厳を守る意志<br>
+                        慎重さ → 完璧にやりたい・責任を果たしたい意志
+                    </div>
+                </div>
+            </div>
+
+            <h3>実践：強みベースの視点転換ワーク</h3>
+
+            <div class="checklist">
+                <h4 style="margin-bottom: 20px; color: #92400e;">
+                    <i class="fas fa-tasks"></i> 明日から試せる視点転換の質問
+                </h4>
+                
+                <div class="checklist-item">
+                    <input type="checkbox" id="check1">
+                    <label for="check1">
+                        <strong>「できないこと」の裏にある「守りたいもの」は何か？</strong><br>
+                        <small>例：「話すのが苦手」→「誤解されたくない・正確に伝えたい」という意志</small>
+                    </label>
+                </div>
+
+                <div class="checklist-item">
+                    <input type="checkbox" id="check2">
+                    <label for="check2">
+                        <strong>この行動が「うまくいっている」状況はないか？</strong><br>
+                        <small>例：職場では緊張するが、趣味のコミュニティでは活発に話せる</small>
+                    </label>
+                </div>
+
+                <div class="checklist-item">
+                    <input type="checkbox" id="check3">
+                    <label for="check3">
+                        <strong>「問題」を肯定的に言い換えるとどうなるか？</strong><br>
+                        <small>例：「こだわりが強い」→「一貫性を重視する」「納得するまで追求する」</small>
+                    </label>
+                </div>
+
+                <div class="checklist-item">
+                    <input type="checkbox" id="check4">
+                    <label for="check4">
+                        <strong>この人が本当に実現したい人生は何か？</strong><br>
+                        <small>社会の「普通」ではなく、その人自身の価値観を聴く</small>
+                    </label>
+                </div>
+            </div>
+
+            <div class="card" style="background: linear-gradient(135deg, #d1fae5 0%, #a7f3d0 100%); border-color: #10b981; margin-top: 30px;">
+                <div class="card-title" style="color: #065f46;">
+                    <i class="fas fa-star"></i> ケーススタディ：Aさんの場合
+                </div>
+                <p style="margin: 15px 0;"><strong>表面的な課題：</strong>作業が極端に遅く、納期に間に合わない</p>
+                <p style="margin: 15px 0;"><strong>従来の支援：</strong>時間管理トレーニング、スピードアップの訓練</p>
+                <p style="margin: 15px 0;"><strong>ニーチェ的視点：</strong>「完璧にやりたい」という力への意志の表れ。質への強いこだわりは強み。</p>
+                <p style="margin: 15px 0; padding: 15px; background: white; border-radius: 6px;">
+                    <strong>新しい支援：</strong>品質管理や校正など、「完璧さ」が価値になる役割を一緒に探す。時間制約の中でも納得できる「80点の完成基準」を本人と共に定義する。
+                </p>
+            </div>
+        </section>
+
+        <!-- 第3章 -->
+        <section class="chapter3 fade-in">
+            <h2><i class="fas fa-heart"></i> 第3章：苦悩に意味を見出す支援</h2>
+
+            <h3>運命愛（Amor Fati）- 起きたことを肯定する力</h3>
+
+            <div class="quote">
+                <p class="quote-text">
+                    「私の公式は次のようなものである。運命を愛すること。他のようであって欲しくないこと。前方にも、後方にも、全永劫にわたって」
+                </p>
+                <p class="quote-author">— フリードリヒ・ニーチェ『この人を見よ』</p>
+            </div>
+
+            <p style="font-size: 1.05em; margin: 30px 0;">
+                <strong>運命愛（Amor Fati）</strong>とは、起きた出来事を「仕方ない」と諦めるのではなく、<strong>「これがあったからこそ今の自分がある」と積極的に肯定する態度</strong>です。
+            </p>
+
+            <div class="comparison">
+                <div class="comparison-side comparison-old">
+                    <div class="comparison-label">
+                        <i class="fas fa-frown"></i> 苦悩からの逃避
+                    </div>
+                    <p>「障害さえなければ…」</p>
+                    <p>「あの出来事がなければ…」</p>
+                    <p>「普通に生まれていたら…」</p>
+                    <p style="margin-top: 20px; font-weight: 600; color: #dc2626;">
+                        → 過去への恨み、現在の否定
+                    </p>
+                </div>
+
+                <div class="comparison-side comparison-new">
+                    <div class="comparison-label">
+                        <i class="fas fa-smile"></i> 運命愛の態度
+                    </div>
+                    <p>「この経験があったから見えたものがある」</p>
+                    <p>「この困難が自分を成長させた」</p>
+                    <p>「この特性だからこその強みがある」</p>
+                    <p style="margin-top: 20px; font-weight: 600; color: #059669;">
+                        → 過去の統合、現在の肯定
+                    </p>
+                </div>
+            </div>
+
+            <h3>ロゴセラピーとの接続：意味への意志</h3>
+
+            <p style="margin: 20px 0;">
+                精神科医<strong>ヴィクトール・フランクル</strong>（アウシュビッツ生存者）は、ニーチェの影響を受けて<strong>ロゴセラピー</strong>を創始しました。
+            </p>
+
+            <div class="card" style="background: linear-gradient(135deg, #ede9fe 0%, #ddd6fe 100%); border-color: #7c3aed;">
+                <div class="card-title" style="color: #5b21b6;">
+                    <i class="fas fa-book"></i> フランクルの洞察
+                </div>
+                <p style="margin: 15px 0;">
+                    「人は苦悩そのものではなく、<strong>苦悩に意味がないこと</strong>に耐えられない」
+                </p>
+                <p style="margin: 15px 0;">
+                    極限状況でも、自分の苦悩に意味を見出せた人は、生き延びる力を持ち続けた。
+                </p>
+            </div>
+
+            <h3>実践：意味の探求を支える対話技法</h3>
+
+            <div class="dialogue">
+                <div class="dialogue-bubble dialogue-client">
+                    <div class="dialogue-label">利用者Bさん</div>
+                    <p>「私は何をやってもダメです。発達障害だから、普通の人生は送れない…」</p>
+                </div>
+
+                <div class="dialogue-bubble dialogue-supporter">
+                    <div class="dialogue-label">支援者（従来型）</div>
+                    <p>「そんなことないですよ！できることもたくさんありますよ。頑張りましょう！」</p>
+                </div>
+
+                <div style="text-align: center; margin: 20px 0; color: #dc2626; font-weight: 600;">
+                    ❌ 苦悩を否定→本人は理解されていないと感じる
+                </div>
+
+                <div class="dialogue-bubble dialogue-supporter" style="background: linear-gradient(135deg, #d1fae5 0%, #a7f3d0 100%); border-color: #10b981;">
+                    <div class="dialogue-label">支援者（ニーチェ的アプローチ）</div>
+                    <p>「『普通の人生』って、どんな人生のことですか？」</p>
+                    <p style="margin-top: 10px;">「この特性と付き合う中で、自分なりに工夫してきたことはありますか？」</p>
+                    <p style="margin-top: 10px;">「Bさんにとって、本当に大切にしたい生き方は何でしょうか？」</p>
+                </div>
+
+                <div style="text-align: center; margin: 20px 0; color: #059669; font-weight: 600;">
+                    ✅ 苦悩を受け止めつつ、意味と価値を共に探る
+                </div>
+            </div>
+
+            <div class="checklist">
+                <h4 style="margin-bottom: 20px; color: #92400e;">
+                    <i class="fas fa-comments"></i> 意味の探求を促す質問例
+                </h4>
+                
+                <div class="checklist-item">
+                    <input type="checkbox" id="check5">
+                    <label for="check5">
+                        <strong>「この経験を通じて、あなたが学んだことは何ですか？」</strong>
+                    </label>
+                </div>
+
+                <div class="checklist-item">
+                    <input type="checkbox" id="check6">
+                    <label for="check6">
+                        <strong>「この困難がなかったら、出会えなかった人や気づきはありますか？」</strong>
+                    </label>
+                </div>
+
+                <div class="checklist-item">
+                    <input type="checkbox" id="check7">
+                    <label for="check7">
+                        <strong>「同じ経験をした誰かに、あなたが伝えられることは何でしょうか？」</strong>
+                    </label>
+                </div>
+
+                <div class="checklist-item">
+                    <input type="checkbox" id="check8">
+                    <label for="check8">
+                        <strong>「5年後、この経験をどんなふうに語っていたいですか？」</strong>
+                    </label>
+                </div>
+            </div>
+
+            <div class="warning">
+                <div class="warning-title">
+                    <i class="fas fa-exclamation-circle"></i>
+                    重要な注意点
+                </div>
+                <p>運命愛は「苦悩を我慢しろ」という意味ではありません。</p>
+                <p style="margin-top: 15px;">
+                    現在進行形の苦痛（虐待、搾取、差別など）を正当化する道具にしてはいけません。<strong>改善できる状況は改善する</strong>ことが大前提です。
+                </p>
+                <p style="margin-top: 15px;">
+                    運命愛は、<strong>変えられない過去や特性を、どう受け止め直すか</strong>という態度の問題です。
+                </p>
+            </div>
+        </section>
+
+        <!-- 第4章 -->
+        <section class="chapter4 fade-in">
+            <h2><i class="fas fa-hiking"></i> 第4章：支援者自身の自己超克</h2>
+
+            <h3>永劫回帰の問い - 支援の質を問う基準</h3>
+
+            <div class="quote">
+                <p class="quote-text">
+                    「もしある悪魔が、お前の人生と全く同じことを永遠に繰り返さねばならないとしたら、お前はその悪魔を呪うか？それとも、『君は神だ！』と叫ぶか？」
+                </p>
+                <p class="quote-author">— フリードリヒ・ニーチェ『喜ばしき知識』</p>
+            </div>
+
+            <p style="font-size: 1.05em; margin: 30px 0;">
+                <strong>永劫回帰</strong>は、ニーチェの思想実験です。「今の人生を永遠に繰り返す」と想像したとき、あなたは肯定できますか？
+            </p>
+
+            <div class="card" style="background: linear-gradient(135deg, #fef3c7 0%, #fde68a 100%); border-color: #f59e0b;">
+                <div class="card-title" style="color: #92400e;">
+                    <i class="fas fa-question-circle"></i> 支援者への永劫回帰の問い
+                </div>
+                <ul style="list-style: none; padding: 0; margin-top: 15px;">
+                    <li style="margin: 12px 0;">📌 今日の支援を、永遠に繰り返すとしたら肯定できるか？</li>
+                    <li style="margin: 12px 0;">📌 利用者との関係性を、永遠に繰り返すとしたら満足か？</li>
+                    <li style="margin: 12px 0;">📌 今の働き方を、永遠に繰り返すとしたら幸せか？</li>
+                </ul>
+            </div>
+
+            <p style="margin: 30px 0;">
+                もし答えが「NO」なら、何かを変える必要があります。これは<strong>あなた自身の自己超克（Selbstüberwindung）</strong>の契機です。
+            </p>
+
+            <h3>支援者のルサンチマンに気づく</h3>
+
+            <div class="checklist">
+                <h4 style="margin-bottom: 20px; color: #92400e;">
+                    <i class="fas fa-user-check"></i> 自己チェック：私の中のルサンチマン
+                </h4>
+                
+                <div class="checklist-item">
+                    <input type="checkbox" id="check9" class="self-check">
+                    <label for="check9">
+                        <strong>「こんなに頑張っているのに、感謝されない」</strong>と感じることがある
+                    </label>
+                </div>
+
+                <div class="checklist-item">
+                    <input type="checkbox" id="check10" class="self-check">
+                    <label for="check10">
+                        <strong>利用者が「わがまま」に見える</strong>とイライラすることがある
+                    </label>
+                </div>
+
+                <div class="checklist-item">
+                    <input type="checkbox" id="check11" class="self-check">
+                    <label for="check11">
+                        <strong>「私たちがいないとダメ」</strong>と思っている節がある
+                    </label>
+                </div>
+
+                <div class="checklist-item">
+                    <input type="checkbox" id="check12" class="self-check">
+                    <label for="check12">
+                        <strong>利用者の成功より、問題解決に焦点</strong>が当たっている
+                    </label>
+                </div>
+
+                <div class="checklist-item">
+                    <input type="checkbox" id="check13" class="self-check">
+                    <label for="check13">
+                        <strong>利用者の自立を喜べない</strong>（寂しさや無力感を感じる）
+                    </label>
+                </div>
+
+                <div id="checkFeedback" style="margin-top: 25px; padding: 20px; border-radius: 8px; display: none;"></div>
+            </div>
+
+            <p style="background: #ede9fe; padding: 20px; border-radius: 8px; border-left: 4px solid #7c3aed; margin: 30px 0;">
+                <strong><i class="fas fa-lightbulb"></i> 重要：</strong>これらの感情は「悪い」わけではありません。支援者も人間です。大切なのは、<strong>自分の感情に気づき、それが支援に影響していないか問い続けること</strong>です。
+            </p>
+
+            <h3>バウンダリーと共感の再定義</h3>
+
+            <div class="comparison">
+                <div class="comparison-side comparison-old">
+                    <div class="comparison-label">
+                        <i class="fas fa-heart-broken"></i> 共依存的な関係
+                    </div>
+                    <p>「この人には私が必要」</p>
+                    <p>「私がすべて解決してあげる」</p>
+                    <p>「24時間考えてしまう」</p>
+                    <p style="margin-top: 20px; font-weight: 600; color: #dc2626;">
+                        → 支援者の燃え尽き、利用者の依存
+                    </p>
+                </div>
+
+                <div class="comparison-side comparison-new">
+                    <div class="comparison-label">
+                        <i class="fas fa-balance-scale"></i> 健全なバウンダリー
+                    </div>
+                    <p>「この人には自分で解決する力がある」</p>
+                    <p>「私は一緒に考える仲間」</p>
+                    <p>「仕事とプライベートを分ける」</p>
+                    <p style="margin-top: 20px; font-weight: 600; color: #059669;">
+                        → 持続可能な支援、利用者の主体性
+                    </p>
+                </div>
+            </div>
+
+            <div class="card" style="background: linear-gradient(135deg, #1a365d 0%, #2d4a7c 100%); color: white;">
+                <div class="card-title">
+                    <i class="fas fa-mountain"></i> 支援者の自己超克とは
+                </div>
+                <p style="margin: 15px 0;">
+                    自己超克とは、「完璧な支援者」になることではありません。
+                </p>
+                <p style="margin: 15px 0;">
+                    <strong>自分の限界を認め、価値観を問い直し、より誠実な支援者へと成長し続けること</strong>です。
+                </p>
+                <p style="margin: 15px 0;">
+                    利用者の成長を支援するなら、支援者自身も成長し続ける存在でなければなりません。
+                </p>
+            </div>
+        </section>
+
+        <!-- 第5章 -->
+        <section class="chapter5 fade-in">
+            <h2><i class="fas fa-exclamation-triangle"></i> 第5章：批判的視点 - ニーチェの限界と危険性</h2>
+
+            <p style="font-size: 1.1em; margin-bottom: 30px; background: #fef2f2; padding: 20px; border-radius: 8px; border-left: 4px solid #dc2626;">
+                <strong>重要：</strong>ニーチェ哲学は強力な道具ですが、<strong>誤用や悪用のリスク</strong>もあります。批判的に扱う必要があります。
+            </p>
+
+            <h3>ニーチェの危険性①：優生思想との誤解</h3>
+
+            <div class="warning">
+                <div class="warning-title">
+                    <i class="fas fa-ban"></i>
+                    絶対にしてはいけない誤読
+                </div>
+                <p><strong>超人思想</strong>を「優れた者が劣った者を支配する」という意味に読んではいけません。</p>
+                <p style="margin-top: 15px;">
+                    ナチスがニーチェを悪用し、優生思想の正当化に使いました。これはニーチェの思想の完全な曲解です。
+                </p>
+                <p style="margin-top: 15px; font-weight: 600; color: #991b1b;">
+                    ニーチェの超人とは、<strong>「自己を超え続ける人」「自分の価値を創造する人」</strong>であり、他者を支配する人ではありません。
+                </p>
+            </div>
+
+            <h3>ニーチェの危険性②：個人主義の極端化</h3>
+
+            <div class="comparison">
+                <div class="comparison-side comparison-old">
+                    <div class="comparison-label">
+                        <i class="fas fa-user"></i> ニーチェの弱点
+                    </div>
+                    <p>共同体や他者との関係性を軽視</p>
+                    <p>「強くあれ」というプレッシャー</p>
+                    <p>弱さや依存を否定的に捉える傾向</p>
+                </div>
+
+                <div class="comparison-side comparison-new">
+                    <div class="comparison-label">
+                        <i class="fas fa-users"></i> アドラー心理学で補完
+                    </div>
+                    <p><strong>共同体感覚</strong>：人は他者との関係の中で生きる</p>
+                    <p><strong>勇気づけ</strong>：互いに支え合うことの価値</p>
+                    <p>依存も相互依存も人間的な強さ</p>
+                </div>
+            </div>
+
+            <h3>ニーチェの危険性③：苦悩の正当化に使われる恐れ</h3>
+
+            <div class="card" style="background: #fef2f2; border-color: #dc2626;">
+                <div class="card-title" style="color: #991b1b;">
+                    <i class="fas fa-times-circle"></i> 絶対にNG：こんな使い方
+                </div>
+                <ul style="list-style: none; padding: 0; margin-top: 15px;">
+                    <li style="margin: 12px 0; color: #7f1d1d;">❌ 「運命愛だから、劣悪な労働環境も受け入れろ」</li>
+                    <li style="margin: 12px 0; color: #7f1d1d;">❌ 「力への意志があるなら、無理してでも頑張れ」</li>
+                    <li style="margin: 12px 0; color: #7f1d1d;">❌ 「弱さを見せるな、超人になれ」</li>
+                </ul>
+            </div>
+
+            <p style="background: #d1fae5; padding: 20px; border-radius: 8px; border-left: 4px solid #10b981; margin: 30px 0;">
+                <strong><i class="fas fa-check-circle"></i> 正しい理解：</strong>ニーチェは<strong>変えられない過去や特性を肯定的に受け止め直す</strong>ための視点です。<br><br>
+                <strong>変えられる不当な状況（差別、搾取、虐待）は変えるべき</strong>であり、これはニーチェの思想と矛盾しません。
+            </p>
+
+            <h3>バランスの取れた統合的アプローチ</h3>
+
+            <p style="font-size: 1.05em; margin: 20px 0;">
+                ニーチェ哲学は強力な視点を提供しますが、それだけでは不十分です。他の心理学理論と組み合わせることで、バランスの取れた支援が可能になります。
+            </p>
+
+            <div class="cycle">
+                <div class="cycle-items">
+                    <div class="cycle-item">
+                        <strong>ニーチェ哲学</strong>
+                        <p style="margin-top: 10px; font-size: 0.95em;">価値の創造・自己超克・強みの発見</p>
+                    </div>
+                    <div class="cycle-item">
+                        <strong>アドラー心理学</strong>
+                        <p style="margin-top: 10px; font-size: 0.95em;">共同体感覚・勇気づけ・対等な関係</p>
+                    </div>
+                    <div class="cycle-item">
+                        <strong>実存療法</strong>
+                        <p style="margin-top: 10px; font-size: 0.95em;">意味の探求・責任の自覚・自由と選択</p>
+                    </div>
+                    <div class="cycle-item">
+                        <strong>ナラティブセラピー</strong>
+                        <p style="margin-top: 10px; font-size: 0.95em;">物語の書き換え・外在化・リオーサリング</p>
+                    </div>
+                </div>
+                <div class="cycle-center">
+                    統合的な<br>心理支援
+                </div>
+            </div>
+
+            <div class="card-grid" style="margin-top: 40px;">
+                <div class="card" style="background: linear-gradient(135deg, #1a365d 0%, #2d4a7c 100%); color: white;">
+                    <div class="card-title" style="color: #d4af37;">ニーチェが得意なこと</div>
+                    <p style="margin-top: 10px;">✓ 既存の価値観を問い直す</p>
+                    <p>✓ 強さと可能性を発見する</p>
+                    <p>✓ 苦悩を成長の糧にする</p>
+                </div>
+
+                <div class="card" style="background: linear-gradient(135deg, #2f5233 0%, #3d6b47 100%); color: white;">
+                    <div class="card-title" style="color: #d4af37;">アドラーが補うこと</div>
+                    <p style="margin-top: 10px;">✓ 共同体の中での生き方</p>
+                    <p>✓ 他者との協力と貢献</p>
+                    <p>✓ 弱さを見せ合える関係</p>
+                </div>
+
+                <div class="card" style="background: linear-gradient(135deg, #7c3aed 0%, #6d28d9 100%); color: white;">
+                    <div class="card-title" style="color: #fbbf24;">実存療法が深めること</div>
+                    <p style="margin-top: 10px;">✓ 人生の意味の探求</p>
+                    <p>✓ 選択の自由と責任</p>
+                    <p>✓ 実存的不安との向き合い</p>
+                </div>
+
+                <div class="card" style="background: linear-gradient(135deg, #d97706 0%, #b45309 100%); color: white;">
+                    <div class="card-title" style="color: #fef3c7;">ナラティブが提供するもの</div>
+                    <p style="margin-top: 10px;">✓ 問題の外在化</p>
+                    <p>✓ 人生物語の書き換え</p>
+                    <p>✓ 支配的物語への抵抗</p>
+                </div>
+            </div>
+
+            <p style="font-size: 1.05em; text-align: center; margin: 30px 0; padding: 25px; background: #fffbeb; border-radius: 10px;">
+                <strong>ニーチェだけで支援するのではなく、複数の理論と実践知を組み合わせることで、バランスの取れた支援が可能になります。</strong>
+            </p>
+        </section>
+
+        <!-- エピローグ -->
+        <section class="epilogue fade-in">
+            <h2><i class="fas fa-route"></i> エピローグ：実践への3ステップ</h2>
+
+            <p style="font-size: 1.1em; margin-bottom: 40px;">
+                山道を登ってきたあなたに、明日から使える3つの実践ステップをお渡しします。
+            </p>
+
+            <div class="action-cards">
+                <div class="action-card">
+                    <div class="action-number">1</div>
+                    <div class="action-title">価値観の問い直し</div>
+                    <div class="action-description">
+                        毎週、自分に問いかける：<br><br>
+                        「今週、私は誰の価値観で支援していたか？」<br>
+                        「利用者の『力への意志』を見ることができたか？」<br>
+                        「社会の『普通』を押し付けていなかったか？」
+                    </div>
+                </div>
+
+                <div class="action-card">
+                    <div class="action-number">2</div>
+                    <div class="action-title">視点転換の言葉</div>
+                    <div class="action-description">
+                        「問題」を見たら、こう問い直す：<br><br>
+                        「この行動の裏にある、守りたいもの・求めているものは何か？」<br>
+                        「これを肯定的に言い換えるとどうなるか？」<br>
+                        「この人の強みとして活かせないか？」
+                    </div>
+                </div>
+
+                <div class="action-card">
+                    <div class="action-number">3</div>
+                    <div class="action-title">共に成長する姿勢</div>
+                    <div class="action-description">
+                        支援者も自己超克し続ける：<br><br>
+                        「今の支援を永遠に繰り返せるか？」と自問<br>
+                        自分のルサンチマンに気づく<br>
+                        利用者の成長を心から喜べる関係性を築く
+                    </div>
+                </div>
+            </div>
+
+            <div class="quote" style="margin-top: 50px;">
+                <p class="quote-text">
+                    「木を育てる者は、根気強くなければならない。そして自分が大地の一部であることを知らなければならない」
+                </p>
+                <p class="quote-author">— フリードリヒ・ニーチェ</p>
+            </div>
+
+            <p style="text-align: center; font-size: 1.2em; margin: 40px 0; padding: 30px; background: linear-gradient(135deg, #1a365d 0%, #2d4a7c 100%); color: white; border-radius: 12px;">
+                支援とは、利用者を「助けてあげる」ことではありません。<br><br>
+                <strong>共に山を登り、共に視界を広げ、共に成長する旅</strong>なのです。
+            </p>
+        </section>
+
+        <!-- リソース -->
+        <div class="resources">
+            <h3><i class="fas fa-book-open"></i> さらに学ぶためのリソース</h3>
+            
+            <div class="resource-links">
+                <a href="https://japan-logotherapy.com/" class="resource-link" target="_blank">
+                    <i class="fas fa-graduation-cap"></i>
+                    <div>
+                        <strong>日本ロゴセラピーゼミナール</strong><br>
+                        <small>ロゴセラピー・実存分析の学習機関</small>
+                    </div>
+                </a>
+
+                <a href="https://www.jsccp.jp/" class="resource-link" target="_blank">
+                    <i class="fas fa-users"></i>
+                    <div>
+                        <strong>日本臨床心理士会</strong><br>
+                        <small>実存的アプローチを含む臨床心理学の専門団体</small>
+                    </div>
+                </a>
+
+                <a href="https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/hukushi_kaigo/shougaishahukushi/index.html" class="resource-link" target="_blank">
+                    <i class="fas fa-landmark"></i>
+                    <div>
+                        <strong>厚生労働省 障害者福祉</strong><br>
+                        <small>就労移行支援の制度的枠組みと最新情報</small>
+                    </div>
+                </a>
+
+                <a href="https://japan-adler.org/" class="resource-link" target="_blank">
+                    <i class="fas fa-heart"></i>
+                    <div>
+                        <strong>日本アドラー心理学会</strong><br>
+                        <small>共同体感覚と勇気づけの理論</small>
+                    </div>
+                </a>
+            </div>
+
+            <div style="margin-top: 30px; padding: 20px; background: white; border-radius: 8px; border: 2px solid #d4af37;">
+                <h4 style="color: #1a365d; margin-bottom: 15px;">
+                    <i class="fas fa-books"></i> 推薦図書
+                </h4>
+                <ul style="line-height: 2; color: #2d3748;">
+                    <li>ニーチェ『ツァラトゥストラはこう言った』（岩波文庫）</li>
+                    <li>ヴィクトール・フランクル『夜と霧』『それでも人生にイエスと言う』（みすず書房）</li>
+                    <li>アーヴィン・ヤロム『実存的心理療法』（金剛出版）</li>
+                    <li>アルフレッド・アドラー『人生の意味の心理学』（アルテ）</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <p>© 岡村雄一郎</p>
+        <p style="margin-top: 10px;">この資料は、ニーチェ哲学を心理支援に応用する際の<strong>批判的・実践的ガイド</strong>です。</p>
+        <p style="margin-top: 5px;">無批判な適用ではなく、利用者の尊厳と主体性を最優先にした支援を。</p>
+    </footer>
+
+    <script>
+        // プログレスバー
+        window.addEventListener('scroll', function() {
+            const windowHeight = window.innerHeight;
+            const documentHeight = document.documentElement.scrollHeight;
+            const scrollTop = window.pageYOffset || document.documentElement.scrollTop;
+            const scrollPercent = (scrollTop / (documentHeight - windowHeight)) * 100;
+            document.getElementById('progressBar').style.width = scrollPercent + '%';
+        });
+
+        // フェードインアニメーション
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -100px 0px'
+        };
+
+        const observer = new IntersectionObserver(function(entries) {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('section').forEach(section => {
+            section.style.opacity = '0';
+            section.style.transform = 'translateY(30px)';
+            section.style.transition = 'opacity 0.6s ease-out, transform 0.6s ease-out';
+            observer.observe(section);
+        });
+
+        // チェックリストのインタラクション
+        document.querySelectorAll('.checklist-item').forEach(item => {
+            const checkbox = item.querySelector('input[type="checkbox"]');
+            const label = item.querySelector('label');
+            
+            item.addEventListener('click', function(e) {
+                if (e.target !== checkbox) {
+                    checkbox.checked = !checkbox.checked;
+                }
+                
+                if (checkbox.checked) {
+                    item.style.background = '#d1fae5';
+                    item.style.borderLeft = '4px solid #10b981';
+                } else {
+                    item.style.background = 'white';
+                    item.style.borderLeft = 'none';
+                }
+            });
+        });
+
+        // 自己チェックのフィードバック
+        const selfCheckboxes = document.querySelectorAll('.self-check');
+        const feedbackDiv = document.getElementById('checkFeedback');
+        
+        if (selfCheckboxes.length > 0 && feedbackDiv) {
+            selfCheckboxes.forEach(checkbox => {
+                checkbox.addEventListener('change', function() {
+                    const checkedCount = Array.from(selfCheckboxes).filter(cb => cb.checked).length;
+                    
+                    if (checkedCount === 0) {
+                        feedbackDiv.style.display = 'none';
+                    } else {
+                        feedbackDiv.style.display = 'block';
+                        
+                        if (checkedCount >= 4) {
+                            feedbackDiv.style.background = '#fee2e2';
+                            feedbackDiv.style.border = '2px solid #dc2626';
+                            feedbackDiv.innerHTML = `
+                                <strong style="color: #991b1b; display: flex; align-items: center; gap: 10px; margin-bottom: 15px;">
+                                    <i class="fas fa-exclamation-triangle"></i> 
+                                    要注意：ルサンチマンの兆候が強く見られます
+                                </strong>
+                                <p style="color: #7f1d1d;">
+                                    複数の項目にチェックが入っています。支援者としてのバーンアウトのリスクが高い状態かもしれません。
+                                    <strong>スーパービジョンや同僚との対話</strong>を通じて、自分の感情と向き合う時間を持ちましょう。
+                                </p>
+                                <p style="margin-top: 10px; color: #7f1d1d;">
+                                    この気づきそのものが、あなたの誠実さの証です。ニーチェの言う「自己超克」の第一歩は、自分の影に気づくことから始まります。
+                                </p>
+                            `;
+                        } else if (checkedCount >= 2) {
+                            feedbackDiv.style.background = '#fef3c7';
+                            feedbackDiv.style.border = '2px solid #f59e0b';
+                            feedbackDiv.innerHTML = `
+                                <strong style="color: #92400e; display: flex; align-items: center; gap: 10px; margin-bottom: 15px;">
+                                    <i class="fas fa-lightbulb"></i> 
+                                    気づきの機会：ルサンチマンの芽を確認しましょう
+                                </strong>
+                                <p style="color: #78350f;">
+                                    いくつかの項目にチェックが入っています。これは悪いことではありません。
+                                    支援者も人間であり、こうした感情を持つのは自然なことです。
+                                </p>
+                                <p style="margin-top: 10px; color: #78350f;">
+                                    大切なのは、<strong>これらの感情に気づき、支援に影響していないか問い続けること</strong>です。
+                                    定期的な振り返りの時間を持ちましょう。
+                                </p>
+                            `;
+                        } else {
+                            feedbackDiv.style.background = '#d1fae5';
+                            feedbackDiv.style.border = '2px solid #10b981';
+                            feedbackDiv.innerHTML = `
+                                <strong style="color: #065f46; display: flex; align-items: center; gap: 10px; margin-bottom: 15px;">
+                                    <i class="fas fa-check-circle"></i> 
+                                    良好な状態：健全な支援関係を保てています
+                                </strong>
+                                <p style="color: #064e3b;">
+                                    現時点では、ルサンチマンの影響は少ない状態のようです。
+                                    ただし、支援は長期的なものです。定期的にこのチェックを行い、自分の状態を確認し続けましょう。
+                                </p>
+                                <p style="margin-top: 10px; color: #064e3b;">
+                                    <strong>予防的な自己ケア</strong>として、スーパービジョンやピアサポートの機会を活用することをお勧めします。
+                                </p>
+                            `;
+                        }
+                    }
+                });
+            });
+        }
+
+        // 印刷用の最適化
+        window.addEventListener('beforeprint', function() {
+            document.querySelectorAll('section').forEach(section => {
+                section.style.opacity = '1';
+                section.style.transform = 'translateY(0)';
+            });
+        });
+    </script>
+<p style="margin:0;padding:20px 24px;background:#eff1f1;color:#2c3235;font:15px/1.9 'Hiragino Sans','Noto Sans JP',sans-serif;text-align:center;position:relative;z-index:1"><a href="/zukai/" style="color:#2f5d73;text-decoration:underline;text-underline-offset:4px">図解の一覧へ戻る</a></p></body>
+</html>

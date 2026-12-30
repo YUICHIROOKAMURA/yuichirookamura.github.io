@@ -1,0 +1,2440 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>パーソナリティ症の理解</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Helvetica Neue', Arial, 'Hiragino Kaku Gothic ProN', 'Hiragino Sans', Meiryo, sans-serif;
+            line-height: 1.8;
+            color: #2d3748;
+            background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+            padding: 0;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            background: white;
+            box-shadow: 0 0 40px rgba(0,0,0,0.1);
+        }
+
+        header {
+            background: linear-gradient(135deg, #2c5f6f 0%, #1a3d47 100%);
+            color: white;
+            padding: 60px 40px;
+            text-align: center;
+        }
+
+        header h1 {
+            font-size: 2.5em;
+            margin-bottom: 15px;
+            font-weight: 700;
+            letter-spacing: 1px;
+        }
+
+        header .subtitle {
+            font-size: 1.2em;
+            opacity: 0.95;
+            font-weight: 300;
+        }
+
+        .author {
+            margin-top: 25px;
+            font-size: 0.95em;
+            opacity: 0.9;
+        }
+
+        section {
+            padding: 60px 40px;
+            border-bottom: 1px solid #e9ecef;
+        }
+
+        section:last-of-type {
+            border-bottom: none;
+        }
+
+        h2 {
+            color: #2c5f6f;
+            font-size: 2em;
+            margin-bottom: 30px;
+            padding-bottom: 15px;
+            border-bottom: 3px solid #e07a5f;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        h3 {
+            color: #1a3d47;
+            font-size: 1.5em;
+            margin: 30px 0 20px 0;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .intro-box {
+            background: linear-gradient(135deg, #fef5f1 0%, #fff5eb 100%);
+            border-left: 5px solid #e07a5f;
+            padding: 30px;
+            margin: 30px 0;
+            border-radius: 8px;
+        }
+
+        .scenario-box {
+            background: #f8f9fa;
+            padding: 25px;
+            margin: 25px 0;
+            border-radius: 8px;
+            border-left: 4px solid #2c5f6f;
+        }
+
+        .scenario-box h4 {
+            color: #2c5f6f;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .key-point {
+            background: linear-gradient(135deg, #e8f4f8 0%, #d4e9f0 100%);
+            padding: 25px;
+            margin: 25px 0;
+            border-radius: 8px;
+            border-left: 5px solid #2c5f6f;
+        }
+
+        .key-point h4 {
+            color: #1a3d47;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .warning-box {
+            background: #fff3cd;
+            border-left: 5px solid #ffc107;
+            padding: 25px;
+            margin: 25px 0;
+            border-radius: 8px;
+        }
+
+        .warning-box h4 {
+            color: #856404;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .critical-box {
+            background: linear-gradient(135deg, #fef0f0 0%, #fce4e4 100%);
+            border-left: 5px solid #dc3545;
+            padding: 25px;
+            margin: 25px 0;
+            border-radius: 8px;
+        }
+
+        .critical-box h4 {
+            color: #721c24;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .diagram {
+            background: white;
+            border: 2px solid #e9ecef;
+            border-radius: 10px;
+            padding: 30px;
+            margin: 30px 0;
+            text-align: center;
+        }
+
+        .circle-diagram {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 30px;
+            flex-wrap: wrap;
+            margin: 30px 0;
+        }
+
+        .circle {
+            width: 180px;
+            height: 180px;
+            border-radius: 50%;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            text-align: center;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            transition: transform 0.3s ease;
+        }
+
+        .circle:hover {
+            transform: scale(1.05);
+        }
+
+        .circle.bio {
+            background: linear-gradient(135deg, #e8f5e9 0%, #c8e6c9 100%);
+            border: 3px solid #4caf50;
+        }
+
+        .circle.psycho {
+            background: linear-gradient(135deg, #e3f2fd 0%, #bbdefb 100%);
+            border: 3px solid #2196f3;
+        }
+
+        .circle.social {
+            background: linear-gradient(135deg, #fff3e0 0%, #ffe0b2 100%);
+            border: 3px solid #ff9800;
+        }
+
+        .circle i {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+        }
+
+        .circle h4 {
+            font-size: 1.1em;
+            margin-bottom: 8px;
+            color: #1a3d47;
+        }
+
+        .circle p {
+            font-size: 0.85em;
+            line-height: 1.4;
+        }
+
+        .comparison-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 30px 0;
+            background: white;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+        }
+
+        .comparison-table th {
+            background: linear-gradient(135deg, #2c5f6f 0%, #1a3d47 100%);
+            color: white;
+            padding: 18px;
+            text-align: left;
+            font-weight: 600;
+        }
+
+        .comparison-table td {
+            padding: 18px;
+            border-bottom: 1px solid #e9ecef;
+        }
+
+        .comparison-table tr:hover {
+            background: #f8f9fa;
+        }
+
+        .accordion {
+            margin: 25px 0;
+        }
+
+        .accordion-item {
+            background: white;
+            border: 2px solid #e9ecef;
+            border-radius: 8px;
+            margin-bottom: 15px;
+            overflow: hidden;
+            transition: all 0.3s ease;
+        }
+
+        .accordion-item:hover {
+            border-color: #2c5f6f;
+        }
+
+        .accordion-header {
+            background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+            padding: 20px;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-weight: 600;
+            color: #2c5f6f;
+            transition: all 0.3s ease;
+        }
+
+        .accordion-header:hover {
+            background: linear-gradient(135deg, #e9ecef 0%, #dee2e6 100%);
+        }
+
+        .accordion-header i {
+            transition: transform 0.3s ease;
+        }
+
+        .accordion-item.active .accordion-header i {
+            transform: rotate(180deg);
+        }
+
+        .accordion-content {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s ease;
+        }
+
+        .accordion-item.active .accordion-content {
+            max-height: 2000px;
+        }
+
+        .accordion-content-inner {
+            padding: 25px;
+            background: white;
+        }
+
+        .spectrum-bar {
+            margin: 30px 0;
+            padding: 30px;
+            background: white;
+            border-radius: 10px;
+            border: 2px solid #e9ecef;
+        }
+
+        .spectrum-line {
+            height: 40px;
+            background: linear-gradient(90deg, #4caf50 0%, #ffc107 50%, #f44336 100%);
+            border-radius: 20px;
+            position: relative;
+            margin: 20px 0;
+        }
+
+        .spectrum-labels {
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.9em;
+            color: #666;
+            margin-top: 10px;
+        }
+
+        .evidence-level {
+            display: inline-block;
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 0.85em;
+            font-weight: 600;
+            margin-left: 10px;
+        }
+
+        .evidence-high {
+            background: #d4edda;
+            color: #155724;
+        }
+
+        .evidence-moderate {
+            background: #fff3cd;
+            color: #856404;
+        }
+
+        .evidence-emerging {
+            background: #d1ecf1;
+            color: #0c5460;
+        }
+
+        ul, ol {
+            margin: 20px 0;
+            padding-left: 30px;
+        }
+
+        li {
+            margin: 12px 0;
+        }
+
+        .two-column {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+            margin: 30px 0;
+        }
+
+        .card {
+            background: white;
+            border: 2px solid #e9ecef;
+            border-radius: 10px;
+            padding: 25px;
+            transition: all 0.3s ease;
+        }
+
+        .card:hover {
+            border-color: #2c5f6f;
+            box-shadow: 0 5px 20px rgba(44, 95, 111, 0.1);
+        }
+
+        .card h4 {
+            color: #2c5f6f;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .timeline {
+            position: relative;
+            padding-left: 40px;
+            margin: 30px 0;
+        }
+
+        .timeline::before {
+            content: '';
+            position: absolute;
+            left: 10px;
+            top: 0;
+            bottom: 0;
+            width: 3px;
+            background: linear-gradient(180deg, #2c5f6f 0%, #e07a5f 100%);
+        }
+
+        .timeline-item {
+            position: relative;
+            margin-bottom: 30px;
+        }
+
+        .timeline-item::before {
+            content: '';
+            position: absolute;
+            left: -35px;
+            top: 5px;
+            width: 15px;
+            height: 15px;
+            border-radius: 50%;
+            background: #e07a5f;
+            border: 3px solid white;
+            box-shadow: 0 0 0 2px #2c5f6f;
+        }
+
+        .resources {
+            background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+            padding: 30px;
+            border-radius: 10px;
+            margin: 30px 0;
+        }
+
+        .resources h4 {
+            color: #2c5f6f;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .resources a {
+            display: block;
+            color: #2c5f6f;
+            text-decoration: none;
+            padding: 12px 0;
+            border-bottom: 1px solid #dee2e6;
+            transition: all 0.3s ease;
+        }
+
+        .resources a:hover {
+            color: #e07a5f;
+            padding-left: 10px;
+        }
+
+        .resources a:last-child {
+            border-bottom: none;
+        }
+
+        .resources a i {
+            margin-right: 10px;
+        }
+
+        footer {
+            background: #1a3d47;
+            color: white;
+            padding: 40px;
+            text-align: center;
+        }
+
+        footer p {
+            opacity: 0.9;
+            margin: 10px 0;
+        }
+
+        @media (max-width: 768px) {
+            header {
+                padding: 40px 20px;
+            }
+
+            header h1 {
+                font-size: 1.8em;
+            }
+
+            section {
+                padding: 40px 20px;
+            }
+
+            h2 {
+                font-size: 1.5em;
+            }
+
+            .two-column {
+                grid-template-columns: 1fr;
+            }
+
+            .circle-diagram {
+                flex-direction: column;
+            }
+
+            .comparison-table {
+                font-size: 0.9em;
+            }
+
+            .comparison-table th,
+            .comparison-table td {
+                padding: 12px 8px;
+            }
+        }
+
+        .icon-group {
+            display: flex;
+            gap: 15px;
+            margin: 20px 0;
+            flex-wrap: wrap;
+        }
+
+        .icon-item {
+            flex: 1;
+            min-width: 200px;
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            transition: all 0.3s ease;
+        }
+
+        .icon-item:hover {
+            background: #e9ecef;
+            transform: translateY(-2px);
+        }
+
+        .icon-item i {
+            font-size: 2em;
+            color: #2c5f6f;
+        }
+
+        .quote-box {
+            border-left: 4px solid #e07a5f;
+            padding: 20px 30px;
+            margin: 25px 0;
+            background: #fef5f1;
+            font-style: italic;
+            border-radius: 0 8px 8px 0;
+        }
+
+        .highlight {
+            background: linear-gradient(180deg, transparent 60%, #fff9c4 60%);
+            font-weight: 600;
+            padding: 2px 4px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1><i class="fas fa-brain"></i> パーソナリティ症の理解</h1>
+            <p class="subtitle">スティグマを超えた科学的理解と支援実践</p>
+        </header>
+
+        <!-- セクション1: 導入 -->
+        <section id="intro">
+            <h2><i class="fas fa-door-open"></i> なぜこの理解が必要なのか</h2>
+            
+            <div class="intro-box">
+                <p><strong>就労移行支援の現場で、こんな経験はありませんか？</strong></p>
+                <ul>
+                    <li>利用者の行動が「予測不可能」に感じ、対応に困惑する</li>
+                    <li>「性格の問題」「わがまま」と片付けたくなる瞬間がある</li>
+                    <li>医療機関から「パーソナリティ症」の診断名を聞いて、どう支援すべきか悩む</li>
+                    <li>支援者自身が疲弊し、バーンアウトしそうになる</li>
+                </ul>
+            </div>
+
+            <div class="scenario-box">
+                <h4><i class="fas fa-user-circle"></i> ケーススタディ：Aさんの場合</h4>
+                <p><strong>状況：</strong>Aさん（20代女性）は就労訓練を開始したが、スタッフへの態度が極端に変動します。ある日は「あなただけが理解してくれる」と依存的になり、翌日には「もう来ない」と激しく拒絶します。</p>
+                <p><strong>スタッフの困惑：</strong>「何がAさんを怒らせたのか分からない」「自分の対応が悪かったのか」と自責の念に駆られます。</p>
+                <p><strong>実は：</strong>これは「見捨てられ不安」という心理メカニズムが背景にある可能性があります。診断名よりも、<span class="highlight">このメカニズムを理解すること</span>が支援の鍵となります。</p>
+            </div>
+
+            <div class="key-point">
+                <h4><i class="fas fa-lightbulb"></i> この資料で学ぶこと</h4>
+                <ul>
+                    <li><strong>「性格」ではなく「パターン」：</strong>なぜ特定の行動が繰り返されるのか、その神経科学的・心理学的メカニズム</li>
+                    <li><strong>診断の功罪：</strong>分類システムが持つ意味と限界、スティグマの問題</li>
+                    <li><strong>機能的理解：</strong>診断名ではなく、特性次元で人を理解するアプローチ</li>
+                    <li><strong>エビデンスに基づく支援：</strong>科学的に効果が実証されている介入方法</li>
+                    <li><strong>リカバリー志向：</strong>「治す」ではなく「成長と適応を支える」視点</li>
+                </ul>
+            </div>
+        </section>
+
+        <!-- セクション2: 本質理解 -->
+        <section id="essence">
+            <h2><i class="fas fa-compass"></i> パーソナリティ症とは何か</h2>
+
+            <h3><i class="fas fa-book-open"></i> 定義の変遷：「障害」から「症」へ</h3>
+            
+            <div class="timeline">
+                <div class="timeline-item">
+                    <strong>DSM-5（2013年）まで：</strong>「パーソナリティ障害」（英語：Personality Disorder）
+                    <p>→ 日本語の「障害」という訳語がスティグマを強め、「人格に欠陥がある」という誤解を招きやすい</p>
+                </div>
+                <div class="timeline-item">
+                    <strong>DSM-5-TR（2022年）：</strong>「パーソナリティ症」（英語：Personality Disorder ※英語は不変）
+                    <p>→ <strong>英語表記は変わらず、日本語訳のみ変更</strong>。「症」は医学的状態を示す中立的表現で、スティグマ低減を図る</p>
+                </div>
+                <div class="timeline-item">
+                    <strong>ICD-11（2022年発効）：</strong>分類体系そのものを根本的に変更
+                    <p>→ カテゴリカルから次元的アプローチへ（後述）</p>
+                </div>
+            </div>
+
+            <div class="key-point">
+                <h4><i class="fas fa-star"></i> 核心的定義</h4>
+                <p>パーソナリティ症とは、<span class="highlight">思考・感情・行動・対人関係のパターンが、文化的期待から著しく逸脱し、広範囲で柔軟性に欠け、時間的に安定しており、著しい苦痛または機能障害を引き起こす状態</span>です。</p>
+            </div>
+
+            <div class="two-column">
+                <div class="card">
+                    <h4><i class="fas fa-check-circle"></i> 重要な特徴</h4>
+                    <ul>
+                        <li><strong>広範性：</strong>特定の状況だけでなく、様々な場面で現れる</li>
+                        <li><strong>安定性：</strong>青年期または成人期早期に始まり、長期間持続</li>
+                        <li><strong>柔軟性の欠如：</strong>状況に応じた適応が困難</li>
+                        <li><strong>機能障害：</strong>社会的・職業的領域での問題</li>
+                    </ul>
+                </div>
+                <div class="card">
+                    <h4><i class="fas fa-times-circle"></i> 誤解を避ける</h4>
+                    <ul>
+                        <li><strong>×「性格が悪い」：</strong>道徳的評価ではない</li>
+                        <li><strong>×「わがまま」：</strong>意図的な行動ではない</li>
+                        <li><strong>×「治らない」：</strong>変化・成長は可能</li>
+                        <li><strong>×「一生同じ」：</strong>加齢とともに改善することも多い</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="quote-box">
+                <p>「パーソナリティ症は、その人の『人間性の欠陥』ではなく、<strong>特定の心理的・生物学的脆弱性と環境要因の相互作用によって形成された適応パターン</strong>である。多くの場合、幼少期の逆境体験への『最善の適応戦略』だった可能性がある。」</p>
+                <p style="text-align: right; margin-top: 10px;">— 現代の精神医学の理解</p>
+            </div>
+        </section>
+
+        <!-- セクション3: メカニズム -->
+        <section id="mechanism">
+            <h2><i class="fas fa-cogs"></i> なぜ特定のパターンが固定化するのか</h2>
+
+            <h3><i class="fas fa-dna"></i> 生物-心理-社会モデル</h3>
+            
+            <p>パーソナリティ症は単一の原因で説明できません。<span class="highlight">生物学的要因、心理的要因、社会的要因が複雑に絡み合って</span>発症・維持されます。</p>
+
+            <div class="circle-diagram">
+                <div class="circle bio">
+                    <i class="fas fa-dna"></i>
+                    <h4>生物学的要因</h4>
+                    <p>遺伝的脆弱性、神経伝達物質の不均衡、脳構造・機能の特徴</p>
+                </div>
+                <div class="circle psycho">
+                    <i class="fas fa-head-side-virus"></i>
+                    <h4>心理的要因</h4>
+                    <p>愛着パターン、認知スキーマ、感情調整の困難、防衛機制</p>
+                </div>
+                <div class="circle social">
+                    <i class="fas fa-users"></i>
+                    <h4>社会的要因</h4>
+                    <p>幼少期逆境体験、家族システム、文化的要因、トラウマ</p>
+                </div>
+            </div>
+
+            <div class="accordion">
+                <div class="accordion-item">
+                    <div class="accordion-header">
+                        <span><i class="fas fa-brain"></i> 生物学的要因の詳細</span>
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="accordion-content">
+                        <div class="accordion-content-inner">
+                            <h4>遺伝的要因</h4>
+                            <ul>
+                                <li><strong>遺伝率：</strong>約40-60%（双生児研究より）</li>
+                                <li><strong>気質：</strong>生まれつきの反応性、衝動性、情動性の傾向</li>
+                                <li>注意：遺伝は「運命」ではなく「脆弱性」を示すもの</li>
+                            </ul>
+                            <h4>神経生物学的特徴</h4>
+                            <ul>
+                                <li><strong>扁桃体：</strong>過活動により脅威への過敏性が高まる</li>
+                                <li><strong>前頭前皮質：</strong>機能低下により衝動制御が困難</li>
+                                <li><strong>セロトニン系：</strong>低活動により衝動性・攻撃性が高まる</li>
+                                <li><strong>オキシトシン系：</strong>異常により愛着形成に影響</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="accordion-item">
+                    <div class="accordion-header">
+                        <span><i class="fas fa-user-cog"></i> 心理的要因の詳細</span>
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="accordion-content">
+                        <div class="accordion-content-inner">
+                            <h4>愛着理論からの理解</h4>
+                            <ul>
+                                <li><strong>不安定型愛着：</strong>養育者との関係性が一貫性を欠いた場合に形成</li>
+                                <li><strong>回避型：</strong>他者への依存を避け、感情を抑制（統合失調型、回避性の特徴と関連）</li>
+                                <li><strong>不安型：</strong>見捨てられ不安が強く、過度に関係を求める（境界性の特徴と関連）</li>
+                                <li><strong>無秩序型：</strong>養育者が脅威の源であった場合（解離性の特徴と関連）</li>
+                            </ul>
+                            <h4>認知スキーマ</h4>
+                            <ul>
+                                <li><strong>早期不適応的スキーマ：</strong>幼少期に形成された硬直的な信念体系</li>
+                                <li>例：「私は欠陥品だ」「他者は信頼できない」「世界は危険だ」</li>
+                                <li>これらが自己実現的予言として機能し、パターンを強化</li>
+                            </ul>
+                            <h4>感情調整の困難</h4>
+                            <ul>
+                                <li>感情の認識・命名が困難（アレキシサイミア）</li>
+                                <li>感情の強度調整ができない</li>
+                                <li>不快な感情への耐性が低い</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="accordion-item">
+                    <div class="accordion-header">
+                        <span><i class="fas fa-home"></i> 社会的要因の詳細</span>
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="accordion-content">
+                        <div class="accordion-content-inner">
+                            <h4>幼少期逆境体験（ACEs）</h4>
+                            <ul>
+                                <li><strong>虐待：</strong>身体的、性的、心理的虐待</li>
+                                <li><strong>ネグレクト：</strong>身体的、情緒的ネグレクト</li>
+                                <li><strong>家庭の機能不全：</strong>家庭内暴力の目撃、物質乱用、精神疾患、離婚、収監</li>
+                                <li><strong>エビデンス：</strong>ACEsスコアが高いほど、パーソナリティ症のリスクが上昇</li>
+                            </ul>
+                            <h4>文化的要因</h4>
+                            <ul>
+                                <li>何が「正常」で何が「逸脱」かは文化によって異なる</li>
+                                <li>集団主義文化 vs 個人主義文化での評価の違い</li>
+                                <li>ジェンダー規範がパーソナリティの評価に影響</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="key-point">
+                <h4><i class="fas fa-arrow-circle-right"></i> なぜパターンは固定化するのか</h4>
+                <p><strong>1. 神経可塑性の限界：</strong>青年期までの脳発達期に形成された神経回路は、繰り返しにより強化され、変更が困難になる</p>
+                <p><strong>2. 自己実現的予言：</strong>「他者は裏切る」という信念→警戒的行動→他者の拒絶反応→信念の確認→さらなる強化</p>
+                <p><strong>3. 二次的利得：</strong>問題行動が短期的には不安軽減などの「報酬」をもたらす</p>
+                <p><strong>4. 環境の強化：</strong>周囲が問題行動に反応することで、行動が維持される</p>
+            </div>
+
+            <div class="warning-box">
+                <h4><i class="fas fa-exclamation-triangle"></i> 重要な注意点</h4>
+                <p>生物学的要因の存在は、<strong>「本人のせいではない」ことを意味しますが、「変化不可能」を意味しません</strong>。脳は生涯にわたって可塑性を持ち、適切な介入により変化が可能です。「生物学的だから仕方ない」という決定論は科学的に誤りです。</p>
+            </div>
+        </section>
+
+        <!-- セクション4: 分類システム -->
+        <section id="classification">
+            <h2><i class="fas fa-layer-group"></i> 分類の意味：DSM-5-TR vs ICD-11</h2>
+
+            <p>パーソナリティ症の分類は、診断システムによって大きく異なります。それぞれの考え方を理解することが重要です。</p>
+
+            <h3><i class="fas fa-book-medical"></i> DSM-5-TR：カテゴリカルアプローチ</h3>
+
+            <div class="diagram">
+                <h4>3つのクラスターと10のタイプ</h4>
+                <table class="comparison-table">
+                    <thead>
+                        <tr>
+                            <th>クラスター</th>
+                            <th>特徴</th>
+                            <th>含まれるタイプ</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>A群</strong><br>（奇妙・風変わり）</td>
+                            <td>他者との親密な関係を避ける傾向、現実認識の歪み</td>
+                            <td>
+                                • 妄想性パーソナリティ症<br>
+                                • 統合失調質パーソナリティ症<br>
+                                • 統合失調型パーソナリティ症
+                            </td>
+                        </tr>
+                        <tr>
+                            <td><strong>B群</strong><br>（演技的・情緒的・移り気）</td>
+                            <td>感情の不安定性、衝動性、対人関係の問題</td>
+                            <td>
+                                • 反社会性パーソナリティ症<br>
+                                • 境界性パーソナリティ症<br>
+                                • 演技性パーソナリティ症<br>
+                                • 自己愛性パーソナリティ症
+                            </td>
+                        </tr>
+                        <tr>
+                            <td><strong>C群</strong><br>（不安・恐怖）</td>
+                            <td>不安や恐怖が顕著、回避的な行動パターン</td>
+                            <td>
+                                • 回避性パーソナリティ症<br>
+                                • 依存性パーソナリティ症<br>
+                                • 強迫性パーソナリティ症
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="critical-box">
+                <h4><i class="fas fa-skull-crossbones"></i> DSM-5-TRカテゴリカル分類の限界</h4>
+                <ul>
+                    <li><strong>併存診断の多さ：</strong>1つの診断だけに当てはまる人は稀。平均3-4の診断が重複</li>
+                    <li><strong>境界線の恣意性：</strong>「5つ以上の基準を満たす」などの閾値に科学的根拠が薄い</li>
+                    <li><strong>異質性の問題：</strong>同じ診断名でも、個人差が大きすぎる（例：境界性パーソナリティ症の診断基準9つのうち5つ満たせば診断→256通りの組み合わせ）</li>
+                    <li><strong>スティグマの強化：</strong>「ラベル」が人を固定化し、変化の可能性を閉ざす危険性</li>
+                    <li><strong>文化的偏見：</strong>西洋文化を基準とした分類の限界</li>
+                </ul>
+            </div>
+
+            <h3><i class="fas fa-globe"></i> ICD-11：次元的アプローチ</h3>
+
+            <div class="key-point">
+                <h4><i class="fas fa-lightbulb"></i> パラダイムシフト</h4>
+                <p>ICD-11は、カテゴリカル分類から<span class="highlight">次元的（dimensional）アプローチ</span>へと根本的に転換しました。「あなたは○○型」ではなく、「どの程度の重症度で、どのような特性パターンが顕著か」という理解です。</p>
+            </div>
+
+            <div class="diagram">
+                <h4>ICD-11の2軸評価</h4>
+                <div class="spectrum-bar">
+                    <h4>軸1: 重症度スペクトラム</h4>
+                    <div class="spectrum-line"></div>
+                    <div class="spectrum-labels">
+                        <span>軽度</span>
+                        <span>中等度</span>
+                        <span>重度</span>
+                    </div>
+                    <p style="margin-top: 20px;">自己機能と対人機能の障害の程度を評価</p>
+                </div>
+
+                <h4 style="margin-top: 40px;">軸2: 特性領域（Trait Domains）</h4>
+                <div class="icon-group">
+                    <div class="icon-item">
+                        <i class="fas fa-exclamation-circle"></i>
+                        <div>
+                            <strong>否定的感情性</strong><br>
+                            <small>不安、抑うつ、罪悪感、情緒不安定</small>
+                        </div>
+                    </div>
+                    <div class="icon-item">
+                        <i class="fas fa-user-slash"></i>
+                        <div>
+                            <strong>離脱</strong><br>
+                            <small>社会的距離、親密さの回避</small>
+                        </div>
+                    </div>
+                    <div class="icon-item">
+                        <i class="fas fa-fist-raised"></i>
+                        <div>
+                            <strong>非社会性</strong><br>
+                            <small>規範軽視、他者操作、冷淡さ</small>
+                        </div>
+                    </div>
+                    <div class="icon-item">
+                        <i class="fas fa-bolt"></i>
+                        <div>
+                            <strong>脱抑制</strong><br>
+                            <small>衝動性、無謀さ、注意散漫</small>
+                        </div>
+                    </div>
+                    <div class="icon-item">
+                        <i class="fas fa-crown"></i>
+                        <div>
+                            <strong>強迫性</strong><br>
+                            <small>完璧主義、秩序への固執</small>
+                        </div>
+                    </div>
+                    <div class="icon-item">
+                        <i class="fas fa-border-none"></i>
+                        <div>
+                            <strong>境界パターン</strong><br>
+                            <small>自己イメージ不安定、見捨てられ不安</small>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="two-column">
+                <div class="card">
+                    <h4><i class="fas fa-check-circle"></i> ICD-11の利点</h4>
+                    <ul>
+                        <li>個人の複雑性をより正確に捉えられる</li>
+                        <li>併存診断の問題を解消</li>
+                        <li>治療計画が個別化しやすい</li>
+                        <li>変化をモニタリングしやすい</li>
+                        <li>スティグマが軽減される可能性</li>
+                    </ul>
+                </div>
+                <div class="card">
+                    <h4><i class="fas fa-times-circle"></i> ICD-11の課題</h4>
+                    <ul>
+                        <li>臨床家のトレーニングが必要</li>
+                        <li>評価に時間がかかる</li>
+                        <li>研究の蓄積がまだ少ない</li>
+                        <li>保険請求システムとの整合性</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="warning-box">
+                <h4><i class="fas fa-balance-scale"></i> 就労支援での実践的示唆</h4>
+                <p>診断名を知ることは、<strong>理解の出発点であって、到達点ではありません</strong>。「境界性パーソナリティ症」という診断名を聞いたら、その人の具体的な特性パターン（見捨てられ不安の強さ、衝動性の程度、感情調整の困難さなど）を個別に理解することが重要です。</p>
+            </div>
+        </section>
+
+        <!-- セクション5: タイプ別の理解と関わり方 -->
+        <section id="type-specific">
+            <h2><i class="fas fa-user-friends"></i> タイプ別の理解と関わり方のポイント</h2>
+
+            <div class="critical-box">
+                <h4><i class="fas fa-exclamation-triangle"></i> 重要な前提</h4>
+                <p>以下の情報は<strong>「このタイプの人はこう」という固定的理解のためではなく</strong>、支援の参考となる「傾向」を示すものです。</p>
+                <ul>
+                    <li>同じ診断名でも個人差は非常に大きい</li>
+                    <li>複数のタイプの特徴が重複することが多い</li>
+                    <li>診断名ではなく、目の前の「その人」を理解することが最優先</li>
+                    <li>セクション7（機能的理解）と組み合わせて活用してください</li>
+                </ul>
+            </div>
+
+            <h3><i class="fas fa-layer-group"></i> A群：奇妙・風変わりクラスター</h3>
+
+            <div class="accordion">
+                <div class="accordion-item">
+                    <div class="accordion-header">
+                        <span><i class="fas fa-eye"></i> 妄想性パーソナリティ症</span>
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="accordion-content">
+                        <div class="accordion-content-inner">
+                            <h4>主な特徴</h4>
+                            <ul>
+                                <li>他者の動機を悪意あるものと解釈する</li>
+                                <li>裏切りや欺瞞への根深い疑念</li>
+                                <li>恨みを長く持ち続ける</li>
+                                <li>批判や侮辱に過敏に反応</li>
+                            </ul>
+                            
+                            <h4>就労支援での典型的困難</h4>
+                            <div class="scenario-box">
+                                <p><strong>例：</strong>「スタッフが他の利用者と話していると『自分の悪口を言っている』と確信する」「フィードバックを『攻撃』と受け取る」</p>
+                            </div>
+
+                            <h4><i class="fas fa-check-circle"></i> 効果的な関わり方</h4>
+                            <ul>
+                                <li><strong>透明性を最大化：</strong>意図を明確に言語化する「今からあなたの作業について確認します。目的は○○です」</li>
+                                <li><strong>予測可能性：</strong>スケジュール、手順を事前に共有し、変更時は早めに説明</li>
+                                <li><strong>一貫性：</strong>約束は必ず守る。守れない場合は理由を丁寧に説明</li>
+                                <li><strong>中立的トーン：</strong>感情的にならず、事実ベースで冷静に</li>
+                                <li><strong>疑念を否定しない：</strong>「そんなことないですよ」ではなく「そう感じたんですね。実際は○○でした」</li>
+                            </ul>
+
+                            <h4><i class="fas fa-times-circle"></i> 避けるべき対応</h4>
+                            <ul>
+                                <li>曖昧な表現、冗談、皮肉（誤解されやすい）</li>
+                                <li>突然の予定変更</li>
+                                <li>他のスタッフや利用者についての情報共有（「密談」と解釈される）</li>
+                                <li>疑念を一笑に付すこと</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="accordion-item">
+                    <div class="accordion-header">
+                        <span><i class="fas fa-user-slash"></i> 統合失調質パーソナリティ症（シゾイド）</span>
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="accordion-content">
+                        <div class="accordion-content-inner">
+                            <h4>主な特徴</h4>
+                            <ul>
+                                <li>親密な関係への関心の欠如</li>
+                                <li>孤独を好む</li>
+                                <li>感情表現が乏しい（平板な感情）</li>
+                                <li>他者からの賞賛や批判に無関心に見える</li>
+                            </ul>
+                            
+                            <h4>就労支援での典型的困難</h4>
+                            <div class="scenario-box">
+                                <p><strong>例：</strong>「グループワークに参加しない」「面談で感情を表さず、支援者が『関心がない』と誤解する」</p>
+                            </div>
+
+                            <h4><i class="fas fa-check-circle"></i> 効果的な関わり方</h4>
+                            <ul>
+                                <li><strong>距離を尊重：</strong>無理に親密さを求めない。事務的な関係でOK</li>
+                                <li><strong>個別対応を優先：</strong>グループより1対1の面談を好むことが多い</li>
+                                <li><strong>感情表現を強要しない：</strong>「どう感じますか？」より「どう考えますか？」</li>
+                                <li><strong>選択肢を提示：</strong>「一人で作業 or グループ、どちらがいいですか？」</li>
+                                <li><strong>強みを活用：</strong>独立した作業、集中力を要する業務で力を発揮することも</li>
+                            </ul>
+
+                            <h4><i class="fas fa-times-circle"></i> 避けるべき対応</h4>
+                            <ul>
+                                <li>「もっと人と関わって」という圧力</li>
+                                <li>感情的な働きかけ、過度な共感表現</li>
+                                <li>「冷たい」「やる気がない」というラベリング</li>
+                                <li>強制的なグループ活動</li>
+                            </ul>
+
+                            <div class="key-point">
+                                <h4><i class="fas fa-lightbulb"></i> 理解のポイント</h4>
+                                <p>「人との関わりが苦手」ではなく、<strong>「関わりへの欲求が少ない」</strong>という理解。無理に「社交的」にする必要はない。</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="accordion-item">
+                    <div class="accordion-header">
+                        <span><i class="fas fa-star"></i> 統合失調型パーソナリティ症（シゾタイパル）</span>
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="accordion-content">
+                        <div class="accordion-content-inner">
+                            <h4>主な特徴</h4>
+                            <ul>
+                                <li>奇妙な信念、魔術的思考</li>
+                                <li>知覚体験の異常（錯覚など）</li>
+                                <li>奇異な話し方、行動</li>
+                                <li>疑い深さ、被害念慮</li>
+                            </ul>
+                            
+                            <h4>就労支援での典型的困難</h4>
+                            <div class="scenario-box">
+                                <p><strong>例：</strong>「『虫の知らせがあった』など独特の説明」「スタッフが理解できない論理で行動」</p>
+                            </div>
+
+                            <h4><i class="fas fa-check-circle"></i> 効果的な関わり方</h4>
+                            <ul>
+                                <li><strong>体験を否定しない：</strong>「そんなことあるわけない」ではなく「そう感じたんですね」</li>
+                                <li><strong>具体的・構造的：</strong>抽象的指示より、ステップ明示</li>
+                                <li><strong>現実検討は慎重に：</strong>信念を直接否定せず、「他の見方もあるかも」と提案</li>
+                                <li><strong>安全な環境：</strong>刺激が少ない、予測可能な環境を提供</li>
+                            </ul>
+
+                            <h4><i class="fas fa-times-circle"></i> 避けるべき対応</h4>
+                            <ul>
+                                <li>信念や体験を嘲笑すること</li>
+                                <li>「おかしい」と決めつける</li>
+                                <li>急激な現実対峙（デリケートに）</li>
+                            </ul>
+
+                            <div class="warning-box">
+                                <h4><i class="fas fa-exclamation-triangle"></i> 医療連携の重要性</h4>
+                                <p>統合失調症との鑑別が重要。症状が急変したり、妄想・幻覚が顕著な場合は医療機関と連携してください。</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <h3 style="margin-top: 60px;"><i class="fas fa-fire"></i> B群：演技的・情緒的クラスター</h3>
+
+            <div class="accordion">
+                <div class="accordion-item">
+                    <div class="accordion-header">
+                        <span><i class="fas fa-user-times"></i> 反社会性パーソナリティ症</span>
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="accordion-content">
+                        <div class="accordion-content-inner">
+                            <h4>主な特徴</h4>
+                            <ul>
+                                <li>他者の権利の無視</li>
+                                <li>違法行為の繰り返し</li>
+                                <li>衝動性、計画性の欠如</li>
+                                <li>攻撃性</li>
+                                <li>無責任、後悔の欠如</li>
+                            </ul>
+                            
+                            <h4>就労支援での典型的困難</h4>
+                            <div class="scenario-box">
+                                <p><strong>例：</strong>「遅刻・欠席を繰り返し、言い訳が多い」「他の利用者とトラブル」「ルールを守らない」</p>
+                            </div>
+
+                            <h4><i class="fas fa-check-circle"></i> 効果的な関わり方</h4>
+                            <ul>
+                                <li><strong>明確な境界線とルール：</strong>曖昧さを残さない。違反の結果を明示</li>
+                                <li><strong>一貫した対応：</strong>「今回だけ」という例外を作らない</li>
+                                <li><strong>動機づけ：</strong>「社会規範」より「本人の利益」を強調（例：「約束を守ると就職に有利」）</li>
+                                <li><strong>スキル教示：</strong>衝動制御、問題解決スキルを具体的に</li>
+                                <li><strong>チーム連携：</strong>スプリッティング（スタッフ分断）を防ぐため、対応を統一</li>
+                            </ul>
+
+                            <h4><i class="fas fa-times-circle"></i> 避けるべき対応</h4>
+                            <ul>
+                                <li>感情的対立（冷静さを保つ）</li>
+                                <li>過度な共感（「操作」と受け取られる可能性）</li>
+                                <li>曖昧なルール</li>
+                                <li>孤立した対応（必ずチームで）</li>
+                            </ul>
+
+                            <div class="critical-box">
+                                <h4><i class="fas fa-shield-alt"></i> スタッフの安全</h4>
+                                <p>攻撃性が高い場合、スタッフの安全を最優先。複数名対応、安全な環境設定、必要に応じて警察・医療機関との連携を躊躇しないこと。</p>
+                            </div>
+
+                            <div class="key-point">
+                                <h4><i class="fas fa-heart"></i> 見落とされがちな視点</h4>
+                                <p>多くの場合、幼少期の深刻な虐待・ネグレクトの歴史がある。「悪い人」ではなく、「適応的スキルを学ぶ機会がなかった人」という理解。ただし、同情と境界線の緩みは別。</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="accordion-item">
+                    <div class="accordion-header">
+                        <span><i class="fas fa-heart-broken"></i> 境界性パーソナリティ症</span>
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="accordion-content">
+                        <div class="accordion-content-inner">
+                            <h4>主な特徴</h4>
+                            <ul>
+                                <li>見捨てられを避けようとする必死の努力</li>
+                                <li>不安定で激しい対人関係（理想化と脱価値化）</li>
+                                <li>自己イメージの不安定性</li>
+                                <li>衝動性（浪費、性行為、物質乱用、過食など）</li>
+                                <li>自傷行為、自殺の脅しや企図</li>
+                                <li>感情の不安定性</li>
+                                <li>慢性的空虚感</li>
+                                <li>不適切で激しい怒り</li>
+                            </ul>
+                            
+                            <h4>就労支援での典型的困難</h4>
+                            <div class="scenario-box">
+                                <p><strong>例：</strong>「スタッフへの態度が極端に変動（昨日：『あなたが頼り』→今日：『もう来ない!』）」「感情的危機が頻繁」「自傷の訴え」</p>
+                            </div>
+
+                            <h4><i class="fas fa-check-circle"></i> 効果的な関わり方</h4>
+                            <ul>
+                                <li><strong>感情の妥当化：</strong>「そう感じるのも無理はない」と受け止める（ただし行動は別）</li>
+                                <li><strong>予測可能性：</strong>定期面談を設定「次回は○日○時」と明確化</li>
+                                <li><strong>境界線を優しく、しかし明確に：</strong>「夜間の連絡はできませんが、緊急時は○○へ」</li>
+                                <li><strong>一貫性：</strong>スタッフ間で対応を統一（スプリッティング防止）</li>
+                                <li><strong>スキル教示：</strong>感情調整（DBTのTIPPスキルなど）、対人関係スキル</li>
+                                <li><strong>小さな成功を認める：</strong>「今日は自傷せずに来られましたね」</li>
+                            </ul>
+
+                            <h4><i class="fas fa-times-circle"></i> 避けるべき対応</h4>
+                            <ul>
+                                <li>感情を否定「そんなに怒ることじゃない」</li>
+                                <li>「かわいそう」という過度な保護</li>
+                                <li>境界線の曖昧化（「今回だけ」の繰り返し）</li>
+                                <li>感情的反応（スタッフが怒る、拒絶する）</li>
+                                <li>「見捨てる」と受け取られる急な関係終結</li>
+                            </ul>
+
+                            <div class="key-point">
+                                <h4><i class="fas fa-spa"></i> DBTの原則を活用</h4>
+                                <p><strong>弁証法的バランス：</strong>「あなたは今のままで十分」<strong>AND</strong>「変化も必要」の両立。感情を受け止めつつ、行動変容を求める。</p>
+                            </div>
+
+                            <div class="warning-box">
+                                <h4><i class="fas fa-life-ring"></i> 自傷・自殺リスク対応</h4>
+                                <p>自傷の訴えは「注目を引くため」と軽視せず、真剣に受け止める。ただし、過度に反応すると強化される可能性も。事前に危機対応プランを作成し、医療機関との連携体制を整えておくこと。</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="accordion-item">
+                    <div class="accordion-header">
+                        <span><i class="fas fa-theater-masks"></i> 演技性パーソナリティ症</span>
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="accordion-content">
+                        <div class="accordion-content-inner">
+                            <h4>主な特徴</h4>
+                            <ul>
+                                <li>注目の中心でないと不快</li>
+                                <li>性的に誘惑的、挑発的行動</li>
+                                <li>感情表現の急速な変化と浅さ</li>
+                                <li>外見で注意を引く</li>
+                                <li>誇張的で印象的だが内容に乏しい話し方</li>
+                            </ul>
+                            
+                            <h4>就労支援での典型的困難</h4>
+                            <div class="scenario-box">
+                                <p><strong>例：</strong>「スタッフの注意を独占しようとする」「他の利用者への嫉妬」「感情的訴えが多い」</p>
+                            </div>
+
+                            <h4><i class="fas fa-check-circle"></i> 効果的な関わり方</h4>
+                            <ul>
+                                <li><strong>適度な注目を計画的に：</strong>定期面談で十分な時間を確保</li>
+                                <li><strong>境界線を明確に：</strong>特に身体的距離、性的な話題</li>
+                                <li><strong>具体性を求める：</strong>「大変だった」→「何がどう大変でしたか？」</li>
+                                <li><strong>強みを活用：</strong>表現力、社交性を活かせる場面を</li>
+                                <li><strong>他者への関心を育てる：</strong>「他の人はどう思うと思いますか？」</li>
+                            </ul>
+
+                            <h4><i class="fas fa-times-circle"></i> 避けるべき対応</h4>
+                            <ul>
+                                <li>過度な注目（強化される）</li>
+                                <li>完全な無視（見捨てられ感）</li>
+                                <li>感情的訴えに毎回全面対応</li>
+                                <li>曖昧な境界線</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="accordion-item">
+                    <div class="accordion-header">
+                        <span><i class="fas fa-crown"></i> 自己愛性パーソナリティ症</span>
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="accordion-content">
+                        <div class="accordion-content-inner">
+                            <h4>主な特徴</h4>
+                            <ul>
+                                <li>誇大性（空想または行動）</li>
+                                <li>称賛への欲求</li>
+                                <li>共感性の欠如</li>
+                                <li>特権意識</li>
+                                <li>他者の搾取</li>
+                                <li>嫉妬、他者が嫉妬していると信じる</li>
+                                <li>傲慢な態度</li>
+                            </ul>
+                            
+                            <h4>就労支援での典型的困難</h4>
+                            <div class="scenario-box">
+                                <p><strong>例：</strong>「自分は特別扱いされるべきと主張」「フィードバックに激怒」「他の利用者を見下す」「失敗を他者のせいにする」</p>
+                            </div>
+
+                            <h4><i class="fas fa-check-circle"></i> 効果的な関わり方</h4>
+                            <ul>
+                                <li><strong>尊重しつつ現実的に：</strong>プライドを傷つけない形でフィードバック</li>
+                                <li><strong>具体的成果に焦点：</strong>「素晴らしい」より「この部分が効果的でした」</li>
+                                <li><strong>協働の枠組み：</strong>「一緒に考えましょう」（上から目線を避ける）</li>
+                                <li><strong>小さな成功の積み重ね：</strong>現実的目標設定</li>
+                                <li><strong>共感スキルの教示：</strong>「相手の立場で考えると？」</li>
+                            </ul>
+
+                            <h4><i class="fas fa-times-circle"></i> 避けるべき対応</h4>
+                            <ul>
+                                <li>公の場での批判（深刻な傷つき）</li>
+                                <li>誇大性への直接的対決</li>
+                                <li>過度な称賛（現実との乖離を強化）</li>
+                                <li>「あなたは特別じゃない」という否定</li>
+                            </ul>
+
+                            <div class="key-point">
+                                <h4><i class="fas fa-lightbulb"></i> 理解のポイント</h4>
+                                <p>誇大性の背後には、<strong>脆弱な自尊心</strong>があることが多い。「傲慢」に見える行動は、自己価値の維持のための防衛機制。批判への過敏性はこの脆弱性の現れ。</p>
+                            </div>
+
+                            <div class="warning-box">
+                                <h4><i class="fas fa-user-shield"></i> 「自己愛憤怒」への対応</h4>
+                                <p>自尊心が傷つけられたと感じると、激しい怒り（自己愛憤怒）を示すことがある。この場合、冷静さを保ち、安全を確保。後で冷静になってから対話。</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <h3 style="margin-top: 60px;"><i class="fas fa-exclamation-circle"></i> C群：不安・恐怖クラスター</h3>
+
+            <div class="accordion">
+                <div class="accordion-item">
+                    <div class="accordion-header">
+                        <span><i class="fas fa-user-shield"></i> 回避性パーソナリティ症</span>
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="accordion-content">
+                        <div class="accordion-content-inner">
+                            <h4>主な特徴</h4>
+                            <ul>
+                                <li>批判、否認、拒絶への恐れから社会的接触を回避</li>
+                                <li>好かれていると確信できないと人間関係に入れない</li>
+                                <li>拒絶されることへの恐れから親密な関係で抑制的</li>
+                                <li>社会的状況で不適切と思われることへのとらわれ</li>
+                                <li>劣等感</li>
+                            </ul>
+                            
+                            <h4>就労支援での典型的困難</h4>
+                            <div class="scenario-box">
+                                <p><strong>例：</strong>「面接練習を拒否（『どうせ失敗する』）」「新しいことへの挑戦を避ける」「グループ訓練への参加を躊躇」</p>
+                            </div>
+
+                            <h4><i class="fas fa-check-circle"></i> 効果的な関わり方</h4>
+                            <ul>
+                                <li><strong>安全な環境：</strong>批判されない、受容される雰囲気を作る</li>
+                                <li><strong>スモールステップ：</strong>小さな成功体験の積み重ね</li>
+                                <li><strong>肯定的フィードバック：</strong>「できたこと」に焦点を当てる</li>
+                                <li><strong>段階的曝露：</strong>恐れる状況に少しずつ挑戦（強制はNG）</li>
+                                <li><strong>認知再構成：</strong>「失敗=人間としての価値の否定」という思考を検討</li>
+                                <li><strong>強みの発見：</strong>「慎重さ」「思慮深さ」はリソース</li>
+                            </ul>
+
+                            <h4><i class="fas fa-times-circle"></i> 避けるべき対応</h4>
+                            <ul>
+                                <li>「気にしすぎ」と軽視</li>
+                                <li>急激な挑戦の強要</li>
+                                <li>公の場での指摘・批判</li>
+                                <li>他者との比較</li>
+                            </ul>
+
+                            <div class="key-point">
+                                <h4><i class="fas fa-seedling"></i> 成長の可能性</h4>
+                                <p>回避性パーソナリティ症は、<strong>適切な支援で大きく改善する可能性が高い</strong>タイプの一つ。安全な関係性の中での成功体験が鍵。</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="accordion-item">
+                    <div class="accordion-header">
+                        <span><i class="fas fa-hands-helping"></i> 依存性パーソナリティ症</span>
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="accordion-content">
+                        <div class="accordion-content-inner">
+                            <h4>主な特徴</h4>
+                            <ul>
+                                <li>日常的な決定に過度な助言と保証を必要とする</li>
+                                <li>人生の重要な領域での責任を他者に委ねる</li>
+                                <li>支持や承認を失う恐れから反対意見を表明できない</li>
+                                <li>自分で物事を始めることが困難</li>
+                                <li>世話をしてもらうために過度な努力</li>
+                                <li>一人でいることへの恐怖</li>
+                            </ul>
+                            
+                            <h4>就労支援での典型的困難</h4>
+                            <div class="scenario-box">
+                                <p><strong>例：</strong>「些細なことでも『どうしたらいいですか？』と頻繁に尋ねる」「自分で決定できない」「スタッフへの過度な依存」</p>
+                            </div>
+
+                            <h4><i class="fas fa-check-circle"></i> 効果的な関わり方</h4>
+                            <ul>
+                                <li><strong>段階的自立支援：</strong>「まず自分で考えてみて、それから一緒に検討しましょう」</li>
+                                <li><strong>選択肢の提示：</strong>「AとB、どちらがいいと思いますか？」</li>
+                                <li><strong>小さな決定から：</strong>「今日の訓練の順番、どうしますか？」</li>
+                                <li><strong>成功体験の強化：</strong>「自分で決めてうまくいきましたね」</li>
+                                <li><strong>境界線の設定：</strong>「この時間は相談できますが、常時ではありません」</li>
+                                <li><strong>不安への対処スキル：</strong>一人でいることへの耐性を少しずつ</li>
+                            </ul>
+
+                            <h4><i class="fas fa-times-circle"></i> 避けるべき対応</h4>
+                            <ul>
+                                <li>すべての質問にすぐ答える（依存を強化）</li>
+                                <li>突然の突き放し（見捨てられ不安を増大）</li>
+                                <li>「自分で考えて!」という拒絶的対応</li>
+                                <li>過保護（自立の機会を奪う）</li>
+                            </ul>
+
+                            <div class="key-point">
+                                <h4><i class="fas fa-balance-scale"></i> バランスが重要</h4>
+                                <p>支援と自立のバランス。<strong>「サポートは必要、でも全部やってあげるわけではない」</strong>というメッセージを一貫して伝える。</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="accordion-item">
+                    <div class="accordion-header">
+                        <span><i class="fas fa-list-check"></i> 強迫性パーソナリティ症</span>
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="accordion-content">
+                        <div class="accordion-content-inner">
+                            <h4>主な特徴</h4>
+                            <ul>
+                                <li>完璧主義（効率性を損なう）</li>
+                                <li>秩序、規則、細部へのとらわれ</li>
+                                <li>仕事・生産性への過度な専心（余暇・友人関係の犠牲）</li>
+                                <li>良心的で融通が利かない</li>
+                                <li>価値のないものを捨てられない</li>
+                                <li>他者に委任できない</li>
+                                <li>けち</li>
+                                <li>頑固</li>
+                            </ul>
+
+                            <div class="warning-box">
+                                <h4><i class="fas fa-info-circle"></i> 注意：強迫症（OCD）との違い</h4>
+                                <p><strong>強迫性パーソナリティ症：</strong>完璧主義や秩序へのこだわりを「自分らしい」と感じる（自我親和的）</p>
+                                <p><strong>強迫症（OCD）：</strong>強迫観念や強迫行為を「やめたいのにやめられない」と苦痛に感じる（自我異和的）</p>
+                            </div>
+                            
+                            <h4>就労支援での典型的困難</h4>
+                            <div class="scenario-box">
+                                <p><strong>例：</strong>「完璧を求めすぎて作業が進まない」「細部にこだわり全体が見えない」「柔軟な対応ができない」「他者の『いい加減さ』にイライラ」</p>
+                            </div>
+
+                            <h4><i class="fas fa-check-circle"></i> 効果的な関わり方</h4>
+                            <ul>
+                                <li><strong>構造と明確性：</strong>ルール、期限、基準を明確に</li>
+                                <li><strong>「十分良い」の基準：</strong>「80点でOK」という基準設定</li>
+                                <li><strong>優先順位付け：</strong>「完璧にすべき部分」と「そこそこでいい部分」の区別</li>
+                                <li><strong>時間制限の活用：</strong>「30分で終わらせる」などの枠</li>
+                                <li><strong>強みの活用：</strong>正確さ、信頼性が求められる業務で力を発揮</li>
+                                <li><strong>柔軟性の練習：</strong>小さな「いい加減さ」を試す</li>
+                            </ul>
+
+                            <h4><i class="fas fa-times-circle"></i> 避けるべき対応</h4>
+                            <ul>
+                                <li>「もっと柔軟に」という曖昧な指示</li>
+                                <li>完璧主義を全否定（アイデンティティの脅威）</li>
+                                <li>不明確な基準</li>
+                                <li>急な予定変更（可能な限り避ける）</li>
+                            </ul>
+
+                            <div class="key-point">
+                                <h4><i class="fas fa-gem"></i> 強みの再認識</h4>
+                                <p>完璧主義、正確さ、誠実さは<strong>多くの職場で高く評価される強み</strong>。問題は「度が過ぎること」。バランスを見つける支援が鍵。</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="critical-box" style="margin-top: 60px;">
+                <h4><i class="fas fa-exclamation-triangle"></i> タイプ別理解の限界と注意点</h4>
+                <ol>
+                    <li><strong>個人差が最も重要：</strong>同じ診断でも、一人ひとり全く異なる</li>
+                    <li><strong>重複が普通：</strong>複数のタイプの特徴を持つことが多い</li>
+                    <li><strong>文化的影響：</strong>何が「正常」かは文化によって異なる</li>
+                    <li><strong>変化する：</strong>固定的ではなく、時間とともに変わる</li>
+                    <li><strong>診断名より機能：</strong>「どのタイプか」より「どう困っているか、どう支援するか」</li>
+                </ol>
+                <p style="margin-top: 20px;"><strong>このセクションは「参考」であって「マニュアル」ではありません。目の前の人を、診断名ではなく、一人の個人として理解することが最優先です。</strong></p>
+            </div>
+        </section>
+
+        <!-- セクション6: 機能的理解 -->
+        <section id="functional">
+            <h2><i class="fas fa-puzzle-piece"></i> 機能的理解：診断名を超えて</h2>
+
+            <div class="intro-box">
+                <p><strong>「Aさんは境界性パーソナリティ症です」</strong></p>
+                <p>この情報だけでは、支援の具体策は見えてきません。より重要なのは：</p>
+                <ul>
+                    <li>Aさんはどのような状況で不安が高まるのか？</li>
+                    <li>どのような対処スキルを持っているか？持っていないか?</li>
+                    <li>どのような強みやリソースがあるか？</li>
+                    <li>どのような支援があれば安定するか？</li>
+                </ul>
+            </div>
+
+            <h3><i class="fas fa-search"></i> 機能分析のアプローチ</h3>
+
+            <div class="diagram">
+                <h4>ABCモデルで行動を理解する</h4>
+                <table class="comparison-table">
+                    <thead>
+                        <tr>
+                            <th>要素</th>
+                            <th>説明</th>
+                            <th>例</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>A (Antecedent)<br>先行刺激</strong></td>
+                            <td>問題行動が起きる直前の状況・出来事</td>
+                            <td>スタッフが「今日は忙しいから、後で話そう」と言った</td>
+                        </tr>
+                        <tr>
+                            <td><strong>B (Behavior)<br>行動</strong></td>
+                            <td>観察可能な具体的行動</td>
+                            <td>「もういい!」と叫んで訓練室から出ていく、スタッフに連絡を取らなくなる</td>
+                        </tr>
+                        <tr>
+                            <td><strong>C (Consequence)<br>結果</strong></td>
+                            <td>行動の後に起きたこと（強化/弱化）</td>
+                            <td>スタッフが慌てて追いかけてきて、時間を作ってくれた（→行動が強化される）</td>
+                        </tr>
+                    </tbody>
+                </table>
+                <div style="margin-top: 25px; padding: 20px; background: #f8f9fa; border-radius: 8px;">
+                    <strong>機能：</strong>この行動は「見捨てられ不安を軽減する」「注目を得る」という機能を果たしている可能性
+                </div>
+            </div>
+
+            <h3><i class="fas fa-heart"></i> 強みベースのアセスメント</h3>
+
+            <div class="two-column">
+                <div class="card">
+                    <h4><i class="fas fa-times-circle"></i> 欠陥モデル（避けるべき）</h4>
+                    <ul>
+                        <li>「感情制御ができない」</li>
+                        <li>「対人関係が苦手」</li>
+                        <li>「衝動的で計画性がない」</li>
+                        <li>「依存的で自立できない」</li>
+                    </ul>
+                    <p style="margin-top: 15px; color: #721c24;"><strong>→ ラベリング、スティグマ、無力感の強化</strong></p>
+                </div>
+                <div class="card">
+                    <h4><i class="fas fa-check-circle"></i> 強みモデル（推奨）</h4>
+                    <ul>
+                        <li>「感情を強く感じ取れる感受性がある」</li>
+                        <li>「人への関心が高い」</li>
+                        <li>「柔軟性があり、新しいことに挑戦できる」</li>
+                        <li>「支援を求めることができる」</li>
+                    </ul>
+                    <p style="margin-top: 15px; color: #155724;"><strong>→ エンパワメント、希望、成長の可能性</strong></p>
+                </div>
+            </div>
+
+            <div class="key-point">
+                <h4><i class="fas fa-wrench"></i> 実践：就労支援での機能的アセスメント</h4>
+                <ol>
+                    <li><strong>具体的行動の記録：</strong>「問題がある」ではなく、「いつ、どこで、何が起きたか」を記録</li>
+                    <li><strong>パターンの特定：</strong>どのような状況で困難が生じるか？共通点は？</li>
+                    <li><strong>機能の仮説：</strong>その行動は何を達成しようとしているか？（不安軽減、注目獲得、回避など）</li>
+                    <li><strong>代替スキルの特定：</strong>同じ機能を果たす、より適応的な方法は？</li>
+                    <li><strong>環境調整の検討：</strong>先行刺激を変えることで予防できるか？</li>
+                    <li><strong>強みの活用：</strong>その人の持つリソースをどう活かすか？</li>
+                </ol>
+            </div>
+
+            <div class="scenario-box">
+                <h4><i class="fas fa-lightbulb"></i> ケーススタディの再解釈</h4>
+                <p><strong>診断名ベース：</strong>「Aさんは境界性パーソナリティ症だから、対応が難しい」</p>
+                <p><strong>機能的理解：</strong></p>
+                <ul>
+                    <li><strong>先行刺激：</strong>スタッフが忙しそうにしている、他の利用者と話している</li>
+                    <li><strong>内的体験：</strong>「自分は大切にされていない」「見捨てられる」という不安</li>
+                    <li><strong>行動：</strong>極端な反応（拒絶、怒り）</li>
+                    <li><strong>機能：</strong>不安を軽減しようとする試み、関係性の確認</li>
+                    <li><strong>支援策：</strong>
+                        <ol>
+                            <li>定期的な面談時間を設定し、予測可能性を高める</li>
+                            <li>忙しいときでも「後で必ず時間を取る」と明確に伝える</li>
+                            <li>感情の言語化スキルを練習する</li>
+                            <li>「見捨てられていない」証拠を具体的に示す</li>
+                        </ol>
+                    </li>
+                </ul>
+            </div>
+        </section>
+
+        <!-- セクション7: 支援の原則 -->
+        <section id="principles">
+            <h2><i class="fas fa-hands-helping"></i> 支援の原則：就労支援での関わり方</h2>
+
+            <div class="intro-box">
+                <p>パーソナリティ症のある方への支援は、<span class="highlight">「治療」ではなく「成長と適応を支える」プロセス</span>です。就労移行支援の文脈では、以下の原則が重要です。</p>
+            </div>
+
+            <div class="accordion">
+                <div class="accordion-item">
+                    <div class="accordion-header">
+                        <span><i class="fas fa-balance-scale"></i> 原則1: 構造と柔軟性のバランス</span>
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="accordion-content">
+                        <div class="accordion-content-inner">
+                            <h4>なぜ必要か</h4>
+                            <p>パーソナリティ症のある方の多くは、予測可能性が低い環境で不安が高まります。一方で、過度に硬直的な対応は、自律性を損ない、反発を招きます。</p>
+                            <h4>具体的実践</h4>
+                            <ul>
+                                <li><strong>明確なルール：</strong>訓練の時間、欠席時の連絡方法、スタッフとの境界線などを明文化</li>
+                                <li><strong>予測可能性：</strong>スケジュールの事前共有、変更時の早めの通知</li>
+                                <li><strong>柔軟な対応：</strong>調子が悪い日の訓練内容調整、休憩の許可</li>
+                                <li><strong>一貫性：</strong>複数スタッフが関わる場合、対応方針を統一</li>
+                            </ul>
+                            <div class="warning-box">
+                                <p><strong>注意：</strong>「ルールだから」を盾に硬直的に対応すると、関係性が悪化します。ルールの「意味」を説明し、本人と対話しながら調整する姿勢が重要です。</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="accordion-item">
+                    <div class="accordion-header">
+                        <span><i class="fas fa-shield-alt"></i> 原則2: 境界線の設定と維持</span>
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="accordion-content">
+                        <div class="accordion-content-inner">
+                            <h4>なぜ必要か</h4>
+                            <p>適切な境界線は、利用者とスタッフ双方を守ります。特に依存性や境界性の特徴がある場合、境界線が曖昧だと関係性が混乱し、バーンアウトにつながります。</p>
+                            <h4>具体的実践</h4>
+                            <ul>
+                                <li><strong>役割の明確化：</strong>「私はあなたの支援者であり、友人や家族ではない」</li>
+                                <li><strong>時間の境界：</strong>面談時間の明確化、夜間・休日の連絡ルール</li>
+                                <li><strong>自己開示の限界：</strong>過度にプライベートを共有しない</li>
+                                <li><strong>身体的距離：</strong>適切なパーソナルスペースの維持</li>
+                            </ul>
+                            <h4>境界線の伝え方</h4>
+                            <div class="two-column">
+                                <div class="card">
+                                    <h4><i class="fas fa-times-circle"></i> 悪い例</h4>
+                                    <p>「規則なので、勤務時間外の連絡は受けられません」</p>
+                                    <p style="color: #721c24; margin-top: 10px;">→ 冷たく、拒絶と受け取られやすい</p>
+                                </div>
+                                <div class="card">
+                                    <h4><i class="fas fa-check-circle"></i> 良い例</h4>
+                                    <p>「夜間や休日は他のスタッフもいないため、十分なサポートができません。緊急時は○○に連絡してください。それ以外は、次回の面談で一緒に考えましょう」</p>
+                                    <p style="color: #155724; margin-top: 10px;">→ 理由を説明し、代替案を示す</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="accordion-item">
+                    <div class="accordion-header">
+                        <span><i class="fas fa-comment-dots"></i> 原則3: 感情の妥当化と問題解決の分離</span>
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="accordion-content">
+                        <div class="accordion-content-inner">
+                            <h4>なぜ必要か</h4>
+                            <p>感情調整の困難がある場合、まず感情を受け止めることが重要です。すぐに問題解決に移ると、「理解されていない」と感じ、感情がエスカレートします。</p>
+                            <h4>2段階アプローチ</h4>
+                            <div class="timeline">
+                                <div class="timeline-item">
+                                    <strong>ステップ1: 感情の妥当化（Validation）</strong>
+                                    <ul>
+                                        <li>「それは辛かったですね」「怒るのも無理はないと思います」</li>
+                                        <li>感情を「正しい/間違い」で判断しない</li>
+                                        <li>共感的傾聴、反射的応答</li>
+                                    </ul>
+                                </div>
+                                <div class="timeline-item">
+                                    <strong>ステップ2: 問題解決（Problem Solving）</strong>
+                                    <ul>
+                                        <li>感情が落ち着いてから、「どうしたらいいか一緒に考えましょう」</li>
+                                        <li>本人の意見を尊重しつつ、選択肢を提示</li>
+                                        <li>小さなステップに分解して実行可能にする</li>
+                                    </ul>
+                                </div>
+                            </div>
+                            <div class="critical-box">
+                                <h4><i class="fas fa-ban"></i> 避けるべき反応</h4>
+                                <ul>
+                                    <li>「そんなに怒ることじゃないでしょう」→ 感情の否定</li>
+                                    <li>「考えすぎですよ」→ 体験の無効化</li>
+                                    <li>「他の人はもっと大変なのに」→ 比較による軽視</li>
+                                    <li>「前向きに考えましょう」→ 性急なポジティブ誘導</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="accordion-item">
+                    <div class="accordion-header">
+                        <span><i class="fas fa-sync-alt"></i> 原則4: 行動の再帰属と代替スキルの教示</span>
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="accordion-content">
+                        <div class="accordion-content-inner">
+                            <h4>なぜ必要か</h4>
+                            <p>「わざと」「操作的」という解釈は、支援者の疲弊と利用者への敵意を生みます。行動を「意図」ではなく「スキル不足」と理解し直すことで、建設的な支援が可能になります。</p>
+                            <h4>再帰属の実践</h4>
+                            <div class="two-column">
+                                <div class="card">
+                                    <h4><i class="fas fa-times-circle"></i> 帰属の誤り</h4>
+                                    <ul>
+                                        <li>「注目を引くためにわざとやっている」</li>
+                                        <li>「甘えている」</li>
+                                        <li>「私を困らせようとしている」</li>
+                                    </ul>
+                                    <p style="color: #721c24; margin-top: 10px;">→ 敵対的関係、支援意欲の低下</p>
+                                </div>
+                                <div class="card">
+                                    <h4><i class="fas fa-check-circle"></i> スキル不足モデル</h4>
+                                    <ul>
+                                        <li>「不安を言葉で表現するスキルがない」</li>
+                                        <li>「感情調整の方法を学んでこなかった」</li>
+                                        <li>「他の対処法を知らない」</li>
+                                    </ul>
+                                    <p style="color: #155724; margin-top: 10px;">→ 教育的アプローチ、希望の提示</p>
+                                </div>
+                            </div>
+                            <h4>代替スキルの教示</h4>
+                            <ul>
+                                <li><strong>感情認識：</strong>「今、どんな気持ち？」を尋ね、ラベリングを助ける</li>
+                                <li><strong>対処スキル：</strong>深呼吸、グラウンディング、タイムアウトなどを具体的に教える</li>
+                                <li><strong>コミュニケーション：</strong>「○○してほしい」と伝える練習</li>
+                                <li><strong>強化：</strong>適応的行動が現れたら、すぐに肯定的フィードバック</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="accordion-item">
+                    <div class="accordion-header">
+                        <span><i class="fas fa-users"></i> 原則5: チームアプローチと自己ケア</span>
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="accordion-content">
+                        <div class="accordion-content-inner">
+                            <h4>なぜ必要か</h4>
+                            <p>パーソナリティ症のある方への支援は、感情的に消耗しやすく、スタッフのバーンアウトリスクが高まります。孤立せず、チームで支え合うことが不可欠です。</p>
+                            <h4>チーム連携の実践</h4>
+                            <ul>
+                                <li><strong>情報共有：</strong>定期的なケースカンファレンス、記録の共有</li>
+                                <li><strong>役割分担：</strong>主担当と副担当を明確化</li>
+                                <li><strong>対応方針の統一：</strong>スプリッティング（スタッフ間の分断）を防ぐ</li>
+                                <li><strong>スーパービジョン：</strong>専門家からの助言、事例検討</li>
+                            </ul>
+                            <h4>スタッフの自己ケア</h4>
+                            <ul>
+                                <li><strong>感情の認識：</strong>自分の怒り、無力感、疲弊を自覚する</li>
+                                <li><strong>境界線の再確認：</strong>「抱え込みすぎていないか」をチェック</li>
+                                <li><strong>デブリーフィング：</strong>困難なケースの後、同僚と感情を共有</li>
+                                <li><strong>休息：</strong>適切な休暇取得、オフの時間の確保</li>
+                            </ul>
+                            <div class="warning-box">
+                                <h4><i class="fas fa-heart-broken"></i> バーンアウトのサイン</h4>
+                                <ul>
+                                    <li>特定の利用者を避けたくなる</li>
+                                    <li>「もう無理」と感じる</li>
+                                    <li>利用者に対して敵意や冷淡さを感じる</li>
+                                    <li>仕事のことが頭から離れない</li>
+                                    <li>身体症状（頭痛、不眠など）が出る</li>
+                                </ul>
+                                <p style="margin-top: 15px;"><strong>これらのサインが出たら、すぐに上司やチームに相談してください。</strong></p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- セクション8: エビデンスベースの介入 -->
+        <section id="evidence">
+            <h2><i class="fas fa-flask"></i> エビデンスに基づく介入アプローチ</h2>
+
+            <div class="intro-box">
+                <p>パーソナリティ症に対して、科学的に効果が実証されている心理療法があります。就労移行支援スタッフが直接実施することは少ないですが、<span class="highlight">これらのアプローチの原理を理解することで、日々の関わり方に活かせます</span>。</p>
+            </div>
+
+            <div class="accordion">
+                <div class="accordion-item">
+                    <div class="accordion-header">
+                        <span><i class="fas fa-spa"></i> 弁証法的行動療法（DBT）<span class="evidence-level evidence-high">エビデンス: 高</span></span>
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="accordion-content">
+                        <div class="accordion-content-inner">
+                            <h4>対象</h4>
+                            <p>主に境界性パーソナリティ症。自傷行為、自殺企図、感情調整困難に効果</p>
+                            <h4>核心原理</h4>
+                            <p><strong>弁証法的思考：</strong>相反する真実を同時に受け入れる</p>
+                            <ul>
+                                <li>「あなたは今のままで十分」<strong>AND</strong>「変化が必要」</li>
+                                <li>「感情は妥当」<strong>AND</strong>「行動は変える必要がある」</li>
+                            </ul>
+                            <h4>4つのスキル訓練モジュール</h4>
+                            <div class="icon-group">
+                                <div class="icon-item">
+                                    <i class="fas fa-seedling"></i>
+                                    <div>
+                                        <strong>マインドフルネス</strong><br>
+                                        <small>「今、ここ」への注意、評価なく観察</small>
+                                    </div>
+                                </div>
+                                <div class="icon-item">
+                                    <i class="fas fa-heartbeat"></i>
+                                    <div>
+                                        <strong>感情調整</strong><br>
+                                        <small>感情の理解、対極の感情を経験</small>
+                                    </div>
+                                </div>
+                                <div class="icon-item">
+                                    <i class="fas fa-life-ring"></i>
+                                    <div>
+                                        <strong>苦悩耐性</strong><br>
+                                        <small>危機的状況を乗り越えるスキル</small>
+                                    </div>
+                                </div>
+                                <div class="icon-item">
+                                    <i class="fas fa-handshake"></i>
+                                    <div>
+                                        <strong>対人関係有効性</strong><br>
+                                        <small>関係を保ちながら、ニーズを伝える</small>
+                                    </div>
+                                </div>
+                            </div>
+                            <h4>就労支援での応用</h4>
+                            <ul>
+                                <li>感情の妥当化と行動変容の要求を同時に行う</li>
+                                <li>マインドフルネス技法（5分間の呼吸法など）を訓練に取り入れる</li>
+                                <li>危機対応プランを事前に作成（TIPP スキル: Temperature, Intense exercise, Paced breathing, Paired muscle relaxation）</li>
+                            </ul>
+                            <div class="resources">
+                                <h4><i class="fas fa-book"></i> 参考文献</h4>
+                                <p>Linehan, M. M. (2015). DBT Skills Training Manual (2nd ed.). Guilford Press.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="accordion-item">
+                    <div class="accordion-header">
+                        <span><i class="fas fa-brain"></i> メンタライゼーション基盤療法（MBT）<span class="evidence-level evidence-high">エビデンス: 高</span></span>
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="accordion-content">
+                        <div class="accordion-content-inner">
+                            <h4>対象</h4>
+                            <p>境界性パーソナリティ症を中心に、対人関係の問題全般</p>
+                            <h4>核心原理</h4>
+                            <p><strong>メンタライゼーション：</strong>自分と他者の心的状態（思考、感情、意図）を理解し、推測する能力</p>
+                            <p>パーソナリティ症では、この能力が一時的に（特にストレス下で）障害されます。</p>
+                            <h4>治療目標</h4>
+                            <ul>
+                                <li>自分の感情と思考を区別する</li>
+                                <li>他者の視点を想像する（「あの人はどう思っているだろう？」）</li>
+                                <li>早急な結論を避け、「分からない」を許容する</li>
+                                <li>「心を読む」のではなく、対話を通じて確認する</li>
+                            </ul>
+                            <h4>就労支援での応用</h4>
+                            <ul>
+                                <li>「あなたは今、どう感じていますか？」と尋ね、内省を促す</li>
+                                <li>「私がそう言ったとき、あなたはどう思いましたか？」と対話的に探索</li>
+                                <li>「相手はどう思っているか、確実には分からないけど、尋ねてみましょう」と提案</li>
+                                <li>スタッフ自身のメンタライゼーション：「この人の行動の背後にある感情は何だろう？」</li>
+                            </ul>
+                            <div class="resources">
+                                <h4><i class="fas fa-book"></i> 参考文献</h4>
+                                <p>Bateman, A., & Fonagy, P. (2016). Mentalization-Based Treatment for Personality Disorders. Oxford University Press.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="accordion-item">
+                    <div class="accordion-header">
+                        <span><i class="fas fa-project-diagram"></i> スキーマ療法<span class="evidence-level evidence-moderate">エビデンス: 中〜高</span></span>
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="accordion-content">
+                        <div class="accordion-content-inner">
+                            <h4>対象</h4>
+                            <p>幅広いパーソナリティ症、特に境界性、自己愛性、回避性</p>
+                            <h4>核心原理</h4>
+                            <p><strong>早期不適応的スキーマ：</strong>幼少期に形成された、機能不全的な信念・感情・記憶のパターン</p>
+                            <p>例：「私は欠陥品だ」「人は裏切る」「私には価値がない」</p>
+                            <h4>治療技法</h4>
+                            <ul>
+                                <li><strong>認知的技法：</strong>スキーマの証拠を検討し、再評価</li>
+                                <li><strong>体験的技法：</strong>イメージ療法、チェアワーク（空椅子技法）</li>
+                                <li><strong>行動的技法：</strong>スキーマに反する行動を試す</li>
+                                <li><strong>限定された再養育：</strong>治療関係の中で欠けていたニーズを部分的に満たす</li>
+                            </ul>
+                            <h4>モードモデル</h4>
+                            <p>人は異なる「モード」（心理状態）を行き来する：</p>
+                            <ul>
+                                <li><strong>脆弱な子どもモード：</strong>傷つきやすく、見捨てられ不安</li>
+                                <li><strong>怒れる/衝動的子どもモード：</strong>怒り、攻撃性</li>
+                                <li><strong>罰する親モード：</strong>自己批判、罪悪感</li>
+                                <li><strong>離脱/回避コーピングモード：</strong>感情の切断、回避</li>
+                                <li><strong>健康な大人モード：</strong>適応的対処（育成が目標）</li>
+                            </ul>
+                            <h4>就労支援での応用</h4>
+                            <ul>
+                                <li>「今、どのモードにいるか？」を一緒に特定</li>
+                                <li>「脆弱な子どもモード」が出たときは、まず受容と安心感を提供</li>
+                                <li>「罰する親モード」（自己批判）には、「健康な大人」の視点で反論</li>
+                                <li>スキーマの起源（幼少期体験）を理解することで、行動に対する共感が深まる</li>
+                            </ul>
+                            <div class="resources">
+                                <h4><i class="fas fa-book"></i> 参考文献</h4>
+                                <p>Young, J. E., Klosko, J. S., & Weishaar, M. E. (2003). Schema Therapy: A Practitioner's Guide. Guilford Press.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="accordion-item">
+                    <div class="accordion-header">
+                        <span><i class="fas fa-link"></i> 転移焦点化精神療法（TFP）<span class="evidence-level evidence-moderate">エビデンス: 中</span></span>
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="accordion-content">
+                        <div class="accordion-content-inner">
+                            <h4>対象</h4>
+                            <p>境界性パーソナリティ症、特に対人関係の問題が顕著な場合</p>
+                            <h4>核心原理</h4>
+                            <p><strong>転移：</strong>過去の重要な他者（養育者など）との関係パターンが、現在の治療関係に再現される現象</p>
+                            <p>治療者との関係の中で、このパターンを「今、ここ」で検討し、修正する</p>
+                            <h4>技法</h4>
+                            <ul>
+                                <li><strong>明確化：</strong>「今、私とあなたの間で何が起きていますか？」</li>
+                                <li><strong>直面化：</strong>矛盾や防衛を指摘（非批判的に）</li>
+                                <li><strong>解釈：</strong>パターンの意味を共に探る</li>
+                            </ul>
+                            <h4>就労支援での注意</h4>
+                            <p><strong>TFPは高度に専門的な治療法です。</strong>就労支援スタッフが直接実施することは推奨されませんが、「利用者との関係の中にパターンが再現される」という視点は有用です。</p>
+                            <ul>
+                                <li>「この人は、他の場面でも同じような反応をするのだろうか？」と考える</li>
+                                <li>自分への反応を個人的に受け取らず、パターンの一部と理解する</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="accordion-item">
+                    <div class="accordion-header">
+                        <span><i class="fas fa-users-cog"></i> システムズトレーニング（STEPPS）<span class="evidence-level evidence-moderate">エビデンス: 中</span></span>
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="accordion-content">
+                        <div class="accordion-content-inner">
+                            <h4>対象</h4>
+                            <p>境界性パーソナリティ症。グループ形式のスキル訓練</p>
+                            <h4>特徴</h4>
+                            <p>20週間の構造化されたプログラム。家族や支援者も参加可能</p>
+                            <h4>内容</h4>
+                            <ul>
+                                <li>感情管理スキル</li>
+                                <li>行動管理スキル</li>
+                                <li>対人関係スキル</li>
+                                <li>家族/支援者への心理教育</li>
+                            </ul>
+                            <h4>就労支援での応用</h4>
+                            <p>グループ形式のSSTやライフスキル訓練の参考になる構造化プログラム</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="key-point">
+                <h4><i class="fas fa-graduation-cap"></i> エビデンスから学ぶこと</h4>
+                <ul>
+                    <li><strong>共通要素：</strong>上記の治療法に共通するのは、①治療関係の重視、②スキル訓練、③感情の妥当化、④段階的変化</li>
+                    <li><strong>単一アプローチではない：</strong>複数の要素を組み合わせることが効果的</li>
+                    <li><strong>長期的視点：</strong>即効性を期待せず、6ヶ月〜2年の継続的関わりが必要</li>
+                    <li><strong>個別化：</strong>一人ひとりに合わせた調整が重要</li>
+                </ul>
+            </div>
+
+            <div class="resources">
+                <h4><i class="fas fa-link"></i> エビデンス情報源</h4>
+                <a href="https://www.psychiatry.org/patients-families/personality-disorders" target="_blank"><i class="fas fa-external-link-alt"></i> American Psychiatric Association - Personality Disorders</a>
+                <a href="https://www.nice.org.uk/guidance/cg78" target="_blank"><i class="fas fa-external-link-alt"></i> NICE Guideline: Borderline Personality Disorder</a>
+                <a href="https://behavioraltech.org/resources/faqs/dialectical-behavior-therapy-dbt/" target="_blank"><i class="fas fa-external-link-alt"></i> Behavioral Tech: DBT Resources</a>
+            </div>
+        </section>
+
+        <!-- セクション9: 批判的視点 -->
+        <section id="critical">
+            <h2><i class="fas fa-balance-scale-left"></i> 批判的に考える：診断の功罪</h2>
+
+            <div class="intro-box">
+                <p>ここまでパーソナリティ症の理解と支援について学んできましたが、<span class="highlight">診断そのものが持つ問題点</span>を批判的に検討することも、倫理的支援には不可欠です。</p>
+            </div>
+
+            <h3><i class="fas fa-question-circle"></i> 診断の妥当性への疑問</h3>
+
+            <div class="accordion">
+                <div class="accordion-item">
+                    <div class="accordion-header">
+                        <span><i class="fas fa-user-times"></i> 問題1: 境界の恣意性</span>
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="accordion-content">
+                        <div class="accordion-content-inner">
+                            <h4>何が問題か</h4>
+                            <p>「正常なパーソナリティ」と「パーソナリティ症」の境界は、連続的なスペクトラム上のどこかに恣意的に引かれた線に過ぎません。</p>
+                            <h4>具体例</h4>
+                            <ul>
+                                <li>境界性パーソナリティ症の診断基準9つのうち5つ満たせば診断</li>
+                                <li>4つだと「診断されない」、5つだと「疾患」— この境界に科学的根拠は薄い</li>
+                                <li>文化によって「正常」の範囲が異なる（個人主義 vs 集団主義など）</li>
+                            </ul>
+                            <h4>批判的問い</h4>
+                            <p>「誰が『正常』を定義するのか？」「その基準は誰の利益のためか？」</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="accordion-item">
+                    <div class="accordion-header">
+                        <span><i class="fas fa-tag"></i> 問題2: ラベリングとスティグマ</span>
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="accordion-content">
+                        <div class="accordion-content-inner">
+                            <h4>何が問題か</h4>
+                            <p>診断名は、本人のアイデンティティを固定化し、スティグマを生み出す危険性があります。</p>
+                            <h4>研究からのエビデンス</h4>
+                            <ul>
+                                <li><strong>自己実現的予言：</strong>「私は境界性パーソナリティ症だから、変われない」→実際に変化努力を放棄</li>
+                                <li><strong>医療者のバイアス：</strong>「パーソナリティ障害」のラベルがあると、医療者が「操作的」「困難な患者」と見なしやすい（研究で実証）</li>
+                                <li><strong>社会的排除：</strong>就職、保険、人間関係での差別のリスク</li>
+                            </ul>
+                            <h4>歴史的教訓</h4>
+                            <p>「ヒステリー」という診断名が、女性の訴えを病理化し、無効化した歴史。パーソナリティ症の診断も同様のリスクを孕んでいないか？</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="accordion-item">
+                    <div class="accordion-header">
+                        <span><i class="fas fa-venus-mars"></i> 問題3: ジェンダーバイアス</span>
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="accordion-content">
+                        <div class="accordion-content-inner">
+                            <h4>何が問題か</h4>
+                            <p>特定のパーソナリティ症の診断に、ジェンダーの偏りが見られます。</p>
+                            <h4>データ</h4>
+                            <ul>
+                                <li><strong>境界性パーソナリティ症：</strong>診断される人の約75%が女性</li>
+                                <li><strong>反社会性パーソナリティ症：</strong>診断される人の約75%が男性</li>
+                            </ul>
+                            <h4>批判的解釈</h4>
+                            <ul>
+                                <li>本当に性差があるのか、それとも診断基準がジェンダー規範を反映しているのか？</li>
+                                <li>「感情的」「依存的」な女性 → 境界性と診断されやすい</li>
+                                <li>「攻撃的」「規範違反」な男性 → 反社会性と診断されやすい</li>
+                                <li>同じ行動でも、性別によって評価が変わる可能性</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="accordion-item">
+                    <div class="accordion-header">
+                        <span><i class="fas fa-hands-helping"></i> 問題4: トラウマの医療化</span>
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="accordion-content">
+                        <div class="accordion-content-inner">
+                            <h4>何が問題か</h4>
+                            <p>パーソナリティ症の多くは、幼少期の虐待・ネグレクトと強く関連しています。これを「個人の疾患」と捉えることは、<span class="highlight">社会的・構造的問題を個人の病理に還元する</span>危険性があります。</p>
+                            <h4>代替的視点</h4>
+                            <ul>
+                                <li><strong>社会モデル：</strong>問題は個人にあるのではなく、トラウマを生み出す社会構造にある</li>
+                                <li><strong>サバイバーの視点：</strong>「症状」は、過酷な環境を生き延びるための適応戦略だった</li>
+                                <li><strong>複雑性PTSD：</strong>ICD-11では、長期的トラウマへの反応として「複雑性PTSD」という診断が追加され、パーソナリティ症との重複が議論されている</li>
+                            </ul>
+                            <h4>示唆</h4>
+                            <p>「あなたが壊れている」ではなく、「あなたに何が起きたのか」（What happened to you?）という問いが重要</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="accordion-item">
+                    <div class="accordion-header">
+                        <span><i class="fas fa-dollar-sign"></i> 問題5: 製薬産業と診断拡大</span>
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="accordion-content">
+                        <div class="accordion-content-inner">
+                            <h4>何が問題か</h4>
+                            <p>診断基準の拡大が、製薬産業の利益と結びついている可能性への批判があります。</p>
+                            <h4>批判的視点</h4>
+                            <ul>
+                                <li>DSMの作成に製薬企業が資金提供している事実</li>
+                                <li>診断カテゴリーの増加 → 投薬対象の拡大</li>
+                                <li>パーソナリティ症への薬物療法は限定的なエビデンスしかないにもかかわらず、多剤併用が多い現実</li>
+                            </ul>
+                            <h4>注意</h4>
+                            <p>これは陰謀論ではなく、利益相反の透明性を求める正当な批判です。</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <h3><i class="fas fa-balance-scale"></i> 診断の有用性を認めつつ、限界を自覚する</h3>
+
+            <div class="two-column">
+                <div class="card">
+                    <h4><i class="fas fa-check-circle"></i> 診断の利点</h4>
+                    <ul>
+                        <li>共通言語として専門家間のコミュニケーション促進</li>
+                        <li>研究の進展と知識の蓄積</li>
+                        <li>適切な治療法の選択に役立つ</li>
+                        <li>本人の「自分だけじゃない」という安心感</li>
+                        <li>福祉制度へのアクセス</li>
+                    </ul>
+                </div>
+                <div class="card">
+                    <h4><i class="fas fa-exclamation-triangle"></i> 診断の限界</h4>
+                    <ul>
+                        <li>人を単純化し、多様性を捨象</li>
+                        <li>スティグマと差別のリスク</li>
+                        <li>文化的・社会的文脈の軽視</li>
+                        <li>変化の可能性を閉ざす危険</li>
+                        <li>医療化による社会問題の個人化</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="critical-box">
+                <h4><i class="fas fa-user-shield"></i> 支援者としての倫理的姿勢</h4>
+                <ol>
+                    <li><strong>診断名を絶対視しない：</strong>「境界性パーソナリティ症」という診断名は、その人の一部の理解であって、全体ではない</li>
+                    <li><strong>本人の語りを最優先：</strong>「診断名よりも、あなた自身の体験を教えてください」</li>
+                    <li><strong>パワーの非対称性を自覚：</strong>支援者が「診断」を武器に、本人の訴えを無効化していないか？</li>
+                    <li><strong>社会的文脈を忘れない：</strong>貧困、差別、虐待などの構造的問題を個人の病理にすり替えない</li>
+                    <li><strong>スティグマと闘う：</strong>「パーソナリティ症=困難な人」という偏見に加担しない</li>
+                </ol>
+            </div>
+
+            <div class="quote-box">
+                <p>「診断は、<strong>人を理解するための道具の一つ</strong>であって、人をその診断名に還元するためのものではない。『境界性パーソナリティ症のAさん』ではなく、『境界性の特徴を持つかもしれないAさん』という視点を持つこと。」</p>
+                <p style="text-align: right; margin-top: 10px;">— 批判的精神医学の視点</p>
+            </div>
+        </section>
+
+        <!-- セクション10: リカバリー志向 -->
+        <section id="recovery">
+            <h2><i class="fas fa-seedling"></i> リカバリー志向の支援</h2>
+
+            <div class="intro-box">
+                <p>パーソナリティ症のある方への支援の最終目標は、<span class="highlight">「診断基準を満たさなくなること」ではなく、「その人が意味ある人生を送れるようになること」</span>です。これがリカバリー志向です。</p>
+            </div>
+
+            <h3><i class="fas fa-route"></i> リカバリーとは何か</h3>
+
+            <div class="key-point">
+                <h4><i class="fas fa-lightbulb"></i> リカバリーの定義</h4>
+                <p>リカバリーとは、「病気からの回復（clinical recovery）」ではなく、<strong>「病気があってもなくても、希望、自己決定、意味ある人生を追求するプロセス（personal recovery）」</strong>です。</p>
+            </div>
+
+            <div class="two-column">
+                <div class="card">
+                    <h4><i class="fas fa-times-circle"></i> 従来の「治癒」モデル</h4>
+                    <ul>
+                        <li>目標：症状の完全消失</li>
+                        <li>主体：専門家が「治す」</li>
+                        <li>評価：診断基準の充足度</li>
+                        <li>終点：「正常」への復帰</li>
+                    </ul>
+                    <p style="margin-top: 15px; color: #721c24;"><strong>問題：</strong>多くの場合、達成不可能で、本人を無力化する</p>
+                </div>
+                <div class="card">
+                    <h4><i class="fas fa-check-circle"></i> リカバリーモデル</h4>
+                    <ul>
+                        <li>目標：意味ある人生の構築</li>
+                        <li>主体：本人が主役、支援者は伴走者</li>
+                        <li>評価：本人の主観的幸福感</li>
+                        <li>終点：終点はない、継続的成長</li>
+                    </ul>
+                    <p style="margin-top: 15px; color: #155724;"><strong>利点：</strong>現実的で、エンパワメントにつながる</p>
+                </div>
+            </div>
+
+            <h3><i class="fas fa-compass"></i> リカバリーの5つの次元（CHIME）</h3>
+
+            <div class="diagram">
+                <p style="margin-bottom: 30px;">精神保健領域のリカバリー研究から導かれた5つの核心的要素：</p>
+                <div class="icon-group">
+                    <div class="icon-item">
+                        <i class="fas fa-network-wired"></i>
+                        <div>
+                            <strong>Connectedness<br>（つながり）</strong><br>
+                            <small>孤立からの脱却、仲間との関係</small>
+                        </div>
+                    </div>
+                    <div class="icon-item">
+                        <i class="fas fa-star"></i>
+                        <div>
+                            <strong>Hope<br>（希望）</strong><br>
+                            <small>より良い未来への信念</small>
+                        </div>
+                    </div>
+                    <div class="icon-item">
+                        <i class="fas fa-user-check"></i>
+                        <div>
+                            <strong>Identity<br>（アイデンティティ）</strong><br>
+                            <small>診断を超えた自己の再構築</small>
+                        </div>
+                    </div>
+                    <div class="icon-item">
+                        <i class="fas fa-bullseye"></i>
+                        <div>
+                            <strong>Meaning<br>（意味）</strong><br>
+                            <small>人生の目的、価値ある役割</small>
+                        </div>
+                    </div>
+                    <div class="icon-item">
+                        <i class="fas fa-fist-raised"></i>
+                        <div>
+                            <strong>Empowerment<br>（エンパワメント）</strong><br>
+                            <small>自己決定、主体性の回復</small>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <h3><i class="fas fa-toolbox"></i> 就労支援でのリカバリー実践</h3>
+
+            <div class="accordion">
+                <div class="accordion-item">
+                    <div class="accordion-header">
+                        <span><i class="fas fa-hands-helping"></i> 1. 本人中心の目標設定</span>
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="accordion-content">
+                        <div class="accordion-content-inner">
+                            <h4>原則</h4>
+                            <p>「就職する」ことが目標ではなく、<strong>「本人が望む人生」を一緒に探る</strong></p>
+                            <h4>実践</h4>
+                            <ul>
+                                <li>「あなたは、どんな人生を送りたいですか？」と開かれた質問</li>
+                                <li>目標は本人が決める。支援者は選択肢を広げる役割</li>
+                                <li>「就労」が今の本人にとって最優先ではない可能性も受け入れる</li>
+                                <li>小さな成功体験の積み重ね（スモールステップ）</li>
+                            </ul>
+                            <div class="scenario-box">
+                                <h4>例</h4>
+                                <p><strong>スタッフ：</strong>「Bさんは、5年後、どんな風に過ごしていたいですか？」</p>
+                                <p><strong>本人：</strong>「分からない…でも、毎日が怖くない生活がいい」</p>
+                                <p><strong>スタッフ：</strong>「それは大事な目標ですね。『怖くない』ってどんな感じですか？」</p>
+                                <p>→ 抽象的な願いを具体化し、小さなステップを一緒に考える</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="accordion-item">
+                    <div class="accordion-header">
+                        <span><i class="fas fa-users"></i> 2. ピアサポートの活用</span>
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="accordion-content">
+                        <div class="accordion-content-inner">
+                            <h4>なぜ効果的か</h4>
+                            <p>同じような経験をした人（ピア）からの支援は、<strong>「自分も変われるかもしれない」という希望</strong>を与えます。</p>
+                            <h4>実践</h4>
+                            <ul>
+                                <li>リカバリーしたピアのストーリーを共有（動画、講演など）</li>
+                                <li>ピアサポートグループの紹介</li>
+                                <li>利用者同士の交流機会の創出</li>
+                                <li>「あなただけじゃない」というメッセージ</li>
+                            </ul>
+                            <h4>注意</h4>
+                            <p>無理強いはしない。準備ができていない段階での強制的グループ参加は逆効果</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="accordion-item">
+                    <div class="accordion-header">
+                        <span><i class="fas fa-user-circle"></i> 3. アイデンティティの再構築</span>
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="accordion-content">
+                        <div class="accordion-content-inner">
+                            <h4>問題</h4>
+                            <p>「私=境界性パーソナリティ症」というアイデンティティの固定化</p>
+                            <h4>目標</h4>
+                            <p>診断を超えた、多面的な自己理解の促進</p>
+                            <h4>実践</h4>
+                            <ul>
+                                <li><strong>強みの発見：</strong>「あなたの得意なことは？」「人から褒められたことは？」</li>
+                                <li><strong>役割の拡大：</strong>「患者/利用者」以外の役割（友人、趣味人、ボランティアなど）</li>
+                                <li><strong>ナラティブ（語り）の再構成：</strong>「過去のつらい経験があったからこそ、今の強さがある」</li>
+                                <li><strong>価値の明確化：</strong>「あなたにとって大切なことは何？」（ACTの価値観ワーク）</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="accordion-item">
+                    <div class="accordion-header">
+                        <span><i class="fas fa-lightbulb"></i> 4. 意味の発見</span>
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="accordion-content">
+                        <div class="accordion-content-inner">
+                            <h4>原則</h4>
+                            <p>苦悩の経験にも意味を見出すことができる（ビクトール・フランクル）</p>
+                            <h4>実践</h4>
+                            <ul>
+                                <li>「あなたの経験が、他の誰かの役に立つとしたら？」</li>
+                                <li>「この経験から学んだことは？」</li>
+                                <li>ボランティア、創作活動などを通じた貢献の機会</li>
+                                <li>スピリチュアリティ（宗教に限らず、人生の意味への探求）の尊重</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="accordion-item">
+                    <div class="accordion-header">
+                        <span><i class="fas fa-hands"></i> 5. エンパワメントの実践</span>
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="accordion-content">
+                        <div class="accordion-content-inner">
+                            <h4>原則</h4>
+                            <p>支援者が「してあげる」のではなく、<strong>本人が「できる」ように環境を整える</strong></p>
+                            <h4>実践</h4>
+                            <ul>
+                                <li><strong>選択肢の提示：</strong>「AとB、どちらがいいですか？」</li>
+                                <li><strong>決定の尊重：</strong>支援者が「正しい」と思う選択と異なっても、本人の決定を尊重</li>
+                                <li><strong>失敗の権利：</strong>「失敗から学ぶ」機会を奪わない</li>
+                                <li><strong>情報提供：</strong>十分な情報がないと、自己決定できない</li>
+                                <li><strong>権利擁護：</strong>本人の意向を代弁する（必要に応じて）</li>
+                            </ul>
+                            <div class="critical-box">
+                                <h4><i class="fas fa-exclamation-triangle"></i> パターナリズム（父権主義）の罠</h4>
+                                <p>「あなたのため」と思って、本人の意向を無視して決定することは、エンパワメントの対極です。たとえ本人が「困難な」選択をしても、それを尊重する勇気が必要です。</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <h3><i class="fas fa-chart-line"></i> 変化は可能：縦断研究からのエビデンス</h3>
+
+            <div class="key-point">
+                <h4><i class="fas fa-flask"></i> 長期予後研究の知見</h4>
+                <p>パーソナリティ症、特に境界性パーソナリティ症の長期予後研究（McLean Study of Adult Developmentなど）から：</p>
+                <ul>
+                    <li><strong>10年後：</strong>約85-90%が診断基準を満たさなくなる</li>
+                    <li><strong>加齢とともに改善：</strong>特に衝動性、自傷行為は30代以降に減少</li>
+                    <li><strong>再発は少ない：</strong>寛解後の再発率は10%程度</li>
+                    <li><strong>社会機能の改善：</strong>就労、人間関係の安定化</li>
+                </ul>
+                <p style="margin-top: 20px;"><strong>→ 「治らない」は誤解。時間と適切な支援があれば、多くの人が改善する</strong></p>
+            </div>
+
+            <div class="quote-box">
+                <p>「リカバリーは、<strong>結果（outcome）ではなく、プロセス（process）</strong>である。完璧になることではなく、自分らしく生きることを追求し続けることだ。」</p>
+                <p style="text-align: right; margin-top: 10px;">— Patricia Deegan, リカバリー運動の提唱者</p>
+            </div>
+        </section>
+
+        <!-- セクション11: リソース -->
+        <section id="resources">
+            <h2><i class="fas fa-book-reader"></i> さらに学ぶための実践リソース</h2>
+
+            <div class="resources">
+                <h4><i class="fas fa-graduation-cap"></i> 日本語書籍（推奨）</h4>
+                <a href="#"><i class="fas fa-book"></i> 林直樹（2019）『境界性パーソナリティ障害のことがよくわかる本』講談社</a>
+                <a href="#"><i class="fas fa-book"></i> 岡田尊司（2017）『パーソナリティ障害―いかに接し、どう克服するか』PHP研究所</a>
+                <a href="#"><i class="fas fa-book"></i> 遊佐安一郎（2020）『弁証法的行動療法実践マニュアル』金剛出版</a>
+                <a href="#"><i class="fas fa-book"></i> 狩野力八郎（2018）『スキーマ療法入門』星和書店</a>
+            </div>
+
+            <div class="resources">
+                <h4><i class="fas fa-globe"></i> 国際的ガイドライン</h4>
+                <a href="https://www.nice.org.uk/guidance/cg78" target="_blank"><i class="fas fa-external-link-alt"></i> NICE Guideline: Borderline Personality Disorder (英国)</a>
+                <a href="https://www.psychiatry.org/patients-families/personality-disorders" target="_blank"><i class="fas fa-external-link-alt"></i> American Psychiatric Association - Personality Disorders</a>
+                <a href="https://www.apa.org/ptsd-guideline/patients-and-families/personality-disorders" target="_blank"><i class="fas fa-external-link-alt"></i> APA Clinical Practice Guideline</a>
+            </div>
+
+            <div class="resources">
+                <h4><i class="fas fa-users"></i> 当事者・家族向けリソース</h4>
+                <a href="https://www.borderlinepersonalitydisorder.org/" target="_blank"><i class="fas fa-external-link-alt"></i> National Education Alliance for Borderline Personality Disorder (NEA-BPD)</a>
+                <a href="https://www.nami.org/About-Mental-Illness/Mental-Health-Conditions/Borderline-Personality-Disorder" target="_blank"><i class="fas fa-external-link-alt"></i> NAMI (National Alliance on Mental Illness) - BPD Resources</a>
+                <a href="https://bpdworld.org/" target="_blank"><i class="fas fa-external-link-alt"></i> BPD World - Community Support</a>
+            </div>
+
+            <div class="resources">
+                <h4><i class="fas fa-tools"></i> 専門的トレーニング</h4>
+                <a href="https://behavioraltech.org/" target="_blank"><i class="fas fa-external-link-alt"></i> Behavioral Tech (DBT公式トレーニング)</a>
+                <a href="https://www.schematherapysociety.org/" target="_blank"><i class="fas fa-external-link-alt"></i> International Society of Schema Therapy</a>
+                <a href="https://www.mentalizationbasedtreatment.com/" target="_blank"><i class="fas fa-external-link-alt"></i> Anna Freud Centre - MBT Resources</a>
+            </div>
+
+            <div class="resources">
+                <h4><i class="fas fa-flask"></i> 研究・エビデンス</h4>
+                <a href="https://www.ncbi.nlm.nih.gov/pmc/" target="_blank"><i class="fas fa-external-link-alt"></i> PubMed Central - 無料アクセス可能な研究論文</a>
+                <a href="https://www.cochrane.org/" target="_blank"><i class="fas fa-external-link-alt"></i> Cochrane Library - システマティックレビュー</a>
+                <a href="https://scholar.google.com/" target="_blank"><i class="fas fa-external-link-alt"></i> Google Scholar - 学術検索</a>
+            </div>
+
+            <div class="resources">
+                <h4><i class="fas fa-landmark"></i> 日本の公的機関</h4>
+                <a href="https://www.mhlw.go.jp/kokoro/" target="_blank"><i class="fas fa-external-link-alt"></i> 厚生労働省 - こころの健康</a>
+                <a href="https://www.ncnp.go.jp/" target="_blank"><i class="fas fa-external-link-alt"></i> 国立精神・神経医療研究センター</a>
+            </div>
+
+            <div class="key-point">
+                <h4><i class="fas fa-compass"></i> 継続的学習の重要性</h4>
+                <p>パーソナリティ症の理解と支援は、常に進化しています。<strong>定期的に最新の研究やガイドラインを確認し、自分の実践を更新し続けること</strong>が、質の高い支援につながります。</p>
+                <p style="margin-top: 15px;">また、<strong>スーパービジョンや事例検討会への参加</strong>を通じて、自分の実践を振り返り、他者からの学びを得ることも不可欠です。</p>
+            </div>
+        </section>
+
+        <footer>
+            <p><strong>作成者：岡村雄一郎</strong></p>
+        </footer>
+    </div>
+
+    <script>
+        // アコーディオン機能
+        document.querySelectorAll('.accordion-item').forEach(item => {
+            const header = item.querySelector('.accordion-header');
+            header.addEventListener('click', () => {
+                const isActive = item.classList.contains('active');
+                
+                // 全てのアコーディオンを閉じる
+                document.querySelectorAll('.accordion-item').forEach(i => {
+                    i.classList.remove('active');
+                });
+                
+                // クリックされたアコーディオンを開く（既に開いていた場合は閉じたまま）
+                if (!isActive) {
+                    item.classList.add('active');
+                }
+            });
+        });
+
+        // スムーススクロール
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // 読み込み時のフェードイン効果
+        window.addEventListener('load', () => {
+            document.querySelector('.container').style.opacity = '0';
+            document.querySelector('.container').style.transition = 'opacity 0.5s ease';
+            setTimeout(() => {
+                document.querySelector('.container').style.opacity = '1';
+            }, 100);
+        });
+    </script>
+<p style="margin:0;padding:20px 24px;background:#eff1f1;color:#2c3235;font:15px/1.9 'Hiragino Sans','Noto Sans JP',sans-serif;text-align:center;position:relative;z-index:1"><a href="/zukai/" style="color:#2f5d73;text-decoration:underline;text-underline-offset:4px">図解の一覧へ戻る</a></p></body>
+</html>

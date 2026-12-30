@@ -1,0 +1,10 @@
+---
+layout: default
+title: 言葉の定義
+permalink: /words/
+---
+<div class="in wide">
+  <h1>言葉の定義</h1>
+  <p class="sub">身の回りの言葉を、僕がしっくりきた定義で集めています。自分のメモから書き起こしたものなので、原文とは表現が違う場合があります。</p>
+  <dl class="words">{% for w in site.data.words %}<div><dt>{{ w.word }}</dt><dd>{{ w.meaning }}{% if w.source %}<cite>{{ w.source }}</cite>{% endif %}</dd></div>{% endfor %}</dl>
+</div>

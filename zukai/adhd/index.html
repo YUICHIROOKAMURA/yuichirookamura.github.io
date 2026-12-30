@@ -1,0 +1,1712 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ADHDを正しく理解する｜包括的ガイド</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@300;400;500;700&family=Noto+Serif+JP:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --navy:#1a2744;--navy2:#253358;
+  --teal:#2d8c7a;--teal2:#3aa88e;
+  --amber:#e07b39;--amber2:#f09050;
+  --red:#c0392b;--purple:#7b5ea7;
+  --bg:#f5f2ee;--bgw:#ffffff;--bord:#d8d4ce;
+  --tx:#1a2744;--tx2:#4a5a7a;--tx3:#718096;
+  --serif:'Noto Serif JP',serif;--sans:'Noto Sans JP',sans-serif;
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{font-family:var(--sans);color:var(--tx);background:var(--bg);line-height:1.75;}
+
+#prog{position:fixed;top:0;left:0;height:4px;background:linear-gradient(90deg,var(--teal),var(--amber));z-index:1001;width:0%;transition:width .08s linear;}
+
+#nav{position:fixed;top:4px;left:0;right:0;height:54px;background:rgba(26,39,68,.96);backdrop-filter:blur(10px);z-index:1000;display:flex;align-items:center;justify-content:space-between;padding:0 2rem;}
+.nav-logo{font-family:var(--serif);color:white;font-size:.88rem;letter-spacing:.04em;}
+.nav-links{display:flex;gap:1.2rem;list-style:none;}
+.nav-links a{color:rgba(255,255,255,.65);text-decoration:none;font-size:.75rem;transition:color .2s;}
+.nav-links a:hover{color:var(--teal2);}
+@media(max-width:700px){.nav-links{display:none;}}
+
+.nav-dots{position:fixed;right:1.1rem;top:50%;transform:translateY(-50%);display:flex;flex-direction:column;gap:.55rem;z-index:999;}
+.ndot{width:8px;height:8px;border-radius:50%;background:rgba(26,39,68,.2);border:none;cursor:pointer;padding:0;transition:all .2s;}
+.ndot.active{background:var(--teal);transform:scale(1.5);}
+@media(max-width:900px){.nav-dots{display:none;}}
+
+#hero{background:var(--navy);color:white;min-height:100vh;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:6rem 2rem 4rem;position:relative;overflow:hidden;}
+#neural-bg{position:absolute;inset:0;opacity:.13;pointer-events:none;}
+.h-badge{background:rgba(45,140,122,.2);border:1px solid rgba(45,140,122,.5);color:var(--teal2);padding:.35rem 1rem;border-radius:20px;font-size:.77rem;letter-spacing:.12em;margin-bottom:2rem;display:inline-block;}
+.h-title{font-family:var(--serif);font-size:clamp(1.9rem,5vw,3.3rem);font-weight:700;line-height:1.3;margin-bottom:1.3rem;position:relative;z-index:1;}
+.h-title .hl{color:var(--teal2);}
+.h-sub{font-size:.98rem;color:rgba(255,255,255,.72);max-width:620px;margin:0 auto 3rem;position:relative;z-index:1;line-height:1.85;}
+.h-stats{display:flex;gap:2.5rem;justify-content:center;flex-wrap:wrap;position:relative;z-index:1;}
+.h-stat{text-align:center;}
+.h-stat .num{font-family:var(--serif);font-size:2.4rem;font-weight:700;color:var(--teal2);line-height:1;}
+.h-stat .lbl{font-size:.73rem;color:rgba(255,255,255,.58);margin-top:.3rem;line-height:1.4;}
+.scroll-hint{position:absolute;bottom:2rem;left:50%;transform:translateX(-50%);color:rgba(255,255,255,.4);font-size:.72rem;display:flex;flex-direction:column;align-items:center;gap:.4rem;animation:bob 2.2s ease-in-out infinite;}
+@keyframes bob{0%,100%{transform:translateX(-50%) translateY(0);}50%{transform:translateX(-50%) translateY(7px);}}
+
+.sec{padding:5rem 2rem;}
+.sec-alt{background:var(--bgw);}
+.sec-inner{max-width:920px;margin:0 auto;}
+.sec-lbl{text-transform:uppercase;letter-spacing:.2em;font-size:.67rem;color:var(--teal);font-weight:700;margin-bottom:.4rem;}
+.sec-ttl{font-family:var(--serif);font-size:clamp(1.5rem,3vw,2.1rem);color:var(--navy);line-height:1.35;margin-bottom:1.3rem;}
+.sec-div{width:54px;height:3px;background:var(--teal);margin:0 0 1.7rem;}
+.sec-intro{font-size:1rem;color:var(--tx2);border-left:3px solid var(--teal);padding-left:1.1rem;margin-bottom:2.6rem;line-height:1.85;}
+
+.rv{opacity:0;transform:translateY(26px);transition:opacity .6s ease,transform .6s ease;}
+.rv.vis{opacity:1;transform:none;}
+.rv1{transition-delay:.1s;}.rv2{transition-delay:.2s;}.rv3{transition-delay:.3s;}.rv4{transition-delay:.4s;}
+
+.cgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:1.3rem;margin-top:1.7rem;}
+.card{background:var(--bgw);border:1px solid var(--bord);border-radius:12px;padding:1.6rem;transition:transform .2s,box-shadow .2s;}
+.sec-alt .card{background:var(--bg);}
+.card:hover{transform:translateY(-3px);box-shadow:0 8px 22px rgba(26,39,68,.1);}
+.c-ico{width:42px;height:42px;margin-bottom:.85rem;}
+.c-ttl{font-family:var(--serif);font-size:.97rem;font-weight:600;color:var(--navy);margin-bottom:.4rem;}
+.c-txt{font-size:.85rem;color:var(--tx2);line-height:1.7;}
+
+.ib{background:rgba(45,140,122,.08);border:1px solid rgba(45,140,122,.25);border-radius:10px;padding:1.35rem;margin:1.3rem 0;}
+.ib.amber{background:rgba(224,123,57,.08);border-color:rgba(224,123,57,.3);}
+.ib.red{background:rgba(192,57,43,.08);border-color:rgba(192,57,43,.3);}
+.ib.purple{background:rgba(123,94,167,.08);border-color:rgba(123,94,167,.3);}
+.ib-ttl{font-weight:700;color:var(--teal);font-size:.86rem;margin-bottom:.42rem;display:flex;align-items:center;gap:.42rem;}
+.ib.amber .ib-ttl{color:var(--amber);}
+.ib.red .ib-ttl{color:var(--red);}
+.ib.purple .ib-ttl{color:var(--purple);}
+.ib p,.ib ul{font-size:.85rem;color:var(--tx2);line-height:1.78;}
+
+.srow{display:flex;gap:1.2rem;flex-wrap:wrap;margin:1.8rem 0;}
+.scard{flex:1;min-width:135px;background:var(--navy);color:white;border-radius:12px;padding:1.3rem;text-align:center;}
+.scard .bnum{font-family:var(--serif);font-size:2.4rem;color:var(--teal2);font-weight:700;line-height:1;}
+.scard .slbl{font-size:.76rem;color:rgba(255,255,255,.68);margin-top:.32rem;line-height:1.4;}
+.scard .ssrc{font-size:.66rem;color:rgba(255,255,255,.37);margin-top:.38rem;}
+
+.ttabs{display:flex;border-radius:8px;overflow:hidden;border:1px solid var(--bord);margin-bottom:1.2rem;}
+.ttab{flex:1;padding:.72rem .9rem;background:none;border:none;border-right:1px solid var(--bord);cursor:pointer;font-family:var(--sans);font-size:.8rem;color:var(--tx2);transition:all .2s;}
+.ttab:last-child{border-right:none;}
+.ttab.active{background:var(--navy);color:white;}
+.tpanel{display:none;padding:1.3rem;background:var(--bgw);border:1px solid var(--bord);border-radius:8px;}
+.sec-alt .tpanel{background:var(--bg);}
+.tpanel.active{display:block;}
+.sym-list{list-style:none;display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:.5rem;}
+.sym-list li{display:flex;align-items:flex-start;gap:.52rem;font-size:.85rem;color:var(--tx2);}
+.sdot{width:7px;height:7px;border-radius:50%;background:var(--teal);flex-shrink:0;margin-top:.48em;}
+
+.bq{background:var(--navy);color:white;border-radius:12px;padding:2rem 2rem 1.5rem;margin:2rem 0;position:relative;}
+.bq::before{content:'\201C';font-family:var(--serif);font-size:5rem;color:rgba(45,140,122,.22);position:absolute;top:-.5rem;left:1.1rem;line-height:1;pointer-events:none;}
+.bq p{font-family:var(--serif);font-size:1.02rem;line-height:1.72;position:relative;z-index:1;}
+.bq cite{display:block;margin-top:.85rem;font-size:.75rem;color:rgba(255,255,255,.5);font-style:normal;}
+
+.efgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:1.15rem;margin:1.7rem 0;}
+.efcard{background:var(--bgw);border:1px solid var(--bord);border-top:4px solid var(--teal);border-radius:10px;padding:1.25rem;transition:transform .2s,box-shadow .2s;}
+.sec-alt .efcard{background:var(--bg);}
+.efcard:hover{transform:translateY(-3px);box-shadow:0 6px 16px rgba(26,39,68,.1);}
+.efcard.amber{border-top-color:var(--amber);}
+.efcard.red{border-top-color:var(--red);}
+.efcard.purple{border-top-color:var(--purple);}
+.ef-ttl{font-weight:700;font-size:.9rem;color:var(--navy);margin-bottom:.18rem;}
+.ef-sub{font-size:.73rem;color:var(--tx3);margin-bottom:.55rem;}
+.ef-desc{font-size:.82rem;color:var(--tx2);line-height:1.7;}
+.ef-ex{margin-top:.7rem;padding:.6rem .75rem;background:rgba(26,39,68,.04);border-radius:6px;font-size:.78rem;color:var(--tx2);line-height:1.6;}
+.ef-ex strong{color:var(--amber);}
+
+.ttrack{background:var(--bgw);border:1px solid var(--bord);border-radius:12px;padding:1.7rem;margin-bottom:1.2rem;}
+.sec-alt .ttrack{background:var(--bg);}
+.ttrack h4{font-family:var(--serif);font-size:.95rem;margin-bottom:1.1rem;color:var(--navy);}
+.tline{position:relative;height:52px;background:var(--bg);border-radius:8px;overflow:hidden;border:1px solid var(--bord);}
+.sec-alt .tline{background:#eae7e2;}
+.tmarks{display:flex;justify-content:space-between;margin-top:.42rem;}
+.tmarks span{font-size:.71rem;color:var(--tx3);}
+
+.btable{width:100%;border-collapse:collapse;background:var(--bgw);border-radius:10px;overflow:hidden;border:1px solid var(--bord);margin:1.4rem 0;}
+.sec-alt .btable{background:var(--bg);}
+.btable th{background:var(--navy);color:white;padding:.82rem 1rem;text-align:left;font-size:.8rem;font-weight:600;}
+.btable td{padding:.82rem 1rem;border-bottom:1px solid var(--bord);font-size:.81rem;color:var(--tx2);vertical-align:top;}
+.btable tr:last-child td{border-bottom:none;}
+.btable tr:hover td{background:rgba(45,140,122,.04);}
+.btag{display:inline-block;padding:.16rem .48rem;border-radius:4px;font-size:.67rem;font-weight:700;background:rgba(45,140,122,.1);color:var(--teal);margin:.1rem .18rem .1rem 0;}
+.btag.am{background:rgba(224,123,57,.1);color:var(--amber);}
+
+.cmgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:1.15rem;margin:1.7rem 0;}
+.cmcard{background:var(--bgw);border:1px solid var(--bord);border-left:4px solid var(--red);border-radius:10px;padding:1.25rem;transition:transform .2s;}
+.sec-alt .cmcard{background:var(--bg);}
+.cmcard:hover{transform:translateX(4px);}
+.cmcard.or{border-left-color:var(--amber);}
+.cmcard.pu{border-left-color:var(--purple);}
+.cmcard.te{border-left-color:var(--teal);}
+.cm-name{font-weight:700;font-size:.9rem;color:var(--navy);margin-bottom:.22rem;}
+.cm-rate{font-family:var(--serif);font-size:1.5rem;font-weight:700;color:var(--red);line-height:1.1;margin-bottom:.38rem;}
+.cmcard.or .cm-rate{color:var(--amber);}
+.cmcard.pu .cm-rate{color:var(--purple);}
+.cmcard.te .cm-rate{color:var(--teal);}
+.cm-desc{font-size:.78rem;color:var(--tx2);line-height:1.65;}
+
+.evlist{list-style:none;margin:1.3rem 0;}
+.evitem{background:var(--bgw);border:1px solid var(--bord);border-radius:10px;padding:1.25rem;margin-bottom:.85rem;}
+.sec-alt .evitem{background:var(--bg);}
+.ev-hd{display:flex;align-items:center;justify-content:space-between;margin-bottom:.55rem;flex-wrap:wrap;gap:.5rem;}
+.ev-name{font-weight:700;font-size:.9rem;color:var(--navy);display:flex;align-items:center;gap:.48rem;}
+.ev-lvl{display:flex;gap:3px;flex-shrink:0;}
+.evdot{width:11px;height:11px;border-radius:50%;background:var(--bord);}
+.evdot.f{background:var(--teal);}
+.evdot.a{background:var(--amber);}
+.ev-desc{font-size:.82rem;color:var(--tx2);line-height:1.72;}
+.ev-mech{margin-top:.48rem;padding:.52rem .72rem;background:rgba(26,39,68,.04);border-radius:6px;font-size:.77rem;color:var(--tx3);line-height:1.6;}
+
+.accwrap{background:var(--bgw);border:1px solid var(--bord);border-radius:10px;overflow:hidden;margin-bottom:.9rem;}
+.sec-alt .accwrap{background:var(--bg);}
+.acchd{display:flex;cursor:pointer;padding:1.05rem 1.35rem;align-items:center;justify-content:space-between;transition:background .2s;gap:.8rem;}
+.acchd:hover,.acchd.open{background:rgba(45,140,122,.05);}
+.acchd.open{border-bottom:1px solid var(--bord);}
+.acc-label{font-weight:600;font-size:.88rem;color:var(--navy);display:flex;align-items:center;gap:.65rem;}
+.acc-arr{transition:transform .3s;color:var(--tx3);flex-shrink:0;}
+.acc-arr.open{transform:rotate(180deg);}
+.accbody{display:none;padding:1.05rem 1.35rem;}
+.accbody.open{display:block;}
+.acc-reality{padding:.85rem .95rem;background:rgba(45,140,122,.07);border-left:3px solid var(--teal);border-radius:6px;margin-bottom:.65rem;}
+.acc-rtitle{font-size:.72rem;font-weight:700;text-transform:uppercase;letter-spacing:.1em;color:var(--teal);margin-bottom:.32rem;}
+.acc-rtext,.acc-stext{font-size:.83rem;color:var(--tx2);line-height:1.72;}
+.acc-support{padding:.85rem .95rem;background:rgba(224,123,57,.07);border-left:3px solid var(--amber);border-radius:6px;}
+.acc-stitle{font-size:.72rem;font-weight:700;text-transform:uppercase;letter-spacing:.1em;color:var(--amber);margin-bottom:.32rem;}
+
+.crbox{background:rgba(192,57,43,.06);border:1px solid rgba(192,57,43,.27);border-radius:10px;padding:1.35rem;margin:1.3rem 0;}
+.crbox-ttl{font-weight:700;color:var(--red);font-size:.86rem;display:flex;align-items:center;gap:.42rem;margin-bottom:.52rem;}
+.crbox p{font-size:.84rem;color:var(--tx2);line-height:1.75;}
+
+.wband{background:linear-gradient(135deg,var(--amber) 0%,#c85e18 100%);color:white;padding:1.05rem 1.5rem;border-radius:10px;margin:1.5rem 0;font-size:.85rem;display:flex;align-items:flex-start;gap:.85rem;line-height:1.65;}
+
+.sflow{display:flex;flex-direction:column;gap:0;margin:1.7rem 0;position:relative;}
+.sflow::before{content:'';position:absolute;left:25px;top:26px;bottom:26px;width:2px;background:linear-gradient(180deg,var(--teal),var(--amber));}
+.sitem{display:flex;gap:1.3rem;align-items:flex-start;padding:.85rem 0;}
+.snum{width:50px;height:50px;border-radius:50%;background:var(--navy);color:white;display:flex;align-items:center;justify-content:center;font-family:var(--serif);font-size:1.1rem;font-weight:700;flex-shrink:0;position:relative;z-index:1;}
+.scont{flex:1;padding-top:.65rem;}
+.sttl{font-weight:700;font-size:.9rem;color:var(--navy);margin-bottom:.22rem;}
+.sdesc{font-size:.83rem;color:var(--tx2);line-height:1.72;}
+
+.bcomp{display:grid;grid-template-columns:1fr 1fr;gap:1.3rem;margin:1.7rem 0;}
+.bbox{background:var(--bgw);border:1px solid var(--bord);border-radius:12px;padding:1.3rem;text-align:center;}
+.sec-alt .bbox{background:var(--bg);}
+.bbox h4{font-family:var(--serif);font-size:.93rem;margin-bottom:.85rem;color:var(--navy);}
+.bnote{font-size:.79rem;color:var(--tx2);line-height:1.65;text-align:left;}
+@media(max-width:560px){.bcomp{grid-template-columns:1fr;}}
+
+.nviz{display:flex;gap:1.3rem;flex-wrap:wrap;margin:1.7rem 0;}
+.npath{flex:1;min-width:260px;background:var(--bgw);border:1px solid var(--bord);border-radius:12px;padding:1.3rem;}
+.sec-alt .npath{background:var(--bg);}
+.nttl{font-family:var(--serif);font-size:.95rem;color:var(--navy);margin-bottom:.85rem;}
+
+.tcol{display:grid;grid-template-columns:1fr 1fr;gap:1.5rem;margin:1.5rem 0;}
+@media(max-width:620px){.tcol{grid-template-columns:1fr;}}
+
+.reflist{list-style:none;margin:1.2rem 0;}
+.refi{padding:.72rem 0;border-bottom:1px solid var(--bord);font-size:.8rem;color:var(--tx2);line-height:1.7;}
+.refi:last-child{border-bottom:none;}
+.rlink{color:var(--teal);text-decoration:none;font-weight:500;}
+.rlink:hover{text-decoration:underline;}
+
+#foot{background:var(--navy);color:rgba(255,255,255,.62);text-align:center;padding:2.5rem;font-size:.78rem;}
+#foot strong{color:white;}
+
+h3.ssub{font-family:var(--serif);font-size:1.08rem;color:var(--navy);margin:2.3rem 0 1rem;}
+</style>
+</head>
+<body>
+<div id="prog"></div>
+<nav id="nav">
+  <div class="nav-logo">ADHDを正しく理解する</div>
+  <ul class="nav-links">
+    <li><a href="#overview">概要</a></li>
+    <li><a href="#neuro">神経科学</a></li>
+    <li><a href="#ef">実行機能</a></li>
+    <li><a href="#time">時間処理</a></li>
+    <li><a href="#emotion">感情調整</a></li>
+    <li><a href="#wm">記憶・注意</a></li>
+    <li><a href="#work">就労場面</a></li>
+    <li><a href="#support">支援</a></li>
+    <li><a href="#refs">文献</a></li>
+  </ul>
+</nav>
+<div class="nav-dots" id="ndots">
+  <button class="ndot active" data-t="hero"></button>
+  <button class="ndot" data-t="overview"></button>
+  <button class="ndot" data-t="neuro"></button>
+  <button class="ndot" data-t="ef"></button>
+  <button class="ndot" data-t="time"></button>
+  <button class="ndot" data-t="emotion"></button>
+  <button class="ndot" data-t="wm"></button>
+  <button class="ndot" data-t="variability"></button>
+  <button class="ndot" data-t="sleep"></button>
+  <button class="ndot" data-t="work"></button>
+  <button class="ndot" data-t="secondary"></button>
+  <button class="ndot" data-t="support"></button>
+  <button class="ndot" data-t="meds"></button>
+  <button class="ndot" data-t="diagnosis-exp"></button>
+  <button class="ndot" data-t="social"></button>
+  <button class="ndot" data-t="retention"></button>
+  <button class="ndot" data-t="critical"></button>
+  <button class="ndot" data-t="refs"></button>
+</div>
+<!-- HERO -->
+<section id="hero">
+<svg id="neural-bg" viewBox="0 0 1200 780" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
+  <circle cx="95" cy="115" r="7" fill="#2d8c7a"/><circle cx="270" cy="75" r="5" fill="#3aa88e"/><circle cx="440" cy="155" r="9" fill="#2d8c7a"/><circle cx="600" cy="58" r="6" fill="#e07b39"/><circle cx="755" cy="175" r="8" fill="#2d8c7a"/><circle cx="925" cy="95" r="5" fill="#3aa88e"/><circle cx="1080" cy="145" r="9" fill="#2d8c7a"/>
+  <circle cx="175" cy="295" r="6" fill="#e07b39"/><circle cx="345" cy="375" r="11" fill="#2d8c7a"/><circle cx="515" cy="275" r="7" fill="#3aa88e"/><circle cx="675" cy="375" r="9" fill="#2d8c7a"/><circle cx="840" cy="295" r="6" fill="#e07b39"/><circle cx="995" cy="395" r="10" fill="#2d8c7a"/>
+  <circle cx="145" cy="515" r="8" fill="#3aa88e"/><circle cx="395" cy="555" r="6" fill="#2d8c7a"/><circle cx="595" cy="495" r="11" fill="#e07b39"/><circle cx="795" cy="575" r="7" fill="#2d8c7a"/><circle cx="1045" cy="535" r="9" fill="#3aa88e"/>
+  <circle cx="245" cy="695" r="5" fill="#2d8c7a"/><circle cx="545" cy="715" r="8" fill="#e07b39"/><circle cx="895" cy="675" r="6" fill="#3aa88e"/>
+  <line x1="95" y1="115" x2="270" y2="75" stroke="#2d8c7a" stroke-width="1" opacity=".5"/><line x1="270" y1="75" x2="440" y2="155" stroke="#2d8c7a" stroke-width="1" opacity=".5"/><line x1="440" y1="155" x2="600" y2="58" stroke="#3aa88e" stroke-width=".8" opacity=".4"/><line x1="600" y1="58" x2="755" y2="175" stroke="#2d8c7a" stroke-width="1" opacity=".5"/><line x1="755" y1="175" x2="925" y2="95" stroke="#2d8c7a" stroke-width=".8" opacity=".4"/><line x1="925" y1="95" x2="1080" y2="145" stroke="#3aa88e" stroke-width="1" opacity=".5"/>
+  <line x1="95" y1="115" x2="175" y2="295" stroke="#2d8c7a" stroke-width=".8" opacity=".4"/><line x1="440" y1="155" x2="345" y2="375" stroke="#2d8c7a" stroke-width="1" opacity=".5"/><line x1="440" y1="155" x2="515" y2="275" stroke="#3aa88e" stroke-width=".8" opacity=".4"/><line x1="600" y1="58" x2="515" y2="275" stroke="#2d8c7a" stroke-width=".7" opacity=".4"/><line x1="755" y1="175" x2="675" y2="375" stroke="#2d8c7a" stroke-width="1" opacity=".5"/><line x1="925" y1="95" x2="995" y2="395" stroke="#2d8c7a" stroke-width=".8" opacity=".4"/><line x1="1080" y1="145" x2="995" y2="395" stroke="#3aa88e" stroke-width="1" opacity=".5"/>
+  <line x1="175" y1="295" x2="345" y2="375" stroke="#2d8c7a" stroke-width="1" opacity=".5"/><line x1="345" y1="375" x2="515" y2="275" stroke="#2d8c7a" stroke-width=".8" opacity=".4"/><line x1="515" y1="275" x2="675" y2="375" stroke="#3aa88e" stroke-width="1" opacity=".5"/><line x1="675" y1="375" x2="840" y2="295" stroke="#2d8c7a" stroke-width=".8" opacity=".4"/><line x1="840" y1="295" x2="995" y2="395" stroke="#2d8c7a" stroke-width="1" opacity=".5"/>
+  <line x1="145" y1="515" x2="395" y2="555" stroke="#2d8c7a" stroke-width="1" opacity=".5"/><line x1="395" y1="555" x2="595" y2="495" stroke="#2d8c7a" stroke-width=".8" opacity=".4"/><line x1="595" y1="495" x2="795" y2="575" stroke="#3aa88e" stroke-width="1" opacity=".5"/><line x1="795" y1="575" x2="1045" y2="535" stroke="#2d8c7a" stroke-width=".8" opacity=".4"/>
+  <line x1="245" y1="695" x2="145" y2="515" stroke="#2d8c7a" stroke-width=".8" opacity=".4"/><line x1="545" y1="715" x2="595" y2="495" stroke="#e07b39" stroke-width=".6" opacity=".3"/><line x1="895" y1="675" x2="795" y2="575" stroke="#2d8c7a" stroke-width="1" opacity=".5"/><line x1="895" y1="675" x2="1045" y2="535" stroke="#3aa88e" stroke-width=".8" opacity=".4"/>
+</svg>
+<div style="position:relative;z-index:1;max-width:800px;margin:0 auto;">
+  <div class="h-badge">包括的理解ガイド</div>
+  <h1 class="h-title">ADHDを、<span class="hl">正しく</span>理解する<br><span style="font-size:.62em;color:rgba(255,255,255,.75);">神経発達症の仕組みから支援実践まで</span></h1>
+  <p class="h-sub">「やれば出来る」「努力が足りない」「気が散りすぎ」──これらは誤解です。<br>ADHDは神経発達症であり、脳の情報処理パターンの生物学的な違いです。<br>正確な理解が、質の高い支援の出発点になります。</p>
+  <div class="h-stats">
+    <div class="h-stat"><div class="num">5〜7<span style="font-size:.45em">%</span></div><div class="lbl">学齢期の有病率推計<br>（国際メタ分析）</div></div>
+    <div class="h-stat"><div class="num">2.5〜5<span style="font-size:.45em">%</span></div><div class="lbl">成人の有病率推計<br>（多くは生涯継続）</div></div>
+    <div class="h-stat"><div class="num">76<span style="font-size:.45em">%</span></div><div class="lbl">双生児研究から推定<br>される遺伝率</div></div>
+  </div>
+</div>
+<div class="scroll-hint">
+  <span>スクロールして読む</span>
+  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12l7 7 7-7"/></svg>
+</div>
+</section>
+
+<!-- S1: OVERVIEW -->
+<section id="overview" class="sec sec-alt">
+<div class="sec-inner">
+  <div class="sec-lbl rv">Section 01</div>
+  <h2 class="sec-ttl rv">ADHDとは何か</h2>
+  <div class="sec-div rv"></div>
+  <p class="sec-intro rv">ADHDは「注意欠如・多動症（Attention-Deficit/Hyperactivity Disorder）」の略称です。意志や性格の問題ではなく、<strong>脳の神経発達・機能における生物学的な違い</strong>として定義されます（DSM-5-TR, 2022）。</p>
+
+  <div class="ib rv">
+    <div class="ib-ttl"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>定義の確認：「神経発達症」という枠組み</div>
+    <p>DSM-5-TRではADHDは「神経発達症群（Neurodevelopmental Disorders）」に分類されています。ASD（自閉スペクトラム症）や限局性学習症（LD）も同じ分類に含まれます。いずれも脳の発達過程に由来し、<strong>生涯にわたって影響を及ぼす特性</strong>です。「大人になれば治る」という前提は正確ではありません。</p>
+  </div>
+
+  <h3 class="ssub rv">3つのタイプ（DSM-5-TR）</h3>
+  <div class="rv">
+    <div class="ttabs">
+      <button class="ttab active" onclick="showType('combined',this)">混合型</button>
+      <button class="ttab" onclick="showType('inattentive',this)">不注意優勢型</button>
+      <button class="ttab" onclick="showType('hyperactive',this)">多動-衝動性優勢型</button>
+    </div>
+    <div id="tp-combined" class="tpanel active">
+      <p style="font-size:.87rem;color:var(--tx2);margin-bottom:.9rem;">不注意症状・多動-衝動性症状の<strong>両方</strong>が基準（17歳以上：各5症状以上、16歳以下：各6症状以上）を満たす。最も一般的なタイプ。</p>
+      <p style="font-size:.79rem;color:var(--tx3);margin-bottom:.65rem;">不注意症状（以下から）：</p>
+      <ul class="sym-list">
+        <li><span class="sdot"></span>細部への注意が難しい・ケアレスミスが多い</li>
+        <li><span class="sdot"></span>課題や遊びへの集中を持続させることが難しい</li>
+        <li><span class="sdot"></span>直接話しかけられても聞いていないように見える</li>
+        <li><span class="sdot"></span>指示に従えず課題を最後まで完成させられない</li>
+        <li><span class="sdot"></span>課題・活動を順序立てることが難しい</li>
+        <li><span class="sdot"></span>精神的努力の持続が求められる課題を嫌う・避ける</li>
+        <li><span class="sdot"></span>課題に必要なものを失くしてしまう</li>
+        <li><span class="sdot"></span>外部の刺激で注意散漫になりやすい</li>
+        <li><span class="sdot"></span>日常的な活動を忘れやすい</li>
+      </ul>
+    </div>
+    <div id="tp-inattentive" class="tpanel">
+      <p style="font-size:.87rem;color:var(--tx2);margin-bottom:.9rem;">不注意症状のみが基準を満たす。<strong>多動・衝動性が目立たないため、見過ごされやすい</strong>。特に女性・成人に多い。外から「おとなしい」「物静か」に見えることも多く、本人も長年自分がADHDだと気づかないケースが少なくない。</p>
+      <div class="ib amber" style="margin-top:.8rem;">
+        <div class="ib-ttl">就労支援での注意点</div>
+        <p>「なんとなく仕事がうまくいかない」「頑張っているのに成果が出ない」という形で就労困難が表れることが多い。周囲からも本人からも気づかれにくい分、支援が遅れるリスクがある。</p>
+      </div>
+    </div>
+    <div id="tp-hyperactive" class="tpanel">
+      <p style="font-size:.87rem;color:var(--tx2);margin-bottom:.9rem;">多動・衝動性症状のみが基準を満たす。子どもに多く、成人になると多動症状は内的な落ち着きのなさとして現れることが多い。</p>
+      <ul class="sym-list">
+        <li><span class="sdot"></span>手足をそわそわ動かす・もじもじする</li>
+        <li><span class="sdot"></span>着席が求められる場面で離席する</li>
+        <li><span class="sdot"></span>不適切な場面での走り回り・高い所へのよじ登り（成人では内的落ち着きのなさ）</li>
+        <li><span class="sdot"></span>静かに過ごすことが難しい</li>
+        <li><span class="sdot"></span>「エンジンに駆られているよう」に動き続ける</li>
+        <li><span class="sdot"></span>過度なおしゃべり</li>
+        <li><span class="sdot"></span>質問が終わる前に答えてしまう</li>
+        <li><span class="sdot"></span>順番を待てない</li>
+        <li><span class="sdot"></span>他者の会話や活動に割り込む</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="srow rv">
+    <div class="scard"><div class="bnum">5〜7%</div><div class="slbl">学齢期の有病率</div><div class="ssrc">Polanczyk et al., 2015, Int J Epidemiol</div></div>
+    <div class="scard"><div class="bnum">2.5〜5%</div><div class="slbl">成人の有病率（生涯継続）</div><div class="ssrc">Kessler et al., 2006, Am J Psychiatry</div></div>
+    <div class="scard"><div class="bnum">76%</div><div class="slbl">双生児研究から推定される遺伝率</div><div class="ssrc">Faraone & Larsson, 2019, Mol Psychiatry</div></div>
+  </div>
+
+  <div class="crbox rv">
+    <div class="crbox-ttl"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>成人期の診断について</div>
+    <p>日本では成人ADHD診断が増加していますが、多くは幼少期から特性はあったものの診断を受けていなかったケースです。診断が遅れるほど<strong>二次障害（うつ・不安等）のリスクが高まる</strong>傾向があります。就労支援の利用者の中に、診断未確定や診断後間もない方が多くいることを念頭に置いてください。</p>
+  </div>
+</div>
+</section>
+
+  <!-- ICD-11 vs DSM-5-TR -->
+  <h3 class="ssub rv">ICD-11 と DSM-5-TR：定義の比較</h3>
+  <div class="rv" style="overflow-x:auto;">
+    <table class="btable">
+      <thead><tr><th>比較項目</th><th>DSM-5-TR（APA, 2022）</th><th>ICD-11（WHO, 発効2022）</th></tr></thead>
+      <tbody>
+        <tr><td>分類の枠組み</td><td>神経発達症群<br>Neurodevelopmental Disorders</td><td>神経発達の状態群<br>Neurodevelopmental conditions</td></tr>
+        <tr><td>診断コード</td><td>F90.0〜F90.9（ICD-10互換）</td><td><strong>6A05</strong></td></tr>
+        <tr><td>日本語名</td><td>注意欠如・多動症</td><td>注意欠如多動症</td></tr>
+        <tr><td>タイプ分類</td><td>混合型 / 不注意優勢型 / 多動-衝動性優勢型</td><td>ほぼ同様の3 presentations</td></tr>
+        <tr><td>成人の症状閾値</td><td>各領域5症状以上（17歳以上）</td><td>同様（5症状以上）</td></tr>
+        <tr><td>発症年齢要件</td><td>12歳以前に症状が存在</td><td>同様（12歳以前）</td></tr>
+        <tr><td>主要な使用文脈</td><td>研究・臨床・米国標準</td><td>診療報酬・死亡統計・国際比較</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="ib rv">
+    <div class="ib-ttl"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>就労支援での実用的な意味</div>
+    <p>日本の医療機関はICD（国際疾病分類）を診療報酬請求に使用します。利用者の診断書・医療情報には「6A05」「F90.0」など異なるコードが記載されることがあります。両分類の内容は概ね一致していますが、コードや名称の違いに戸惑わないよう理解しておくと医療連携がスムーズになります。なお日本では2024年よりICD-11の導入が段階的に進められています。</p>
+  </div>
+
+  <!-- ASRS スクリーニング -->
+  <h3 class="ssub rv">スクリーニングツール：ASRS-v1.1</h3>
+  <div class="tcol rv">
+    <div class="ib">
+      <div class="ib-ttl"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M9 9h6M9 12h6M9 15h4"/></svg>ASRS-v1.1 とは</div>
+      <p><strong>Adult ADHD Self-Report Scale（成人ADHD自己報告スケール）</strong>はWHOが開発した成人ADHDのスクリーニングツールです。全18項目（スクリーニング版はPart Aの6項目）。診断ツールではなく「気づいてつなげる」ための補助として使います。<br><br>Kessler et al.（2005, Psychological Medicine）では、Part A 6項目のスクリーニング感度68.7%・特異度99.5%と報告されています。</p>
+    </div>
+    <div class="ib amber">
+      <div class="ib-ttl">支援者が使う際の注意点</div>
+      <p>ASRSは「診断のためのツール」ではありません。スコアが高くてもADHDとは限らず、低くてもADHDを否定できません。<strong>「もしかして、専門機関に相談してみませんか」のきっかけ</strong>として活用するものです。スコアで断定的に伝えることは避けてください。日本語版は精神神経学会等から入手可能です。</p>
+    </div>
+  </div>
+
+
+  <!-- 成人における症状変容 -->
+  <h3 class="ssub rv">成人における症状の変容</h3>
+  <p style="font-size:.88rem;color:var(--tx2);margin-bottom:1.2rem;" class="rv">
+    ADHDは「子どもの障害」ではなく、多くの場合<strong>成人期以降も持続します</strong>（Kessler et al., 2006）。ただし症状の「表れ方」は年齢とともに変化します。「大人になったら落ち着いた」は改善ではなく、症状が内在化・見えにくくなっただけの場合が多いです。
+  </p>
+  <div class="rv" style="overflow-x:auto;">
+    <table class="btable">
+      <thead><tr><th>特性</th><th>子ども時代の典型的な表れ方</th><th>成人期の表れ方</th></tr></thead>
+      <tbody>
+        <tr>
+          <td><strong>多動性</strong></td>
+          <td>走り回る・高い所へ登る・授業中に立ち歩く</td>
+          <td>内的な落ち着きのなさ（じっとしていても頭が忙しい）・貧乏ゆすり・長時間の着席が苦痛・会議中に手を動かしている</td>
+        </tr>
+        <tr>
+          <td><strong>不注意</strong></td>
+          <td>宿題を忘れる・授業中ぼんやりする・物を無くす</td>
+          <td>締め切り管理の失敗・書類や持ち物の紛失・約束を忘れる・メール未読の蓄積・マルチタスクの困難</td>
+        </tr>
+        <tr>
+          <td><strong>衝動性</strong></td>
+          <td>答えを言ってしまう・列に並べない・友達を叩く</td>
+          <td>会議での発言衝動・衝動買い・感情の爆発・重要な決断の早まり・リスクの高い行動</td>
+        </tr>
+        <tr>
+          <td><strong>見えやすさ</strong></td>
+          <td>外から「明らかに目立つ」行動が多い</td>
+          <td>補償戦略（メモ・ルーティン化・過剰な事前準備）により<strong>外から見えにくくなる</strong>。特に女性に顕著</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="ib amber rv">
+    <div class="ib-ttl">「大人になって改善した」という誤解</div>
+    <p>多動が目立たなくなったことで「治った」「成長した」と判断されることがあります。しかし実際には、<strong>外在化症状（見える行動）から内在化症状（見えない苦労）へのシフト</strong>が起きているだけの場合が多い。補償のために消費されるエネルギーは膨大で、慢性的な疲弊が二次障害につながることがあります。</p>
+  </div>
+
+<!-- S2: NEUROBIOLOGY -->
+<section id="neuro" class="sec">
+<div class="sec-inner">
+  <div class="sec-lbl rv">Section 02</div>
+  <h2 class="sec-ttl rv">脳の中で何が起きているのか</h2>
+  <div class="sec-div rv"></div>
+  <p class="sec-intro rv">ADHDは神経生物学的な基盤を持つ状態です。「意志が弱い」「だらしない」という解釈は、脳科学的に根拠がありません。ここでは現在の研究で明らかになっている仕組みを説明します。</p>
+
+  <h3 class="ssub rv">鍵を握る脳領域と神経伝達物質</h3>
+  <div class="cgrid rv">
+    <div class="card">
+      <svg class="c-ico" viewBox="0 0 44 44" fill="none" xmlns="http://www.w3.org/2000/svg"><circle cx="22" cy="22" r="18" stroke="#1a2744" stroke-width="1.8" fill="none"/><path d="M22 12 C17 12 13 17 13 22 C13 27 17 32 22 32" stroke="#2d8c7a" stroke-width="2.2" fill="none" stroke-linecap="round"/><path d="M22 12 C27 12 31 17 31 22 C31 26 29 29 26 31" stroke="#e07b39" stroke-width="2.2" fill="none" stroke-linecap="round"/><circle cx="22" cy="22" r="4" fill="#2d8c7a" opacity=".65"/></svg>
+      <div class="c-ttl">前頭前野（Prefrontal Cortex）</div>
+      <div class="c-txt">計画立案・意思決定・衝動の抑制・集中の維持を担う「脳の司令塔」。ADHDではこの領域の発達・活性化パターンが定型発達者と異なることが複数のfMRI研究で示されています。Shaw et al.（2007, PNAS）は平均2〜3年の発達の遅れを報告しました。</div>
+    </div>
+    <div class="card">
+      <svg class="c-ico" viewBox="0 0 44 44" fill="none" xmlns="http://www.w3.org/2000/svg"><circle cx="15" cy="18" r="6" stroke="#2d8c7a" stroke-width="1.8" fill="none"/><circle cx="29" cy="18" r="6" stroke="#e07b39" stroke-width="1.8" fill="none"/><path d="M21 18 L23 18" stroke="#1a2744" stroke-width="1.8"/><path d="M15 24 C15 34 29 34 29 24" stroke="#2d8c7a" stroke-width="1.8" fill="none" stroke-linecap="round"/><circle cx="15" cy="36" r="4" fill="#2d8c7a" opacity=".35"/><circle cx="29" cy="36" r="4" fill="#e07b39" opacity=".35"/></svg>
+      <div class="c-ttl">線条体（Striatum）と報酬系</div>
+      <div class="c-txt">ドーパミン信号を受け取り、動機付けや行動の選択に関わります。ADHDではこの回路の反応性の違いが、即時の報酬を過剰に重視し、将来の報酬への動機付けが弱くなる傾向に繋がると考えられています。</div>
+    </div>
+    <div class="card">
+      <svg class="c-ico" viewBox="0 0 44 44" fill="none" xmlns="http://www.w3.org/2000/svg"><circle cx="12" cy="26" r="5" stroke="#2d8c7a" stroke-width="1.8" fill="rgba(45,140,122,.1)"/><circle cx="22" cy="15" r="5" stroke="#e07b39" stroke-width="1.8" fill="rgba(224,123,57,.1)"/><circle cx="33" cy="28" r="5" stroke="#7b5ea7" stroke-width="1.8" fill="rgba(123,94,167,.1)"/><line x1="12" y1="21" x2="18" y2="17" stroke="#2d8c7a" stroke-width="1.4"/><line x1="22" y1="20" x2="28" y2="24" stroke="#e07b39" stroke-width="1.4"/><line x1="17" y1="26" x2="28" y2="26" stroke="#1a2744" stroke-width="1.2" stroke-dasharray="2,2"/></svg>
+      <div class="c-ttl">神経ネットワークの協調</div>
+      <div class="c-txt">デフォルトモードネットワーク（DMN）の切り替えにも差異が見られます。課題に集中すべき時にDMNが活性化しやすいという研究報告もあります。複数の脳領域間の接続パターンが定型発達者と異なることが分かってきています。</div>
+    </div>
+  </div>
+
+  <h3 class="ssub rv">2つの主要な神経伝達物質</h3>
+  <div class="nviz rv">
+    <div class="npath">
+      <div class="nttl">ドーパミン（Dopamine）</div>
+      <svg width="100%" height="96" viewBox="0 0 280 96" xmlns="http://www.w3.org/2000/svg">
+        <circle cx="46" cy="48" r="18" fill="#253358" stroke="#2d8c7a" stroke-width="1.8"/>
+        <text x="46" y="52" text-anchor="middle" fill="white" font-size="8" font-family="sans-serif">送信</text>
+        <line x1="64" y1="48" x2="216" y2="48" stroke="#d8d4ce" stroke-width="1" stroke-dasharray="4,3"/>
+        <circle cx="100" cy="42" r="5" fill="#2d8c7a" opacity=".85"/><circle cx="126" cy="53" r="5" fill="#2d8c7a" opacity=".85"/><circle cx="152" cy="41" r="5" fill="#2d8c7a" opacity=".85"/><circle cx="178" cy="52" r="5" fill="#2d8c7a" opacity=".85"/>
+        <circle cx="234" cy="48" r="18" fill="#253358" stroke="#e07b39" stroke-width="1.8"/>
+        <text x="234" y="52" text-anchor="middle" fill="white" font-size="8" font-family="sans-serif">受信</text>
+        <text x="140" y="72" text-anchor="middle" fill="#718096" font-size="7.5" font-family="sans-serif">シナプス間隙</text>
+        <text x="140" y="24" text-anchor="middle" fill="#2d8c7a" font-size="7.5" font-family="sans-serif">ドーパミン分子</text>
+      </svg>
+      <p style="font-size:.79rem;color:var(--tx2);line-height:1.65;">動機付け・報酬・快楽に関与。ADHDでは伝達効率や再取り込みのパターンに違いがあり、この回路が薬物療法の主要ターゲット。</p>
+    </div>
+    <div class="npath">
+      <div class="nttl">ノルエピネフリン（Norepinephrine）</div>
+      <svg width="100%" height="96" viewBox="0 0 280 96" xmlns="http://www.w3.org/2000/svg">
+        <circle cx="46" cy="48" r="18" fill="#253358" stroke="#e07b39" stroke-width="1.8"/>
+        <text x="46" y="52" text-anchor="middle" fill="white" font-size="8" font-family="sans-serif">送信</text>
+        <line x1="64" y1="48" x2="216" y2="48" stroke="#d8d4ce" stroke-width="1" stroke-dasharray="4,3"/>
+        <circle cx="100" cy="48" r="5" fill="#e07b39" opacity=".85"/><circle cx="126" cy="41" r="5" fill="#e07b39" opacity=".85"/><circle cx="152" cy="54" r="5" fill="#e07b39" opacity=".85"/><circle cx="178" cy="44" r="5" fill="#e07b39" opacity=".85"/>
+        <circle cx="234" cy="48" r="18" fill="#253358" stroke="#2d8c7a" stroke-width="1.8"/>
+        <text x="234" y="52" text-anchor="middle" fill="white" font-size="8" font-family="sans-serif">受信</text>
+        <text x="140" y="72" text-anchor="middle" fill="#718096" font-size="7.5" font-family="sans-serif">シナプス間隙</text>
+        <text x="140" y="24" text-anchor="middle" fill="#e07b39" font-size="7.5" font-family="sans-serif">ノルエピネフリン分子</text>
+      </svg>
+      <p style="font-size:.79rem;color:var(--tx2);line-height:1.65;">注意・覚醒・作業記憶に関与。前頭前野での調節に重要で、アトモキセチン（ストラテラ）のターゲット神経伝達物質。</p>
+    </div>
+  </div>
+
+  <div class="ib rv">
+    <div class="ib-ttl"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>よくある誤解の修正：「ドーパミンが少ない」は単純化すぎる</div>
+    <p>「ADHDはドーパミンが不足している」という表現が普及していますが、これは過度な単純化です。正確には<strong>ドーパミン系の信号伝達の調節パターンや受容体の感受性に違いがある</strong>ということが分かっています。「量の問題」ではなく「調節のされ方の違い」という理解が、支援実践においても重要です。</p>
+  </div>
+
+  <div class="bq rv">
+    <p>ADHDは、性格の問題でも、育て方の失敗でも、意志の弱さでもない。それは行動を時間軸の中で自己調整する神経学的な能力の発達的障害である。</p>
+    <cite>Barkley, R.A.（2012）. Executive Functions: What They Are, How They Work, and Why They Evolved. Guilford Press.（趣旨要約）</cite>
+  </div>
+
+  <div class="tcol rv">
+    <div class="ib">
+      <div class="ib-ttl"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>前頭前野の発達の軌跡</div>
+      <p>前頭前野の発達は10代後半まで続きます。ADHDでは、この発達が皮質厚のピーク年齢で平均<strong>約3年遅れる</strong>ことが脳画像研究（Shaw et al., 2007, PNAS：定型発達7.5年 vs ADHD 10.5年）で示されています。ただし「遅れてキャッチアップする」のではなく、発達の軌跡そのものが異なる場合も多いです。</p>
+    </div>
+    <div class="ib amber">
+      <div class="ib-ttl">遺伝と環境の相互作用</div>
+      <p>遺伝率が高い（76%）ことは、環境要因が無関係ということではありません。妊娠中の喫煙・アルコール暴露、極低出生体重なども関与するとされています。しかし<strong>「親の育て方が原因」というエビデンスは存在しません</strong>。</p>
+    </div>
+  </div>
+</div>
+</section>
+<!-- S3: EXECUTIVE FUNCTION -->
+<section id="ef" class="sec sec-alt">
+<div class="sec-inner">
+  <div class="sec-lbl rv">Section 03</div>
+  <h2 class="sec-ttl rv">実行機能の問題<br><span style="font-size:.68em;color:var(--tx2);">「行動の司令塔」が機能しにくい</span></h2>
+  <div class="sec-div rv"></div>
+  <p class="sec-intro rv">ADHDの本質を理解するうえで最も重要な概念のひとつが<strong>実行機能（Executive Function）</strong>です。ラッセル・バークリーは「ADHDは注意の障害というより、<strong>行動を時間軸の中で自己調整する実行機能の障害</strong>だ」と主張しています。</p>
+
+  <div class="ib rv">
+    <div class="ib-ttl"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M9 9h6M9 12h6M9 15h4"/></svg>バークリーの行動抑制モデル（1997）</div>
+    <p>このモデルは理論モデルのひとつであり、学術的議論も継続しています。しかし就労支援において非常に実用的な理解の枠組みを提供するため紹介します。中心的な主張：<strong>「行動抑制」の問題が根本にあり、そこから複数の実行機能障害が生じる</strong>というものです。</p>
+  </div>
+
+  <div class="efgrid rv">
+    <div class="efcard">
+      <div class="ef-ttl"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#2d8c7a" stroke-width="2.5" style="flex-shrink:0"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>行動の抑制（Behavioral Inhibition）</div>
+      <div class="ef-sub">〈コアの問題〉</div>
+      <div class="ef-desc">衝動的な行動を「待つ」「止める」能力。やってしまいそうな行動を一時停止し、考える余白を作る機能。ADHDではこれが特に機能しにくく、他の実行機能すべての土台となります。</div>
+      <div class="ef-ex"><strong>就労場面の例：</strong>考える前に発言する・メールを確認せず送る・焦って誤操作をする</div>
+    </div>
+    <div class="efcard amber">
+      <div class="ef-ttl"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#e07b39" stroke-width="2.5" style="flex-shrink:0"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg>ワーキングメモリ（Working Memory）</div>
+      <div class="ef-sub">〈非言語的・言語的〉</div>
+      <div class="ef-desc">「今やっていることを頭に保持しながら、別のことも処理する」能力。容量に限界があり、ADHDではその容量がさらに制限されやすい。「頭の黒板」が消えやすい状態。</div>
+      <div class="ef-ex"><strong>就労場面の例：</strong>指示を聞いている間に前の指示を忘れる・複数ステップの作業でどこまで進んだか分からなくなる</div>
+    </div>
+    <div class="efcard red">
+      <div class="ef-ttl"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#c0392b" stroke-width="2.5" style="flex-shrink:0"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>感情・動機の自己調節</div>
+      <div class="ef-sub">〈感情調整〉</div>
+      <div class="ef-desc">感情の強度を調整し、動機付けを維持する能力。ADHDでは感情が強く素早く湧き出やすく、鎮静化も難しい場合があります。次のセクションで詳しく説明します。</div>
+      <div class="ef-ex"><strong>就労場面の例：</strong>フラストレーションの爆発・退屈な作業への動機付けが続かない</div>
+    </div>
+    <div class="efcard purple">
+      <div class="ef-ttl"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#7b5ea7" stroke-width="2.5" style="flex-shrink:0"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>内的言語の内在化</div>
+      <div class="ef-sub">〈自己への語りかけ〉</div>
+      <div class="ef-desc">「声に出さずに自分に語りかける」能力。計画を立て、問題を解決し、自分を励ます内的対話。ADHDではこれが弱く、外からの声かけが有効な理由のひとつです。</div>
+      <div class="ef-ex"><strong>就労場面の例：</strong>計画が頭に描けない・先を見越した準備が難しい</div>
+    </div>
+    <div class="efcard">
+      <div class="ef-ttl"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#2d8c7a" stroke-width="2.5" style="flex-shrink:0"><polyline points="16 3 21 3 21 8"/><line x1="4" y1="20" x2="21" y2="3"/><polyline points="21 16 21 21 16 21"/><line x1="15" y1="15" x2="21" y2="21"/></svg>再構成（Reconstitution）</div>
+      <div class="ef-sub">〈計画・分析・創造〉</div>
+      <div class="ef-desc">情報を分解・再組み立てし、新しい解決策を生成する能力。「段取り」や柔軟な問題解決に関わります。予期しない変化への適応が難しいのもここに繋がります。</div>
+      <div class="ef-ex"><strong>就労場面の例：</strong>段取りよく仕事を進めることの難しさ・急な変更への対応の困難</div>
+    </div>
+  </div>
+
+  <div class="wband rv">
+    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.5" style="flex-shrink:0"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+    <div><strong>支援者の視点として重要：</strong><br>実行機能の問題は「やろうとしていない」のではなく、「やろうとしているのにできない」という状態です。「なぜやらないの？」という問いより、「どうすればできるかを一緒に考える」アプローチが根拠のある支援です。</div>
+  </div>
+</div>
+</section>
+
+<!-- S4: TIME BLINDNESS -->
+<section id="time" class="sec">
+<div class="sec-inner">
+  <div class="sec-lbl rv">Section 04</div>
+  <h2 class="sec-ttl rv">タイムブラインドネス<br><span style="font-size:.68em;color:var(--tx2);">時間の流れが「見えない」感覚</span></h2>
+  <div class="sec-div rv"></div>
+  <p class="sec-intro rv">ADHDの理解で最も見落とされがちな特性のひとつが<strong>時間処理の特異性（Time Blindness）</strong>です。バークリーが特に強調したこの概念は、「意識的に時間の流れを感じる・管理する」能力に違いがあることを指します。先延ばしの根本原因として非常に重要です。</p>
+
+  <div class="bq rv">
+    <p>ADHDの人にとって時間は「今」と「それ以外」の2種類しかない。未来は存在せず、締め切りが実際に「見える」ほど近づくまで現実として感じられない。</p>
+    <cite>Barkley, R.A.（2010）. Taking Charge of Adult ADHD. Guilford Press.（趣旨要約）</cite>
+  </div>
+
+  <h3 class="ssub rv">時間の感じ方の違い（図解）</h3>
+  <div class="rv">
+    <div class="ttrack">
+      <h4>定型発達者の時間感覚（イメージ）</h4>
+      <p style="font-size:.83rem;color:var(--tx2);margin-bottom:1rem;">締め切りまでの時間が全体的に連続して感じられる。「あと2週間ある」が現実感を持ちやすい。</p>
+      <div class="tline">
+        <div style="position:absolute;top:0;left:0;width:85%;height:100%;background:linear-gradient(90deg,var(--teal),var(--teal2));border-radius:8px;display:flex;align-items:center;justify-content:flex-end;padding-right:.6rem;">
+          <span style="font-size:.7rem;color:white;font-weight:700;">今日 ─────────── 締切</span>
+        </div>
+      </div>
+      <div class="tmarks"><span>今日</span><span>1週間後</span><span>2週間後（締切）</span></div>
+    </div>
+    <div class="ttrack">
+      <h4>ADHDの時間感覚（イメージ）</h4>
+      <p style="font-size:.83rem;color:var(--tx2);margin-bottom:1rem;">「今」と「締切直前（急に現実化）」のみが鮮明。中間の時間が感覚的に希薄なため、行動につながらない。</p>
+      <div class="tline">
+        <div style="position:absolute;top:0;left:0;width:14%;height:100%;background:var(--navy);border-radius:8px 0 0 8px;display:flex;align-items:center;justify-content:center;"><span style="font-size:.68rem;color:white;font-weight:700;">今</span></div>
+        <div style="position:absolute;top:0;left:14%;width:66%;height:100%;background:rgba(200,195,185,.3);display:flex;align-items:center;justify-content:center;"><span style="font-size:.68rem;color:var(--tx3);">（ぼんやり…）</span></div>
+        <div style="position:absolute;top:0;right:0;width:20%;height:100%;background:var(--amber);border-radius:0 8px 8px 0;display:flex;align-items:center;justify-content:center;"><span style="font-size:.68rem;color:white;font-weight:700;">締切!</span></div>
+      </div>
+      <div class="tmarks"><span>今日</span><span></span><span>2週間後（締切）</span></div>
+    </div>
+  </div>
+
+  <div class="cgrid rv">
+    <div class="card">
+      <div class="c-ttl"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#e07b39" stroke-width="2" style="vertical-align:-3px;margin-right:5px"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>先延ばし（Procrastination）</div>
+      <div class="c-txt">「怠け」ではなく、未来の締め切りが現実感を持てない時間処理の問題。締め切りが感覚的に近づかないと行動への動機付けが生まれにくい。「ギリギリになって急に動く」のは、締め切りがようやく「見えた」瞬間に他なりません。</div>
+    </div>
+    <div class="card">
+      <div class="c-ttl"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#2d8c7a" stroke-width="2" style="vertical-align:-3px;margin-right:5px"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>時間の見積もりの困難</div>
+      <div class="c-txt">「これは30分でできる」という見積もりが不正確になりやすい。過去の経験（タイムスタンプの記憶）がワーキングメモリ内で活用しにくいため、毎回「初めて」のように感じることも。</div>
+    </div>
+    <div class="card">
+      <div class="c-ttl"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#7b5ea7" stroke-width="2" style="vertical-align:-3px;margin-right:5px"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>スケジュール管理の難しさ</div>
+      <div class="c-txt">手帳やスケジュールを書いても「見ない」ことが多い。これは管理能力の問題ではなく、「未来の予定」が現実感を持ちにくい時間処理と関係している。外部からの構造（リマインダー・定期的な確認）が有効な理由はここにあります。</div>
+    </div>
+  </div>
+
+  <div class="ib amber rv">
+    <div class="ib-ttl">支援者に求められること</div>
+    <p>「時間の感覚を持って動いてください」という指示は、タイムブラインドネスを持つ人には非常に困難なことを求めています。<strong>外部構造の提供（定期チェックイン・可視化されたスケジュール・段階的な締め切りの設定）</strong>がより建設的なアプローチです。</p>
+  </div>
+</div>
+</section>
+<!-- S5: EMOTIONAL REGULATION -->
+<section id="emotion" class="sec sec-alt">
+<div class="sec-inner">
+  <div class="sec-lbl rv">Section 05</div>
+  <h2 class="sec-ttl rv">感情調整の難しさ<br><span style="font-size:.68em;color:var(--tx2);">「感情の嵐」は性格ではない</span></h2>
+  <div class="sec-div rv"></div>
+  <p class="sec-intro rv">感情調整の問題は、DSM-5-TRの診断基準には含まれていませんが、ADHDを持つ多くの人が経験する重要な特性です。バークリーはこれを<strong>DESR（Deficient Emotional Self-Regulation）</strong>として位置づけ、ADHDの中核特性として主張しています。</p>
+
+  <div class="crbox rv">
+    <div class="crbox-ttl"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/></svg>学術的注意点</div>
+    <p>感情調整障害をADHDのコア症状とするかどうかは学術的に議論中です（Shaw et al., 2014, Am J Psychiatry）。DSMに含まれない理由のひとつは、気分障害や不安障害との鑑別を困難にする懸念からです。就労支援の文脈では「ADHDの人が経験しやすい重要な特徴」として理解することが実践的です。</p>
+  </div>
+
+  <div class="cgrid rv">
+    <div class="card">
+      <div class="c-ttl"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#c0392b" stroke-width="2" style="vertical-align:-3px;margin-right:5px"><circle cx="12" cy="12" r="10"/><path d="M16 16s-1.5-2-4-2-4 2-4 2"/><line x1="9" y1="9" x2="9.01" y2="9"/><line x1="15" y1="9" x2="15.01" y2="9"/></svg>感情の強度と速さ</div>
+      <div class="c-txt">感情が「強く」「素早く」湧き出やすい。些細なことで怒りやフラストレーションが急激に高まることがある。これは実行機能による感情の「ブレーキ」が働きにくいことと関係しています。</div>
+    </div>
+    <div class="card">
+      <div class="c-ttl"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#e07b39" stroke-width="2" style="vertical-align:-3px;margin-right:5px"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>感情の持続</div>
+      <div class="c-txt">一度強い感情状態になると、切り替えに時間がかかる。「怒りが収まらない」「悲しみを引きずる」状態が長続きしやすい。外から見ると「根に持つ」ように見えることも。</div>
+    </div>
+    <div class="card">
+      <div class="c-ttl"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#7b5ea7" stroke-width="2" style="vertical-align:-3px;margin-right:5px"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 13a19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 3.6 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>拒絶敏感性（RSD）</div>
+      <div class="c-txt">批判や拒絶と感じる刺激に対して強い感情反応が起きやすい。「拒絶敏感性不快感（Rejection Sensitive Dysphoria）」と呼ばれ、職場での対人関係に影響することがあります（独立した診断概念ではありません）。</div>
+    </div>
+  </div>
+
+  <h3 class="ssub rv">就労場面での例（クリックして詳細を表示）</h3>
+  <div class="rv">
+    <div class="accwrap">
+      <div class="acchd" onclick="toggleAcc(this)">
+        <div class="acc-label"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--amber)" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>上司から軽い注意を受けた後、急に落ち込んで動けなくなった</div>
+        <svg class="acc-arr" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+      </div>
+      <div class="accbody">
+        <div class="acc-reality"><div class="acc-rtitle">背景にあること</div><div class="acc-rtext">拒絶敏感性と感情調整の困難が絡み合っている可能性があります。注意された内容より「拒絶された/評価が下がった」という感覚が強く響き、感情的な圧倒状態（overwhelm）になりやすい。</div></div>
+        <div class="acc-support"><div class="acc-stitle">支援のヒント</div><div class="acc-stext">「落ち込みが激しいね」と感情を認めつつ、「注意された内容は〇〇だけだよ」と事実を穏やかに切り分ける。「次どうするか一緒に考えよう」と視点を前向きに向ける。感情が落ち着くのを待つ時間を与えることも大切です。</div></div>
+      </div>
+    </div>
+    <div class="accwrap">
+      <div class="acchd" onclick="toggleAcc(this)">
+        <div class="acc-label"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--amber)" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>些細な意見の食い違いで感情が爆発した</div>
+        <svg class="acc-arr" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+      </div>
+      <div class="accbody">
+        <div class="acc-reality"><div class="acc-rtitle">背景にあること</div><div class="acc-rtext">衝動的な反応と感情の強度の問題が絡み合っています。感情を「一時停止して考える」実行機能が働きにくいため、感情が即座に行動に変換されやすい。本人もあとから「なぜあんなに怒ったのか分からない」と感じることも多い。</div></div>
+        <div class="acc-support"><div class="acc-stitle">支援のヒント</div><div class="acc-stext">その場での対応より事後の振り返りを大切にする。「何があったか教えて」と本人の視点を聞く。感情爆発を本人が恥じているなら「次はこういう対応があるよ」とスキルを具体的に伝える。</div></div>
+      </div>
+    </div>
+    <div class="accwrap">
+      <div class="acchd" onclick="toggleAcc(this)">
+        <div class="acc-label"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--amber)" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>好きな業務は集中できるが、興味のない作業は全く進まない</div>
+        <svg class="acc-arr" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+      </div>
+      <div class="accbody">
+        <div class="acc-reality"><div class="acc-rtitle">背景にあること</div><div class="acc-rtext">ADHDでは動機付けが「興味・新規性・緊急性・挑戦性」に強く依存する傾向があります。定型発達者と異なり「重要だから頑張れる」だけでは動機付けが生まれにくい。これを「やる気の問題」と見るのは誤解です。</div></div>
+        <div class="acc-support"><div class="acc-stitle">支援のヒント</div><div class="acc-stext">タスクに「新規性・ゲーム性・時間制限」などの要素を加えると着手しやすくなる場合がある。「なぜやる必要があるか」の説明より「どうやれば面白くなるか」を一緒に考える方が効果的なことも。</div></div>
+      </div>
+    </div>
+  </div>
+</div>
+</section>
+
+<!-- S6: WORKING MEMORY & ATTENTION -->
+<section id="wm" class="sec">
+<div class="sec-inner">
+  <div class="sec-lbl rv">Section 06</div>
+  <h2 class="sec-ttl rv">ワーキングメモリと注意の問題<br><span style="font-size:.68em;color:var(--tx2);">「今・ここ」を保持することの難しさ</span></h2>
+  <div class="sec-div rv"></div>
+  <p class="sec-intro rv">「注意力がない」という表現は正確ではありません。ADHDでは<strong>注意の選択・維持・転換</strong>のパターンが異なります。ワーキングメモリの問題は実行機能の中核として、就労場面に広範な影響を与えます。</p>
+
+  <div class="bcomp rv">
+    <div class="bbox">
+      <h4>ワーキングメモリとは</h4>
+      <svg width="100%" height="130" viewBox="0 0 240 130" xmlns="http://www.w3.org/2000/svg">
+        <rect x="70" y="25" width="100" height="75" rx="8" fill="none" stroke="#1a2744" stroke-width="1.8"/>
+        <rect x="84" y="38" width="72" height="49" rx="4" fill="rgba(45,140,122,.12)" stroke="#2d8c7a" stroke-width="1.5"/>
+        <text x="120" y="58" text-anchor="middle" fill="#1a2744" font-size="8" font-family="sans-serif">作業スペース</text>
+        <text x="120" y="73" text-anchor="middle" fill="#2d8c7a" font-size="9.5" font-family="sans-serif" font-weight="bold">WM</text>
+        <text x="120" y="22" text-anchor="middle" fill="#718096" font-size="7.5" font-family="sans-serif">入力</text>
+        <line x1="120" y1="24" x2="120" y2="25" stroke="#718096" stroke-width="1.5"/>
+        <text x="120" y="120" text-anchor="middle" fill="#718096" font-size="7.5" font-family="sans-serif">出力（行動）</text>
+        <line x1="120" y1="100" x2="120" y2="114" stroke="#718096" stroke-width="1.5"/>
+      </svg>
+      <p class="bnote">「頭の黒板」のようなもの。入力した情報を一時的に保持しながら、別の作業と並行して処理する能力。容量には限りがあります。</p>
+    </div>
+    <div class="bbox">
+      <h4>ADHDでの課題</h4>
+      <svg width="100%" height="130" viewBox="0 0 240 130" xmlns="http://www.w3.org/2000/svg">
+        <rect x="70" y="25" width="100" height="75" rx="8" fill="none" stroke="#c0392b" stroke-width="1.8" stroke-dasharray="5,3"/>
+        <rect x="84" y="38" width="72" height="49" rx="4" fill="rgba(192,57,43,.07)" stroke="#c0392b" stroke-width="1.5" stroke-dasharray="3,2"/>
+        <text x="120" y="56" text-anchor="middle" fill="#1a2744" font-size="8" font-family="sans-serif">容量が制限</text>
+        <text x="120" y="70" text-anchor="middle" fill="#c0392b" font-size="9.5" font-family="sans-serif" font-weight="bold">WM?</text>
+        <text x="120" y="84" text-anchor="middle" fill="#c0392b" font-size="7" font-family="sans-serif">（消えやすい）</text>
+        <text x="46" y="52" text-anchor="middle" fill="#e07b39" font-size="7" font-family="sans-serif" transform="rotate(-25,46,52)">漏れる</text>
+        <text x="198" y="65" text-anchor="middle" fill="#e07b39" font-size="7" font-family="sans-serif">漏れる</text>
+        <text x="120" y="22" text-anchor="middle" fill="#718096" font-size="7.5" font-family="sans-serif">入力</text>
+      </svg>
+      <p class="bnote">複数の情報を同時保持することが難しく、新しい情報が入ると古い情報が「消えやすい」。「指示を忘れる」「どこまでやったか分からなくなる」行動に現れます。</p>
+    </div>
+  </div>
+
+  <h3 class="ssub rv">注意の3つの問題</h3>
+  <div class="sflow rv">
+    <div class="sitem">
+      <div class="snum" style="background:var(--teal);">1</div>
+      <div class="scont">
+        <div class="sttl">注意の選択（What to focus on）</div>
+        <div class="sdesc">重要な刺激を選択して注意を向ける能力。ADHDでは「重要度」よりも「新規性・強度・興味」に注意が引き寄せられやすい。結果として、どうでもいい音や動きに注意が奪われやすい一方、「重要だが刺激の少ないもの」は見落とされやすい。</div>
+      </div>
+    </div>
+    <div class="sitem">
+      <div class="snum" style="background:var(--amber);">2</div>
+      <div class="scont">
+        <div class="sttl">注意の持続（How long to focus）</div>
+        <div class="sdesc">単一の課題に集中を保ち続ける能力。これはADHDの中核的な問題のひとつです。ただし「過集中（Hyperfocus）」という状態もあり、興味の高いタスクでは逆に中断できなくなることもある。「集中できない」と矛盾するように見えますが、「意図的に注意を制御できない」という共通の問題から来ています。</div>
+      </div>
+    </div>
+    <div class="sitem">
+      <div class="snum" style="background:var(--purple);">3</div>
+      <div class="scont">
+        <div class="sttl">注意の転換（When to shift focus）</div>
+        <div class="sdesc">適切なタイミングで注意の対象を切り替える能力。過集中状態から抜け出せない、話題の転換についていけない、急な変更に対応しにくい、という形で現れます。「柔軟性のなさ」は性格ではなく、注意転換の制御困難と関係しています。</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="ib rv">
+    <div class="ib-ttl">「過集中」について注意が必要な点</div>
+    <p>ADHDの人が「好きなことには驚くほど集中できる」という観察は多くの支援者が経験します。ただし過集中は<strong>意図的にコントロールできるものではなく</strong>、本人が「今は過集中になるから大丈夫」と選べるものではありません。また過集中中は他のことが全く見えなくなるため、ミーティングに遅れる・食事を忘れる等の問題も生じます。「集中できるときもあるのに…」を根拠に「やればできる」と結論付けることは不正確です。</p>
+  </div>
+</div>
+</section>
+<!-- S6b: VARIABILITY -->
+<section id="variability" class="sec">
+<div class="sec-inner">
+  <div class="sec-lbl rv">Section 07</div>
+  <h2 class="sec-ttl rv">症状の変動性<br><span style="font-size:.68em;color:var(--tx2);">「昨日できたのに今日できない」の理由</span></h2>
+  <div class="sec-div rv"></div>
+  <p class="sec-intro rv">ADHDの症状は一定ではありません。<strong>日によって、時間帯によって、状況によって、著しく変動します</strong>。この変動性を理解していないと、「やればできるじゃないか」「昨日はできたのに今日はなぜ？」という誤解が生まれ、支援関係が損なわれます。</p>
+
+  <div class="bq rv">
+    <p>ADHDの人のパフォーマンスの変動は、「やる気」の問題ではなく、神経生物学的な状態の変動です。同じ課題に対して「できる日」と「できない日」があることは、一貫性のなさではなく、ADHDの特性そのものです。</p>
+    <cite>Nigg, J.T.（2006）. What Causes ADHD? Understanding What Goes Wrong and Why. Guilford Press.（趣旨要約）</cite>
+  </div>
+
+  <h3 class="ssub rv">症状を変動させる主な要因</h3>
+  <div class="cgrid rv">
+    <div class="card">
+      <div class="c-ttl"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#2d8c7a" stroke-width="2" style="vertical-align:-3px;margin-right:5px"><path d="M17 7l-1.41-1.41L9 12l6.59 6.59L17 17l-5-5 5-5z"/><path d="M11 7l-1.41-1.41L3 12l6.59 6.59L11 17l-5-5 5-5z"/></svg>睡眠の質・量</div>
+      <div class="c-txt">睡眠不足はADHDの症状を著しく悪化させます。ADHDのある人は概日リズムの乱れ（夜更かし傾向）や入眠困難を合併しやすく、慢性的な睡眠負債が支援の妨げになることも少なくありません。</div>
+    </div>
+    <div class="card">
+      <div class="c-ttl"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#e07b39" stroke-width="2" style="vertical-align:-3px;margin-right:5px"><circle cx="12" cy="12" r="10"/><path d="M8 14s1.5 2 4 2 4-2 4-2"/><line x1="9" y1="9" x2="9.01" y2="9"/><line x1="15" y1="9" x2="15.01" y2="9"/></svg>興味・新規性・締め切り</div>
+      <div class="c-txt">ドーパミン系が「興味・挑戦・緊急性」に強く反応するため、これらが高いときは驚くほどパフォーマンスが上がります。同じ人物が同じ日に「できる状態」と「できない状態」を行き来することがあります。</div>
+    </div>
+    <div class="card">
+      <div class="c-ttl"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#c0392b" stroke-width="2" style="vertical-align:-3px;margin-right:5px"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/></svg>ストレスと感情状態</div>
+      <div class="c-txt">強い感情状態（不安・怒り・悲しみ）はワーキングメモリと実行機能をさらに圧迫します。特に感情が高まった日は「いつもはできること」ができなくなることがあります。</div>
+    </div>
+    <div class="card">
+      <div class="c-ttl"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#7b5ea7" stroke-width="2" style="vertical-align:-3px;margin-right:5px"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>服薬状況と日内変動</div>
+      <div class="c-txt">薬を服用している場合、効果が出ている時間帯とウェアリングオフ（効果切れ）の時間帯でパフォーマンスが大きく変わります。服薬の有無・タイミングを把握することが支援計画に役立ちます。</div>
+    </div>
+    <div class="card">
+      <div class="c-ttl"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#2d8c7a" stroke-width="2" style="vertical-align:-3px;margin-right:5px"><path d="M18 8h1a4 4 0 0 1 0 8h-1"/><path d="M2 8h16v9a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4V8z"/><line x1="6" y1="1" x2="6" y2="4"/><line x1="10" y1="1" x2="10" y2="4"/><line x1="14" y1="1" x2="14" y2="4"/></svg>血糖・空腹・疲労</div>
+      <div class="c-txt">血糖値の低下や身体的疲労も前頭前野の機能低下を招きます。「昼食後のパフォーマンス低下」「長時間作業後の著しい集中低下」は生理的な要因としても理解できます。</div>
+    </div>
+    <div class="card">
+      <div class="c-ttl"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#e07b39" stroke-width="2" style="vertical-align:-3px;margin-right:5px"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/></svg>女性：月経周期の影響</div>
+      <div class="c-txt">女性のADHDでは、月経周期によるエストロゲン変動がドーパミン系に影響し、月経前に症状が悪化しやすいことが報告されています（Quinn & Madhoo, 2014）。このことが支援現場では見過ごされやすいです。</div>
+    </div>
+  </div>
+
+  <div class="wband rv">
+    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.5" style="flex-shrink:0"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+    <div><strong>支援者としての実践的姿勢：</strong><br>「昨日できていたでしょう」という言い方は、変動性を無視した指摘です。代わりに「今日は調子が違うの？」と変動を前提にした問いかけをすることで、本人の自己理解と状態管理の力を育てる支援になります。</div>
+  </div>
+</div>
+</section>
+
+<!-- S7b: SLEEP -->
+<section id="sleep" class="sec sec-alt">
+<div class="sec-inner">
+  <div class="sec-lbl rv">Section 08</div>
+  <h2 class="sec-ttl rv">ADHDと睡眠の問題<br><span style="font-size:.68em;color:var(--tx2);">「朝が起きられない」の神経生物学的背景</span></h2>
+  <div class="sec-div rv"></div>
+  <p class="sec-intro rv">就労場面で最も頻繁に問題になる特性のひとつが<strong>睡眠の問題</strong>です。「だらしない」「やる気がない」と解釈されがちな遅刻・欠勤の背景に、ADHDと高率で合併する睡眠障害が隠れていることがあります。</p>
+
+  <div class="ib rv">
+    <div class="ib-ttl"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>睡眠問題の有病率</div>
+    <p>ADHDのある成人の<strong>約55〜75%</strong>が何らかの睡眠問題を経験すると報告されています（Bijlenga et al., 2019, Sleep Medicine Reviews）。これは一般人口と比較して著しく高い割合です。</p>
+  </div>
+
+  <h3 class="ssub rv">主な睡眠問題のパターン</h3>
+  <div class="cgrid rv">
+    <div class="card">
+      <div class="c-ttl"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#7b5ea7" stroke-width="2" style="vertical-align:-3px;margin-right:5px"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>入眠困難・夜型化（DSPS）</div>
+      <div class="c-txt">「夜になると頭が冴えて眠れない」「深夜2〜3時まで作業に没頭してしまう」という夜型の生活リズム。<strong>遅延睡眠相症候群（DSPS）</strong>はADHDとの合併率が高く、体内時計が後ろにずれた状態です。意志の問題ではなく生物学的な概日リズムの問題です。</div>
+    </div>
+    <div class="card">
+      <div class="c-ttl"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#c0392b" stroke-width="2" style="vertical-align:-3px;margin-right:5px"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/></svg>起床困難・睡眠慣性</div>
+      <div class="c-txt">目覚ましが鳴っても「覚醒」するまでに長時間かかる睡眠慣性（Sleep Inertia）が強い傾向があります。アラームを何度止めても起き上がれない状態は、「怠け」ではなく<strong>覚醒システムの立ち上がりの遅さ</strong>です。</div>
+    </div>
+    <div class="card">
+      <div class="c-ttl"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#e07b39" stroke-width="2" style="vertical-align:-3px;margin-right:5px"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>睡眠の質の低下</div>
+      <div class="c-txt">ADHDでは夜間の思考の止まらなさ（反芻・アイデアの洪水）による中途覚醒、レストレスレッグス症候群（下肢不快感）の合併も多い。「長く寝ても疲れが取れない」という訴えが多いです。</div>
+    </div>
+    <div class="card">
+      <div class="c-ttl"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#2d8c7a" stroke-width="2" style="vertical-align:-3px;margin-right:5px"><path d="M18 8h1a4 4 0 0 1 0 8h-1"/><path d="M2 8h16v9a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4V8z"/></svg>服薬による影響</div>
+      <div class="c-txt">中枢刺激薬（コンサータ・ビバンセ）は覚醒作用があるため、夕方以降の服用は入眠をさらに困難にします。一方、ストラテラ・インチュニブは睡眠への影響が異なります。服薬タイミングが睡眠パターンに直結します。</div>
+    </div>
+  </div>
+
+  <h3 class="ssub rv">悪循環のメカニズム</h3>
+  <div class="rv">
+    <div style="background:var(--bgw);border:1px solid var(--bord);border-radius:12px;padding:1.6rem;">
+      <div style="display:flex;align-items:center;flex-wrap:wrap;gap:.5rem;justify-content:center;">
+        <div style="background:var(--navy);color:white;border-radius:8px;padding:.7rem 1rem;font-size:.82rem;font-weight:600;text-align:center;">夜型生活・入眠困難</div>
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--amber)" stroke-width="2.5"><polyline points="9 18 15 12 9 6"/></svg>
+        <div style="background:var(--navy);color:white;border-radius:8px;padding:.7rem 1rem;font-size:.82rem;font-weight:600;text-align:center;">睡眠不足・質の低下</div>
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--amber)" stroke-width="2.5"><polyline points="9 18 15 12 9 6"/></svg>
+        <div style="background:var(--red);color:white;border-radius:8px;padding:.7rem 1rem;font-size:.82rem;font-weight:600;text-align:center;">ADHD症状の悪化</div>
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--amber)" stroke-width="2.5"><polyline points="9 18 15 12 9 6"/></svg>
+        <div style="background:var(--navy);color:white;border-radius:8px;padding:.7rem 1rem;font-size:.82rem;font-weight:600;text-align:center;">就労困難・遅刻・欠勤</div>
+      </div>
+      <p style="font-size:.8rem;color:var(--tx2);margin-top:1rem;text-align:center;">睡眠問題→症状悪化→生活困難→ストレス増加→さらなる睡眠困難 という悪循環</p>
+    </div>
+  </div>
+
+  <h3 class="ssub rv">就労支援での対応</h3>
+  <div class="rv">
+    <div class="accwrap">
+      <div class="acchd" onclick="toggleAcc(this)">
+        <div class="acc-label"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--teal)" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/></svg>「遅刻」を正しく解釈する</div>
+        <svg class="acc-arr" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+      </div>
+      <div class="accbody">
+        <div class="acc-reality"><div class="acc-rtitle">背景にあること</div><div class="acc-rtext">慢性的な遅刻・欠勤の背景に、DSPS・睡眠慣性・睡眠の質の低下がある場合、「意識の問題」「やる気の問題」として叱責するアプローチは根本的に的外れです。まず睡眠の状況を丁寧に聴取することが出発点になります。</div></div>
+        <div class="acc-support"><div class="acc-stitle">支援のヒント</div><div class="acc-stext">就業開始時刻の遅延（フレックス・時差出勤）は合理的配慮として有効です。「何時なら安定して来られるか」を本人と一緒に考えることが、就労定着の現実的な鍵になることがあります。</div></div>
+      </div>
+    </div>
+    <div class="accwrap">
+      <div class="acchd" onclick="toggleAcc(this)">
+        <div class="acc-label"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--teal)" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 8v4M12 16h.01"/></svg>睡眠衛生の心理教育</div>
+        <svg class="acc-arr" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+      </div>
+      <div class="accbody">
+        <div class="acc-reality"><div class="acc-rtitle">支援者が伝えられること</div><div class="acc-rtext">光療法（朝の強い光浴び）・就寝前のスクリーン制限・就床時刻の一定化・カフェインの制限などの睡眠衛生について心理教育的に伝えることは支援者の範囲内です。改善が見られない場合は睡眠専門医への連携を検討します。</div></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="crbox rv">
+    <div class="crbox-ttl"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/></svg>注意点：睡眠問題の評価は専門職が行う</div>
+    <p>DSPS・不眠障害・過眠障害などの正式な評価・診断は睡眠専門医や精神科医が行います。支援者の役割は「生活の実態を丁寧に聴き、必要に応じて医療につなげること」です。</p>
+  </div>
+</div>
+</section>
+
+<!-- S7: WORKPLACE -->
+<section id="work" class="sec sec-alt">
+<div class="sec-inner">
+  <div class="sec-lbl rv">Section 09</div>
+  <h2 class="sec-ttl rv">就労場面での現れ方<br><span style="font-size:.68em;color:var(--tx2);">行動の背景を読み解く</span></h2>
+  <div class="sec-div rv"></div>
+  <p class="sec-intro rv">ここまでの内容を統合し、就労場面で観察される行動と、その背景にある仕組みを対応させます。「行動の理由」が分かると、支援のアプローチが変わります。</p>
+
+  <div class="rv" style="overflow-x:auto;">
+    <table class="btable">
+      <thead><tr><th>観察される行動</th><th>背景にある仕組み</th><th>関連特性</th></tr></thead>
+      <tbody>
+        <tr><td>締め切りギリギリにしか動かない</td><td>タイムブラインドネス（時間が現実として感じられない）と実行機能の抑制問題</td><td><span class="btag">時間処理</span><span class="btag">実行機能</span></td></tr>
+        <tr><td>口頭指示をすぐ忘れる</td><td>ワーキングメモリの容量制限。情報が保持される前に新たな刺激が入る</td><td><span class="btag">WM</span><span class="btag">注意</span></td></tr>
+        <tr><td>同じミスを繰り返す</td><td>抑制制御の問題・習慣形成の困難。「次は気をつける」という意図はあるが実行が難しい</td><td><span class="btag">実行機能</span><span class="btag">抑制制御</span></td></tr>
+        <tr><td>複数タスクの管理が苦手</td><td>ワーキングメモリ・実行機能・優先順位付けの困難が複合</td><td><span class="btag">WM</span><span class="btag">実行機能</span></td></tr>
+        <tr><td>些細なことで感情的になる</td><td>DESR（感情調整の困難）と衝動性の問題</td><td><span class="btag am">DESR</span><span class="btag am">衝動性</span></td></tr>
+        <tr><td>好きな作業だけ進み、苦手な作業は全く進まない</td><td>動機付けがドーパミン系の「興味・新規性・報酬」依存で、「重要だから」だけでは動きにくい</td><td><span class="btag">動機付け</span><span class="btag">ドーパミン</span></td></tr>
+        <tr><td>会議中に関係のないことを考えている</td><td>注意の選択・維持の問題。低刺激な状況で注意が「漂う」（マインドワンダリング）</td><td><span class="btag">注意持続</span><span class="btag">WM</span></td></tr>
+        <tr><td>提出物の完成度が一定でない</td><td>過集中と注意散漫の波・感情状態によるパフォーマンスの変動が大きい</td><td><span class="btag">注意</span><span class="btag am">感情調整</span></td></tr>
+        <tr><td>物の置き場所や書類を頻繁に紛失する</td><td>ワーキングメモリの問題（「どこに置いたか」の記銘が弱い）と習慣形成の困難</td><td><span class="btag">WM</span><span class="btag">実行機能</span></td></tr>
+        <tr><td>思ったことをすぐ口に出す</td><td>行動抑制の問題（「言う前に考える」一時停止が難しい）</td><td><span class="btag am">衝動性</span><span class="btag">抑制制御</span></td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="wband rv">
+    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.5" style="flex-shrink:0"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+    <div><strong>重要：これらの行動は「個人差」がある</strong><br>ADHDと診断されているすべての人が同じ行動を示すわけではありません。上記は傾向の説明であり、個々の利用者の実態は丁寧なアセスメントと観察に基づいて理解する必要があります。</div>
+  </div>
+</div>
+</section>
+
+<!-- S8: SECONDARY -->
+<section id="secondary" class="sec">
+<div class="sec-inner">
+  <div class="sec-lbl rv">Section 10</div>
+  <h2 class="sec-ttl rv">二次障害・合併症のリスク<br><span style="font-size:.68em;color:var(--tx2);">見落としてはいけない重複リスク</span></h2>
+  <div class="sec-div rv"></div>
+  <p class="sec-intro rv">ADHDは他の精神疾患・発達特性と高率で合併します。就労移行支援では、この合併症の存在を見落とすと支援の方向性が大きくずれる可能性があります。<strong>ADHDの困難が積み重なった結果として生じる二次障害</strong>を見極めることが重要です。</p>
+
+  <div class="cmgrid rv">
+    <div class="cmcard">
+      <div class="cm-name">うつ病</div>
+      <div class="cm-rate">約20〜40%</div>
+      <div class="cm-desc">ADHDの困難や失敗体験の蓄積が自己評価の低下を招き、うつ状態へと移行するケースが多い。「やる気が出ない」がADHD由来かうつ由来かの見極めが支援では重要。</div>
+    </div>
+    <div class="cmcard or">
+      <div class="cm-name">不安障害</div>
+      <div class="cm-rate">約25〜50%</div>
+      <div class="cm-desc">失敗への慢性的な恐れ・予期不安が不安障害を引き起こすことがある。ADHDと不安障害が共存する場合、支援の優先順位の設定が複雑になる。</div>
+    </div>
+    <div class="cmcard pu">
+      <div class="cm-name">ASD（自閉スペクトラム症）</div>
+      <div class="cm-rate">約30〜50%</div>
+      <div class="cm-desc">DSM-5よりADHDとASDの同時診断が可能になった。共存する場合、両特性の組み合わせによる困難があり、どちらの特性に対してアプローチするかが支援計画に影響する。</div>
+    </div>
+    <div class="cmcard te">
+      <div class="cm-name">学習障害（LD）</div>
+      <div class="cm-rate">約20〜30%</div>
+      <div class="cm-desc">読み書き・計算に特異的な困難を持つ学習障害との合併も多い。就労場面での「書類作成が著しく苦手」「計算ミスが多い」の背景として確認が必要。</div>
+    </div>
+  </div>
+
+  <div class="ib red rv">
+    <div class="ib-ttl"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/></svg>支援者として特に注視すべきサイン</div>
+    <ul style="list-style:none;padding:0;">
+      <li style="display:flex;gap:.5rem;align-items:flex-start;margin-bottom:.4rem;font-size:.84rem;color:var(--tx2);"><span style="color:var(--red);font-weight:700;flex-shrink:0;">▶</span>「どうせ自分はダメだ」という発言が増える（自己評価の著しい低下）</li>
+      <li style="display:flex;gap:.5rem;align-items:flex-start;margin-bottom:.4rem;font-size:.84rem;color:var(--tx2);"><span style="color:var(--red);font-weight:700;flex-shrink:0;">▶</span>支援所への欠席が増え、連絡が途絶えがちになる</li>
+      <li style="display:flex;gap:.5rem;align-items:flex-start;margin-bottom:.4rem;font-size:.84rem;color:var(--tx2);"><span style="color:var(--red);font-weight:700;flex-shrink:0;">▶</span>睡眠・食欲の著しい変化（二次的うつの可能性）</li>
+      <li style="display:flex;gap:.5rem;align-items:flex-start;margin-bottom:.4rem;font-size:.84rem;color:var(--tx2);"><span style="color:var(--red);font-weight:700;flex-shrink:0;">▶</span>対人場面での緊張・回避が顕著に増す（不安障害の可能性）</li>
+      <li style="display:flex;gap:.5rem;align-items:flex-start;font-size:.84rem;color:var(--tx2);"><span style="color:var(--red);font-weight:700;flex-shrink:0;">▶</span>急に感情的になる頻度が増えた（過負荷・うつのサインの場合も）</li>
+    </ul>
+  </div>
+
+  <div class="crbox rv">
+    <div class="crbox-ttl"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/></svg>重要な留意点：二次障害の数値は研究によって差がある</div>
+    <p>合併率の数値は研究デザイン・対象・測定方法により大きく異なります。上記は概算です。また、これらの合併症は支援者が診断するものではなく、精神科・心療内科への連携が必要です。支援者の役割は「気づいてつなげる」ことにあります。</p>
+  </div>
+
+  <h3 class="ssub rv">ADHD＋ASD共存例：支援の調整ポイント</h3>
+  <p style="font-size:.88rem;color:var(--tx2);margin-bottom:1.2rem;" class="rv">ADHDとASDが共存する場合、それぞれの特性が<strong>複合的に絡み合う</strong>ため、どちらの特性に対してアプローチするかの見極めが支援の質を左右します。</p>
+
+  <div class="rv">
+    <div class="accwrap">
+      <div class="acchd" onclick="toggleAcc(this)">
+        <div class="acc-label"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--purple)" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>特性の重なりによって起きやすいこと</div>
+        <svg class="acc-arr" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+      </div>
+      <div class="accbody">
+        <div style="overflow-x:auto;">
+          <table class="btable" style="margin:0;">
+            <thead><tr><th>組み合わせ</th><th>就労場面での現れ方</th></tr></thead>
+            <tbody>
+              <tr><td>ASDの変化への強い不安<br>＋ADHDの衝動性</td><td>予期しない変更に対して感情爆発が起きやすい。「変化への怒り」はASD由来だが、それが衝動的に行動化されるのはADHD由来、という複合が多い</td></tr>
+              <tr><td>ASDのルール遵守へのこだわり<br>＋ADHDの実行機能の問題</td><td>「やらなければいけないと強く思っているのにできない」という深刻な葛藤。自己批判が激しくなりやすい</td></tr>
+              <tr><td>ASDの社会的コミュニケーションの困難<br>＋ADHDの衝動的な発言</td><td>場を読まずに思ったことをそのまま言ってしまう。対人トラブルのリスクが高まる</td></tr>
+              <tr><td>ASDの感覚過敏<br>＋ADHDの注意の問題</td><td>騒音・照明・においなどの感覚刺激が注意をさらに乱す。オープンオフィスが特に困難になりやすい</td></tr>
+              <tr><td>ASDの特定分野への強い興味<br>＋ADHDの過集中</td><td>得意領域では驚くほどの集中・成果を発揮するが、切り替えがより困難になる</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+    <div class="accwrap">
+      <div class="acchd" onclick="toggleAcc(this)">
+        <div class="acc-label"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--purple)" stroke-width="2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>支援計画での調整ポイント</div>
+        <svg class="acc-arr" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+      </div>
+      <div class="accbody">
+        <ul style="list-style:none;padding:0;">
+          <li style="display:flex;gap:.5rem;margin-bottom:.6rem;font-size:.84rem;color:var(--tx2);"><span style="color:var(--purple);font-weight:700;flex-shrink:0;">▶</span><div><strong>「どちらの特性由来か」を丁寧に見極める</strong><br>同じ行動でも原因がADHD由来かASD由来かで対応が変わります。衝動的な発言が「抑制制御の困難（ADHD）」なのか「社会的文脈の読み取りの困難（ASD）」なのかで、アプローチは全く異なります。</div></li>
+          <li style="display:flex;gap:.5rem;margin-bottom:.6rem;font-size:.84rem;color:var(--tx2);"><span style="color:var(--purple);font-weight:700;flex-shrink:0;">▶</span><div><strong>構造化をより徹底する</strong><br>ASDは明確な構造・見通しへの依存度が高く、ADHDも外部構造の恩恵を受けます。スケジュールの文書化・手順の明示・ルーティン化は両特性に有効です。</div></li>
+          <li style="display:flex;gap:.5rem;margin-bottom:.6rem;font-size:.84rem;color:var(--tx2);"><span style="color:var(--purple);font-weight:700;flex-shrink:0;">▶</span><div><strong>変化の予告を丁寧に行う</strong><br>急な変更はASDにとって特に困難です。「いつ・何が・どう変わるか」を事前に文書で伝えることが、感情的な混乱の予防になります。</div></li>
+          <li style="display:flex;gap:.5rem;margin-bottom:.6rem;font-size:.84rem;color:var(--tx2);"><span style="color:var(--purple);font-weight:700;flex-shrink:0;">▶</span><div><strong>感覚環境の調整を合理的配慮に含める</strong><br>感覚過敏への対応（静かな作業スペース・照明の調整・ノイズキャンセリング許可）は、ASDがある場合により優先度が高くなります。</div></li>
+          <li style="display:flex;gap:.5rem;font-size:.84rem;color:var(--tx2);"><span style="color:var(--purple);font-weight:700;flex-shrink:0;">▶</span><div><strong>薬物療法の限界を把握する</strong><br>ADHD向けの薬物療法はADHD症状を標的にしますが、ASD由来の困難（社会的コミュニケーション・感覚過敏等）には直接効かないことを前提に支援計画を立てます。</div></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+</div>
+</section>
+<!-- S9: SUPPORT -->
+<section id="support" class="sec sec-alt">
+<div class="sec-inner">
+  <div class="sec-lbl rv">Section 11</div>
+  <h2 class="sec-ttl rv">支援のエビデンス<br><span style="font-size:.68em;color:var(--tx2);">何が有効で、なぜ有効なのか</span></h2>
+  <div class="sec-div rv"></div>
+  <p class="sec-intro rv">ADHDに対する支援は「何となくこうする」ではなく、研究によって有効性が検証されている方法があります。選択肢とその根拠を理解することで、個別の利用者に合った支援の組み合わせを考えることができます。</p>
+
+  <ul class="evlist rv">
+    <li class="evitem">
+      <div class="ev-hd">
+        <div class="ev-name"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#2d8c7a" stroke-width="2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>薬物療法（中枢刺激薬・非刺激薬）</div>
+        <div class="ev-lvl"><div class="evdot f"></div><div class="evdot f"></div><div class="evdot f"></div><div class="evdot f"></div><div class="evdot f"></div></div>
+      </div>
+      <div class="ev-desc">現時点でADHDに対して最もエビデンスレベルが高い介入です。コンサータ（メチルフェニデート徐放剤）・ビバンセ（リスデキサンフェタミン）などの中枢刺激薬は、ドーパミン・ノルエピネフリンの再取り込みを抑制し、前頭前野の機能を一時的に改善します。アトモキセチン（ストラテラ）は非刺激薬として選択肢の一つです。</div>
+      <div class="ev-mech">Cortese et al.（2018, Lancet Psychiatry）のネットワークメタ分析では、メチルフェニデートが成人ADHDに最も効果的な薬剤の一つとして示されました（効果量d=0.5〜0.8程度）。ただし薬物療法は万能ではなく、心理社会的支援との組み合わせが推奨されます。</div>
+    </li>
+    <li class="evitem">
+      <div class="ev-hd">
+        <div class="ev-name"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#2d8c7a" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M9 9h6M9 12h6M9 15h4"/></svg>認知行動療法（CBT）</div>
+        <div class="ev-lvl"><div class="evdot f"></div><div class="evdot f"></div><div class="evdot f"></div><div class="evdot f"></div><div class="evdot"></div></div>
+      </div>
+      <div class="ev-desc">特に成人ADHDに対するCBTは、薬物療法の補助として有効であることが示されています。時間管理・タスク構造化・思考パターンの修正に焦点を当てます。</div>
+      <div class="ev-mech">Safren et al.（2010, Journal of Consulting and Clinical Psychology）：薬物療法+CBTが薬物療法単独より症状改善に優れることを示したRCT。認知の修正と行動的スキルの習得の両方を目指します。</div>
+    </li>
+    <li class="evitem">
+      <div class="ev-hd">
+        <div class="ev-name"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#2d8c7a" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/></svg>構造化された環境調整</div>
+        <div class="ev-lvl"><div class="evdot f"></div><div class="evdot f"></div><div class="evdot f"></div><div class="evdot a"></div><div class="evdot"></div></div>
+      </div>
+      <div class="ev-desc">タスクの細分化・視覚的スケジュール・リマインダーの活用・定期的なチェックイン・ノイズの少ない作業環境など。薬物療法が難しい場合や並行して行う支援として重要。</div>
+      <div class="ev-mech">RCTでの直接的エビデンスは薬物療法・CBTより少ないですが、NICE（2018）ガイドラインでは成人ADHDの実践的支援として推奨されています。外部から「実行機能の代替」を補う考え方です。</div>
+    </li>
+    <li class="evitem">
+      <div class="ev-hd">
+        <div class="ev-name"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#2d8c7a" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M8 14s1.5 2 4 2 4-2 4-2"/><line x1="9" y1="9" x2="9.01" y2="9"/><line x1="15" y1="9" x2="15.01" y2="9"/></svg>心理教育（Psychoeducation）</div>
+        <div class="ev-lvl"><div class="evdot f"></div><div class="evdot f"></div><div class="evdot f"></div><div class="evdot a"></div><div class="evdot"></div></div>
+      </div>
+      <div class="ev-desc">ADHDの特性を本人・周囲（家族・職場など）が正確に理解することそのものが支援になります。自己理解の促進と自己効力感の回復に寄与します。この図解のような取り組みがまさに心理教育です。</div>
+      <div class="ev-mech">診断後の心理教育は治療への動機付け・自己管理の向上・スティグマの軽減に有効であることが報告されています（Hirvikoski et al., 2011, Journal of Attention Disorders）。</div>
+    </li>
+    <li class="evitem">
+      <div class="ev-hd">
+        <div class="ev-name"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#e07b39" stroke-width="2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/></svg>マインドフルネス</div>
+        <div class="ev-lvl"><div class="evdot f"></div><div class="evdot f"></div><div class="evdot a"></div><div class="evdot"></div><div class="evdot"></div></div>
+      </div>
+      <div class="ev-desc">注意の制御・衝動性の低減に中程度の効果があることが示されています。ただし研究の質がまだ不均一であり、薬物療法やCBTほどのエビデンスはありません。</div>
+      <div class="ev-mech">Tang et al.のメタ分析では、マインドフルネス介入がADHD症状に小〜中程度の効果を示しました。「今この瞬間への注意」を養う練習が、注意の自己制御を補助すると考えられています。</div>
+    </li>
+  </ul>
+
+  <p style="font-size:.74rem;color:var(--tx3);margin-bottom:1.4rem;" class="rv">エビデンスレベルの目安：●●●●●＝最高 ●●●●○＝高 ●●●○○＝中高 ●●○○○＝中 （●=確立、▲=中程度）</p>
+
+  <div class="ib rv">
+    <div class="ib-ttl"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/></svg>就労移行支援スタッフの役割</div>
+    <p>薬物療法の処方や心理療法の実施は医療・専門職の領域です。就労支援スタッフにとって最も重要な役割は、<br>①正確な理解に基づいて行動を解釈する<br>②環境調整と構造化を提供する<br>③心理教育を通じた自己理解を支える<br>④必要なリソースへの橋渡しをする<br>ことです。</p>
+  </div>
+</div>
+</section>
+
+<!-- S9b: MEDS & ACCOMMODATIONS -->
+<section id="meds" class="sec">
+<div class="sec-inner">
+  <div class="sec-lbl rv">Section 12</div>
+  <h2 class="sec-ttl rv">薬物療法の詳細と合理的配慮<br><span style="font-size:.68em;color:var(--tx2);">支援者が知っておきたい実践知識</span></h2>
+  <div class="sec-div rv"></div>
+  <p class="sec-intro rv">薬物療法の判断・調整は医師の専権事項ですが、就労支援スタッフが作用機序・副作用・ウェアリングオフ・服薬拒否の背景を知ることは、利用者の状態理解と医療連携の質を高めます。</p>
+
+  <h3 class="ssub rv">なぜ薬が効くのか：作用機序</h3>
+  <div class="nviz rv">
+    <div class="npath">
+      <div class="nttl">中枢刺激薬の仕組み（コンサータ・ビバンセ）</div>
+      <svg width="100%" height="110" viewBox="0 0 300 110" xmlns="http://www.w3.org/2000/svg">
+        <circle cx="46" cy="55" r="20" fill="#253358" stroke="#2d8c7a" stroke-width="1.8"/>
+        <text x="46" y="51" text-anchor="middle" fill="white" font-size="7.5" font-family="sans-serif">送信</text>
+        <text x="46" y="63" text-anchor="middle" fill="white" font-size="7.5" font-family="sans-serif">ニューロン</text>
+        <line x1="66" y1="55" x2="228" y2="55" stroke="#d8d4ce" stroke-width="1" stroke-dasharray="3,3"/>
+        <circle cx="105" cy="48" r="5" fill="#2d8c7a" opacity=".9"/><circle cx="128" cy="60" r="5" fill="#2d8c7a" opacity=".9"/><circle cx="152" cy="46" r="5" fill="#2d8c7a" opacity=".9"/><circle cx="175" cy="58" r="5" fill="#2d8c7a" opacity=".9"/>
+        <rect x="98" y="38" width="24" height="10" rx="3" fill="#e07b39" opacity=".7"/>
+        <text x="110" y="47" text-anchor="middle" fill="white" font-size="6" font-family="sans-serif">薬</text>
+        <text x="110" y="82" text-anchor="middle" fill="#e07b39" font-size="7" font-family="sans-serif">再取り込みを阻害</text>
+        <text x="110" y="93" text-anchor="middle" fill="#718096" font-size="6.5" font-family="sans-serif">→DA・NE濃度が上昇</text>
+        <circle cx="248" cy="55" r="20" fill="#253358" stroke="#e07b39" stroke-width="1.8"/>
+        <text x="248" y="51" text-anchor="middle" fill="white" font-size="7.5" font-family="sans-serif">受信</text>
+        <text x="248" y="63" text-anchor="middle" fill="white" font-size="7.5" font-family="sans-serif">ニューロン</text>
+      </svg>
+      <p style="font-size:.79rem;color:var(--tx2);line-height:1.65;">ドーパミン（DA）・ノルエピネフリン（NE）の再取り込みトランスポーターを阻害し、シナプス間隙の濃度を高める。これにより前頭前野の実行機能・注意制御が一時的に改善する。</p>
+    </div>
+    <div class="npath">
+      <div class="nttl">非刺激薬の仕組み（ストラテラ・インチュニブ）</div>
+      <svg width="100%" height="110" viewBox="0 0 300 110" xmlns="http://www.w3.org/2000/svg">
+        <circle cx="46" cy="55" r="20" fill="#253358" stroke="#e07b39" stroke-width="1.8"/>
+        <text x="46" y="51" text-anchor="middle" fill="white" font-size="7.5" font-family="sans-serif">送信</text>
+        <text x="46" y="63" text-anchor="middle" fill="white" font-size="7.5" font-family="sans-serif">ニューロン</text>
+        <line x1="66" y1="55" x2="228" y2="55" stroke="#d8d4ce" stroke-width="1" stroke-dasharray="3,3"/>
+        <circle cx="105" cy="50" r="5" fill="#e07b39" opacity=".9"/><circle cx="130" cy="60" r="5" fill="#e07b39" opacity=".9"/><circle cx="155" cy="47" r="5" fill="#e07b39" opacity=".9"/><circle cx="178" cy="56" r="5" fill="#e07b39" opacity=".9"/>
+        <rect x="148" y="37" width="36" height="10" rx="3" fill="#7b5ea7" opacity=".8"/>
+        <text x="166" y="46" text-anchor="middle" fill="white" font-size="6" font-family="sans-serif">薬（受容体）</text>
+        <text x="148" y="82" text-anchor="middle" fill="#7b5ea7" font-size="7" font-family="sans-serif">受容体に直接作用</text>
+        <text x="148" y="93" text-anchor="middle" fill="#718096" font-size="6.5" font-family="sans-serif">→PFC信号の安定化</text>
+        <circle cx="248" cy="55" r="20" fill="#253358" stroke="#7b5ea7" stroke-width="1.8"/>
+        <text x="248" y="51" text-anchor="middle" fill="white" font-size="7.5" font-family="sans-serif">受信</text>
+        <text x="248" y="63" text-anchor="middle" fill="white" font-size="7.5" font-family="sans-serif">ニューロン</text>
+      </svg>
+      <p style="font-size:.79rem;color:var(--tx2);line-height:1.65;">ストラテラはNE再取り込みを選択的に阻害（前頭前野でのNE・DA両方を間接的に増加）。インチュニブはα2A受容体に作用し前頭前野の錐体細胞への信号を直接強化する。依存性なし。</p>
+    </div>
+  </div>
+
+  <h3 class="ssub rv">主要薬の比較（詳細版）</h3>
+  <div class="rv" style="overflow-x:auto;">
+    <table class="btable">
+      <thead><tr><th>薬品名</th><th>種類・作用</th><th>効果発現</th><th>持続</th><th>主な副作用</th><th>支援での注意点</th></tr></thead>
+      <tbody>
+        <tr>
+          <td><strong>コンサータ</strong><br><span style="font-size:.72rem;color:var(--tx3);">メチルフェニデート徐放剤</span></td>
+          <td>中枢刺激薬<br>DA・NE再取り込み阻害</td>
+          <td>30〜60分</td>
+          <td>8〜12時間</td>
+          <td>食欲低下・不眠・頭痛・心拍増加・血圧上昇</td>
+          <td>夕方のウェアリングオフに注意。昼食量が減ることがある。登録医・登録薬局でのみ処方・調剤可能（向精神薬規制）。</td>
+        </tr>
+        <tr>
+          <td><strong>ビバンセ</strong><br><span style="font-size:.72rem;color:var(--tx3);">リスデキサンフェタミン</span></td>
+          <td>中枢刺激薬<br>DA・NE放出増加＋再取り込み阻害</td>
+          <td>1〜2時間</td>
+          <td>12〜14時間</td>
+          <td>食欲低下・不眠・口渇・頭痛</td>
+          <td>成人（18歳以上）のみ適応。コンサータより長時間作用。プロドラッグのため乱用リスクが低い設計。登録制管理あり。</td>
+        </tr>
+        <tr>
+          <td><strong>ストラテラ</strong><br><span style="font-size:.72rem;color:var(--tx3);">アトモキセチン</span></td>
+          <td>非刺激薬<br>NE再取り込み選択的阻害</td>
+          <td>2〜4週間で徐々に</td>
+          <td>24時間（持続型）</td>
+          <td>初期：吐き気・食欲低下・眠気<br>長期：比較的安定</td>
+          <td>依存性なし。飲み忘れの影響が少ない。効果実感まで時間がかかるため、途中で「効かない」と自己中断するリスクに注意。夕方のウェアリングオフが起きにくい。</td>
+        </tr>
+        <tr>
+          <td><strong>インチュニブ</strong><br><span style="font-size:.72rem;color:var(--tx3);">グアンファシン</span></td>
+          <td>非刺激薬<br>α2A受容体アゴニスト</td>
+          <td>数週間で徐々に</td>
+          <td>24時間（持続型）</td>
+          <td>血圧低下・眠気・ふらつき・徐脈</td>
+          <td>特に衝動性・感情調整・注意に効果。血圧低下によるふらつき・立ちくらみに注意。起立時の転倒リスクも。依存性なし。</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3 class="ssub rv">ウェアリングオフとは</h3>
+  <div class="rv">
+    <div class="ttrack">
+      <h4>中枢刺激薬の1日の効果のイメージ（コンサータ例）</h4>
+      <p style="font-size:.82rem;color:var(--tx2);margin-bottom:1rem;">効果が出ている時間帯と、切れる時間帯でパフォーマンスが大きく変わる。</p>
+      <div style="position:relative;height:60px;border-radius:8px;overflow:hidden;border:1px solid var(--bord);background:var(--bg);">
+        <div style="position:absolute;top:0;left:0;width:8%;height:100%;background:rgba(45,140,122,.25);display:flex;align-items:center;justify-content:center;"><span style="font-size:.65rem;color:var(--teal);font-weight:700;">発現</span></div>
+        <div style="position:absolute;top:0;left:8%;width:67%;height:100%;background:linear-gradient(90deg,var(--teal),var(--teal2));display:flex;align-items:center;justify-content:center;"><span style="font-size:.72rem;color:white;font-weight:700;">効果持続（実行機能・注意が改善）</span></div>
+        <div style="position:absolute;top:0;right:0;width:25%;height:100%;background:linear-gradient(90deg,rgba(224,123,57,.4),var(--amber));display:flex;align-items:center;justify-content:center;"><span style="font-size:.68rem;color:white;font-weight:700;">ウェアリングオフ</span></div>
+      </div>
+      <div class="tmarks"><span>服薬</span><span>午前（ゆっくり立ち上がり）</span><span>昼〜夕方（安定）</span><span>夕方以降（効果切れ）</span></div>
+    </div>
+    <div class="ib amber rv">
+      <div class="ib-ttl">ウェアリングオフ時の現象（支援者が気づくべきサイン）</div>
+      <p>夕方以降に、午前中とは別人のように集中できなくなる・衝動的な発言が増える・感情が荒れやすくなる・多動が戻る、といった変化が見られることがあります。これは「午後の支援が悪い」のではなく、薬理学的な現象です。<strong>時間帯を考慮した支援計画（重要な課題は午前中に配置するなど）</strong>が有効なことがあります。</p>
+    </div>
+  </div>
+
+  <h3 class="ssub rv">服薬を嫌がる・拒否するケースへの理解</h3>
+  <div class="cgrid rv">
+    <div class="card">
+      <div class="c-ttl">スティグマへの恐れ</div>
+      <div class="c-txt">「精神科の薬を飲む＝自分には問題がある」という自己スティグマや、「周囲に知られたくない」という社会スティグマへの恐れは非常に現実的です。「なぜ薬を飲まないの？」と問い詰めることは逆効果です。</div>
+    </div>
+    <div class="card">
+      <div class="c-ttl">「自分らしさが変わる」不安</div>
+      <div class="c-txt">「薬を飲むと自分が自分でなくなる気がする」という感覚を持つ人は少なくありません。実際に一部の人がflat affectや人格変化感を経験するため、この不安を「非合理」と片付けることはできません。</div>
+    </div>
+    <div class="card">
+      <div class="c-ttl">副作用への現実的な不安</div>
+      <div class="c-txt">食欲低下・不眠・頭痛・「効き目が切れたときの荒れ感」は実際に起こりうる副作用です。副作用を理由に服薬を躊躇することは合理的な判断であり、否定せず主治医との相談を促すことが支援の役割です。</div>
+    </div>
+    <div class="card">
+      <div class="c-ttl">効果が感じられない・合わない</div>
+      <div class="c-txt">最初の処方薬が合うとは限りません。複数の薬を試す試行錯誤プロセスは珍しくなく、「効かなかった」だけで諦めているケースもあります。主治医との継続的なコミュニケーションの重要性を伝えることが支援につながります。</div>
+    </div>
+  </div>
+
+  <div class="crbox rv">
+    <div class="crbox-ttl"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/></svg>支援者の役割の限界を守る</div>
+    <p>服薬の判断・調整は必ず主治医が行います。「服薬を勧める」「止めるよう示唆する」ことは越権です。また「今日薬飲んだ？」という直接的な問いかけは本人のプライバシーと自律性への介入になりえます。状態の変化に気づいたら「今日はいつもと様子が違うね」と伝え、本人が主体的に主治医に相談できるよう支援します。</p>
+  </div>
+
+  <h3 class="ssub rv">合理的配慮の具体例</h3>
+  <div class="ib rv">
+    <div class="ib-ttl"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>法的根拠</div>
+    <p>障害者雇用促進法（第36条の2〜4）は、事業主に対して障害のある求職者・労働者への<strong>合理的配慮の提供を義務</strong>づけています（2016年施行）。過重な負担にならない範囲で、個別の状況に応じた措置を講じる必要があります。</p>
+  </div>
+  <div class="rv">
+    <div class="accwrap">
+      <div class="acchd" onclick="toggleAcc(this)">
+        <div class="acc-label"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--teal)" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>コミュニケーション・指示の配慮</div>
+        <svg class="acc-arr" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+      </div>
+      <div class="accbody">
+        <ul style="list-style:none;padding:0;">
+          <li style="display:flex;gap:.5rem;margin-bottom:.5rem;font-size:.84rem;color:var(--tx2);"><span style="color:var(--teal);font-weight:700;flex-shrink:0;">▶</span>口頭だけでなく文書（メール・メモ・チャット）でも指示を提供する</li>
+          <li style="display:flex;gap:.5rem;margin-bottom:.5rem;font-size:.84rem;color:var(--tx2);"><span style="color:var(--teal);font-weight:700;flex-shrink:0;">▶</span>一度に複数の指示を出さず、1つずつ確認しながら伝える</li>
+          <li style="display:flex;gap:.5rem;margin-bottom:.5rem;font-size:.84rem;color:var(--tx2);"><span style="color:var(--teal);font-weight:700;flex-shrink:0;">▶</span>業務の優先順位を明示し「どれから手をつけるか」を示す</li>
+          <li style="display:flex;gap:.5rem;font-size:.84rem;color:var(--tx2);"><span style="color:var(--teal);font-weight:700;flex-shrink:0;">▶</span>定期的な1on1ミーティングで進捗確認と問題の早期発見</li>
+        </ul>
+      </div>
+    </div>
+    <div class="accwrap">
+      <div class="acchd" onclick="toggleAcc(this)">
+        <div class="acc-label"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--teal)" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M9 9h6M9 12h6M9 15h4"/></svg>タスク管理・業務構造の配慮</div>
+        <svg class="acc-arr" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+      </div>
+      <div class="accbody">
+        <ul style="list-style:none;padding:0;">
+          <li style="display:flex;gap:.5rem;margin-bottom:.5rem;font-size:.84rem;color:var(--tx2);"><span style="color:var(--teal);font-weight:700;flex-shrink:0;">▶</span>チェックリストの提供（何をどの順番でやるかを可視化）</li>
+          <li style="display:flex;gap:.5rem;margin-bottom:.5rem;font-size:.84rem;color:var(--tx2);"><span style="color:var(--teal);font-weight:700;flex-shrink:0;">▶</span>大きなタスクを小さなステップに細分化して渡す</li>
+          <li style="display:flex;gap:.5rem;margin-bottom:.5rem;font-size:.84rem;color:var(--tx2);"><span style="color:var(--teal);font-weight:700;flex-shrink:0;">▶</span>中間締め切りの設定（最終締め切りだけでなく細かいマイルストーン）</li>
+          <li style="display:flex;gap:.5rem;font-size:.84rem;color:var(--tx2);"><span style="color:var(--teal);font-weight:700;flex-shrink:0;">▶</span>タスク管理ツール・リマインダーの使用を許可・推奨する</li>
+        </ul>
+      </div>
+    </div>
+    <div class="accwrap">
+      <div class="acchd" onclick="toggleAcc(this)">
+        <div class="acc-label"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--teal)" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 8v4M12 16h.01"/></svg>環境・勤務形態の配慮</div>
+        <svg class="acc-arr" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+      </div>
+      <div class="accbody">
+        <ul style="list-style:none;padding:0;">
+          <li style="display:flex;gap:.5rem;margin-bottom:.5rem;font-size:.84rem;color:var(--tx2);"><span style="color:var(--teal);font-weight:700;flex-shrink:0;">▶</span>騒音の少ない作業スペースの確保、またはノイズキャンセリングイヤホンの使用許可</li>
+          <li style="display:flex;gap:.5rem;margin-bottom:.5rem;font-size:.84rem;color:var(--tx2);"><span style="color:var(--teal);font-weight:700;flex-shrink:0;">▶</span>フレックスタイム・時差出勤の許可（概日リズムへの対応）</li>
+          <li style="display:flex;gap:.5rem;margin-bottom:.5rem;font-size:.84rem;color:var(--tx2);"><span style="color:var(--teal);font-weight:700;flex-shrink:0;">▶</span>休憩の柔軟な取得（集中力の切れるタイミングでのリセット）</li>
+          <li style="display:flex;gap:.5rem;font-size:.84rem;color:var(--tx2);"><span style="color:var(--teal);font-weight:700;flex-shrink:0;">▶</span>得意業務への部分的な再配置・得意領域の活用</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+  <div class="ib amber rv" style="margin-top:1rem;">
+    <div class="ib-ttl">開示（ディスクロージャー）の判断支援</div>
+    <p>合理的配慮を求めるには、原則として<strong>企業側への障害の開示が必要</strong>です。ただし開示は本人の権利であり強制されるものではありません。「何を、誰に、どのように伝えるか」を本人と丁寧に検討することが大切です。開示のメリット（配慮を受けられる）とリスク（スティグマ・処遇への不安）を本人が十分に理解した上で意思決定できるよう支援します。</p>
+  </div>
+</div>
+</section>
+
+<!-- S10a: SOCIAL MODEL -->
+<section id="social" class="sec sec-alt">
+<div class="sec-inner">
+  <div class="sec-lbl rv">Section 13</div>
+  <h2 class="sec-ttl rv">社会モデルで考えるADHD<br><span style="font-size:.68em;color:var(--tx2);">困難を生み出しているのは誰か</span></h2>
+  <div class="sec-div rv"></div>
+  <p class="sec-intro rv">医学モデルが「ADHDは個人の脳の問題」と捉えるのに対し、<strong>障害の社会モデル（Social Model of Disability）</strong>は「困難は社会の障壁が生み出す」と考えます。この視点はADHDの理解と就労支援の実践を根本から変えます。</p>
+
+  <!-- 医学 vs 社会 対比 -->
+  <div class="rv" style="overflow-x:auto;">
+    <table class="btable">
+      <thead><tr><th></th><th>医学モデル</th><th>社会モデル</th></tr></thead>
+      <tbody>
+        <tr><td><strong>困難の原因</strong></td><td>個人の欠陥・病理・脳の問題</td><td>社会の障壁・環境のミスマッチ</td></tr>
+        <tr><td><strong>目標</strong></td><td>治す・適応させる・正常化する</td><td>障壁を取り除く・環境を設計し直す</td></tr>
+        <tr><td><strong>問い</strong></td><td>「その人に何の問題があるか」</td><td>「どんな障壁がその人を困らせているか」</td></tr>
+        <tr><td><strong>ADHDへの適用</strong></td><td>ドーパミン系の問題→薬で修正</td><td>定時・一律ペース・口頭文化が障壁→環境を変える</td></tr>
+        <tr><td><strong>支援者の役割</strong></td><td>個人を変える（治療・訓練）</td><td>環境を変える（合理的配慮・職場設計）</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3 class="ssub rv">ADHDを生み出す「社会的障壁」の具体例</h3>
+  <div class="cgrid rv">
+    <div class="card">
+      <div class="c-ttl"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#c0392b" stroke-width="2" style="vertical-align:-3px;margin-right:5px"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>固定的な時間・ペースの労働設計</div>
+      <div class="c-txt">9〜17時の一律勤務・全員同じペースの業務進行。ADHDの概日リズムの違い・ウェアリングオフの時間帯・集中の波を一切考慮していない設計は、ADHDのある人にとって障壁となります。</div>
+    </div>
+    <div class="card">
+      <div class="c-ttl"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#e07b39" stroke-width="2" style="vertical-align:-3px;margin-right:5px"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>口頭指示主体のコミュニケーション文化</div>
+      <div class="c-txt">「一度口で言えば分かるはず」「書いてある」という前提に基づくコミュニケーション設計。ワーキングメモリの制約がある人にとってこの文化自体が障壁です。</div>
+    </div>
+    <div class="card">
+      <div class="c-ttl"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#7b5ea7" stroke-width="2" style="vertical-align:-3px;margin-right:5px"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2"/></svg>長時間・低刺激の会議文化</div>
+      <div class="c-txt">1〜2時間の定例会議・発言機会のない一方的なレクチャー形式。注意の持続が難しい特性と真っ向から対立する設計です。</div>
+    </div>
+    <div class="card">
+      <div class="c-ttl"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#2d8c7a" stroke-width="2" style="vertical-align:-3px;margin-right:5px"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg>オープンオフィス・騒音環境</div>
+      <div class="c-txt">複数の会話・電話・動きが常にある開放型オフィス。「誰でも同じように集中できる」という前提で設計されており、注意が外的刺激に引きやすい人には大きな障壁です。</div>
+    </div>
+    <div class="card">
+      <div class="c-ttl"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#e07b39" stroke-width="2" style="vertical-align:-3px;margin-right:5px"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/></svg>複数タスク同時処理を前提とした業務設計</div>
+      <div class="c-txt">「並行して5つ進めてください」という業務割り当て。実行機能・ワーキングメモリへの負荷を前提としており、それが困難な人には構造的な障壁です。</div>
+    </div>
+    <div class="card">
+      <div class="c-ttl"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#2d8c7a" stroke-width="2" style="vertical-align:-3px;margin-right:5px"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>締め切りが「遠い将来」に設定された業務</div>
+      <div class="c-txt">タイムブラインドネスのある人にとって、遠い締め切りだけが存在する業務設計は「行動を開始できない環境」です。中間マイルストーンのない業務構造は障壁です。</div>
+    </div>
+  </div>
+
+  <!-- ICFとCRPD -->
+  <h3 class="ssub rv">社会モデルを超えた統合的視点</h3>
+  <div class="tcol rv">
+    <div class="ib">
+      <div class="ib-ttl"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>ICF（国際生活機能分類）との接続</div>
+      <p>WHO（2001）が提唱するICFは、「心身機能・構造」「活動」「参加」を<strong>「環境因子」と「個人因子」との双方向の相互作用</strong>として捉えます。医学モデルと社会モデルを統合した枠組みであり、ADHDの困難を「個人×環境の相互作用」として捉える際に有用です。</p>
+    </div>
+    <div class="ib">
+      <div class="ib-ttl"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>障害者権利条約（CRPD）との接続</div>
+      <p>2006年採択（日本は2014年批准）のCRPDは社会モデルを法的枠組みとして採用しています。「Nothing about us without us（我々抜きに我々のことを決めるな）」という当事者主体の原則は、就労支援の実践に直接つながります。合理的配慮の義務化もここを起点とします。</p>
+    </div>
+  </div>
+
+  <!-- 社会モデルへの批判 -->
+  <div class="crbox rv">
+    <div class="crbox-ttl"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/></svg>社会モデルだけでは不十分：批判的視点</div>
+    <p>Tom Shakespeare（2006, <em>Disability Rights and Wrongs</em>）らは、社会モデルだけでは脳の神経発達の違いそのものがもたらす困難（タイムブラインドネス・ワーキングメモリの制限等）を「社会の問題」と片付けてしまう危険を指摘しています。<strong>「社会を変えるだけで全ての困難が消える」という考えは現実的ではなく</strong>、医学モデルと社会モデルの二項対立を超えたICFのような統合的視点が求められます。就労支援の文脈では、個人への支援（薬物療法・CBT等）と環境の設計変更（合理的配慮）の両方が必要です。</p>
+  </div>
+
+  <div class="wband rv">
+    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.5" style="flex-shrink:0"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/></svg>
+    <div><strong>就労移行支援への含意：</strong><br>「この利用者をどう変えるか」だけでなく「どんな職場環境なら力を発揮できるか」を問うこと——これが社会モデルの視点を実践に活かすということです。企業への合理的配慮の提案は、個人を変えようとするのではなく<strong>環境を変えるアドボカシー</strong>です。</div>
+  </div>
+</div>
+</section>
+
+<!-- S10b: DIAGNOSIS EXPERIENCE -->
+<section id="diagnosis-exp" class="sec sec-alt">
+<div class="sec-inner">
+  <div class="sec-lbl rv">Section 14</div>
+  <h2 class="sec-ttl rv">診断後の心理的影響と自己理解支援<br><span style="font-size:.68em;color:var(--tx2);">「やっと分かった」の先にあるもの</span></h2>
+  <div class="sec-div rv"></div>
+  <p class="sec-intro rv">就労移行支援には<strong>診断後間もない利用者が多く</strong>います。診断を受けることは「支援の入り口」ですが、同時に複雑な心理的プロセスの始まりでもあります。このプロセスを理解することが、自己理解を支える支援の質を左右します。</p>
+
+  <h3 class="ssub rv">診断を受けたときの複雑な感情</h3>
+  <div class="cgrid rv">
+    <div class="card">
+      <div class="c-ttl"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#2d8c7a" stroke-width="2" style="vertical-align:-3px;margin-right:5px"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>安堵・納得</div>
+      <div class="c-txt">「やっと説明がついた」「自分がおかしいわけじゃなかった」という深い安堵感。これまでの失敗や困難に「理由があった」という納得が、自己否定の軽減につながることがあります。</div>
+    </div>
+    <div class="card">
+      <div class="c-ttl"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#c0392b" stroke-width="2" style="vertical-align:-3px;margin-right:5px"><circle cx="12" cy="12" r="10"/><path d="M16 16s-1.5-2-4-2-4 2-4 2"/><line x1="9" y1="9" x2="9.01" y2="9"/><line x1="15" y1="9" x2="15.01" y2="9"/></svg>悲嘆・怒り</div>
+      <div class="c-txt">「なぜもっと早く分からなかったのか」「もっと早く知っていれば、あの失敗はしなかった」という怒りや喪失感。特に成人後に診断を受けた場合、「失われた年月」への悲嘆が伴います。</div>
+    </div>
+    <div class="card">
+      <div class="c-ttl"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#e07b39" stroke-width="2" style="vertical-align:-3px;margin-right:5px"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/></svg>不安・混乱</div>
+      <div class="c-txt">「これからどうなるのか」「就職できるのか」「一生このままなのか」という将来への不安。診断名という「ラベル」を受け取ることへの複雑な感情も生じます。</div>
+    </div>
+    <div class="card">
+      <div class="c-ttl"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#7b5ea7" stroke-width="2" style="vertical-align:-3px;margin-right:5px"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>過剰な自己定義</div>
+      <div class="c-txt">「ADHDだから〇〇できない」と診断名ですべてを説明しようとする。あるいは「ADHDだから仕方ない」という免責への傾き。どちらも本人の成長と就労定着の妨げになりえます。</div>
+    </div>
+  </div>
+
+  <h3 class="ssub rv">アイデンティティの再構築プロセス</h3>
+  <div class="bq rv">
+    <p>診断は終点ではなく、新たな自己理解の出発点です。「ADHDのある自分」をどう位置づけるかは、本人が時間をかけて探索していくプロセスであり、支援者が答えを与えるものではありません。</p>
+    <cite>Young, S., et al.（2020）. The lived experience of receiving an adult ADHD diagnosis. ADHD Attention Deficit and Hyperactivity Disorders.（趣旨要約）</cite>
+  </div>
+
+  <div class="sflow rv">
+    <div class="sitem">
+      <div class="snum" style="background:var(--red);">1</div>
+      <div class="scont">
+        <div class="sttl">衝撃・否認</div>
+        <div class="sdesc">「本当に自分がADHDなのか」「大げさではないか」という疑念や否認。特に長年「ちょっと変わった人」として過ごしてきた場合、診断を受け入れるまでに時間がかかることがあります。</div>
+      </div>
+    </div>
+    <div class="sitem">
+      <div class="snum" style="background:var(--amber);">2</div>
+      <div class="scont">
+        <div class="sttl">悲嘆・怒り・「なぜ？」</div>
+        <div class="sdesc">「なぜ今まで誰も気づかなかったのか」「もっと早く分かっていれば」という怒りと喪失感。この感情は正当であり、無理に前向きに誘導することは逆効果になります。</div>
+      </div>
+    </div>
+    <div class="sitem">
+      <div class="snum" style="background:var(--teal);">3</div>
+      <div class="scont">
+        <div class="sttl">探索・学習</div>
+        <div class="sdesc">ADHDについて積極的に情報収集し、自分の特性を理解しようとする段階。心理教育や当事者の声との接触が有効です。「自分のことが分かってきた」という感覚が自己効力感を高めます。</div>
+      </div>
+    </div>
+    <div class="sitem">
+      <div class="snum" style="background:var(--navy2);">4</div>
+      <div class="scont">
+        <div class="sttl">統合・受容</div>
+        <div class="sdesc">ADHDという特性を「自分の一部」として統合し、「自分はこういう人間だ」というアイデンティティの語り直しが始まります。困難も認めながら、自分の可能性も見出せるようになります。このプロセスには個人差があり、支援者は焦らず伴走することが大切です。</div>
+      </div>
+    </div>
+  </div>
+
+  <h3 class="ssub rv">就労移行支援でできること</h3>
+  <div class="rv">
+    <div class="accwrap">
+      <div class="acchd" onclick="toggleAcc(this)">
+        <div class="acc-label"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--teal)" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>感情を正規化する（Normalize）</div>
+        <svg class="acc-arr" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+      </div>
+      <div class="accbody">
+        <div class="acc-reality"><div class="acc-rtitle">具体的なアプローチ</div><div class="acc-rtext">「診断を受けてすぐに前向きになれなくていい」「悲しんでいいし、怒っていい」と伝えること。支援者が感情を正規化することで、本人が感情を安全に経験できる土台を作ります。「気にしないで前を向きましょう」という即座の前向き誘導は避けてください。</div></div>
+      </div>
+    </div>
+    <div class="accwrap">
+      <div class="acchd" onclick="toggleAcc(this)">
+        <div class="acc-label"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--teal)" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M9 9h6M9 12h6M9 15h4"/></svg>強みと困難を両方丁寧に探索する</div>
+        <svg class="acc-arr" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+      </div>
+      <div class="accbody">
+        <div class="acc-reality"><div class="acc-rtitle">具体的なアプローチ</div><div class="acc-rtext">「ADHDだからできないこと」だけに焦点を当てず、「この人が実際に得意なこと・好きなこと・力を発揮できた経験」を丁寧に聴き出します。困難を無視せず、強みも過剰に美化せず、その人の実像を共に把握する作業が自己理解支援の核心です。</div></div>
+      </div>
+    </div>
+    <div class="accwrap">
+      <div class="acchd" onclick="toggleAcc(this)">
+        <div class="acc-label"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--teal)" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/></svg>ピアサポートへのつなぎ</div>
+        <svg class="acc-arr" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+      </div>
+      <div class="accbody">
+        <div class="acc-reality"><div class="acc-rtitle">具体的なアプローチ</div><div class="acc-rtext">同じ経験を持つ当事者の声は、支援者の言葉とは異なる力を持ちます。当事者会・オンラインコミュニティ・ピアサポートグループへのつなぎは、アイデンティティ統合を促す重要な資源です。強制するのではなく、選択肢として提示します。</div></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="wband rv">
+    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.5" style="flex-shrink:0"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+    <div><strong>支援者として大切にしたい姿勢：</strong><br>「ADHDがある人を支援している」のではなく、「ADHDという特性がある、この人を支援している」という個別性の視点。診断名はその人を説明する一側面であり、全てではありません。</div>
+  </div>
+</div>
+</section>
+
+<!-- S10: CRITICAL -->
+<section id="critical" class="sec">
+<div class="sec-inner">
+  <div class="sec-lbl rv">Section 15</div>
+  <h2 class="sec-ttl rv">批判的視点と現在の議論<br><span style="font-size:.68em;color:var(--tx2);">一方的な理解を超えるために</span></h2>
+  <div class="sec-div rv"></div>
+  <p class="sec-intro rv">ADHDを正確に理解するためには、支持的な知見だけでなく、現在も続く学術的議論や批判的視点も理解することが重要です。</p>
+
+  <div class="rv">
+    <div class="accwrap">
+      <div class="acchd" onclick="toggleAcc(this)">
+        <div class="acc-label"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#e07b39" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>過剰診断・薬物処方の問題</div>
+        <svg class="acc-arr" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+      </div>
+      <div class="accbody">
+        <p style="font-size:.85rem;color:var(--tx2);margin-bottom:.8rem;">特に欧米（特に米国）では小児ADHDの診断率・薬物処方率の急増が社会問題として議論されています。「ADHDの子どもが増えた」のではなく「診断基準や文化的受容の変化」が数字に反映されているという指摘もあります。</p>
+        <div class="acc-reality"><div class="acc-rtitle">現実的な理解</div><div class="acc-rtext">過剰診断の懸念は正当であり、質の高い診断プロセスが重要です。一方で「ADHDは存在しない」や「すべて診断が間違い」という極端な反論は研究の積み重ねと一致しません。正確な診断と適切な支援のバランスが重要です。</div></div>
+      </div>
+    </div>
+    <div class="accwrap">
+      <div class="acchd" onclick="toggleAcc(this)">
+        <div class="acc-label"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#e07b39" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>「ADHDには強みがある」の過剰な強調</div>
+        <svg class="acc-arr" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+      </div>
+      <div class="accbody">
+        <p style="font-size:.85rem;color:var(--tx2);margin-bottom:.8rem;">「ADHDの人は創造的」「起業家に多い」「危機対応が得意」という言説がよく聞かれます。当事者にとってポジティブな面もある一方、研究的な裏付けは限定的です（創造性との関連は研究によって結果が一致しない）。</p>
+        <div class="acc-reality"><div class="acc-rtitle">現実的な理解</div><div class="acc-rtext">「強みフレーム」は当事者のエンパワーメントに寄与することがありますが、困難を過小評価したり「それを活かせば問題ない」という結論に向かう場合は有害です。支援の文脈では、困難に寄り添いながら個人の実際の強みを見出す姿勢が重要です。個人差を無視した一般化は避けてください。</div></div>
+      </div>
+    </div>
+    <div class="accwrap">
+      <div class="acchd" onclick="toggleAcc(this)">
+        <div class="acc-label"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#e07b39" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>神経多様性フレーム（Neurodiversity）の功罪</div>
+        <svg class="acc-arr" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+      </div>
+      <div class="accbody">
+        <p style="font-size:.85rem;color:var(--tx2);margin-bottom:.8rem;">「ADHDは障害ではなく多様性の一形態」という神経多様性の視点は、スティグマの軽減や社会的包摂に寄与します。一方で「特別な配慮は不要」「薬物療法は不要」という方向に使われる場合、当事者の実際の困難を軽視することになります。</p>
+        <div class="acc-reality"><div class="acc-rtitle">現実的な理解</div><div class="acc-rtext">神経多様性フレームは尊厳と自己理解を支える有用な視点ですが、医療的支援・就労支援の必要性を否定するものではありません。「違いを認める」と「困難に支援を提供する」は両立できます。就労支援の現場では、当事者自身がどのフレームで自分を捉えているかを尊重することが出発点です。</div></div>
+      </div>
+    </div>
+    <div class="accwrap">
+      <div class="acchd" onclick="toggleAcc(this)">
+        <div class="acc-label"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#e07b39" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>女性・成人のADHDが見逃されやすい問題</div>
+        <svg class="acc-arr" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+      </div>
+      <div class="accbody">
+        <p style="font-size:.85rem;color:var(--tx2);margin-bottom:.8rem;">ADHDは長らく「元気な男の子の障害」というイメージがあり、女性・不注意優勢型・成人は診断が遅れる傾向があります。女性は補償戦略（努力でカバーする）を身につけることが多く、外からは困難が見えにくいことがあります。</p>
+        <div class="acc-reality"><div class="acc-rtitle">現実的な理解</div><div class="acc-rtext">就労移行支援でも、「おとなしいが仕事がうまく進まない」「指示通りやっているつもりなのに結果が出ない」という女性利用者の背景にADHDがある可能性を意識することが重要です。見えにくい困難に丁寧に目を向けてください。</div></div>
+      </div>
+    </div>
+
+    <!-- WAIS-IV accordion -->
+    <div class="accwrap">
+      <div class="acchd" onclick="toggleAcc(this)">
+        <div class="acc-label"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#e07b39" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>WAIS-IVの凹凸パターンによる診断の問題</div>
+        <svg class="acc-arr" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+      </div>
+      <div class="accbody">
+        <p style="font-size:.85rem;color:var(--tx2);margin-bottom:.8rem;">「ADHDはWAIS-IVでWMI（ワーキングメモリ指標）とPSI（処理速度指標）が低く出る」という理解が広まっています。確かにこの傾向はメタ分析でも報告されていますが（Frazier et al., 2004, Neuropsychology）、ここには重要な注意が必要です。</p>
+        <h4 style="font-family:var(--serif);font-size:.95rem;color:var(--navy);margin:.8rem 0 .5rem;">ADHDにおけるWAIS-IVの傾向（報告されているもの）</h4>
+        <div style="overflow-x:auto;margin-bottom:1rem;">
+          <table class="btable" style="margin:0;">
+            <thead><tr><th>指標</th><th>内容</th><th>ADHDでの傾向</th></tr></thead>
+            <tbody>
+              <tr><td><strong>VCI</strong> 言語理解</td><td>語彙・知識・言語推理</td><td>比較的維持されやすい</td></tr>
+              <tr><td><strong>PRI</strong> 知覚推理</td><td>視空間・非言語的推理</td><td>比較的維持されやすい</td></tr>
+              <tr><td><strong>WMI</strong> ワーキングメモリ</td><td>数字・語音整列</td><td>低くなりやすい傾向（効果量d≈0.5程度）</td></tr>
+              <tr><td><strong>PSI</strong> 処理速度</td><td>符号・記号探し</td><td>低くなりやすい傾向（小〜中程度）</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <h4 style="font-family:var(--serif);font-size:.95rem;color:var(--navy);margin:.8rem 0 .5rem;">なぜ「凹凸による診断」が問題なのか</h4>
+        <div class="acc-reality" style="margin-bottom:.65rem;"><div class="acc-rtitle">1. ADHDに特異的なプロファイルは存在しない</div><div class="acc-rtext">WMIやPSIの低下はADHDに特異的ではありません。うつ病・不安障害・学習障害・睡眠障害・トラウマ関連疾患でも同様のパターンが出ます。「WMIが低い＝ADHD」という推論は統計的に根拠がありません。</div></div>
+        <div class="acc-reality" style="margin-bottom:.65rem;"><div class="acc-rtitle">2. ベースレートの問題</div><div class="acc-rtext">指標間の差（ディスクレパンシー）は一般人口でも高頻度で見られます。「VCI高×WMI低」というパターンは多くの健常者にも存在し、それ自体は異常を意味しません。</div></div>
+        <div class="acc-reality" style="margin-bottom:.65rem;"><div class="acc-rtitle">3. DSM-5-TRの診断基準にWAIS-IVは含まれない</div><div class="acc-rtext">ADHDの診断はあくまで臨床面接と行動評価に基づきます。WAIS-IVのスコアは補助情報にはなりえますが、スコアパターンで診断する・否定することはできません。</div></div>
+        <div class="acc-reality" style="margin-bottom:.8rem;"><div class="acc-rtitle">4. FSIQの過小評価リスク</div><div class="acc-rtext">WMIとPSIが引き下げられることで、FSIQ（全検査IQ）が本来の認知能力（結晶性知能・推理力）を過小評価する可能性があります。「IQが低い」ではなく「認知プロファイルに偏りがある」という読み取りが重要です。</div></div>
+
+        <h4 style="font-family:var(--serif);font-size:.95rem;color:var(--navy);margin:.9rem 0 .5rem;">IQによるマスキング（Cognitive Masking）</h4>
+        <p style="font-size:.85rem;color:var(--tx2);margin-bottom:.8rem;">高いVCI（言語理解指標）・結晶性知能が、WMIや実行機能の困難を「補償」することで、外から見ると困っていないように見える現象です。就労支援でも見落とされやすい重要な概念です。</p>
+
+        <div class="acc-reality" style="margin-bottom:.65rem;">
+          <div class="acc-rtitle">仕組み①：認知的補償</div>
+          <div class="acc-rtext">高い言語能力・推理力でワーキングメモリの不足を自力でカバーします。自発的なメモ術の開発・ルーティン化・事前準備の徹底など。周囲からは「工夫できている人」に見えるが、膨大なエネルギーを消費しています。</div>
+        </div>
+        <div class="acc-reality" style="margin-bottom:.65rem;">
+          <div class="acc-rtitle">仕組み②：「機能している」問題</div>
+          <div class="acc-rtext">DSM-5-TRの診断基準は<strong>「機能障害の証拠」</strong>を必要とします。高IQの人は苦労しながらもこなせてしまうため、基準を満たさないと判断されやすい。結果として「困っているが診断がつかない」状態が続きます。</div>
+        </div>
+        <div class="acc-reality" style="margin-bottom:.65rem;">
+          <div class="acc-rtitle">仕組み③：個人内差の問題</div>
+          <div class="acc-rtext">VCI=130・WMI=95のケースでは、WMIは「平均範囲内」に見えます。しかしその人個人にとっては著しい低下です。Barkley（2012）は「集団基準ではなく<strong>個人内差で評価すべき</strong>」と主張しています。WAIS-IVのプロファイルは集団比較だけでなく指標間の差（ディスクレパンシー）にも目を向ける必要があります。</div>
+        </div>
+        <div class="acc-reality" style="margin-bottom:.8rem;">
+          <div class="acc-rtitle">仕組み④：崩壊のタイミング</div>
+          <div class="acc-rtext">キャリアが進んで要求水準が上がるにつれ、補償が限界を迎えます。「以前はできていたのに急にできなくなった」「職場が変わってから急に機能しなくなった」という訴えの背景にこのメカニズムがあることがあります。就労移行支援の利用者にも多いパターンです。</div>
+        </div>
+
+        <h4 style="font-family:var(--serif);font-size:.95rem;color:var(--navy);margin:.8rem 0 .5rem;">Twice Exceptional（2e）</h4>
+        <div class="acc-reality" style="margin-bottom:.8rem;">
+          <div class="acc-rtitle">知的ギフテッドとADHDの共存</div>
+          <div class="acc-rtext">高い知的能力とADHDが共存する状態を「Twice Exceptional（2e）」と呼びます。能力の高さが障害を隠し、同時に障害が能力の発揮を妨げます。「なぜこれだけ優秀なのに社会生活がうまくいかないのか」という本人の困惑・自己不信が特に深刻になりやすいです（Antshel et al., 2008, JCPP）。</div>
+        </div>
+
+        <h4 style="font-family:var(--serif);font-size:.95rem;color:var(--navy);margin:.8rem 0 .5rem;">就労支援への示唆</h4>
+        <div class="acc-support" style="margin-bottom:.65rem;">
+          <div class="acc-stitle">見落としのパターンを知る</div>
+          <div class="acc-stext">「学歴が高い」「職歴がある」「会話が流暢」＝ADHDではない、は誤った推論です。むしろ高い能力で長年補償してきた人ほど、蓄積した疲弊（Camouflage fatigue）が深刻で、支援が遅れるリスクがあります。「これだけの能力があるのになぜ」という視点が当事者をさらに追い詰めることを意識してください。</div>
+        </div>
+        <div class="acc-support" style="margin-bottom:.65rem;">
+          <div class="acc-stitle">批判的視点</div>
+          <div class="acc-stext">ADHDにおけるマスキング研究はASDほど蓄積が少なく、エビデンスの質は限定的です。「隠れたADHD」という概念が、不適切な診断拡大の口実になるリスクもあります。臨床判断の慎重さは常に必要です。</div>
+        </div>
+
+        <h4 style="font-family:var(--serif);font-size:.95rem;color:var(--navy);margin:.8rem 0 .5rem;">では何のために使うのか</h4>
+        <div class="acc-support"><div class="acc-stitle">就労支援における適切な活用</div><div class="acc-stext">WAIS-IVの意義は「診断の確定」ではなく<strong>「認知プロファイルの把握」</strong>にあります。「WMIが低い→メモ・チェックリスト等の外部補助が有効」「VCI高×WMI低→理解力はあるのに記憶・処理で詰まる、という本人の苦しさの客観的説明になる」という形で支援計画に活かせます。また「知能は高いのになぜできないか」という周囲や本人の疑問に答えるエビデンスとしても機能します。</div></div>
+      </div>
+    </div>
+  </div>
+</div>
+</section>
+<!-- S16b: RETENTION -->
+<section id="retention" class="sec">
+<div class="sec-inner">
+  <div class="sec-lbl rv">Section 16</div>
+  <h2 class="sec-ttl rv">就労定着の視点<br><span style="font-size:.68em;color:var(--tx2);">就職がゴールではなく、スタートライン</span></h2>
+  <div class="sec-div rv"></div>
+  <p class="sec-intro rv">就労移行支援の目標は「就職」ですが、ADHDがある場合に<strong>就職後の定着こそが最大の課題</strong>になることが少なくありません。就職後に何が起きやすく、どう支援につなげるかを理解しておくことが、真の意味での就労支援です。</p>
+
+  <h3 class="ssub rv">就職後に崩れやすいパターン</h3>
+  <div class="cgrid rv">
+    <div class="card">
+      <div class="c-ttl"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#e07b39" stroke-width="2" style="vertical-align:-3px;margin-right:5px"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>「慣れてきた頃」の崩れ</div>
+      <div class="c-txt">入職後3〜6ヶ月は新規性・緊張感がドーパミン系を刺激して頑張れますが、ルーティン化した頃に崩れるパターンが多い。「新しい環境」という刺激が薄れると動機付けが低下します。「採用時は問題なかったのに」と職場が感じる頃です。</div>
+    </div>
+    <div class="card">
+      <div class="c-ttl"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#c0392b" stroke-width="2" style="vertical-align:-3px;margin-right:5px"><path d="M18 20V10"/><path d="M12 20V4"/><path d="M6 20v-6"/></svg>業務量・複雑性の増加</div>
+      <div class="c-txt">最初の簡単な業務から「慣れてきたから」と複数タスク・応用業務へ移行した際に崩れやすい。タイムブラインドネスと複数タスク管理の困難が同時に現れ、急激にパフォーマンスが低下することがあります。</div>
+    </div>
+    <div class="card">
+      <div class="c-ttl"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#7b5ea7" stroke-width="2" style="vertical-align:-3px;margin-right:5px"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/></svg>対人関係のトラブル蓄積</div>
+      <div class="c-txt">入職直後は緊張感で抑えられていた衝動的な発言や感情爆発が、環境に慣れると表れやすくなります。「最初は大人しかったのに」という職場の声の背景にこのメカニズムがあることがあります。</div>
+    </div>
+    <div class="card">
+      <div class="c-ttl"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#2d8c7a" stroke-width="2" style="vertical-align:-3px;margin-right:5px"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>補償疲弊の蓄積</div>
+      <div class="c-txt">過剰なメモ・準備・ルーティン化による補償行動は膨大なエネルギーを消費します。「以前はできていたのに突然できなくなった」という崩壊は、長期的な疲弊が限界に達したサインであることが多い。</div>
+    </div>
+  </div>
+
+  <h3 class="ssub rv">定着を左右するポイント</h3>
+  <div class="rv">
+    <div class="accwrap">
+      <div class="acchd" onclick="toggleAcc(this)">
+        <div class="acc-label"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--teal)" stroke-width="2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>崩れのサインを早期に把握する</div>
+        <svg class="acc-arr" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+      </div>
+      <div class="accbody">
+        <div class="acc-reality"><div class="acc-rtitle">注目すべきサイン</div><div class="acc-rtext">遅刻・欠勤の増加 / 提出物の質・量の低下 / 同僚とのトラブルの増加 / 「疲れた」「もう限界」という発言の増加 / 面談での表情や言葉数の変化。これらは「怠けてきた」ではなく、<strong>過負荷・二次障害の兆候</strong>として捉えることが重要です。</div></div>
+        <div class="acc-support"><div class="acc-stitle">就労定着支援としてできること</div><div class="acc-stext">就労定着支援（2018年施行、就職後6ヶ月〜3年間）を活用し、定期的な本人・職場双方との面談を継続します。「問題が起きてから対応」ではなく、定期的な接触による早期発見が鍵です。</div></div>
+      </div>
+    </div>
+    <div class="accwrap">
+      <div class="acchd" onclick="toggleAcc(this)">
+        <div class="acc-label"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--teal)" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>職場との橋渡し・継続的な合理的配慮の調整</div>
+        <svg class="acc-arr" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+      </div>
+      <div class="accbody">
+        <div class="acc-reality"><div class="acc-rtitle">定着支援としての企業側へのアプローチ</div><div class="acc-rtext">就職時に設定した合理的配慮が職場の実情に合っているかを定期的に見直します。業務内容が変わった・上司が変わった・チームが変わったタイミングは特に要注意です。企業側が「最近うまくいかない」と感じ始めた段階で早めに介入することが離職防止につながります。</div></div>
+      </div>
+    </div>
+    <div class="accwrap">
+      <div class="acchd" onclick="toggleAcc(this)">
+        <div class="acc-label"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--teal)" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M8 14s1.5 2 4 2 4-2 4-2"/><line x1="9" y1="9" x2="9.01" y2="9"/><line x1="15" y1="9" x2="15.01" y2="9"/></svg>本人のセルフモニタリング力を育てる</div>
+        <svg class="acc-arr" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+      </div>
+      <div class="accbody">
+        <div class="acc-reality"><div class="acc-rtitle">支援の方向性</div><div class="acc-rtext">「支援者が管理する」から「本人が自分の状態を把握して対処できる」への移行が定着の鍵です。「調子が悪くなったと気づいたときに誰かに相談できる」という回路を、就労移行支援中に一緒に作っておくことが重要です。完全な自立ではなく、<strong>必要なときに助けを求められること</strong>を目標にします。</div></div>
+        <div class="acc-support"><div class="acc-stitle">就労中のセルフチェックの例</div><div class="acc-stext">「今週ミスが増えていないか」「睡眠は取れているか」「感情が荒れていないか」などを本人自身が定期的に振り返る習慣。支援者との面談でこれを確認する構造を作ることが、定着の実務的な土台になります。</div></div>
+      </div>
+    </div>
+  </div>
+
+</div>
+</section>
+
+<!-- S11: REFERENCES -->
+<section id="refs" class="sec sec-alt">
+<div class="sec-inner">
+  <div class="sec-lbl rv">Section 17</div>
+  <h2 class="sec-ttl rv">参考文献・情報ソース</h2>
+  <div class="sec-div rv"></div>
+  <p style="font-size:.88rem;color:var(--tx2);margin-bottom:1.8rem;" class="rv">本資料は以下の一次・二次文献に基づいています。数値・理論モデルの出典を明示しています。</p>
+
+  <ul class="reflist rv">
+    <li class="refi"><strong>American Psychiatric Association（2022）.</strong> Diagnostic and Statistical Manual of Mental Disorders, Fifth Edition, Text Revision（DSM-5-TR）. APA Publishing.<br>ADHDの診断基準・分類の根拠。</li>
+    <li class="refi"><strong>Barkley, R. A.（1997）.</strong> ADHD and the Nature of Self-Control. Guilford Press.<br>行動抑制モデル・実行機能理論の原典。</li>
+    <li class="refi"><strong>Barkley, R. A.（2010）.</strong> Taking Charge of Adult ADHD. Guilford Press.<br>タイムブラインドネスの概念が平易に解説されている成人ADHD向け著作。</li>
+    <li class="refi"><strong>Barkley, R. A.（2012）.</strong> Executive Functions: What They Are, How They Work, and Why They Evolved. Guilford Press.<br>実行機能の包括的理論書。</li>
+    <li class="refi"><strong>Cortese, S., et al.（2018）.</strong> Comparative efficacy and tolerability of medications for ADHD in children, adolescents, and adults: a systematic review and network meta-analysis. <em>Lancet Psychiatry, 5</em>(9), 727–738.<br>薬物療法のネットワークメタ分析。<a href="https://doi.org/10.1016/S2215-0366(18)30269-4" class="rlink" target="_blank" rel="noopener">DOI: 10.1016/S2215-0366(18)30269-4</a></li>
+    <li class="refi"><strong>Faraone, S. V., & Larsson, H.（2019）.</strong> Genetics of attention deficit hyperactivity disorder. <em>Molecular Psychiatry, 24</em>(4), 562–575.<br>遺伝率76%のエビデンス。<a href="https://doi.org/10.1038/s41380-018-0070-0" class="rlink" target="_blank" rel="noopener">DOI: 10.1038/s41380-018-0070-0</a></li>
+    <li class="refi"><strong>Hirvikoski, T., et al.（2011）.</strong> Cognitive behavior therapy-based psychoeducational groups for adults with ADHD and their significant others（PEGASUS）: a pragmatic randomized controlled trial. <em>Journal of Attention Disorders, 15</em>(8), 647–660.<br>心理教育グループの有効性に関するRCT。</li>
+    <li class="refi"><strong>Kessler, R. C., et al.（2006）.</strong> The prevalence and correlates of adult ADHD in the United States: Results from the National Comorbidity Survey Replication. <em>American Journal of Psychiatry, 163</em>(4), 716–723.<br>成人有病率のデータ。</li>
+    <li class="refi"><strong>NICE（2018）.</strong> Attention deficit hyperactivity disorder: diagnosis and management（NG87）. National Institute for Health and Care Excellence.<br>英国ガイドライン。環境調整・心理教育の推奨。<a href="https://www.nice.org.uk/guidance/ng87" class="rlink" target="_blank" rel="noopener">nice.org.uk/guidance/ng87</a></li>
+    <li class="refi"><strong>Polanczyk, G. V., et al.（2015）.</strong> ADHD prevalence estimates across three decades: an updated systematic review and meta-regression analysis. <em>International Journal of Epidemiology, 44</em>(4), 1273–1285.<br>子どもの有病率5〜7%のメタ分析。</li>
+    <li class="refi"><strong>Safren, S. A., et al.（2010）.</strong> Cognitive-behavioral therapy vs relaxation with educational support for medication-treated adults with ADHD and persistent symptoms: a randomized controlled trial. <em>Journal of Consulting and Clinical Psychology, 78</em>(6), 831–842.<br>成人ADHDへのCBT+薬物療法のRCT。</li>
+    <li class="refi"><strong>Shaw, P., et al.（2007）.</strong> Attention-deficit/hyperactivity disorder is characterized by a delay in cortical maturation. <em>PNAS, 104</em>(49), 19649–19654.<br>前頭前野発達遅延のエビデンス。<a href="https://doi.org/10.1073/pnas.0707741104" class="rlink" target="_blank" rel="noopener">DOI: 10.1073/pnas.0707741104</a></li>
+    <li class="refi"><strong>Shaw, P., et al.（2014）.</strong> Emotion dysregulation in attention deficit hyperactivity disorder. <em>American Journal of Psychiatry, 171</em>(3), 276–293.<br>感情調整障害（DESR）に関する議論。</li>
+    <li class="refi"><strong>Frazier, T. W., et al.（2004）.</strong> Meta-analysis of intellectual and neuropsychological test performance in attention-deficit/hyperactivity disorder. <em>Neuropsychology, 18</em>(3), 543–555.<br>ADHD知能・神経心理検査のメタ分析（WMI・PSI低下の傾向）。</li>
+    <li class="refi"><strong>Nigg, J. T.（2006）.</strong> What Causes ADHD? Understanding What Goes Wrong and Why. Guilford Press.<br>症状の変動性・神経心理学的機序の包括的解説。</li>
+    <li class="refi"><strong>Quinn, P. O., & Madhoo, M.（2014）.</strong> A review of attention-deficit/hyperactivity disorder in women and girls: Uncovering this hidden diagnosis. <em>The Primary Care Companion for CNS Disorders, 16</em>(3).<br>女性・月経周期とADHDに関するレビュー。</li>
+    <li class="refi"><strong>Kessler, R. C., et al.（2005）.</strong> The World Health Organization Adult ADHD Self-Report Scale（ASRS）: a short screening scale for use in the general population. <em>Psychological Medicine, 35</em>(2), 245–256.<br>ASRS-v1.1の開発・妥当性研究。</li>
+    <li class="refi"><strong>Bijlenga, D., et al.（2019）.</strong> The role of sleep timing, sleep quality, and sleep disorders in attention-deficit/hyperactivity disorder. <em>Sleep Medicine Reviews, 45</em>, 33–50.<br>ADHDと睡眠問題の包括的レビュー。成人を含む。<a href="https://doi.org/10.1016/j.smrv.2019.01.004" class="rlink" target="_blank" rel="noopener">DOI: 10.1016/j.smrv.2019.01.004</a></li>
+    <li class="refi"><strong>Young, S., et al.（2020）.</strong> The lived experience of receiving an adult ADHD diagnosis: a qualitative investigation. <em>ADHD Attention Deficit and Hyperactivity Disorders, 12</em>, 255–264.<br>成人ADHD診断を受けることの当事者体験に関する質的研究。</li>
+    <li class="refi"><strong>Antshel, K. M., et al.（2008）.</strong> Cognitive and behavioral functioning in children with ADHD and comorbid learning disabilities in an intellectually gifted sample. <em>Journal of Child Psychology and Psychiatry, 49</em>(9), 975–982.<br>Twice Exceptional（2e）・高IQとADHDの共存に関する研究。</li>
+    <li class="refi"><strong>Rommelse, N., et al.（2016）.</strong> ADHD-ASDの認知プロファイル比較研究（掲載誌詳細は確認中）。<br>マスキング・認知プロファイルに関するADHD/ASD比較。</li>
+    <li class="refi"><strong>Oliver, M.（1990）.</strong> The Politics of Disablement. Macmillan.<br>障害の社会モデルを確立した原典。</li>
+    <li class="refi"><strong>Shakespeare, T.（2006）.</strong> Disability Rights and Wrongs. Routledge.<br>社会モデルの批判的再考・「関係的モデル」の提唱。</li>
+    <li class="refi"><strong>World Health Organization（2001）.</strong> International Classification of Functioning, Disability and Health（ICF）. WHO.<br>医学モデルと社会モデルを統合したICF。<a href="https://www.who.int/standards/classifications/international-classification-of-functioning-disability-and-health" class="rlink" target="_blank" rel="noopener">who.int/icf</a></li>
+    <li class="refi"><strong>独立行政法人 国立精神・神経医療研究センター（NCNP）</strong> — 発達障害情報・支援センター<br><a href="https://www.ncnp.go.jp/" class="rlink" target="_blank" rel="noopener">ncnp.go.jp</a></li>
+    <li class="refi"><strong>日本ADHD学会</strong> — 診療ガイドライン等<br><a href="https://adhd.ne.jp/" class="rlink" target="_blank" rel="noopener">adhd.ne.jp</a></li>
+    <li class="refi"><strong>厚生労働省</strong> — 発達障害関連施策<br><a href="https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/hukushi_kaigo/shougaishahukushi/hattatsu/index.html" class="rlink" target="_blank" rel="noopener">mhlw.go.jp（発達障害ページ）</a></li>
+  </ul>
+
+
+</div>
+</section>
+
+<footer id="foot">
+  <p><strong>ADHDを正しく理解する</strong>図解</p>
+  <p style="margin-top:.5rem;">作成：岡村雄一郎（公認心理師）| 本資料の無断転載・商用利用はご遠慮ください</p>
+</footer>
+
+<script>
+// Progress bar
+window.addEventListener('scroll',()=>{
+  const h=document.documentElement;
+  document.getElementById('prog').style.width=((window.scrollY/(h.scrollHeight-h.clientHeight))*100)+'%';
+});
+
+// Reveal on scroll
+const rvEls=document.querySelectorAll('.rv');
+const rvObs=new IntersectionObserver(entries=>{
+  entries.forEach(e=>{if(e.isIntersecting)e.target.classList.add('vis');});
+},{threshold:.1,rootMargin:'0px 0px -40px 0px'});
+rvEls.forEach(el=>rvObs.observe(el));
+
+// Nav dots
+const secs=['hero','overview','neuro','ef','time','emotion','wm','variability','sleep','work','secondary','support','meds','diagnosis-exp','social','critical','retention','refs'];
+const dots=document.querySelectorAll('.ndot');
+const secObs=new IntersectionObserver(entries=>{
+  entries.forEach(e=>{
+    if(e.isIntersecting){
+      const i=secs.indexOf(e.target.id);
+      if(i>=0)dots.forEach((d,j)=>d.classList.toggle('active',i===j));
+    }
+  });
+},{threshold:.3});
+secs.forEach(id=>{const el=document.getElementById(id);if(el)secObs.observe(el);});
+dots.forEach((d,i)=>d.addEventListener('click',()=>document.getElementById(secs[i])?.scrollIntoView({behavior:'smooth'})));
+
+// Type tabs
+function showType(type,btn){
+  document.querySelectorAll('.tpanel').forEach(p=>p.classList.remove('active'));
+  document.querySelectorAll('.ttab').forEach(t=>t.classList.remove('active'));
+  document.getElementById('tp-'+type)?.classList.add('active');
+  if(btn)btn.classList.add('active');
+}
+
+// Accordion
+function toggleAcc(hd){
+  const body=hd.nextElementSibling;
+  const arr=hd.querySelector('.acc-arr');
+  const open=body.classList.contains('open');
+  body.classList.toggle('open',!open);
+  hd.classList.toggle('open',!open);
+  if(arr)arr.classList.toggle('open',!open);
+}
+
+// Hero stat entrance
+window.addEventListener('load',()=>{
+  document.querySelectorAll('.h-stat').forEach((s,i)=>{
+    s.style.cssText='opacity:0;transform:translateY(18px);transition:opacity .5s ease '+(0.3+i*.15)+'s,transform .5s ease '+(0.3+i*.15)+'s';
+    requestAnimationFrame(()=>{s.style.opacity='1';s.style.transform='translateY(0)';});
+  });
+});
+</script>
+<p style="margin:0;padding:20px 24px;background:#eff1f1;color:#2c3235;font:15px/1.9 'Hiragino Sans','Noto Sans JP',sans-serif;text-align:center;position:relative;z-index:1"><a href="/zukai/" style="color:#2f5d73;text-decoration:underline;text-underline-offset:4px">図解の一覧へ戻る</a></p></body>
+</html>

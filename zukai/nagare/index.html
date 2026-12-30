@@ -1,0 +1,1002 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>流れをみる、流れに乗る、流れを変える｜実践リファレンス</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&family=Noto+Serif+JP:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --navy:#1B2A38;
+  --navy-soft:#2E4256;
+  --teal:#1E6E66;
+  --teal-l:#E4EFED;
+  --amber:#B97D33;
+  --amber-l:#F6EBDA;
+  --rust:#9C4A3C;
+  --rust-l:#F4E6E3;
+  --cream:#F6F1E7;
+  --cream-d:#EBE3D4;
+  --ink:#22303C;
+  --ink-mid:#4E6072;
+  --line:#D9D0BE;
+  --white:#FFFDF9;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  background:var(--cream);
+  color:var(--ink);
+  font-family:"Noto Sans JP",sans-serif;
+  font-size:16px;
+  line-height:1.95;
+  -webkit-font-smoothing:antialiased;
+}
+h1,h2,h3,h4,.serif{font-family:"Noto Serif JP",serif;}
+
+/* progress */
+#bar{position:fixed;top:0;left:0;height:3px;width:0;background:var(--teal);z-index:200;transition:width .1s linear}
+
+/* nav */
+#nav{
+  position:sticky;top:0;z-index:150;
+  background:rgba(27,42,56,.97);
+  backdrop-filter:blur(6px);
+  border-bottom:1px solid rgba(255,255,255,.1);
+}
+#nav .inner{
+  max-width:1080px;margin:0 auto;padding:0 16px;
+  display:flex;gap:2px;overflow-x:auto;scrollbar-width:none;
+}
+#nav .inner::-webkit-scrollbar{display:none}
+#nav button{
+  flex:0 0 auto;background:none;border:none;cursor:pointer;
+  color:#C6D2DC;font-family:"Noto Sans JP",sans-serif;font-size:12.5px;font-weight:500;
+  padding:13px 12px;white-space:nowrap;border-bottom:2px solid transparent;
+  transition:color .2s,border-color .2s;
+}
+#nav button:hover{color:#fff}
+#nav button.on{color:#fff;border-bottom-color:var(--amber)}
+#nav button:focus-visible{outline:2px solid var(--amber);outline-offset:-2px}
+
+/* layout */
+.wrap{max-width:880px;margin:0 auto;padding:0 22px}
+section{padding:74px 0}
+.sec-alt{background:var(--white)}
+.eyebrow{
+  display:inline-flex;align-items:center;gap:9px;
+  font-size:11.5px;font-weight:700;letter-spacing:.14em;
+  color:var(--teal);margin-bottom:14px;
+}
+.eyebrow .rule{display:block;width:26px;height:1px;background:currentColor}
+h2{font-size:clamp(23px,4.4vw,32px);line-height:1.5;letter-spacing:.01em;color:var(--navy);margin-bottom:8px}
+h2 .sub{display:block;font-family:"Noto Sans JP",sans-serif;font-size:13px;font-weight:500;color:var(--ink-mid);letter-spacing:.06em;margin-top:10px}
+h3{font-size:18.5px;line-height:1.6;color:var(--navy);margin:38px 0 12px}
+h4{font-size:15.5px;color:var(--navy);margin-bottom:6px}
+p{margin-bottom:17px}
+p.lead{font-size:17.5px;line-height:2.05}
+strong{font-weight:700;color:var(--navy);background:linear-gradient(transparent 62%,rgba(185,125,51,.24) 62%)}
+.small{font-size:13.5px;line-height:1.85;color:var(--ink-mid)}
+
+/* hero */
+#hero{
+  background:var(--navy);color:#EDF2F5;padding:90px 0 78px;position:relative;overflow:hidden;
+}
+#hero .wrap{position:relative;z-index:2}
+#hero .kicker{font-size:12px;letter-spacing:.2em;color:#8FB3AE;font-weight:700;margin-bottom:22px}
+#hero h1{
+  font-size:clamp(29px,6.6vw,50px);line-height:1.42;font-weight:600;letter-spacing:.02em;
+}
+#hero h1 span{display:block}
+#hero h1 .s1{color:#7FC4BB}
+#hero h1 .s2{color:#E4B575}
+#hero h1 .s3{color:#DE9A8C}
+#hero .hr{width:54px;height:2px;background:#4A6274;margin:30px 0}
+#hero p{color:#BECBD4;font-size:15.5px;max-width:600px}
+#hero .note{
+  margin-top:30px;padding:18px 20px;border-left:3px solid var(--amber);
+  background:rgba(255,255,255,.05);font-size:14px;color:#D5DFE6;line-height:1.9;
+}
+.riverbg{position:absolute;inset:0;opacity:.14;z-index:1}
+
+/* fade */
+.fade{opacity:0;transform:translateY(22px);transition:opacity .7s ease,transform .7s ease}
+.fade.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){
+  .fade{opacity:1;transform:none;transition:none}
+  html{scroll-behavior:auto}
+}
+
+/* cards */
+.card{background:var(--white);border:1px solid var(--line);border-radius:3px;padding:24px 24px 20px;margin:20px 0}
+.sec-alt .card{background:var(--cream)}
+.card.teal{border-left:4px solid var(--teal)}
+.card.amber{border-left:4px solid var(--amber)}
+.card.rust{border-left:4px solid var(--rust)}
+.card.navy{border-left:4px solid var(--navy-soft)}
+.card h4{display:flex;align-items:center;gap:10px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+@media(max-width:700px){.grid2,.grid3{grid-template-columns:1fr}}
+
+/* stage header */
+.stage-head{display:flex;gap:18px;align-items:flex-start;margin-bottom:6px}
+.stage-num{
+  flex:0 0 auto;width:54px;height:54px;border-radius:50%;
+  display:flex;align-items:center;justify-content:center;
+  font-family:"Noto Serif JP",serif;font-size:20px;font-weight:700;color:#fff;
+}
+.n-teal{background:var(--teal)}
+.n-amber{background:var(--amber)}
+.n-rust{background:var(--rust)}
+
+/* badge */
+.badge{
+  display:inline-block;font-size:10.5px;font-weight:700;letter-spacing:.08em;
+  padding:3px 9px;border-radius:2px;vertical-align:middle;
+}
+.b-a{background:var(--teal);color:#fff}
+.b-b{background:var(--amber);color:#fff}
+.b-c{background:#8B93A0;color:#fff}
+.b-x{background:var(--rust);color:#fff}
+.b-meta{background:var(--cream-d);color:var(--ink-mid)}
+
+/* table */
+.tbl-wrap{overflow-x:auto;margin:22px 0;-webkit-overflow-scrolling:touch}
+table{border-collapse:collapse;width:100%;min-width:520px;font-size:14px;background:var(--white)}
+.sec-alt table{background:var(--cream)}
+th{background:var(--navy);color:#fff;font-weight:500;text-align:left;padding:11px 13px;font-size:13px;letter-spacing:.03em}
+td{border-bottom:1px solid var(--line);padding:12px 13px;vertical-align:top;line-height:1.75}
+tr:last-child td{border-bottom:none}
+
+/* ABC flow diagram */
+.abc{display:flex;align-items:stretch;gap:0;margin:18px 0;flex-wrap:nowrap;overflow-x:auto;padding-bottom:6px}
+.abc .box{
+  flex:1 1 0;min-width:150px;background:var(--white);border:1px solid var(--line);
+  padding:15px 14px;border-radius:3px;position:relative;
+}
+.sec-alt .abc .box{background:var(--cream)}
+.abc .box .lbl{font-size:10.5px;font-weight:700;letter-spacing:.1em;color:var(--teal);margin-bottom:7px}
+.abc .box .txt{font-size:13.5px;line-height:1.7}
+.abc .arw{flex:0 0 30px;display:flex;align-items:center;justify-content:center;color:var(--ink-mid)}
+.loop-note{
+  margin-top:-4px;padding:13px 15px;background:var(--teal-l);border-radius:3px;
+  font-size:13.5px;line-height:1.8;color:#1a4a45;
+}
+
+/* accordion */
+.acc{border:1px solid var(--line);border-radius:3px;overflow:hidden;margin:12px 0;background:var(--white)}
+.sec-alt .acc{background:var(--cream)}
+.acc-btn{
+  width:100%;text-align:left;background:none;border:none;cursor:pointer;
+  font-family:"Noto Sans JP",sans-serif;font-size:15px;font-weight:500;color:var(--navy);
+  padding:16px 46px 16px 18px;position:relative;line-height:1.65;
+}
+.acc-btn:hover{background:rgba(30,110,102,.05)}
+.acc-btn:focus-visible{outline:2px solid var(--teal);outline-offset:-2px}
+.acc-btn::after{
+  content:"";position:absolute;right:20px;top:50%;width:9px;height:9px;
+  border-right:2px solid var(--ink-mid);border-bottom:2px solid var(--ink-mid);
+  transform:translateY(-70%) rotate(45deg);transition:transform .25s;
+}
+.acc.open .acc-btn::after{transform:translateY(-30%) rotate(225deg)}
+.acc-body{max-height:0;overflow:hidden;transition:max-height .35s ease}
+.acc-body .pad{padding:2px 18px 20px;font-size:14.5px;line-height:1.95}
+.acc-body .pad p:last-child{margin-bottom:0}
+
+/* split compare */
+.split{display:grid;grid-template-columns:1fr 1fr;gap:0;border:1px solid var(--line);border-radius:3px;overflow:hidden;margin:22px 0}
+@media(max-width:700px){.split{grid-template-columns:1fr}}
+.split>div{padding:22px 20px}
+.split .good{background:var(--teal-l)}
+.split .bad{background:var(--rust-l)}
+.split h4{font-size:15px;display:flex;align-items:center;gap:8px;margin-bottom:10px}
+.split .good h4{color:#175A53}
+.split .bad h4{color:#7E3A2E}
+.split ul{margin:0;padding-left:19px}
+.split li{font-size:13.8px;line-height:1.8;margin-bottom:7px}
+
+/* effect bar */
+.ebar{margin:14px 0 18px}
+.ebar .row{display:flex;align-items:center;gap:12px;margin-bottom:11px;font-size:13.5px}
+.ebar .name{flex:0 0 132px;color:var(--ink-mid);font-size:12.5px;line-height:1.5}
+.ebar .track{flex:1 1 auto;height:15px;background:var(--cream-d);border-radius:2px;position:relative;overflow:hidden}
+.ebar .fill{position:absolute;left:0;top:0;bottom:0;width:0;transition:width 1.1s cubic-bezier(.22,.9,.3,1)}
+.ebar .val{flex:0 0 84px;text-align:right;font-size:12.5px;font-weight:700;color:var(--navy)}
+.f-teal{background:var(--teal)}.f-amber{background:var(--amber)}.f-gray{background:#A9B2BC}
+.ebar .cap{font-size:12px;color:var(--ink-mid);margin-top:4px;line-height:1.7}
+
+/* checklist */
+.chk{background:var(--white);border:1px solid var(--line);border-radius:3px;padding:8px 6px}
+.sec-alt .chk{background:var(--cream)}
+.chk label{
+  display:flex;gap:12px;align-items:flex-start;padding:12px 14px;cursor:pointer;
+  border-bottom:1px solid var(--cream-d);font-size:14.5px;line-height:1.8;
+}
+.chk label:last-child{border-bottom:none}
+.chk input{margin-top:7px;width:16px;height:16px;accent-color:var(--teal);flex:0 0 auto;cursor:pointer}
+.chk input:checked+span{color:var(--ink-mid);text-decoration:line-through}
+
+/* cycle */
+.cycle{display:flex;justify-content:center;margin:26px 0}
+.cycle svg{max-width:100%;height:auto}
+
+/* quote */
+.pull{
+  border-left:3px solid var(--navy-soft);padding:6px 0 6px 22px;margin:26px 0;
+  font-family:"Noto Serif JP",serif;font-size:19px;line-height:1.9;color:var(--navy);
+}
+
+/* callout */
+.warn{background:var(--rust-l);border:1px solid #E0C4BE;border-radius:3px;padding:20px 22px;margin:22px 0}
+.warn h4{color:#7E3A2E}
+.info{background:var(--teal-l);border:1px solid #C6DED9;border-radius:3px;padding:20px 22px;margin:22px 0}
+.info h4{color:#175A53}
+
+/* sources */
+.src{list-style:none;padding:0}
+.src li{border-bottom:1px solid var(--line);padding:15px 0;font-size:13.8px;line-height:1.8}
+.src li:last-child{border-bottom:none}
+.src a{color:var(--teal);text-decoration:none;border-bottom:1px solid rgba(30,110,102,.4);word-break:break-word}
+.src a:hover{color:var(--rust);border-bottom-color:var(--rust)}
+.src .meta{display:block;color:var(--ink-mid);font-size:12.5px;margin-top:3px}
+
+footer{background:var(--navy);color:#9FB0BC;text-align:center;padding:44px 20px;font-size:13px}
+footer .nm{color:#fff;font-family:"Noto Serif JP",serif;font-size:16px;letter-spacing:.08em}
+
+.icn{flex:0 0 auto;display:inline-block;vertical-align:middle}
+</style>
+</head>
+<body>
+
+<div id="bar"></div>
+
+<header id="hero">
+  <svg class="riverbg" viewBox="0 0 900 460" preserveAspectRatio="none" aria-hidden="true">
+    <path d="M-20,60 C200,110 260,10 480,70 C700,130 780,50 920,90" fill="none" stroke="#7FC4BB" stroke-width="1.2"/>
+    <path d="M-20,140 C180,200 300,90 500,160 C700,230 800,140 920,180" fill="none" stroke="#8FA9BC" stroke-width="1.2"/>
+    <path d="M-20,230 C220,290 280,180 500,250 C720,320 790,230 920,270" fill="none" stroke="#E4B575" stroke-width="1.2"/>
+    <path d="M-20,320 C200,380 300,270 520,340 C740,410 800,320 920,360" fill="none" stroke="#DE9A8C" stroke-width="1.2"/>
+    <path d="M-20,410 C230,460 300,360 540,420 C760,480 810,410 920,440" fill="none" stroke="#8FA9BC" stroke-width="1.2"/>
+  </svg>
+  <div class="wrap">
+    <div class="kicker">支援の順序についての実践リファレンス</div>
+
+    <h1>
+      <span class="s1">流れをみる、</span>
+      <span class="s2">流れに乗る、</span>
+      <span class="s3">流れを変える。</span>
+    </h1>
+    <div class="hr"></div>
+    <p class="lead" style="color:#D5DFE6;font-size:16.5px;">先輩から受け継がれた三つの言葉には、それぞれ対応する研究領域があります。三語を実証研究のある概念に置き換えながら、一つずつ裏づけを確かめていく資料です。</p>
+    <div class="note">
+      <strong style="background:none;color:#fff;">読み方について。</strong>各段階には、機能的アセスメント・作業同盟・行動的介入という対応する概念があり、それぞれ研究の蓄積があります。ただし裏づけの濃さは段階によってかなり違うので、主張ごとに<span style="color:#E4B575;font-weight:700">確度ラベル（A／B／C）</span>を添えました。どこまで言えて、どこから先は言えないのかが見えるようにしてあります。
+    </div>
+  </div>
+</header>
+
+<nav id="nav" aria-label="セクション">
+  <div class="inner">
+    <button data-target="s-map" class="on">全体地図</button>
+    <button data-target="s-see">① みる</button>
+    <button data-target="s-ride">② のる</button>
+    <button data-target="s-change">③ かえる</button>
+    <button data-target="s-loop">循環する</button>
+    <button data-target="s-stuck">詰まり方</button>
+    <button data-target="s-evi">確度一覧</button>
+    <button data-target="s-limit">枠組みの限界</button>
+    <button data-target="s-check">3分点検</button>
+    <button data-target="s-src">出典</button>
+  </div>
+</nav>
+
+<!-- ============ 全体地図 ============ -->
+<section id="s-map">
+  <div class="wrap fade">
+    <div class="eyebrow"><span class="rule"></span>まず全体像</div>
+    <h2>三語には、それぞれ対応する研究領域がある<span class="sub">置き換えてみると、各段階が何を問うているのかがはっきりする</span></h2>
+
+    <p class="lead">三つの言葉は、心理支援の研究領域にある概念とそれぞれ対応させることができます。対応先が決まると、その段階で何を確かめればいいのか、そして何が実証されているのかを辿れるようになります。</p>
+
+    <div class="tbl-wrap">
+      <table>
+        <thead>
+          <tr><th style="width:23%">先輩の言葉</th><th style="width:37%">対応する概念</th><th>中心的な問い</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong style="background:none;color:var(--teal)">流れをみる</strong></td>
+            <td>機能的アセスメント／ケースフォーミュレーション</td>
+            <td>いま何が起きているのか</td>
+          </tr>
+          <tr>
+            <td><strong style="background:none;color:var(--amber)">流れに乗る</strong></td>
+            <td>作業同盟の形成、応答性</td>
+            <td>一緒に進める土台はあるか</td>
+          </tr>
+          <tr>
+            <td><strong style="background:none;color:var(--rust)">流れを変える</strong></td>
+            <td>介入、環境調整、行動実験</td>
+            <td>どこに、どの向きの力を加えるか</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="card navy">
+      <h4>この資料でいちばん伝えたいこと</h4>
+      <p style="margin-bottom:0;">この三つは、<strong>順番に卒業していく工程ではありません。</strong>一回の面談のなかでも、支援期間全体でも、何度も一巡します。前に戻ることは失敗ではなく、手続きの一部です。詳しくは「循環する」の項で扱います。</p>
+    </div>
+
+    <h3>裏づけの濃さは、段階によってかなり違う</h3>
+    <p>三つを並べて扱うと同じ強度の知見に見えますが、実際は違います。研究の蓄積がもっとも厚いのは②「のる」で、①「みる」は発想としての支持は厚いものの手続きの信頼性に課題があり、③「かえる」は介入の種類によって裏づけの濃さがばらつきます。<strong>この濃淡を先に把握しておくと、どの主張を強く言えて、どの主張には留保をつけるべきかが判断できます。</strong></p>
+
+    <div class="ebar">
+      <div class="row">
+        <div class="name">① みる<br><span style="font-size:11px">機能的評価・見立て</span></div>
+        <div class="track"><div class="fill f-teal" data-w="72%"></div></div>
+        <div class="val">発想は強<br><span style="font-size:10.5px;font-weight:400">手続きは弱</span></div>
+      </div>
+      <div class="row">
+        <div class="name">② のる<br><span style="font-size:11px">作業同盟</span></div>
+        <div class="track"><div class="fill f-teal" data-w="94%"></div></div>
+        <div class="val">最も厚い</div>
+      </div>
+      <div class="row">
+        <div class="name">③ かえる<br><span style="font-size:11px">介入・環境調整</span></div>
+        <div class="track"><div class="fill f-amber" data-w="66%"></div></div>
+        <div class="val">まだら</div>
+      </div>
+      <p class="cap">※このバーは各領域の研究蓄積の厚みを大まかに示した編集上の図示であり、効果量そのものではありません。個々の数値は各セクションと「確度一覧」に記載しています。</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ みる ============ -->
+<section id="s-see" class="sec-alt">
+  <div class="wrap fade">
+    <div class="stage-head">
+      <div class="stage-num n-teal">一</div>
+      <div>
+        <div class="eyebrow" style="margin-bottom:6px"><span class="rule"></span>STAGE 1</div>
+        <h2 style="margin-bottom:0">流れをみる<span class="sub">「様子を見る」ではない。四つの層を、別々に見る</span></h2>
+      </div>
+    </div>
+
+    <p class="lead">「流れをみる」は、たいてい「様子を見る」「しばらく待つ」と受け取られます。でも実際にやることは、もっと能動的です。少なくとも四つの層を、それぞれ独立に見る必要があります。</p>
+
+    <h3>層1｜本人の内側の流れ</h3>
+    <p>気分や思考の時間的な変動です。「調子が悪い」で止めずに、<strong>いつから、どういう順番で、何をきっかけに崩れるのか</strong>を追う。時間軸を持って見ることが、状態を静止画にしないための最低条件になります。</p>
+
+    <h3>層2｜行動の流れ</h3>
+    <p>応用行動分析でいう三項随伴性、つまり「先行事象 → 行動 → 結果」の並びです。同じ行動でも、その行動が何によって維持されているか（機能）が違えば、打つ手はまったく変わります。</p>
+
+    <div class="abc">
+      <div class="box">
+        <div class="lbl">A｜先行事象</div>
+        <div class="txt">グループワークが近づく<br><span class="small">直前になると不安が高まる</span></div>
+      </div>
+      <div class="arw" aria-hidden="true">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 12h15M13 6l6 6-6 6"/></svg>
+      </div>
+      <div class="box">
+        <div class="lbl">B｜行動</div>
+        <div class="txt">体調不良で欠席する<br><span class="small">表面上は同じ「欠席」</span></div>
+      </div>
+      <div class="arw" aria-hidden="true">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 12h15M13 6l6 6-6 6"/></svg>
+      </div>
+      <div class="box">
+        <div class="lbl">C｜結果</div>
+        <div class="txt">不安が一時的に下がる<br><span class="small">この低減が行動を維持する</span></div>
+      </div>
+    </div>
+    <div class="loop-note">
+      <strong style="background:none;color:#175A53">これが「負の強化」です。</strong>嫌な刺激が取り除かれることで、その行動が起きやすくなる学習の形。つまりこの欠席は怠けではなく、<strong style="background:none;color:#175A53">きちんと学習された行動</strong>です。ここを見ないまま「もっと頑張ろう」と声をかけると、たいてい空振りします。<br>
+      <span class="small" style="color:#2a5c56">同じ「欠席」でも、たとえば家庭の介護役割が先行事象なら、必要な手は環境調整であって不安への対処ではありません。<strong style="background:none;color:#175A53">形態ではなく機能を見る</strong>、というのはそういう意味です。</span>
+    </div>
+
+    <h3>層3｜関係の流れ</h3>
+    <p>支援者と本人のあいだで繰り返されるパターンです。こちらが提案する、本人が受け身になる、こちらがさらに具体化する、本人がさらに受け身になる。</p>
+    <div class="card teal">
+      <h4>この循環は、本人の特性ではありません</h4>
+      <p style="margin-bottom:0;"><strong>二人のあいだで一緒に作ってしまったもの</strong>です。「本人が受け身」と記録する前に、自分の提案量がその受け身さを作っていないかを見る。<strong>自分も流れの中にいる</strong>という視点は、案外抜け落ちます。</p>
+    </div>
+
+    <h3>層4｜環境と制度の流れ</h3>
+    <p>利用期限、経済的な事情、家族の期待、主治医の見立て、求人の季節変動。本人の内側だけを見ていると、<strong>環境側の力学で説明できることを、意欲の問題だと取り違えてしまいます。</strong>「3月に急に焦り出した」の説明が本人の性格ではなく求人動向と残り期間である、ということは実際によくあります。</p>
+
+    <h3>どこまで裏づけがあるか</h3>
+    <p><span class="badge b-a">確度 A</span>　行動を形態ではなく機能で捉えるという発想自体は、応用行動分析の領域で厚い実証的裏づけがあります。症状のラベルではなくその人固有の維持要因の仮説を立てるという手続き（ケースフォーミュレーション）も、多くの心理療法で標準的な出発点になっています。</p>
+    <div class="warn">
+      <h4>ただし、正直に言っておくべきこと <span class="badge b-c">確度 C</span></h4>
+      <p style="margin-bottom:0;"><strong>フォーミュレーションの支援者間の一致度は、必ずしも高くありません。</strong>同じケースを見ても人によって見立てがばらつくことは繰り返し指摘されています。だから「私はちゃんと見立てた」で終わらせず、<strong>ばらつく前提でチェックを入れる</strong>必要があります。見立ては個人の技量ではなく、チームで点検する対象だということです。</p>
+    </div>
+
+    <h3>つまずきやすいところ</h3>
+
+    <div class="acc">
+      <button class="acc-btn">見たつもりになる</button>
+      <div class="acc-body"><div class="pad">
+        <p>人は最初の数分で立てた仮説を、あとから確証しにいきます。だから見立ては、<strong>反証条件とセットで持つ</strong>のがいい。</p>
+        <p style="margin-bottom:0;">「もしこの見立てが違うなら、来週こういう事実が観察されるはずだ」と<strong>先に書いておく</strong>。これだけで精度がだいぶ変わります。書いておかないと、どんな観察も自分の見立ての証拠に見えてきます。</p>
+      </div></div>
+    </div>
+
+    <div class="acc">
+      <button class="acc-btn">流れを静止画にしてしまう</button>
+      <div class="acc-body"><div class="pad">
+        <p style="margin-bottom:0;">初回で作った像を三か月使い続けるのは、もう「流れをみる」ではありません。流れは動いているので、<strong>見立ての更新もその一部</strong>です。支援計画の更新時期だけが更新のタイミングではない、ということでもあります。</p>
+      </div></div>
+    </div>
+
+    <div class="acc">
+      <button class="acc-btn">見ているうちに時間が過ぎる</button>
+      <div class="acc-body"><div class="pad">
+        <p>これは制度の中で働く以上、避けて通れない論点です。期限のある支援では、<strong>観察の長期化そのものが本人の不利益になり得ます。</strong></p>
+        <p style="margin-bottom:0;">「いつまでに何が分かれば次に進むか」を決めてから見る。丁寧さと引き延ばしは、外から見ると区別がつきません。</p>
+      </div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ のる ============ -->
+<section id="s-ride">
+  <div class="wrap fade">
+    <div class="stage-head">
+      <div class="stage-num n-amber">二</div>
+      <div>
+        <div class="eyebrow" style="margin-bottom:6px;color:var(--amber)"><span class="rule"></span>STAGE 2</div>
+        <h2 style="margin-bottom:0">流れに乗る<span class="sub">感じよく接することではない。目標と手段について同じ舟に乗ること</span></h2>
+      </div>
+    </div>
+
+    <p class="lead">三段階のうち、研究の蓄積がもっとも厚いのがここです。そして、もっとも誤解されやすいのもここです。</p>
+
+    <h3>作業同盟は、三つの成分でできている</h3>
+    <p>支援者と本人の協働関係、いわゆる<strong>作業同盟</strong>は、Bordin (1979) が三つの成分に分けて定式化しました。</p>
+
+    <div class="grid3">
+      <div class="card amber" style="margin:8px 0">
+        <h4>情緒的な絆</h4>
+        <p class="small" style="margin-bottom:0">信頼・受容・安心感。いわゆる「関係の良さ」にあたる部分。</p>
+      </div>
+      <div class="card amber" style="margin:8px 0">
+        <h4>目標についての合意</h4>
+        <p class="small" style="margin-bottom:0">何を目指すのかが、双方の言葉で一致しているか。</p>
+      </div>
+      <div class="card amber" style="margin:8px 0">
+        <h4>課題についての合意</h4>
+        <p class="small" style="margin-bottom:0">そのために何をするのかが、双方で腑に落ちているか。</p>
+      </div>
+    </div>
+
+    <div class="info">
+      <h4>ここが要点です</h4>
+      <p style="margin-bottom:0;"><strong>三つのうち二つが「仲の良さ」ではなく合意の問題</strong>だということ。つまり「流れに乗る」は、感じよく接することではありません。<strong>目標と手段について本人と同じ舟に乗ること</strong>です。ここを取り違えると、後述の失敗にまっすぐ向かいます。</p>
+    </div>
+
+    <h3>どれくらいの強さで、成果と関連するのか <span class="badge b-a">確度 A</span></h3>
+    <p>同盟と成果の関連については、<strong>295研究・3万人超</strong>を対象としたメタ分析があり、対面心理療法で r = .278（95%CI [.256, .299]、d ≒ .58）と報告されています。理論的立場、測定者、対象者、国を越えて一貫していました。心理支援の研究知見のなかでは、かなり頑健な部類です。</p>
+
+    <div class="ebar">
+      <div class="row">
+        <div class="name">同盟と成果の関連<br><span style="font-size:11px">Flückiger et al. 2018</span></div>
+        <div class="track"><div class="fill f-teal" data-w="56%"></div></div>
+        <div class="val">r = .278</div>
+      </div>
+      <p class="cap">r = .278 は、成果のばらつきのおよそ 7.7% を説明する大きさにあたります。「同盟が成果の大半を決める」という主張は、この数値からは出てきません。</p>
+    </div>
+
+    <div class="warn">
+      <h4>因果の向きは決まっていません</h4>
+      <p style="margin-bottom:0;">同盟が良いから成果が出るのか、<strong>良くなりつつあるから同盟が良く見える</strong>のか。相関だけでは分けられません。原著自身がこの点を論じています。「同盟さえ作れば結果が出る」と読むのは過剰解釈です。良い関係は、変化の原因かもしれないし、変化が起きている徴候かもしれない。</p>
+    </div>
+
+    <h3>実際に何をやるのか</h3>
+
+    <div class="acc">
+      <button class="acc-btn">本人の言い分を先に成立させる</button>
+      <div class="acc-body"><div class="pad">
+        <p>動機づけ面接の研究では、支援者が正論で押すほど、本人からは「変わらない理由」の発話が増え、それが良くない結果と結びつくことが示されています。</p>
+        <p style="margin-bottom:0;">実務上は単純で、<strong>「でも」で受けない。</strong>聞き返しと是認を先に置く。反論を封じるのではなく、反論する必要をなくす、という順序です。</p>
+      </div></div>
+    </div>
+
+    <div class="acc">
+      <button class="acc-btn">歩調を合わせる（応答性） <span class="badge b-b" style="margin-left:6px">確度 B</span></button>
+      <div class="acc-body"><div class="pad">
+        <p>同じ介入でも、投入するタイミングで効果が変わります。マニュアル通りに実施することよりも、目の前の反応に合わせて調整することのほうが成果に寄与する、という「応答性」の議論があります。</p>
+        <p style="margin-bottom:0;"><strong>概念としての支持は厚いのですが、操作的に定義するのが難しく、そこは明確な弱点です。</strong>「応答的にやっています」は、いまのところ検証しにくい主張だということも合わせて覚えておきたいところです。</p>
+      </div></div>
+    </div>
+
+    <div class="acc">
+      <button class="acc-btn">本人の言葉を借りる</button>
+      <div class="acc-body"><div class="pad">
+        <p style="margin-bottom:0;">「就労移行」「アセスメント」ではなく、<strong>本人が使っている表現で目標を語り直す。</strong>Bordin の言う「目標についての合意」は、こちらの語彙に本人を合わせさせた時点で、実質的には成立していません。</p>
+      </div></div>
+    </div>
+
+    <h3>つまずきやすいところ ── たぶんここが本題</h3>
+    <p class="lead">「流れに乗る」の最大のリスクは、<strong>迎合との区別がつかなくなること</strong>です。この二つは、その場の感触がよく似ています。</p>
+
+    <div class="split">
+      <div class="good">
+        <h4>
+          <svg class="icn" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M20 6L9 17l-5-5"/></svg>
+          乗れている
+        </h4>
+        <ul>
+          <li>目標が本人の言葉で言える</li>
+          <li>次に何をするかで合意がある</li>
+          <li>言いにくいことも話題にできる</li>
+          <li>意見が食い違っても関係が続く</li>
+          <li>面談の後に、行動が少し動く</li>
+        </ul>
+      </div>
+      <div class="bad">
+        <h4>
+          <svg class="icn" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M18 6L6 18M6 6l12 12"/></svg>
+          一緒に沈んでいる
+        </h4>
+        <ul>
+          <li>目標の話題を双方が避けている</li>
+          <li>「今日はよく話せた」が成果になる</li>
+          <li>本人が避ける行動を、こちらも避ける</li>
+          <li>波風は立たないが、何も動かない</li>
+          <li>同じ話題が毎回繰り返される</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="card rust">
+      <h4>回避を一緒に強めてしまう</h4>
+      <p>本人が不安から避けている行動を、支援者も一緒に避け続ける。<strong>短期的には関係が良くなり、長期的には回避が強くなります。</strong>「乗る」が「一緒に沈む」に変わる瞬間です。しかも本人にとっても支援者にとっても、その面談は心地よい。だから気づきにくい。</p>
+      <h4 style="margin-top:22px">目標のない同盟</h4>
+      <p>Bordin の三成分でいえば、絆だけあって目標と課題の合意がない状態です。居心地はいいのに前に進まない面談は、たいていここで止まっています。だから、<strong>「今日は気持ちよく話せた」を同盟の指標にしない</strong>ほうがいい。</p>
+      <h4 style="margin-top:22px">乗りっぱなしになる</h4>
+      <p style="margin-bottom:0;">実務でいちばん多い失敗は、これだと思います。<strong>第二段階だけで支援期間が終わる。</strong>同盟は目的ではなくて、変化を扱うための資源です。使わないまま期限が来る、ということが起こり得ます。</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ かえる ============ -->
+<section id="s-change" class="sec-alt">
+  <div class="wrap fade">
+    <div class="stage-head">
+      <div class="stage-num n-rust">三</div>
+      <div>
+        <div class="eyebrow" style="margin-bottom:6px;color:var(--rust)"><span class="rule"></span>STAGE 3</div>
+        <h2 style="margin-bottom:0">流れを変える<span class="sub">支援者が本人を変えるのではない。変化が起きやすい勾配をつくる</span></h2>
+      </div>
+    </div>
+
+    <div class="pull">支援者にできるのは、変化が起きやすいように勾配をつくることだけです。</div>
+
+    <p>ここは言葉に気をつけたいところです。「変える」の主語を支援者にすると、本人は操作の対象になります。実際にできるのは、環境と条件のほうを動かすことです。具体的には、四つの手があります。</p>
+
+    <h3>手1｜先行事象を変える</h3>
+    <p>課題の難度、開始時刻、通所の導線、席の位置、指示の出し方。<strong>本人の内面に触らないまま行動が変わる余地は、思っているよりずっと大きい。</strong>「意欲を高める」より「9時開始を10時にする」のほうが速く効く、ということが現実にはよくあります。</p>
+
+    <h3>手2｜結果側を変える</h3>
+    <p>成果ではなく<strong>行動そのものに承認を返す。</strong>フィードバックの間隔を短くする。「内定が取れたら」ではなく「今日通所できたこと」に返す、という時間軸の設計です。</p>
+
+    <h3>手3｜行動実験を組む</h3>
+    <p>「たぶんこうなる」という本人の予測を言葉にしてもらってから、小さく試して結果と照合する。説得ではなく、<strong>本人自身が取ったデータで予測を更新してもらう</strong>手続きです。</p>
+    <div class="abc">
+      <div class="box">
+        <div class="lbl" style="color:var(--rust)">1｜予測を出す</div>
+        <div class="txt">「電話をかけたら頭が真っ白になると思う」</div>
+      </div>
+      <div class="arw" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 12h15M13 6l6 6-6 6"/></svg></div>
+      <div class="box">
+        <div class="lbl" style="color:var(--rust)">2｜小さく試す</div>
+        <div class="txt">スタッフ相手に1分、内容を決めて1回だけ</div>
+      </div>
+      <div class="arw" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 12h15M13 6l6 6-6 6"/></svg></div>
+      <div class="box">
+        <div class="lbl" style="color:var(--rust)">3｜結果と照合</div>
+        <div class="txt">「言葉は詰まったが、切らずに話せた」</div>
+      </div>
+    </div>
+    <p class="small">重要なのは、予測を<strong>先に</strong>言葉にしておくことです。後からだと、どんな結果でも「やっぱりダメだった」に回収されます。</p>
+
+    <h3>手4｜場そのものを移す</h3>
+    <p>訓練してから就職（Train-then-Place）ではなく、<strong>先に実際の職場に入って支援する</strong>（Place-then-Train）という考え方です。個別就労支援（IPS）と呼ばれます。</p>
+
+    <div class="split">
+      <div class="bad" style="background:var(--cream-d)">
+        <h4 style="color:var(--navy)">Train-then-Place</h4>
+        <p class="small" style="margin-bottom:0">準備が整ってから職場へ。<br>準備の完了をどう判定するかが難しく、<strong>「まだ早い」が積み重なりやすい。</strong>訓練環境と職場環境の差が、そのまま移行の障壁になります。</p>
+      </div>
+      <div class="good">
+        <h4>Place-then-Train</h4>
+        <p class="small" style="margin-bottom:0">先に職場に入り、そこで支援する。<br>本人の希望を出発点とし、<strong>実際の環境で必要な調整を行う。</strong>訓練と現場のズレが構造的に生じません。</p>
+      </div>
+    </div>
+
+    <div class="card teal">
+      <h4>就労アウトカムでは、明確に効果がある <span class="badge b-a">確度 A</span></h4>
+      <p>Frederick &amp; VanderWeele (2019) のメタ分析（RCT 30件）では、通常サービスと比べて一般就労の獲得が <strong>RR = 1.63</strong>。Modini et al. (2016) の国際メタ分析では <strong>約2.4倍</strong>（RR = 2.40）と報告されています。数値が異なるのは、対象研究の範囲と追跡期間の取り方が違うためです。</p>
+      <p class="small" style="margin-bottom:0">※この2つの数値はしばしば混同されます。1.63 は Frederick &amp; VanderWeele、2.40 は Modini らのものです。</p>
+    </div>
+
+    <div class="warn">
+      <h4>ただし、職業面以外では話が変わります <span class="badge b-c">確度 C</span></h4>
+      <p>同じ Frederick &amp; VanderWeele (2019) で、<strong>QOL・全般的機能・精神症状といった職業面以外の指標では、効果は有意水準に達していません。</strong></p>
+      <div class="ebar" style="margin-top:16px">
+        <div class="row">
+          <div class="name">一般就労の獲得</div>
+          <div class="track"><div class="fill f-teal" data-w="82%"></div></div>
+          <div class="val">RR 1.63</div>
+        </div>
+        <div class="row">
+          <div class="name">QOL</div>
+          <div class="track"><div class="fill f-gray" data-w="30%"></div></div>
+          <div class="val">d 0.30 <span style="font-weight:400;font-size:11px">n.s.</span></div>
+        </div>
+        <div class="row">
+          <div class="name">全般的機能</div>
+          <div class="track"><div class="fill f-gray" data-w="9%"></div></div>
+          <div class="val">d 0.09 <span style="font-weight:400;font-size:11px">n.s.</span></div>
+        </div>
+        <div class="row">
+          <div class="name">精神的健康</div>
+          <div class="track"><div class="fill f-gray" data-w="3%"></div></div>
+          <div class="val">d 0.03 <span style="font-weight:400;font-size:11px">n.s.</span></div>
+        </div>
+        <p class="cap">QOL d = 0.30（95%CI −0.07〜0.67）、全般的機能 d = 0.09（−0.09〜0.27）、精神的健康 d = 0.03。いずれも信頼区間がゼロをまたぐ（n.s. = 有意差なし）。</p>
+      </div>
+      <p style="margin-bottom:0;"><strong>「働けば元気になる」までは、研究からは言えない。</strong>同時に「働くと悪化する」も支持されていません。就労は就労として価値があり、それ以上の効能を約束しない。ここは正確に押さえておきたいところです。</p>
+    </div>
+
+    <h3>いつ変えにいくか</h3>
+    <p>タイミングの判断は、感覚ではなく観察できるものに落とせます。</p>
+    <div class="tbl-wrap">
+      <table>
+        <thead><tr><th style="width:44%">確認すること</th><th>観察できる形にすると</th></tr></thead>
+        <tbody>
+          <tr><td>目標と課題について、本人の言葉で合意が取れているか</td><td>本人が自分の言葉で目標を言い直せるか</td></tr>
+          <tr><td>本人の発話に、変化に向かう内容が出てきているか</td><td>「〜したい」「〜ならできるかも」が出るか</td></tr>
+          <tr><td>失敗しても関係が壊れない余力が、双方にあるか</td><td>過去に意見が食い違ったあと、面談が続いたか</td></tr>
+          <tr><td>制度上、あとどれくらい時間が残っているか</td><td>残期間と、必要な手続きの所要日数</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3>つまずきやすいところ</h3>
+
+    <div class="acc">
+      <button class="acc-btn">押すと戻る（心理的リアクタンス）</button>
+      <div class="acc-body"><div class="pad">
+        <p style="margin-bottom:0;">選択の自由が脅かされたと感じると、人はその選択肢に執着します。<strong>「変える」の圧が高いほど、変わらない方向に力がかかる場面がある。</strong>説得の量と変化の量は比例しません。むしろ反比例することがあります。</p>
+      </div></div>
+    </div>
+
+    <div class="acc">
+      <button class="acc-btn">段階論を信じすぎない <span class="badge b-x" style="margin-left:6px">B（否定的）</span></button>
+      <div class="acc-body"><div class="pad">
+        <p>「本人の準備段階に合わせて介入を変えるべきだ」という発想は直感的に魅力的です。ただ、禁煙領域の<strong>41試験・3万3千人超</strong>を対象としたコクランレビュー（Cahill et al., 2010）では、<strong>同じ介入を段階適合版と標準版で直接比較した試験において、段階に合わせたことによる上乗せ効果は確認されていません。</strong></p>
+        <p>ここは慎重に読む必要があります。<strong>直接比較を行ったのは41試験のうち4試験（3,255名）のみ</strong>で、そのうち自助教材の比較で RR = 0.93（95%CI 0.62〜1.39）、個別カウンセリングの比較で RR = 1.00（0.82〜1.22）でした。「大規模に否定された」のではなく「上乗せ効果を支持する直接的証拠が乏しい」というのが正確な言い方です。</p>
+        <p style="margin-bottom:0;">なお、同レビューでは段階に基づく自助プログラム・個別カウンセリング自体は対照条件より良い結果を示しています。つまり<strong>介入そのものは効いており、効いていないのは「段階に合わせた」という上乗せ部分</strong>だという位置づけです。段階を見ること自体が無意味という話ではありません。</p>
+      </div></div>
+    </div>
+
+    <div class="acc">
+      <button class="acc-btn">支援者の焦りが混ざる</button>
+      <div class="acc-body"><div class="pad">
+        <p style="margin-bottom:0;">「変える」の動機が、本人の必要ではなく、<strong>事業所の実績や自分の不安から来ていないか。</strong>ここは自己点検では気づきにくいところです。自分の焦りは、たいてい「本人のためを思って」の形で意識にのぼります。だからスーパービジョンで扱ったほうが確実です。</p>
+      </div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 循環 ============ -->
+<section id="s-loop">
+  <div class="wrap fade">
+    <div class="eyebrow"><span class="rule"></span>いちばん誤解されやすいところ</div>
+    <h2>三つは、順番に卒業するものではない<span class="sub">戻ることは失敗ではなく、手続きの一部</span></h2>
+
+    <p class="lead">この三つを聞くと、たいてい「みる期間があって、乗る期間があって、変える期間がある」という線形の工程として受け取ります。でも実際は違います。<strong>一回の面談のなかでも、支援期間全体でも、この三つは何度も一巡します。</strong></p>
+
+    <div class="cycle">
+      <svg viewBox="0 0 480 300" width="480" role="img" aria-label="みる・のる・かえるの三段階が相互に行き来する循環図">
+        <defs>
+          <marker id="ar" markerWidth="9" markerHeight="9" refX="7" refY="3.2" orient="auto">
+            <path d="M0,0 L7,3.2 L0,6.4 z" fill="#7C8B99"/>
+          </marker>
+        </defs>
+        <!-- forward arcs -->
+        <path d="M118,88 C160,52 240,52 282,88" fill="none" stroke="#7C8B99" stroke-width="1.6" marker-end="url(#ar)"/>
+        <path d="M330,124 C352,168 320,214 272,232" fill="none" stroke="#7C8B99" stroke-width="1.6" marker-end="url(#ar)"/>
+        <path d="M160,236 C110,222 70,176 88,126" fill="none" stroke="#7C8B99" stroke-width="1.6" marker-end="url(#ar)"/>
+        <!-- back arcs -->
+        <path d="M278,116 C246,142 178,142 140,118" fill="none" stroke="#9C4A3C" stroke-width="1.6" stroke-dasharray="5 4" marker-end="url(#ar)"/>
+        <path d="M216,238 C170,222 116,180 96,150" fill="none" stroke="#9C4A3C" stroke-width="1.6" stroke-dasharray="5 4" marker-end="url(#ar)"/>
+
+        <circle cx="96" cy="100" r="42" fill="#1E6E66"/>
+        <text x="96" y="95" text-anchor="middle" fill="#fff" font-family="'Noto Serif JP',serif" font-size="17" font-weight="700">みる</text>
+        <text x="96" y="114" text-anchor="middle" fill="#BFE0DB" font-size="9.5">見立てる</text>
+
+        <circle cx="304" cy="100" r="42" fill="#B97D33"/>
+        <text x="304" y="95" text-anchor="middle" fill="#fff" font-family="'Noto Serif JP',serif" font-size="17" font-weight="700">のる</text>
+        <text x="304" y="114" text-anchor="middle" fill="#F5E2C7" font-size="9.5">合意をつくる</text>
+
+        <circle cx="200" cy="248" r="42" fill="#9C4A3C"/>
+        <text x="200" y="243" text-anchor="middle" fill="#fff" font-family="'Noto Serif JP',serif" font-size="17" font-weight="700">かえる</text>
+        <text x="200" y="262" text-anchor="middle" fill="#F0CFC8" font-size="9.5">勾配をつくる</text>
+
+        <text x="240" y="34" text-anchor="middle" fill="#4E6072" font-size="11">進む</text>
+        <line x1="196" y1="30" x2="222" y2="30" stroke="#7C8B99" stroke-width="1.6"/>
+        <text x="240" y="290" text-anchor="middle" fill="#9C4A3C" font-size="11">戻る</text>
+        <line x1="196" y1="286" x2="222" y2="286" stroke="#9C4A3C" stroke-width="1.6" stroke-dasharray="5 4"/>
+      </svg>
+    </div>
+
+    <div class="grid2">
+      <div class="card rust">
+        <h4>「かえる」から「みる」へ戻る</h4>
+        <p class="small" style="margin-bottom:0">変えにいって抵抗が出たなら、それは<strong>新しい流れの情報</strong>です。抵抗は障害物ではなくデータなので、見立てに戻す。内定が出た、家族の事情が変わった、体調が変わった。見立ての前提が崩れたときも同じです。</p>
+      </div>
+      <div class="card amber">
+        <h4>「かえる」から「のる」へ戻る</h4>
+        <p class="small" style="margin-bottom:0">同盟が揺らいだら、変えるのをやめて、乗るに戻る。順序を守るというのは、<strong>前に進む順序だけでなく、後ろに戻る順序も含みます。</strong></p>
+      </div>
+    </div>
+
+    <div class="info">
+      <h4>そして、戻ることには積極的な意味があります <span class="badge b-b">確度 B</span></h4>
+      <p style="margin-bottom:0;">同盟が一度こじれて、それを修復するプロセスは、それ自体が治療的に有益であり得ることが示唆されています。11研究・1,314名を対象としたメタ分析では、修復と良好な成果のあいだに中程度の関連が報告されています（r = .29, d = .62, 95%CI [.10, .47]）。<strong>ただしこれも相関であり、因果は確定していません。</strong>「わざとこじらせるとよい」という話ではなく、<strong>こじれたときに扱わずに済ませないほうがよい</strong>、という読み方が適切です。</p>
+    </div>
+
+    <p style="margin-top:26px;"><strong>戻るのは失敗ではなく、手続きの一部。</strong>ここが腑に落ちると、この三語はかなり使いやすくなります。</p>
+  </div>
+</section>
+
+<!-- ============ 詰まり方 ============ -->
+<section id="s-stuck" class="sec-alt">
+  <div class="wrap fade">
+    <div class="eyebrow"><span class="rule"></span>スーパービジョンで使う</div>
+    <h2>よくある詰まり方は、三つに整理できる<span class="sub">「いまどこで詰まっているか」を三語で共有する</span></h2>
+
+    <p>この三語は、新人の状態を言葉にする枠としても使えます。技法名で議論するより、<strong>順序のどこで止まっているか</strong>で議論したほうが、たいてい具体的になります。</p>
+
+    <div class="card teal">
+      <h4>タイプ1｜見ずに変えにいく</h4>
+      <p><span class="small">助言が早く、手数は多いのに本人が動かない。</span></p>
+      <p style="margin-bottom:0;">面談記録に提案が並んでいるのに、行動の記述が少ない。機能を見ないまま形態に手を出しているので、打つ手が当たらない。<strong>戻るべき場所は「みる」。</strong></p>
+    </div>
+
+    <div class="card amber">
+      <h4>タイプ2｜乗ったまま動けない</h4>
+      <p><span class="small">関係は良好だが、目標の話を切り出せない。</span></p>
+      <p style="margin-bottom:0;">実務でいちばん多い型です。本人からの評価も高く、問題が可視化されにくい。<strong>点検すべきは「何回連続で乗るに留まっているか」。</strong>回数で見ると自覚しやすくなります。</p>
+    </div>
+
+    <div class="card rust">
+      <h4>タイプ3｜みたまま乗れない</h4>
+      <p><span class="small">アセスメントは緻密だが、本人に届く言葉になっていない。</span></p>
+      <p style="margin-bottom:0;">見立ての質が高いほど陥りやすい型でもあります。<strong>戻るべき場所は「のる」</strong>で、具体的には見立てを本人の語彙に翻訳する作業になります。</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 確度一覧 ============ -->
+<section id="s-evi">
+  <div class="wrap fade">
+    <div class="eyebrow"><span class="rule"></span>エビデンスの整理</div>
+    <h2>どの主張が、どれくらい確かか<span class="sub">確度をラベルにして、経験則と実証知見を混ぜないようにする</span></h2>
+
+    <p class="small" style="margin-bottom:18px;">
+      <span class="badge b-a">A</span> 複数のメタ分析・系統的レビューで一貫　
+      <span class="badge b-b">B</span> 一定の実証的支持はあるが限定つき　
+      <span class="badge b-c">C</span> 知見が混在または効果不明
+    </p>
+
+    <div class="tbl-wrap">
+      <table>
+        <thead><tr><th style="width:44%">主張</th><th style="width:11%">確度</th><th>補足</th></tr></thead>
+        <tbody>
+          <tr><td>作業同盟は成果と一貫して関連する</td><td><span class="badge b-a">A</span></td><td>r = .278（295研究・3万人超）。因果の向きは未確定</td></tr>
+          <tr><td>行動を形態ではなく機能で捉えることが有効</td><td><span class="badge b-a">A</span></td><td>応用行動分析領域</td></tr>
+          <tr><td>IPS（先に職場、その後支援）は一般就労率を高める</td><td><span class="badge b-a">A</span></td><td>RR = 1.63（Frederick &amp; VanderWeele, 2019）／RR = 2.40（Modini et al., 2016）</td></tr>
+          <tr><td>IPSはQOL・精神症状も改善する</td><td><span class="badge b-c">C</span></td><td>効果は有意水準に達していない（信頼区間がゼロをまたぐ）</td></tr>
+          <tr><td>支援者の応答性が成果に寄与する</td><td><span class="badge b-b">B</span></td><td>概念的支持は厚いが操作的定義が難しい</td></tr>
+          <tr><td>動機づけ面接は通常対応よりも有効</td><td><span class="badge b-b">B</span></td><td>g = 0.28。他の確立された介入との比較では g = 0.09 で有意差なし</td></tr>
+          <tr><td>同盟のこじれの修復は成果と関連する</td><td><span class="badge b-b">B</span></td><td>r = .29（11研究・1,314名）。相関であり因果は未確定</td></tr>
+          <tr><td>準備段階に合わせて介入を変えると効果が上がる</td><td><span class="badge b-x">B（否定的）</span></td><td>直接比較（4試験）で上乗せ効果は確認されず</td></tr>
+          <tr><td>ケースフォーミュレーションの支援者間一致度</td><td><span class="badge b-c">C</span></td><td>ばらつきが指摘されている</td></tr>
+          <tr><td>「流れをみる／乗る／変える」という三段階の枠組み</td><td><span class="badge b-meta">整理の枠</span></td><td>各段階は上記の概念で裏づけられる。三段階の順序そのものを検証した研究はない</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="small">※効果量の目安：r = .10 / d = 0.20 前後が小、r = .30 / d = 0.50 前後が中とされます（Cohen の慣例）。心理支援研究では r = .30 前後でも実務的には意味のある大きさとして扱われますが、「大半を説明する」という意味ではありません。</p>
+  </div>
+</section>
+
+<!-- ============ 限界 ============ -->
+<section id="s-limit" class="sec-alt">
+  <div class="wrap fade">
+    <div class="eyebrow" style="color:var(--rust)"><span class="rule"></span>使うときの注意</div>
+    <h2>強みと、注意すべき点<span class="sub">観察できる水準まで下ろして初めて、実務の言葉になる</span></h2>
+
+    <div class="grid2">
+      <div class="card teal">
+        <h4>強み</h4>
+        <p style="margin-bottom:0;">支援の失敗を<strong>「順序の誤り」として説明できる</strong>ところです。多くのつまずきは、技法の不足ではなく順序の逸脱です。見る前に変えにいった、乗る前に押した、乗ったまま留まった。順序という切り口は、経験の浅い人にとって特に扱いやすい。</p>
+      </div>
+      <div class="card rust">
+        <h4>注意すべき点</h4>
+        <p style="margin-bottom:0;">言葉のまま使うと、<strong>事後的にはどんな結果でも説明できてしまう。</strong>うまくいかなかったときに「流れが読めていなかった」と言えば、必ず話は整います。そこで止まると、次に何を変えればいいのかが出てきません。</p>
+      </div>
+    </div>
+
+    <div class="warn">
+      <h4>だから、使うときは観察できる水準まで下ろす</h4>
+      <p style="margin-bottom:0;">「流れをみる」なら<strong>何を記録するのか</strong>。「乗れている」なら<strong>何が観測されるのか</strong>。「変える」なら<strong>何をどう操作するのか</strong>。ここまで下ろせば、対応する研究知見ともそのままつながります。三項随伴性の記録、目標と課題の合意の確認、先行事象の操作。<strong>三語は、その手続きを呼び出すための見出しとして機能します。</strong></p>
+    </div>
+
+    <div class="pull">先輩の言葉は地図です。地図は現地ではありません。でも良い地図は、迷ったときにどこへ戻ればいいかを教えてくれる。</div>
+
+    <p>この三語のいちばんの値打ちは、たぶんそこにあります。<strong>困ったら、一つ前の段階に戻れる。</strong></p>
+  </div>
+</section>
+
+<!-- ============ 点検 ============ -->
+<section id="s-check">
+  <div class="wrap fade">
+    <div class="eyebrow"><span class="rule"></span>現場に持ち帰るなら</div>
+    <h2>面談のあと、3分でできる点検<span class="sub">チェックを入れながら使えます（記録は保存されません）</span></h2>
+
+    <div class="chk">
+      <label><input type="checkbox"><span>今日の自分は、主にどの段階にいたか</span></label>
+      <label><input type="checkbox"><span>その段階を選んだ根拠を、観察された事実で一つ挙げられるか</span></label>
+      <label><input type="checkbox"><span>「乗る」に留まり続けていないか。何回連続で留まっているか</span></label>
+      <label><input type="checkbox"><span>「変える」の動機は、本人の必要から来ているか、自分の焦りから来ているか</span></label>
+      <label><input type="checkbox"><span>見立てが外れていたと分かる出来事は、今日あったか</span></label>
+      <label><input type="checkbox"><span>次に見立てが外れたと分かる条件を、いま一つ書けるか</span></label>
+    </div>
+
+    <p class="small" style="margin-top:20px;">最後の一項目は、この資料で追加したものです。「反証条件を先に書く」を習慣にすると、見立てが静止画になるのを防げます。</p>
+  </div>
+</section>
+
+<!-- ============ 出典 ============ -->
+<section id="s-src" class="sec-alt">
+  <div class="wrap fade">
+    <div class="eyebrow"><span class="rule"></span>情報ソース</div>
+    <h2>出典<span class="sub">数値はすべて原典または公式抄録で確認しています</span></h2>
+
+    <ul class="src">
+      <li>
+        Bordin, E. S. (1979). The generalizability of the psychoanalytic concept of the working alliance. <em>Psychotherapy: Theory, Research &amp; Practice, 16</em>(3), 252–260.<br>
+        <a href="https://doi.org/10.1037/h0085885" target="_blank" rel="noopener">https://doi.org/10.1037/h0085885</a>
+        <span class="meta">作業同盟の三成分（絆・目標・課題）の定式化</span>
+      </li>
+      <li>
+        Flückiger, C., Del Re, A. C., Wampold, B. E., &amp; Horvath, A. O. (2018). The alliance in adult psychotherapy: A meta-analytic synthesis. <em>Psychotherapy, 55</em>(4), 316–340.<br>
+        <a href="https://pubmed.ncbi.nlm.nih.gov/29792475/" target="_blank" rel="noopener">https://pubmed.ncbi.nlm.nih.gov/29792475/</a>
+        <span class="meta">r = .278（95%CI .256–.299, d ≒ .579）／295研究・3万人超</span>
+      </li>
+      <li>
+        Eubanks, C. F., Muran, J. C., &amp; Safran, J. D. (2018). Alliance rupture repair: A meta-analysis. <em>Psychotherapy, 55</em>(4), 508–519.<br>
+        <a href="https://pubmed.ncbi.nlm.nih.gov/30335462/" target="_blank" rel="noopener">https://pubmed.ncbi.nlm.nih.gov/30335462/</a>
+        <span class="meta">r = .29, d = .62（95%CI .10–.47）／11研究・1,314名</span>
+      </li>
+      <li>
+        Lundahl, B. W., Kunz, C., Brownell, C., Tollefson, D., &amp; Burke, B. L. (2010). A meta-analysis of motivational interviewing: Twenty-five years of empirical studies. <em>Research on Social Work Practice, 20</em>(2), 137–160.<br>
+        <a href="https://journals.sagepub.com/doi/10.1177/1049731509347850" target="_blank" rel="noopener">https://journals.sagepub.com/doi/10.1177/1049731509347850</a>
+        <span class="meta">弱い対照群比較 g = 0.28／特定の治療との比較 g = 0.09（有意差なし）／119研究</span>
+      </li>
+      <li>
+        Magill, M., et al. (2018). A meta-analysis of motivational interviewing process. <em>Journal of Consulting and Clinical Psychology, 86</em>(2), 140–157.<br>
+        <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC6039097/" target="_blank" rel="noopener">https://pmc.ncbi.nlm.nih.gov/articles/PMC6039097/</a>
+        <span class="meta">維持トークと不良な結果の関連</span>
+      </li>
+      <li>
+        Cahill, K., Lancaster, T., &amp; Green, N. (2010). Stage-based interventions for smoking cessation. <em>Cochrane Database of Systematic Reviews</em>, CD004492.<br>
+        <a href="https://www.cochrane.org/evidence/CD004492_are-stage-based-interventions-more-effective-non-stage-based-ones-helping-smokers-quit" target="_blank" rel="noopener">Cochrane プレインランゲージサマリー</a>
+        <span class="meta">41試験・3万3千人超。うち直接比較は4試験（3,255名）で上乗せ効果は確認されず</span>
+      </li>
+      <li>
+        Modini, M., Tan, L., Brinchmann, B., et al. (2016). Supported employment for people with severe mental illness. <em>British Journal of Psychiatry, 209</em>(1), 14–22.<br>
+        <a href="https://pubmed.ncbi.nlm.nih.gov/27103678/" target="_blank" rel="noopener">https://pubmed.ncbi.nlm.nih.gov/27103678/</a>
+        <span class="meta">IPSは従来型職業リハビリの2倍以上（RR = 2.40）の一般就労獲得</span>
+      </li>
+      <li>
+        Frederick, D. E., &amp; VanderWeele, T. J. (2019). Supported employment: Meta-analysis and review of randomized controlled trials of individual placement and support. <em>PLOS ONE, 14</em>(2), e0212208.<br>
+        <a href="https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0212208" target="_blank" rel="noopener">https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0212208</a>
+        <span class="meta">RR = 1.63／QOL d = 0.30（−0.07–0.67）、全般的機能 d = 0.09、精神的健康 d = 0.03（いずれも有意差なし）</span>
+      </li>
+      <li>
+        Stiles, W. B., Honos-Webb, L., &amp; Surko, M. (1998). Responsiveness in psychotherapy. <em>Clinical Psychology: Science and Practice, 5</em>(4), 439–458.<br>
+        <a href="https://doi.org/10.1111/j.1468-2850.1998.tb00166.x" target="_blank" rel="noopener">https://doi.org/10.1111/j.1468-2850.1998.tb00166.x</a>
+        <span class="meta">応答性の概念と、その測定上の困難</span>
+      </li>
+      <li>
+        Miller, W. R., &amp; Rollnick, S. (2023). <em>Motivational Interviewing: Helping People Change and Grow</em> (4th ed.). Guilford Press.
+        <span class="meta">動機づけ面接の標準テキスト（第4版）</span>
+      </li>
+      <li>
+        Brehm, J. W. (1966). <em>A Theory of Psychological Reactance</em>. Academic Press.
+        <span class="meta">心理的リアクタンスの原典</span>
+      </li>
+    </ul>
+
+    <div class="card navy" style="margin-top:30px">
+      <h4>この資料での修正点</h4>
+      <p style="margin-bottom:0;">元になった原稿では IPS の RR = 1.63 と「約2.4倍」が同列に並記されていましたが、確認の結果、<strong>1.63 は Frederick &amp; VanderWeele (2019)、2.40 は Modini et al. (2016)</strong> の数値でした。また、段階論に関するコクランレビューについて、<strong>直接比較は41試験中4試験のみ</strong>である点を補記しています。</p>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="nm">岡村雄一郎</div>
+</footer>
+
+<script>
+(function(){
+  // progress bar
+  var bar = document.getElementById('bar');
+  function prog(){
+    var h = document.documentElement;
+    var max = h.scrollHeight - h.clientHeight;
+    bar.style.width = (max > 0 ? (h.scrollTop / max) * 100 : 0) + '%';
+  }
+  window.addEventListener('scroll', prog, {passive:true});
+  prog();
+
+  // nav
+  var btns = Array.prototype.slice.call(document.querySelectorAll('#nav button'));
+  btns.forEach(function(b){
+    b.addEventListener('click', function(){
+      var el = document.getElementById(b.getAttribute('data-target'));
+      if(el){ el.scrollIntoView({behavior:'smooth', block:'start'}); }
+    });
+  });
+  var secs = btns.map(function(b){ return document.getElementById(b.getAttribute('data-target')); });
+  function markNav(){
+    var y = window.scrollY + 120, idx = 0;
+    secs.forEach(function(s,i){ if(s && s.offsetTop <= y) idx = i; });
+    btns.forEach(function(b,i){ b.classList.toggle('on', i === idx); });
+  }
+  window.addEventListener('scroll', markNav, {passive:true});
+  markNav();
+
+  // fade in
+  var io = new IntersectionObserver(function(entries){
+    entries.forEach(function(e){
+      if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); }
+    });
+  }, {threshold:0.06, rootMargin:'0px 0px -40px 0px'});
+  document.querySelectorAll('.fade').forEach(function(el){ io.observe(el); });
+
+  // effect bars
+  var bio = new IntersectionObserver(function(entries){
+    entries.forEach(function(e){
+      if(e.isIntersecting){
+        e.target.style.width = e.target.getAttribute('data-w');
+        bio.unobserve(e.target);
+      }
+    });
+  }, {threshold:0.4});
+  document.querySelectorAll('.fill').forEach(function(el){ bio.observe(el); });
+
+  // accordions
+  document.querySelectorAll('.acc').forEach(function(acc){
+    var btn = acc.querySelector('.acc-btn');
+    var body = acc.querySelector('.acc-body');
+    btn.setAttribute('aria-expanded','false');
+    btn.addEventListener('click', function(){
+      var open = acc.classList.toggle('open');
+      btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+      body.style.maxHeight = open ? (body.scrollHeight + 20) + 'px' : '0px';
+    });
+  });
+})();
+</script>
+<p style="margin:0;padding:20px 24px;background:#eff1f1;color:#2c3235;font:15px/1.9 'Hiragino Sans','Noto Sans JP',sans-serif;text-align:center;position:relative;z-index:1"><a href="/zukai/" style="color:#2f5d73;text-decoration:underline;text-underline-offset:4px">図解の一覧へ戻る</a></p></body>
+</html>

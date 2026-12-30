@@ -1,0 +1,1737 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>愛着スタイル 実践リファレンス</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&family=Noto+Serif+JP:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --navy:#1B2A38;
+  --navy-soft:#2C4356;
+  --teal:#1E6E66;
+  --teal-light:#E3EFED;
+  --amber:#B97D33;
+  --amber-light:#F7EDDC;
+  --cream:#F6F1E7;
+  --rust:#9C4A3C;
+  --rust-light:#F5E4E0;
+  --ink:#22303C;
+  --ink-mid:#4A5A68;
+  --ink-soft:#6E7E8C;
+  --line:#DCD5C6;
+  --white:#FFFFFF;
+  --serif:"Noto Serif JP",serif;
+  --sans:"Noto Sans JP",sans-serif;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  font-family:var(--sans);
+  background:var(--cream);
+  color:var(--ink);
+  line-height:1.9;
+  font-size:16px;
+  -webkit-font-smoothing:antialiased;
+}
+::selection{background:var(--amber-light);color:var(--navy)}
+
+/* ---------- progress + nav ---------- */
+#progressTrack{
+  position:fixed;top:0;left:0;width:100%;height:3px;
+  background:rgba(27,42,56,.10);z-index:1000;
+}
+#progressBar{height:100%;width:0;background:var(--teal);transition:width .1s linear}
+
+#topnav{
+  position:fixed;top:3px;left:0;width:100%;
+  background:rgba(246,241,231,.94);
+  backdrop-filter:blur(10px);
+  border-bottom:1px solid var(--line);
+  z-index:999;
+}
+.nav-inner{
+  max-width:1120px;margin:0 auto;padding:0 20px;
+  display:flex;align-items:center;gap:18px;height:56px;
+}
+.nav-mark{
+  font-family:var(--serif);font-weight:700;font-size:.9rem;
+  color:var(--navy);white-space:nowrap;letter-spacing:.04em;
+  display:flex;align-items:center;gap:8px;
+}
+.nav-scroll{
+  display:flex;gap:2px;overflow-x:auto;flex:1;
+  scrollbar-width:none;-ms-overflow-style:none;
+}
+.nav-scroll::-webkit-scrollbar{display:none}
+.nav-btn{
+  font-family:var(--sans);font-size:.76rem;font-weight:500;
+  background:none;border:none;cursor:pointer;
+  color:var(--ink-soft);padding:7px 11px;border-radius:4px;
+  white-space:nowrap;transition:all .18s;letter-spacing:.02em;
+}
+.nav-btn:hover{color:var(--navy);background:rgba(30,110,102,.08)}
+.nav-btn.active{color:var(--teal);background:var(--teal-light);font-weight:700}
+.nav-btn:focus-visible{outline:2px solid var(--teal);outline-offset:2px}
+
+/* ---------- layout ---------- */
+.wrap{max-width:820px;margin:0 auto;padding:0 22px}
+.wrap-wide{max-width:1040px;margin:0 auto;padding:0 22px}
+section{padding:78px 0;border-bottom:1px solid var(--line)}
+section:last-of-type{border-bottom:none}
+
+.eyebrow{
+  font-family:var(--sans);font-size:.7rem;font-weight:700;
+  letter-spacing:.18em;color:var(--teal);
+  text-transform:uppercase;margin-bottom:14px;
+  display:flex;align-items:center;gap:9px;
+}
+.eyebrow::before{
+  content:"";width:26px;height:1px;background:var(--teal);flex-shrink:0;
+}
+h2{
+  font-family:var(--serif);font-weight:700;
+  font-size:clamp(1.5rem,3.6vw,2.05rem);
+  line-height:1.5;color:var(--navy);margin-bottom:18px;
+  letter-spacing:.01em;
+}
+h3{
+  font-family:var(--serif);font-weight:600;
+  font-size:1.13rem;color:var(--navy);
+  margin:38px 0 14px;line-height:1.6;
+}
+h4{
+  font-family:var(--sans);font-weight:700;font-size:.94rem;
+  color:var(--navy);margin:22px 0 8px;
+}
+p{margin-bottom:16px;color:var(--ink-mid)}
+p strong,li strong{color:var(--navy);font-weight:700}
+.lead{font-size:1.03rem;color:var(--ink);line-height:2.0}
+
+ul,ol{margin:0 0 18px 0;padding-left:1.3em;color:var(--ink-mid)}
+li{margin-bottom:9px}
+li::marker{color:var(--teal)}
+
+/* ---------- hero ---------- */
+#hero{
+  background:var(--navy);color:var(--cream);
+  padding:120px 0 78px;border-bottom:none;position:relative;overflow:hidden;
+}
+#hero::after{
+  content:"";position:absolute;right:-140px;top:-60px;
+  width:460px;height:460px;border-radius:50%;
+  border:1px solid rgba(246,241,231,.10);
+}
+#hero::before{
+  content:"";position:absolute;right:-60px;top:40px;
+  width:280px;height:280px;border-radius:50%;
+  border:1px solid rgba(246,241,231,.07);
+}
+.hero-inner{position:relative;z-index:2}
+.hero-tag{
+  display:inline-block;font-size:.7rem;font-weight:700;
+  letter-spacing:.16em;color:var(--amber);
+  border:1px solid rgba(185,125,51,.5);
+  padding:5px 13px;border-radius:2px;margin-bottom:26px;
+}
+#hero h1{
+  font-family:var(--serif);font-weight:700;
+  font-size:clamp(1.95rem,5.6vw,3.05rem);
+  line-height:1.42;letter-spacing:.01em;margin-bottom:22px;
+}
+#hero h1 .accent{
+  color:var(--amber);
+  border-bottom:2px solid rgba(185,125,51,.4);
+  padding-bottom:2px;
+}
+.hero-sub{
+  font-size:1.02rem;color:rgba(246,241,231,.80);
+  max-width:620px;line-height:2.0;margin-bottom:0;
+}
+.hero-note{
+  margin-top:34px;padding:18px 20px;
+  border-left:2px solid var(--amber);
+  background:rgba(246,241,231,.05);
+  font-size:.9rem;color:rgba(246,241,231,.78);line-height:1.85;
+}
+.hero-note strong{color:var(--cream)}
+
+/* ---------- badges ---------- */
+.badge{
+  display:inline-flex;align-items:center;gap:5px;
+  font-size:.68rem;font-weight:700;letter-spacing:.05em;
+  padding:3px 9px;border-radius:2px;vertical-align:middle;
+  white-space:nowrap;
+}
+.badge svg{width:11px;height:11px}
+.b-high{background:var(--teal-light);color:#155048;border:1px solid #B8D6D2}
+.b-mid{background:var(--amber-light);color:#8A5A20;border:1px solid #E5CFA8}
+.b-low{background:var(--rust-light);color:#7E3A2E;border:1px solid #E3C3BC}
+.badge-row{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 22px}
+
+.legend{
+  background:var(--white);border:1px solid var(--line);
+  border-radius:5px;padding:18px 20px;margin:26px 0;
+}
+.legend-title{
+  font-size:.72rem;font-weight:700;letter-spacing:.1em;
+  color:var(--ink-soft);margin-bottom:12px;
+}
+.legend-item{
+  display:flex;gap:11px;align-items:flex-start;
+  font-size:.83rem;color:var(--ink-mid);margin-bottom:8px;line-height:1.7;
+}
+.legend-item:last-child{margin-bottom:0}
+
+/* ---------- cards ---------- */
+.card{
+  background:var(--white);border:1px solid var(--line);
+  border-radius:6px;padding:26px 28px;margin:24px 0;
+}
+.card-teal{border-left:3px solid var(--teal)}
+.card-amber{border-left:3px solid var(--amber)}
+.card-rust{border-left:3px solid var(--rust);background:#FDF9F8}
+.card-navy{background:var(--navy);border:none;color:rgba(246,241,231,.85)}
+.card-navy h3,.card-navy h4{color:var(--cream);margin-top:0}
+.card-navy p{color:rgba(246,241,231,.80)}
+.card-navy li{color:rgba(246,241,231,.80)}
+.card-navy li::marker{color:var(--amber)}
+.card-navy strong,.card-navy p strong,.card-navy li strong{color:var(--amber);font-weight:700}
+.card-title{
+  font-family:var(--serif);font-weight:600;font-size:1.02rem;
+  color:var(--navy);margin-bottom:12px;
+  display:flex;align-items:center;gap:10px;
+}
+.card-title svg{width:19px;height:19px;flex-shrink:0}
+.card p:last-child,.card ul:last-child,.card ol:last-child{margin-bottom:0}
+
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin:24px 0}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin:24px 0}
+@media(max-width:760px){.grid2,.grid3{grid-template-columns:1fr}}
+
+/* ---------- system diagram ---------- */
+.sysdiagram{
+  background:var(--white);border:1px solid var(--line);
+  border-radius:6px;padding:30px 24px;margin:28px 0;
+}
+.sys-row{
+  display:flex;align-items:center;justify-content:center;
+  gap:14px;flex-wrap:wrap;
+}
+.sys-node{
+  flex:1;min-width:132px;max-width:190px;
+  text-align:center;padding:16px 12px;
+  border:1px solid var(--line);border-radius:5px;
+  background:var(--cream);
+}
+.sys-node .n-icon{
+  width:30px;height:30px;margin:0 auto 9px;
+  display:flex;align-items:center;justify-content:center;
+  color:var(--teal);
+}
+.sys-node .n-icon svg{width:26px;height:26px}
+.sys-node .n-label{
+  font-family:var(--serif);font-weight:600;font-size:.88rem;
+  color:var(--navy);margin-bottom:5px;line-height:1.5;
+}
+.sys-node .n-desc{font-size:.75rem;color:var(--ink-soft);line-height:1.65}
+.sys-arrow{
+  color:var(--amber);display:flex;align-items:center;flex-shrink:0;
+}
+.sys-arrow svg{width:22px;height:22px}
+@media(max-width:700px){
+  .sys-row{flex-direction:column}
+  .sys-node{max-width:100%;width:100%}
+  .sys-arrow{transform:rotate(90deg)}
+}
+.sys-caption{
+  text-align:center;font-size:.78rem;color:var(--ink-soft);
+  margin-top:20px;line-height:1.75;
+}
+
+/* ---------- strategy toggle ---------- */
+.strat-tabs{display:flex;gap:8px;margin:26px 0 0;flex-wrap:wrap}
+.strat-tab{
+  flex:1;min-width:150px;
+  font-family:var(--sans);font-size:.85rem;font-weight:700;
+  padding:13px 14px;border:1px solid var(--line);
+  background:var(--white);color:var(--ink-soft);
+  border-radius:5px 5px 0 0;cursor:pointer;transition:all .2s;
+  border-bottom:3px solid transparent;text-align:center;line-height:1.5;
+}
+.strat-tab:hover{color:var(--navy);background:#FBF8F1}
+.strat-tab.on{color:var(--navy);background:var(--white);border-bottom-color:var(--teal)}
+.strat-tab:focus-visible{outline:2px solid var(--teal);outline-offset:-2px}
+.strat-body{
+  background:var(--white);border:1px solid var(--line);border-top:none;
+  border-radius:0 0 6px 6px;padding:26px 28px;
+}
+.strat-panel{display:none}
+.strat-panel.on{display:block;animation:fadein .32s ease}
+@keyframes fadein{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.strat-flow{
+  display:flex;align-items:stretch;gap:0;margin:0 0 22px;
+  border:1px solid var(--line);border-radius:5px;overflow:hidden;
+}
+.sf-step{
+  flex:1;padding:14px 13px;font-size:.78rem;line-height:1.7;
+  color:var(--ink-mid);border-right:1px solid var(--line);
+  background:var(--cream);
+}
+.sf-step:last-child{border-right:none;background:var(--amber-light)}
+.sf-step b{display:block;font-size:.68rem;letter-spacing:.09em;color:var(--teal);margin-bottom:6px}
+.sf-step:last-child b{color:var(--amber)}
+@media(max-width:700px){
+  .strat-flow{flex-direction:column}
+  .sf-step{border-right:none;border-bottom:1px solid var(--line)}
+}
+
+/* ---------- interactive map (signature) ---------- */
+.mapshell{
+  background:var(--white);border:1px solid var(--line);
+  border-radius:6px;padding:28px;margin:30px 0;
+}
+.maplayout{display:grid;grid-template-columns:1fr 1fr;gap:28px;align-items:start}
+@media(max-width:820px){.maplayout{grid-template-columns:1fr}}
+.mapstage{position:relative;width:100%;aspect-ratio:1;max-width:400px;margin:0 auto}
+#attachMap{width:100%;height:100%;display:block;cursor:crosshair;touch-action:none;border-radius:4px}
+#attachMap:focus-visible{outline:2px solid var(--teal);outline-offset:3px}
+.map-readout{padding-top:4px}
+.map-name{
+  font-family:var(--serif);font-weight:700;font-size:1.25rem;
+  color:var(--navy);margin-bottom:4px;line-height:1.5;
+}
+.map-coords{
+  font-size:.72rem;color:var(--ink-soft);letter-spacing:.05em;
+  margin-bottom:16px;font-variant-numeric:tabular-nums;
+}
+.map-desc{font-size:.87rem;line-height:1.95;color:var(--ink-mid);margin-bottom:18px}
+.meter{margin-bottom:15px}
+.meter-head{
+  display:flex;justify-content:space-between;align-items:baseline;
+  font-size:.75rem;margin-bottom:6px;
+}
+.meter-head span:first-child{font-weight:700;color:var(--navy)}
+.meter-head span:last-child{color:var(--ink-soft);font-variant-numeric:tabular-nums}
+.meter-track{height:6px;background:#E8E2D5;border-radius:3px;overflow:hidden}
+.meter-fill{height:100%;border-radius:3px;transition:width .18s ease}
+.mf-anx{background:var(--rust)}
+.mf-avo{background:var(--navy-soft)}
+.map-hint{
+  font-size:.75rem;color:var(--ink-soft);line-height:1.7;
+  padding:12px 14px;background:var(--cream);border-radius:4px;
+  border-left:2px solid var(--amber);
+}
+.map-presets{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:18px}
+.preset-btn{
+  font-family:var(--sans);font-size:.72rem;font-weight:500;
+  padding:6px 11px;border:1px solid var(--line);background:var(--cream);
+  color:var(--ink-mid);border-radius:3px;cursor:pointer;transition:all .18s;
+}
+.preset-btn:hover{background:var(--teal-light);color:var(--teal);border-color:#B8D6D2}
+.preset-btn:focus-visible{outline:2px solid var(--teal);outline-offset:2px}
+
+/* ---------- accordion ---------- */
+.acc{border:1px solid var(--line);border-radius:6px;overflow:hidden;margin:22px 0;background:var(--white)}
+.acc-item{border-bottom:1px solid var(--line)}
+.acc-item:last-child{border-bottom:none}
+.acc-head{
+  width:100%;text-align:left;background:var(--white);border:none;
+  padding:17px 20px;cursor:pointer;
+  display:flex;align-items:center;gap:13px;
+  font-family:var(--sans);font-size:.92rem;font-weight:700;
+  color:var(--navy);transition:background .18s;line-height:1.6;
+}
+.acc-head:hover{background:#FBF8F1}
+.acc-head:focus-visible{outline:2px solid var(--teal);outline-offset:-2px}
+.acc-chev{
+  margin-left:auto;flex-shrink:0;color:var(--teal);
+  transition:transform .28s;display:flex;
+}
+.acc-chev svg{width:16px;height:16px}
+.acc-item.open .acc-chev{transform:rotate(180deg)}
+.acc-ico{color:var(--amber);display:flex;flex-shrink:0}
+.acc-ico svg{width:18px;height:18px}
+.acc-body{max-height:0;overflow:hidden;transition:max-height .35s ease}
+.acc-inner{padding:4px 20px 22px 51px;font-size:.87rem;line-height:1.95;color:var(--ink-mid)}
+@media(max-width:600px){.acc-inner{padding-left:20px}}
+.acc-inner p{font-size:.87rem;margin-bottom:12px}
+.acc-inner p:last-child{margin-bottom:0}
+.obs-line{
+  display:flex;gap:10px;padding:10px 0;
+  border-bottom:1px dashed var(--line);align-items:flex-start;
+}
+.obs-line:last-of-type{border-bottom:none}
+.obs-tag{
+  flex-shrink:0;font-size:.68rem;font-weight:700;letter-spacing:.05em;
+  padding:2px 8px;border-radius:2px;margin-top:3px;min-width:74px;text-align:center;
+}
+.tag-anx{background:var(--rust-light);color:#7E3A2E}
+.tag-avo{background:#E5EAEF;color:#33475B}
+.tag-do{background:var(--teal-light);color:#155048}
+
+/* ---------- table ---------- */
+.tablewrap{overflow-x:auto;margin:24px 0;-webkit-overflow-scrolling:touch}
+table{
+  width:100%;border-collapse:collapse;
+  background:var(--white);font-size:.85rem;min-width:560px;
+}
+th{
+  background:var(--navy);color:var(--cream);
+  font-weight:700;text-align:left;padding:13px 16px;
+  font-size:.79rem;letter-spacing:.05em;
+}
+th:first-child{width:26%}
+td{padding:14px 16px;border-bottom:1px solid var(--line);color:var(--ink-mid);line-height:1.8;vertical-align:top}
+tr:last-child td{border-bottom:none}
+tbody tr:nth-child(even){background:#FCFAF6}
+.td-do{color:#155048}
+.td-dont{color:#7E3A2E}
+
+/* ---------- stability bars ---------- */
+.stat-list{margin:24px 0}
+.stat-row{
+  display:grid;grid-template-columns:1fr 130px 52px;
+  gap:14px;align-items:center;padding:13px 0;
+  border-bottom:1px solid var(--line);
+}
+.stat-row:last-child{border-bottom:none}
+.stat-label{font-size:.83rem;color:var(--ink-mid);line-height:1.6}
+.stat-label b{display:block;color:var(--navy);font-size:.86rem}
+.stat-track{height:8px;background:#E8E2D5;border-radius:4px;overflow:hidden}
+.stat-fill{height:100%;background:var(--teal);border-radius:4px;width:0;transition:width 1.1s cubic-bezier(.2,.7,.3,1)}
+.stat-val{
+  font-size:.83rem;font-weight:700;color:var(--navy);
+  text-align:right;font-variant-numeric:tabular-nums;
+}
+@media(max-width:620px){
+  .stat-row{grid-template-columns:1fr 48px;gap:8px}
+  .stat-track{grid-column:1/-1;order:3}
+}
+
+/* ---------- misuse blocks ---------- */
+.myth{
+  background:var(--white);border:1px solid var(--line);
+  border-left:3px solid var(--rust);border-radius:5px;
+  padding:22px 24px;margin:18px 0;
+}
+.myth-claim{
+  font-family:var(--serif);font-weight:600;font-size:.98rem;
+  color:var(--rust);margin-bottom:12px;line-height:1.65;
+  display:flex;gap:10px;align-items:flex-start;
+}
+.myth-claim svg{width:17px;height:17px;flex-shrink:0;margin-top:5px}
+.myth-fact{font-size:.86rem;line-height:1.95;color:var(--ink-mid)}
+.myth-fact:last-child{margin-bottom:0}
+
+.callout{
+  background:var(--amber-light);border:1px solid #E5CFA8;
+  border-radius:5px;padding:20px 22px;margin:24px 0;
+}
+.callout-title{
+  font-weight:700;font-size:.9rem;color:#8A5A20;margin-bottom:9px;
+  display:flex;align-items:center;gap:9px;
+}
+.callout-title svg{width:17px;height:17px;flex-shrink:0}
+.callout p{font-size:.86rem;color:#6E4A1C;margin-bottom:0;line-height:1.9}
+
+/* ---------- practice steps ---------- */
+.pstep{
+  display:flex;gap:18px;padding:20px 0;
+  border-bottom:1px solid var(--line);
+}
+.pstep:last-child{border-bottom:none}
+.pnum{
+  flex-shrink:0;width:34px;height:34px;border-radius:50%;
+  background:var(--teal);color:var(--white);
+  display:flex;align-items:center;justify-content:center;
+  font-family:var(--serif);font-weight:700;font-size:.88rem;
+}
+.pbody h4{margin:0 0 7px}
+.pbody p{font-size:.86rem;margin-bottom:0;line-height:1.9}
+.pbody .ex{
+  margin-top:10px;padding:11px 14px;background:var(--cream);
+  border-radius:4px;font-size:.81rem;color:var(--ink-mid);
+  border-left:2px solid var(--amber);line-height:1.8;
+}
+
+/* ---------- sources ---------- */
+#sources{background:var(--white)}
+.src-group{margin-bottom:30px}
+.src-group h4{
+  font-size:.74rem;letter-spacing:.11em;color:var(--teal);
+  margin:0 0 12px;padding-bottom:7px;border-bottom:1px solid var(--line);
+}
+.src{
+  padding:11px 0;border-bottom:1px dashed var(--line);
+  font-size:.82rem;line-height:1.8;color:var(--ink-mid);
+}
+.src:last-child{border-bottom:none}
+.src a{
+  color:var(--teal);text-decoration:none;
+  border-bottom:1px solid rgba(30,110,102,.35);
+  transition:all .18s;word-break:break-word;
+}
+.src a:hover{color:var(--rust);border-bottom-color:var(--rust)}
+.src a:focus-visible{outline:2px solid var(--teal);outline-offset:2px}
+.src-note{font-size:.75rem;color:var(--ink-soft);display:block;margin-top:3px}
+
+footer{
+  background:var(--navy);color:rgba(246,241,231,.55);
+  padding:44px 0;text-align:center;font-size:.8rem;
+}
+footer .fname{
+  font-family:var(--serif);color:var(--cream);
+  font-size:.94rem;margin-bottom:8px;
+}
+
+/* ---------- reveal ---------- */
+.rv{opacity:0;transform:translateY(18px);transition:opacity .65s ease,transform .65s ease}
+.rv.in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){
+  *{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+  .rv{opacity:1;transform:none}
+}
+</style>
+</head>
+<body>
+
+<div id="progressTrack"><div id="progressBar"></div></div>
+
+<nav id="topnav">
+  <div class="nav-inner">
+    <div class="nav-mark">
+      <svg viewBox="0 0 24 24" fill="none" stroke="#1E6E66" stroke-width="1.7" width="17" height="17"><circle cx="12" cy="12" r="3.2"/><circle cx="12" cy="12" r="9"/></svg>
+      愛着スタイル
+    </div>
+    <div class="nav-scroll" id="navScroll">
+      <button class="nav-btn" onclick="goSection('s1')">現場の問い</button>
+      <button class="nav-btn" onclick="goSection('s2')">仕組み</button>
+      <button class="nav-btn" onclick="goSection('s3')">個人差の起源</button>
+      <button class="nav-btn" onclick="goSection('s4')">二次元の地図</button>
+      <button class="nav-btn" onclick="goSection('s5')">職場で起きること</button>
+      <button class="nav-btn" onclick="goSection('s6')">支援者側の愛着</button>
+      <button class="nav-btn" onclick="goSection('s7')">変わるのか</button>
+      <button class="nav-btn" onclick="goSection('s8')">限界と誤用</button>
+      <button class="nav-btn" onclick="goSection('s9')">明日からの実践</button>
+      <button class="nav-btn" onclick="goSection('sources')">出典</button>
+    </div>
+  </div>
+</nav>
+
+<!-- ============ HERO ============ -->
+<header id="hero">
+  <div class="wrap hero-inner">
+    <span class="hero-tag">実践リファレンス</span>
+    <h1>「その人が何型か」ではなく<br><span class="accent">何が起きると安心が崩れるか</span></h1>
+    <p class="hero-sub">
+      愛着スタイルは、人が不安なときに「誰かに近づくか、離れるか」をどう学習してきたかの記録です。性格の分類でも、診断でもありません。この資料は、その仕組みを省略せずに解説したうえで、支援員が実際に使える範囲と、使ってはいけない範囲を線引きします。
+    </p>
+    <div class="hero-note">
+      <strong>この資料の立場</strong>　愛着理論は支援現場で最も安易にラベリングに使われてきた概念のひとつです。研究者自身が繰り返し警告を出しています。ここでは有用性と同じ分量で、限界と誤用を扱います。
+    </div>
+  </div>
+</header>
+
+<!-- ============ S1 ============ -->
+<section id="s1">
+  <div class="wrap">
+    <div class="rv">
+      <div class="eyebrow">現場の問い</div>
+      <h2>報告が来ない。でも、来すぎることもある。</h2>
+      <p class="lead">
+        就労移行支援の現場では、こんな場面が繰り返し起こります。どれも「本人のやる気」や「社会性の不足」で説明されがちですが、別の説明の仕方があります。
+      </p>
+    </div>
+
+    <div class="grid2 rv">
+      <div class="card card-rust">
+        <div class="card-title">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#9C4A3C" stroke-width="1.7"><path d="M12 9v4M12 17h.01"/><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/></svg>
+          相談が来ないまま崩れる
+        </div>
+        <p>実習中に困っていたのに、誰にも言わないまま欠勤が始まる。後で聞くと「言うほどのことじゃないと思った」。</p>
+      </div>
+      <div class="card card-rust">
+        <div class="card-title">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#9C4A3C" stroke-width="1.7"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+          確認が止まらない
+        </div>
+        <p>同じ内容の確認が一日に何度も来る。返信が少し遅れると「見捨てられた」と受け取られている感触がある。</p>
+      </div>
+      <div class="card card-rust">
+        <div class="card-title">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#9C4A3C" stroke-width="1.7"><path d="M3 6h18M3 12h18M3 18h12"/></svg>
+          フィードバックで関係が切れる
+        </div>
+        <p>作業手順の小さな訂正を伝えただけで、翌日から態度が変わる。あるいは通所が途絶える。</p>
+      </div>
+      <div class="card card-rust">
+        <div class="card-title">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#9C4A3C" stroke-width="1.7"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.7 21a2 2 0 0 1-3.4 0"/></svg>
+          担当が替わると振り出しに戻る
+        </div>
+        <p>半年かけて築いた関係が、担当交代の一週間で消える。新しい担当には最初から話してもらえない。</p>
+      </div>
+    </div>
+
+    <div class="rv">
+      <h3>これらに共通する構造</h3>
+      <p>
+        いずれも「<strong>困ったときに人に近づくかどうか</strong>」という一点に関わっています。人は不安を感じたとき、誰かに助けを求めるか、自分で処理するかを選びます。この選び方は、生まれつきの性格というより、<strong>過去に助けを求めたときに何が返ってきたか</strong>の積み重ねから形成された方略です。
+      </p>
+      <p>
+        愛着理論は、この方略がどう学習され、どう作動するかを説明する枠組みです。以下、その仕組みを段階的に見ていきます。
+      </p>
+    </div>
+
+    <div class="legend rv">
+      <div class="legend-title">この資料で使う確度バッジ</div>
+      <div class="legend-item">
+        <span class="badge b-high"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M20 6 9 17l-5-5"/></svg>確度：高</span>
+        <span>複数のメタ分析・大規模研究で一貫して支持されている</span>
+      </div>
+      <div class="legend-item">
+        <span class="badge b-mid"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M12 8v5M12 17h.01"/></svg>確度：中</span>
+        <span>相関的な知見は積み上がっているが、効果量は小〜中で、個人の予測には使えない</span>
+      </div>
+      <div class="legend-item">
+        <span class="badge b-low"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><circle cx="12" cy="12" r="9"/><path d="M9.1 9a3 3 0 0 1 5.8 1c0 2-3 3-3 3"/><path d="M12 17h.01"/></svg>確度：低／論争中</span>
+        <span>研究者間で見解が割れている、あるいは反証が出ている</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ S2 ============ -->
+<section id="s2">
+  <div class="wrap">
+    <div class="rv">
+      <div class="eyebrow">仕組み — 装置としての愛着</div>
+      <h2>愛着は「感情」ではなく、作動する装置</h2>
+      <p class="lead">
+        日本語の「愛着」という訳語は、情愛や好意を連想させます。これは誤解のもとです。原語の attachment が指しているのは、<strong>危険を感じたときに特定の相手への近さを回復しようとする、生得的な行動制御システム</strong>です。好き嫌いとは独立に作動します。
+      </p>
+      <div class="badge-row">
+        <span class="badge b-high"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M20 6 9 17l-5-5"/></svg>確度：高</span>
+        <span style="font-size:.78rem;color:var(--ink-soft)">システムの存在と基本的作動は、種を超えて観察される</span>
+      </div>
+    </div>
+
+    <div class="rv">
+      <h3>装置の作動サイクル</h3>
+      <p>この装置は、温度調節器（サーモスタット）に似た仕組みで動きます。「安心の水準」を監視し、下がると作動し、回復すると停止します。</p>
+    </div>
+
+    <div class="sysdiagram rv">
+      <div class="sys-row">
+        <div class="sys-node">
+          <div class="n-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 9v4M12 17h.01"/><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/></svg></div>
+          <div class="n-label">1. 脅威の検知</div>
+          <div class="n-desc">失敗、叱責、体調不良、環境の変化、孤立</div>
+        </div>
+        <div class="sys-arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 12h14M13 6l6 6-6 6"/></svg></div>
+        <div class="sys-node">
+          <div class="n-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/></svg></div>
+          <div class="n-label">2. 接近の動機が起動</div>
+          <div class="n-desc">特定の相手に近づきたくなる。相手は選べない（誰でもよいわけではない）</div>
+        </div>
+        <div class="sys-arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 12h14M13 6l6 6-6 6"/></svg></div>
+        <div class="sys-node">
+          <div class="n-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 12h4l3 8 4-16 3 8h4"/></svg></div>
+          <div class="n-label">3. 応答の評価</div>
+          <div class="n-desc">相手は応じたか。応じ方は予測できたか</div>
+        </div>
+      </div>
+      <div class="sys-row" style="margin-top:18px">
+        <div class="sys-node" style="border-color:#B8D6D2;background:var(--teal-light)">
+          <div class="n-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 22s8-4.5 8-11V5l-8-3-8 3v6c0 6.5 8 11 8 11z"/></svg></div>
+          <div class="n-label">4a. 安心が回復</div>
+          <div class="n-desc">装置が停止し、探索（仕事・学習・対人交流）が再開できる</div>
+        </div>
+        <div class="sys-node" style="border-color:#E3C3BC;background:var(--rust-light)">
+          <div class="n-icon" style="color:var(--rust)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 2v20M2 12h20" transform="rotate(45 12 12)"/></svg></div>
+          <div class="n-label">4b. 安心が回復しない</div>
+          <div class="n-desc">装置が作動し続ける。探索に使える資源が残らない</div>
+        </div>
+      </div>
+      <div class="sys-caption">
+        装置が停止しないかぎり、人は探索できない。<br>
+        <strong style="color:var(--navy)">就労支援における「探索」とは、新しい作業を覚える・実習に出る・面接に行くことそのもの。</strong>
+      </div>
+    </div>
+
+    <div class="card card-teal rv">
+      <div class="card-title">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#1E6E66" stroke-width="1.7"><path d="M3 21v-4a4 4 0 0 1 4-4h10a4 4 0 0 1 4 4v4"/><path d="M12 3v10"/><path d="M8 7l4-4 4 4"/></svg>
+        二つの機能：安全基地と安全な避難所
+      </div>
+      <p>
+        愛着対象は二つの働きをします。ひとつは<strong>安全な避難所</strong>――不安なときに戻って落ち着ける場所。もうひとつは<strong>安全基地</strong>――そこから離れて外の世界を試すための拠点です。
+      </p>
+      <p>
+        この二つは対立しません。むしろ<strong>避難所が確保されているからこそ、基地として機能する</strong>という順序があります。「甘やかすと自立しない」という直観は、この順序を逆に捉えています。研究上は、戻れる場所が確実にある人ほど、遠くまで探索します。
+      </p>
+      <p style="margin-bottom:0">
+        就労移行支援の文脈に置き換えると――<strong>「うまくいかなかったときにここに戻ってこられる」という確信がある人ほど、実習や面接という不確実な場に出ていける</strong>、ということになります。
+      </p>
+    </div>
+
+    <div class="rv">
+      <h3>装置が向く相手は、限られている</h3>
+      <p>
+        重要な特徴として、この装置は<strong>誰にでも向くわけではありません</strong>。特定の少数の相手（愛着対象）に対してのみ作動します。乳児期は養育者、成人期には配偶者・パートナー・親しい友人などが典型です。
+      </p>
+      <p>
+        支援関係は、その境界上にあります。長期にわたる定期的な接触、困難時の支え、という条件が揃うため、<strong>支援者が部分的に愛着対象の機能を担うことがあります</strong>。これは避けるべき逸脱ではなく、構造上起こりうる現象です。ただし後述するとおり、これは支援終了時の設計に直結する問題を生みます。
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ S3 ============ -->
+<section id="s3">
+  <div class="wrap">
+    <div class="rv">
+      <div class="eyebrow">個人差の起源 — ここが核心</div>
+      <h2>方略は「応答の予測可能性」から学習される</h2>
+      <p class="lead">
+        同じ装置を持っているのに、なぜ人によって使い方が違うのか。ここが愛着理論の中核であり、最も省略されやすい部分です。<strong>鍵になるのは、愛の量ではなく、応答の予測可能性です。</strong>
+      </p>
+      <div class="badge-row">
+        <span class="badge b-mid"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M12 8v5M12 17h.01"/></svg>確度：中</span>
+        <span style="font-size:.78rem;color:var(--ink-soft)">養育者の応答性と愛着安定性の関連は確認されているが、関連の強さは中程度にとどまり、他の要因も関与する</span>
+      </div>
+    </div>
+
+    <div class="rv">
+      <p>
+        助けを求めたとき、次の三つのどれが起きるかによって、その人にとって最も効率的な方略が変わります。装置は学習し、最適化します。<strong>どの方略も、それが形成された環境では合理的だった</strong>という点が決定的に重要です。欠陥ではなく、適応の結果です。
+      </p>
+    </div>
+
+    <div class="rv">
+      <div class="strat-tabs">
+        <button class="strat-tab on" onclick="showStrat(0,this)">安定した応答が返る</button>
+        <button class="strat-tab" onclick="showStrat(1,this)">応答が読めない</button>
+        <button class="strat-tab" onclick="showStrat(2,this)">応答が返らない</button>
+      </div>
+      <div class="strat-body">
+
+        <div class="strat-panel on">
+          <div class="strat-flow">
+            <div class="sf-step"><b>入力</b>助けを求める</div>
+            <div class="sf-step"><b>環境</b>おおむね応じてもらえる。応じられない時も理由がわかる</div>
+            <div class="sf-step"><b>学習</b>シグナルは効く。等身大に出せばよい</div>
+            <div class="sf-step"><b>成立する方略</b>必要なときに必要なだけ求める。応答がなくても関係の終わりとは解釈しない</div>
+          </div>
+          <h4>この方略が働いている人の見え方</h4>
+          <p>困ったときに比較的早い段階で相談が来る。断られても関係が揺らがない。フィードバックを人格への評価と切り離して受け取れる。</p>
+          <div class="callout">
+            <div class="callout-title">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 8v5M12 16h.01"/></svg>
+              誤解しやすい点
+            </div>
+            <p>「安定型＝問題がない人」ではありません。これは対人関係における方略の話であり、症状の重さ、能力、就労可能性とは別次元です。安定した愛着方略を持つ人が重いうつ病を抱えることも、その逆もあります。</p>
+          </div>
+        </div>
+
+        <div class="strat-panel">
+          <div class="strat-flow">
+            <div class="sf-step"><b>入力</b>助けを求める</div>
+            <div class="sf-step"><b>環境</b>応じてもらえる時と、もらえない時がある。基準がわからない</div>
+            <div class="sf-step"><b>学習</b>シグナルは弱いと届かない。強めて、途切れさせない方が確率が上がる</div>
+            <div class="sf-step"><b>成立する方略</b>過活性化（シグナルを増幅し、相手の状態を常時監視する）</div>
+          </div>
+          <h4>過活性化方略の内部で起きていること</h4>
+          <p>
+            気まぐれな応答は、心理学的には<strong>「時々当たる」条件</strong>にあたります。この条件下では行動は消えにくくなり、むしろ強められます。求め続けることが、この環境における最適解になるわけです。
+          </p>
+          <p>
+            結果として、注意資源が「相手が自分をどう思っているか」の監視に大量に配分されます。関係の小さな変化（返信の遅れ、口調、視線）が拡大して検知されます。感情は下げるのではなく、<strong>維持することに機能があります</strong>――収まってしまえば、助けは来ないかもしれないからです。
+          </p>
+          <h4>支援場面での現れ方</h4>
+          <ul>
+            <li>確認や連絡の頻度が高い。応答がないと不安が急速に高まる</li>
+            <li>担当者の態度の微細な変化に敏感で、しばしば否定的に解釈される</li>
+            <li>訂正やフィードバックが「関係の危機」として体験されやすい</li>
+            <li>自分の困難を強めに表現することがある（誇張ではなく、届かせるための方略）</li>
+          </ul>
+        </div>
+
+        <div class="strat-panel">
+          <div class="strat-flow">
+            <div class="sf-step"><b>入力</b>助けを求める</div>
+            <div class="sf-step"><b>環境</b>一貫して応じられない。求めること自体が否定的に扱われる</div>
+            <div class="sf-step"><b>学習</b>シグナルはコストになる。出さない方が損失が小さい</div>
+            <div class="sf-step"><b>成立する方略</b>不活性化（シグナルを抑制し、自力で処理する）</div>
+          </div>
+          <h4>不活性化方略の内部で起きていること</h4>
+          <p>
+            ここが最も誤解される部分です。<strong>この方略は「困っていない」ことを意味しません。</strong>装置は作動していますが、その出力が抑制されています。求めても無駄、あるいは求めると事態が悪化する環境では、抑制が合理的な適応でした。
+          </p>
+          <p>
+            注意は関係から逸らされ、課題や作業に向けられます。感情に関する記憶へのアクセスも制限されます。本人が「別に平気です」と言うとき、それは嘘とは限らず、自分の状態への接近自体が抑制されている場合があります。
+          </p>
+          <h4>支援場面での現れ方</h4>
+          <ul>
+            <li>相談が来ない。問題が表面化した時点で、すでにかなり進行している</li>
+            <li>面談で「大丈夫です」「特にありません」が続く</li>
+            <li>踏み込んだ質問や共感的な応答が、侵入として体験されることがある</li>
+            <li>体調不良や欠勤という形で、言語化されないまま現れることがある</li>
+          </ul>
+          <div class="callout">
+            <div class="callout-title">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 8v5M12 16h.01"/></svg>
+              支援上の落とし穴
+            </div>
+            <p>回避的な方略は、支援者から見ると「手がかからない利用者」に見えます。結果として支援資源の配分が後回しになり、限界まで表面化しないという二次的な問題が起きます。手がかからないことは、必要がないことの証拠にはなりません。</p>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <div class="rv">
+      <h3>学習された予測が、次の場面に持ち越される</h3>
+      <p>
+        この学習の産物を、愛着理論では<strong>内的作業モデル（internal working model）</strong>と呼びます。専門用語ですが、中身は難しくありません。<strong>「助けを求めたら、どうなるか」についての、更新可能な予測モデル</strong>です。
+      </p>
+      <p>
+        重要なのは、これが<strong>意識的な信念ではなく、多くは自動的に作動する予期</strong>だという点です。本人が「相談していいんだと頭ではわかっている」と言いながら、実際には相談できない、という状態はここから生じます。<strong>本人の理解不足や意志の問題ではありません。</strong>説明して納得してもらえば変わる、という性質のものではないということです。
+      </p>
+      <p>
+        そしてこのモデルは<strong>新しい経験によって更新されます</strong>。ただし更新には反復が要ります。一度の良い応答では書き換わらず、<strong>予測可能な応答が繰り返されること</strong>が条件になります。支援の設計に直結する含意です。
+      </p>
+    </div>
+
+    <div class="card card-rust rv">
+      <div class="card-title" style="color:var(--rust)">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#9C4A3C" stroke-width="1.7"><path d="M12 9v4M12 17h.01"/><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/></svg>
+        第四の状況：解決できない条件
+      </div>
+      <p>
+        上の三つは、いずれも一貫した方略が成立する状況です。しかし、<strong>安心を求める相手が同時に恐怖の源でもある</strong>場合、方略そのものが成立しません。近づくことも離れることも解にならないためです。
+      </p>
+      <p>
+        乳幼児研究ではこれを<strong>無秩序型（disorganized）</strong>と呼び、成人の自己報告尺度では「恐れ・回避型（fearful-avoidant）」として近い領域が測定されます。ただし<strong>この二つは別の測定法による別の概念であり、単純に同一視できません。</strong>
+      </p>
+      <p style="margin-bottom:0">
+        後述のとおり、<strong>無秩序型の分類は虐待の存在を証明するものではなく、支援員がこの判断を行うことは想定されていません。</strong>この点はセクション「限界と誤用」で詳述します。
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ S4 : SIGNATURE ============ -->
+<section id="s4">
+  <div class="wrap-wide">
+    <div class="wrap" style="padding-left:0;padding-right:0">
+      <div class="rv">
+        <div class="eyebrow">二次元の地図</div>
+        <h2>4つの「型」は、地図上の目印にすぎない</h2>
+        <p class="lead">
+          成人の愛着は、二つの連続量の組み合わせとして測定されます。「型」はこの平面上の便宜的な呼び名であり、<strong>人が4つの種類に分かれているという意味ではありません。</strong>
+        </p>
+        <div class="badge-row">
+          <span class="badge b-high"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M20 6 9 17l-5-5"/></svg>確度：高</span>
+          <span style="font-size:.78rem;color:var(--ink-soft)">分類か連続量かを検証する統計手法（タクソメトリック分析）は、乳児・成人いずれでも連続量を支持している</span>
+        </div>
+        <p>
+          下の地図を動かしてください。点をどこに置いても説明文が連続的に変化し、<strong>「型が切り替わる境目」は存在しません</strong>。これが研究の実態です。
+        </p>
+      </div>
+    </div>
+
+    <div class="mapshell rv">
+      <div class="maplayout">
+        <div>
+          <div class="mapstage">
+            <svg id="attachMap" viewBox="0 0 400 400" role="application" aria-label="愛着の二次元地図。矢印キーで点を移動できます" tabindex="0">
+              <defs>
+                <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
+                  <path d="M40 0 L0 0 0 40" fill="none" stroke="#E8E2D5" stroke-width="1"/>
+                </pattern>
+              </defs>
+              <rect x="0" y="0" width="400" height="400" fill="#FBF9F4"/>
+              <rect x="0" y="0" width="400" height="400" fill="url(#grid)"/>
+
+              <rect x="0" y="200" width="200" height="200" fill="#1E6E66" opacity="0.05"/>
+              <rect x="200" y="200" width="200" height="200" fill="#2C4356" opacity="0.05"/>
+              <rect x="0" y="0" width="200" height="200" fill="#9C4A3C" opacity="0.05"/>
+              <rect x="200" y="0" width="200" height="200" fill="#9C4A3C" opacity="0.09"/>
+
+              <line x1="200" y1="0" x2="200" y2="400" stroke="#C9C0AE" stroke-width="1.2"/>
+              <line x1="0" y1="200" x2="400" y2="200" stroke="#C9C0AE" stroke-width="1.2"/>
+
+              <text x="100" y="192" text-anchor="middle" font-size="13" fill="#8A8171" font-family="Noto Serif JP,serif">とらわれ</text>
+              <text x="300" y="192" text-anchor="middle" font-size="13" fill="#8A8171" font-family="Noto Serif JP,serif">恐れ・回避</text>
+              <text x="100" y="222" text-anchor="middle" font-size="13" fill="#8A8171" font-family="Noto Serif JP,serif">安定</text>
+              <text x="300" y="222" text-anchor="middle" font-size="13" fill="#8A8171" font-family="Noto Serif JP,serif">拒絶・回避</text>
+
+              <text x="200" y="392" text-anchor="middle" font-size="11" fill="#6E7E8C" font-family="Noto Sans JP,sans-serif">親密性の回避　→　高い</text>
+              <text x="-200" y="14" text-anchor="middle" font-size="11" fill="#6E7E8C" transform="rotate(-90)" font-family="Noto Sans JP,sans-serif">見捨てられ不安　→　高い</text>
+
+              <circle id="mapDot" cx="100" cy="300" r="11" fill="#B97D33" stroke="#FFFFFF" stroke-width="3"/>
+              <circle id="mapHalo" cx="100" cy="300" r="21" fill="none" stroke="#B97D33" stroke-width="1.2" opacity="0.45"/>
+            </svg>
+          </div>
+        </div>
+
+        <div class="map-readout">
+          <div class="map-presets">
+            <button class="preset-btn" onclick="setMap(20,20)">低不安・低回避</button>
+            <button class="preset-btn" onclick="setMap(80,25)">高不安・低回避</button>
+            <button class="preset-btn" onclick="setMap(25,80)">低不安・高回避</button>
+            <button class="preset-btn" onclick="setMap(78,78)">高不安・高回避</button>
+            <button class="preset-btn" onclick="setMap(52,48)">平均あたり</button>
+          </div>
+
+          <div class="map-name" id="mapName">安定寄りの領域</div>
+          <div class="map-coords" id="mapCoords">見捨てられ不安 20 ／ 親密性回避 20</div>
+
+          <div class="meter">
+            <div class="meter-head"><span>見捨てられ不安</span><span id="anxVal">20</span></div>
+            <div class="meter-track"><div class="meter-fill mf-anx" id="anxFill" style="width:20%"></div></div>
+          </div>
+          <div class="meter">
+            <div class="meter-head"><span>親密性の回避</span><span id="avoVal">20</span></div>
+            <div class="meter-track"><div class="meter-fill mf-avo" id="avoFill" style="width:20%"></div></div>
+          </div>
+
+          <div class="map-desc" id="mapDesc"></div>
+
+          <div class="map-hint">
+            点を動かしても、説明は少しずつしか変わりません。<strong>境目がないこと</strong>が、この図の要点です。「この人は◯◯型」という記述は、連続量を無理に切ったラベルにすぎません。
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="wrap" style="padding-left:0;padding-right:0">
+      <div class="rv">
+        <h3>二つの軸が意味するもの</h3>
+        <div class="grid2">
+          <div class="card card-rust" style="margin:0">
+            <div class="card-title" style="color:var(--rust)">見捨てられ不安</div>
+            <p style="margin-bottom:0">関係が失われることへの警戒の強さ。高いほど、相手の反応の監視に注意が向き、応答の遅れや曖昧さが否定的に解釈されやすくなります。前節の<strong>過活性化方略</strong>に対応します。</p>
+          </div>
+          <div class="card" style="margin:0;border-left:3px solid var(--navy-soft)">
+            <div class="card-title" style="color:var(--navy-soft)">親密性の回避</div>
+            <p style="margin-bottom:0">近づかれることへの居心地の悪さ、自己開示や依存への抵抗。高いほど、助けを求めるコストを高く見積もります。前節の<strong>不活性化方略</strong>に対応します。</p>
+          </div>
+        </div>
+        <p>
+          この二軸は独立です。両方低い（安心して人に頼れる）、片方だけ高い、両方高い（人を求めながら同時に恐れる）――いずれもありえます。
+        </p>
+        <div class="callout">
+          <div class="callout-title">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 8v5M12 16h.01"/></svg>
+            この地図は「相手ごと」に変わる
+          </div>
+          <p>愛着の測定は、対象を指定するかどうかで結果が変わります。同じ人が、母親に対しては高不安、パートナーに対しては低不安、職場の上司に対しては高回避、ということが普通に起こります。「その人の型」という単一の値は、厳密には存在しません。支援者が観察できるのは、あくまで<strong>「支援者との関係における」現れ方</strong>です。</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ S5 ============ -->
+<section id="s5">
+  <div class="wrap">
+    <div class="rv">
+      <div class="eyebrow">職場で起きること</div>
+      <h2>働く場面は、愛着システムを起動させる</h2>
+      <p class="lead">
+        職場は評価される場であり、失敗が可視化される場であり、序列がある場です。これらはいずれも脅威として検知されやすく、愛着システムを起動させます。組織行動研究では、この観点からの研究が近年急速に増えています。
+      </p>
+      <div class="badge-row">
+        <span class="badge b-mid"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M12 8v5M12 17h.01"/></svg>確度：中</span>
+        <span style="font-size:.78rem;color:var(--ink-soft)">愛着傾向と職場アウトカムの相関は一貫して報告されるが、効果量は小〜中。結果には異質性がある</span>
+      </div>
+      <p>
+        以下は場面ごとの整理です。<strong>各項目は「こういう傾向がある」という群レベルの記述であり、目の前の個人がそうであるという予測ではありません。</strong>観察の手がかりとして使い、判定には使わないでください。
+      </p>
+    </div>
+
+    <div class="acc rv">
+      <div class="acc-item">
+        <button class="acc-head" onclick="toggleAcc(this)">
+          <span class="acc-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></span>
+          援助要請（相談が来るか、来ないか）
+          <span class="acc-chev"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m6 9 6 6 6-6"/></svg></span>
+        </button>
+        <div class="acc-body"><div class="acc-inner">
+          <p>就労支援において最も直接的に影響する領域です。「困ったら相談してください」という指示は、相談のコストが低いと感じられる人にしか届きません。</p>
+          <div class="obs-line"><span class="obs-tag tag-anx">不安が高い</span><span>相談は来るが、内容より「つながり続けること」が目的になっている場合がある。同じ相談が反復される。解決策を出しても不安が下がらない。</span></div>
+          <div class="obs-line"><span class="obs-tag tag-avo">回避が高い</span><span>相談が来ない。来たときには既に選択肢が狭まっている。「自分で何とかします」が繰り返される。</span></div>
+          <div class="obs-line"><span class="obs-tag tag-do">実務的対応</span><span>相談を「本人の判断で起こす行動」にせず、<strong>定時の枠として構造化する</strong>（例：毎週水曜10分の面談を固定）。回避が高い人には要請コストが下がり、不安が高い人には予測可能性が生まれます。</span></div>
+        </div></div>
+      </div>
+
+      <div class="acc-item">
+        <button class="acc-head" onclick="toggleAcc(this)">
+          <span class="acc-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></svg></span>
+          フィードバックの受け取り方
+          <span class="acc-chev"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m6 9 6 6 6-6"/></svg></span>
+        </button>
+        <div class="acc-body"><div class="acc-inner">
+          <p>訂正や指摘は、内容としては作業手順の話でも、受け取る側では<strong>関係の状態についての情報</strong>として処理されることがあります。</p>
+          <div class="obs-line"><span class="obs-tag tag-anx">不安が高い</span><span>指摘を「見捨てられる兆候」として受け取る。過剰な謝罪、自己否定的な反応、あるいは関係修復のための行動（過剰な努力）が続く。</span></div>
+          <div class="obs-line"><span class="obs-tag tag-avo">回避が高い</span><span>表面上は淡々と受け取るが、その後の距離が広がる。反論せず、しかし行動も変わらない、という形になることがある。</span></div>
+          <div class="obs-line"><span class="obs-tag tag-do">実務的対応</span><span><strong>フィードバックの前に関係の継続を明示する</strong>。「来週も同じ時間に会います」を先に言ってから内容に入る。順序を変えるだけで受け取り方が変わる場合があります。また、指摘は行動レベルに限定し、人物評価の語彙（意識、姿勢、やる気）を避けます。</span></div>
+        </div></div>
+      </div>
+
+      <div class="acc-item">
+        <button class="acc-head" onclick="toggleAcc(this)">
+          <span class="acc-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/></svg></span>
+          上司・指導担当との関係
+          <span class="acc-chev"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m6 9 6 6 6-6"/></svg></span>
+        </button>
+        <div class="acc-body"><div class="acc-inner">
+          <p>上司は、権限を持ち、評価を下し、必要なときに保護を提供しうる立場にあります。この構造は愛着対象の条件と部分的に重なります。組織研究では、部下の愛着傾向と上司‐部下関係の質の関連が繰り返し報告されています。</p>
+          <div class="obs-line"><span class="obs-tag tag-anx">不安が高い</span><span>上司の反応への注意が強く、承認を求める行動が増える。他の部下との比較に敏感になる。</span></div>
+          <div class="obs-line"><span class="obs-tag tag-avo">回避が高い</span><span>指示は受けるが関係は最小限にとどめる。裁量のある業務では機能するが、報連相を要する業務で問題が顕在化しやすい。</span></div>
+          <div class="obs-line"><span class="obs-tag tag-do">実務的対応</span><span>企業側への環境調整を依頼する際、「性格の問題」ではなく<strong>手続きの設計として提案する</strong>。例：「口頭指示のあとに文面で確認を送っていただく」「週次の定例確認を設ける」。これは本人の内面に触れずに実行できます。</span></div>
+        </div></div>
+      </div>
+
+      <div class="acc-item">
+        <button class="acc-head" onclick="toggleAcc(this)">
+          <span class="acc-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg></span>
+          実習・面接という「探索」
+          <span class="acc-chev"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m6 9 6 6 6-6"/></svg></span>
+        </button>
+        <div class="acc-body"><div class="acc-inner">
+          <p>実習や面接は、まさに安全基地から離れて未知の環境を試す行為です。愛着理論の枠組みでは、<strong>探索の質は、戻る場所の確実性に依存します</strong>。</p>
+          <div class="obs-line"><span class="obs-tag tag-do">設計上の含意</span><span>実習前に「実習中も週◯回連絡する」「うまくいかなかった場合はいつでも戻れる」を<strong>具体的な手続きとして提示する</strong>。抽象的な励ましより、戻り先の明示のほうが探索を支えます。</span></div>
+          <div class="obs-line"><span class="obs-tag tag-do">設計上の含意</span><span>実習「後」の振り返り枠を事前に確定しておく。振り返りがあることが分かっている状態で出るのと、出たきりになるのとでは、体験の質が変わります。</span></div>
+          <div class="obs-line"><span class="obs-tag tag-anx">留意</span><span>連絡頻度を上げることが常に良いわけではありません。不安が高い場合、頻度より<strong>予測可能性</strong>（決まった曜日・時間）が効きます。不規則な連絡は、かえって監視の対象を増やします。</span></div>
+        </div></div>
+      </div>
+
+      <div class="acc-item">
+        <button class="acc-head" onclick="toggleAcc(this)">
+          <span class="acc-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M12 22s8-4.5 8-11V5l-8-3-8 3v6c0 6.5 8 11 8 11z"/></svg></span>
+          担当交代・支援終了
+          <span class="acc-chev"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m6 9 6 6 6-6"/></svg></span>
+        </button>
+        <div class="acc-body"><div class="acc-inner">
+          <p>支援者が部分的に愛着対象の機能を担っている場合、担当交代や支援終了は<strong>愛着対象の喪失として体験されうる出来事</strong>になります。これは支援の副作用ではなく、支援が機能した結果として起こります。</p>
+          <div class="obs-line"><span class="obs-tag tag-do">実務的対応</span><span>交代・終了は<strong>可能なかぎり予告し、期間をかけて移行する</strong>。突然の交代は、それまでの支援効果を損なう可能性があります。</span></div>
+          <div class="obs-line"><span class="obs-tag tag-do">実務的対応</span><span>特定の担当者への集中を避け、<strong>複数名が関わる構造</strong>を初期から作る。一人の支援者に依存する設計は、その人がいなくなった時点で崩れます。</span></div>
+          <div class="obs-line"><span class="obs-tag tag-do">実務的対応</span><span>就職後の定着支援は、この観点から見ると「安全基地を職場外に残す仕組み」として機能します。定着支援の意味を、この枠組みでチーム内で共有しておくと運用が変わります。</span></div>
+        </div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ S6 ============ -->
+<section id="s6">
+  <div class="wrap">
+    <div class="rv">
+      <div class="eyebrow">支援者側の愛着</div>
+      <h2>支援関係は、双方向に作動する</h2>
+      <p class="lead">
+        愛着スタイルの話は、通常「利用者の特徴」として語られます。しかしこれは片手落ちです。<strong>支援者にも愛着方略があり、それが支援関係の質に影響します。</strong>
+      </p>
+      <div class="badge-row">
+        <span class="badge b-mid"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M12 8v5M12 17h.01"/></svg>確度：中</span>
+        <span style="font-size:.78rem;color:var(--ink-soft)">心理療法研究では、クライエントの愛着不安・回避と作業同盟の弱さの関連がメタ分析で示されている</span>
+      </div>
+    </div>
+
+    <div class="rv">
+      <h3>研究が示していること</h3>
+      <p>
+        心理療法研究の蓄積は、就労支援にもある程度外挿できます。複数のメタ分析が、<strong>愛着不安・愛着回避が高いほど、援助者との作業同盟（目標と手段についての合意と情緒的絆）が弱くなる</strong>ことを報告しています。また、愛着不安は治療転帰の悪さと関連する一方、愛着回避は転帰との関連が明確でない、という結果も出ています。
+      </p>
+      <p>
+        この知見の実務的な含意は明快です。<strong>関係を築くのが難しい人ほど、関係の構築に意図的な設計が必要になる</strong>。放置すれば同盟は弱いままです。一方で、これは「同盟が弱いのは本人の特性のせい」という説明にはなりません。同盟は二者間の産物です。
+      </p>
+    </div>
+
+    <div class="card card-navy rv">
+      <h3 style="margin-bottom:14px">支援者自身に起こりうること</h3>
+      <p>
+        支援者の愛着方略は、次のような形で現れることがあります。自己点検の材料としてください。<strong>これは欠点の指摘ではなく、誰にでも作動する装置の話です。</strong>
+      </p>
+      <ul style="margin-bottom:0">
+        <li><strong>不安が高い方向に振れているとき</strong>――利用者に頼られることで自分の役割が確認される感覚が生じる。結果として、本人が自力でできることまで引き受けてしまう。支援終了が近づくと不安になる。</li>
+        <li><strong>回避が高い方向に振れているとき</strong>――感情的な話題から手続き的な話題へ素早く移行する。「まず制度の話をしましょう」が、本人の情緒的訴えを回避する機能を果たすことがある。</li>
+        <li><strong>相互作用として</strong>――回避的な利用者に対して支援者の不安が高まり、接触を増やそうとする。それが利用者側の回避をさらに強める。この悪循環は、双方が善意で動いていても成立します。</li>
+      </ul>
+    </div>
+
+    <div class="callout rv">
+      <div class="callout-title">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 8v5M12 16h.01"/></svg>
+        自己分析には限界がある
+      </div>
+      <p>自分の愛着傾向を自己観察で正確に把握できるとは限りません。特に回避的な方略は、その定義上、自分の状態への接近を制限します。「自分は安定している」という自己評価が、そのまま妥当とは言えません。だからこそ、この領域はスーパービジョンやケース検討など<strong>他者の目が入る仕組み</strong>で扱われるべきものです。</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ S7 ============ -->
+<section id="s7">
+  <div class="wrap">
+    <div class="rv">
+      <div class="eyebrow">変わるのか</div>
+      <h2>「幼少期で決まる」は、データと合わない</h2>
+      <p class="lead">
+        愛着理論の一般向け解説で最も広まっている誤解が、「幼少期の愛着で人生が決まる」という決定論です。実際の縦断データは、これを支持していません。
+      </p>
+      <div class="badge-row">
+        <span class="badge b-high"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M20 6 9 17l-5-5"/></svg>確度：高</span>
+        <span style="font-size:.78rem;color:var(--ink-soft)">複数のメタ分析が、安定性は中程度であり決定的ではないと示している</span>
+      </div>
+    </div>
+
+    <div class="rv">
+      <h3>安定性の実際の大きさ</h3>
+      <p>
+        縦断研究のメタ分析が報告する相関係数は、おおよそ以下の範囲です。相関係数は −1〜+1 の値をとり、<strong>1に近いほど「以前の状態から予測できる」</strong>ことを意味します。
+      </p>
+    </div>
+
+    <div class="card rv" style="padding-top:14px">
+      <div class="stat-list" id="statList">
+        <div class="stat-row">
+          <div class="stat-label"><b>乳児期〜成人期の安定性</b>Fraley（2002）メタ分析。時期により .32〜.67 と幅がある</div>
+          <div class="stat-track"><div class="stat-fill" data-w="39"></div></div>
+          <div class="stat-val">.32–.67</div>
+        </div>
+        <div class="stat-row">
+          <div class="stat-label"><b>0〜18歳の安定性</b>Pinquart ら（2013）メタ分析。全体で中程度</div>
+          <div class="stat-track"><div class="stat-fill" data-w="39"></div></div>
+          <div class="stat-val">約 .39</div>
+        </div>
+        <div class="stat-row">
+          <div class="stat-label"><b>幼児期内の安定性</b>Opie ら（2021）。測定法を厳密に揃えると、より低い値になる</div>
+          <div class="stat-track"><div class="stat-fill" data-w="28"></div></div>
+          <div class="stat-val">約 .28</div>
+        </div>
+      </div>
+      <p style="font-size:.83rem;color:var(--ink-soft);margin:16px 0 0;line-height:1.85">
+        参考：相関 .30 前後は、心理学では「中程度」と呼ばれる水準です。個人の将来を予測するには到底足りません。<strong>集団の傾向としては意味があるが、目の前の一人については何も断定できない</strong>――これが正確な解釈です。
+      </p>
+    </div>
+
+    <div class="rv">
+      <h3>変化を生む三つの経路</h3>
+      <div class="grid3">
+        <div class="card card-teal" style="margin:0">
+          <div class="card-title" style="font-size:.94rem">関係ごとに違う</div>
+          <p style="font-size:.84rem;margin-bottom:0">愛着は相手ごとに測定でき、同一人物でも相手によって値が異なります。新しい関係で新しいパターンが成立しうるということです。</p>
+        </div>
+        <div class="card card-teal" style="margin:0">
+          <div class="card-title" style="font-size:.94rem">状態として動く</div>
+          <p style="font-size:.84rem;margin-bottom:0">実験的に「支えられた記憶」を想起させると、一時的に安心の水準が上がることがメタ分析で確認されています（セキュリティ・プライミング）。愛着は固定した特性だけではありません。</p>
+        </div>
+        <div class="card card-teal" style="margin:0">
+          <div class="card-title" style="font-size:.94rem">経験によって変わる</div>
+          <p style="font-size:.84rem;margin-bottom:0">重大な人生上の出来事、支持的な関係、心理療法などに伴い、愛着の測定値が変化することが報告されています。</p>
+        </div>
+      </div>
+      <div class="badge-row" style="margin-top:6px">
+        <span class="badge b-mid"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M12 8v5M12 17h.01"/></svg>確度：中</span>
+        <span style="font-size:.78rem;color:var(--ink-soft)">プライミング効果は実験室での短期的効果が中心。実生活での持続性については研究が不足している</span>
+      </div>
+    </div>
+
+    <div class="card card-amber rv">
+      <div class="card-title">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#B97D33" stroke-width="1.7"><path d="M12 2v4M12 18v4M4.9 4.9l2.8 2.8M16.3 16.3l2.8 2.8M2 12h4M18 12h4M4.9 19.1l2.8-2.8M16.3 7.7l2.8-2.8"/></svg>
+        就労支援にとっての含意
+      </div>
+      <p>
+        変化しうるということは、<strong>支援期間中に接する支援者との関係が、それ自体で介入になりうる</strong>ことを意味します。これは大きな可能性です。
+      </p>
+      <p style="margin-bottom:0">
+        ただし過大評価は禁物です。効果量は中程度、期間は限られ、支援者は一人ではありません。<strong>「私との関係で変わってもらう」という設計は、支援終了時に崩れるリスクを内包します。</strong>目指すべきは、特定の支援者への依存ではなく、本人の周囲に複数の安全基地が残る状態です。
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ S8 ============ -->
+<section id="s8">
+  <div class="wrap">
+    <div class="rv">
+      <div class="eyebrow">限界と誤用 — 必読</div>
+      <h2>研究者自身が、繰り返し警告している</h2>
+      <p class="lead">
+        愛着理論は、児童保護や司法の現場で誤用されてきた歴史があります。その結果、主要な研究者たちが共同で複数の合意声明を発表し、実務での使い方に明確な制限を設けるよう求めています。以下は、支援員が知っておくべき論点です。
+      </p>
+    </div>
+
+    <div class="myth rv">
+      <div class="myth-claim">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="m15 9-6 6M9 9l6 6"/></svg>
+        誤用1：「愛着スタイルが不安定だから愛着障害だ」
+      </div>
+      <p class="myth-fact">
+        <strong>愛着スタイルと愛着障害は、別の概念です。</strong>愛着スタイルは誰もが持つ個人差の記述であり、診断ではありません。
+      </p>
+      <p class="myth-fact">
+        一方、診断名としての愛着障害――<strong>反応性アタッチメント症（RAD）</strong>と<strong>脱抑制型対人交流症（DSED）</strong>――は、DSM-5-TR および ICD-11 に定義された疾患です。<strong>重度のネグレクト、養育の剥奪、養育者の反復的な交代といった極端な養育環境が診断の必須要件</strong>であり、幼少期に発症するものとされます。DSM-5 では、重度のネグレクトを受けた子どもにおいても RAD の発生は 10% 未満と記載されています。
+      </p>
+      <p class="myth-fact" style="margin-bottom:0">
+        「対人関係が苦手」「甘え方が下手」といった特徴は、この診断基準を満たしません。<strong>成人に対してこれらの診断が付されることも、標準的な運用ではありません。</strong>
+      </p>
+      <div class="badge-row" style="margin:14px 0 0">
+        <span class="badge b-high"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M20 6 9 17l-5-5"/></svg>確度：高（診断基準の記載事項）</span>
+      </div>
+    </div>
+
+    <div class="myth rv">
+      <div class="myth-claim">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="m15 9-6 6M9 9l6 6"/></svg>
+        誤用2：「行動を見れば愛着スタイルがわかる」
+      </div>
+      <p class="myth-fact">
+        測定法によって、まったく違うものが測られています。発達心理学で用いられる<strong>成人愛着面接（AAI）</strong>と、心理学の質問紙による<strong>自己報告式の愛着スタイル尺度</strong>の関連を調べたメタ分析では、相関は <strong>r = .09</strong> にとどまりました。統計的にはほぼ無関係な水準です。
+      </p>
+      <p class="myth-fact" style="margin-bottom:0">
+        つまり<strong>「愛着スタイル」と呼ばれているものは一つではありません</strong>。訓練を受けた評価者による面接法と、本人の自己申告は、別の側面を捉えています。支援員による日常的な行動観察は、そのどちらでもありません。<strong>観察から愛着スタイルを判定することは、方法論的に成立しません。</strong>
+      </p>
+      <div class="badge-row" style="margin:14px 0 0">
+        <span class="badge b-high"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M20 6 9 17l-5-5"/></svg>確度：高</span>
+      </div>
+    </div>
+
+    <div class="myth rv">
+      <div class="myth-claim">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="m15 9-6 6M9 9l6 6"/></svg>
+        誤用3：「無秩序型は、虐待があった証拠」
+      </div>
+      <p class="myth-fact">
+        2017年、主要な愛着研究者たちが連名で合意声明を発表し、この解釈を明確に否定しました。声明は、次の四つの前提がいずれも<strong>誤りであり誤解を招く</strong>と述べています。
+      </p>
+      <ul style="font-size:.86rem;margin:0 0 14px">
+        <li>愛着測定が個人についての決定的な評価に使える</li>
+        <li>無秩序型が虐待を確実に示す</li>
+        <li>無秩序型が病理の強力な予測因子である</li>
+        <li>無秩序型が固定的で変化しない特性である</li>
+      </ul>
+      <p class="myth-fact" style="margin-bottom:0">
+        声明は、無秩序型の分類は<strong>虐待のスクリーニングとして十分な感度・特異度を持たない</strong>と指摘しています。また 2022年の合意声明は、愛着の評価は<strong>「支援的な介入の方向づけ」には適するが、個人に関する決定の根拠としては現時点で適さない</strong>としています。
+      </p>
+      <div class="badge-row" style="margin:14px 0 0">
+        <span class="badge b-high"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M20 6 9 17l-5-5"/></svg>確度：高（研究者合意声明）</span>
+      </div>
+    </div>
+
+    <div class="myth rv">
+      <div class="myth-claim">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="m15 9-6 6M9 9l6 6"/></svg>
+        誤用4：「愛着理論は普遍的な人間の法則だ」
+      </div>
+      <p class="myth-fact">
+        文化人類学・文化心理学からの批判があります。2018年に PNAS に掲載された論文は、愛着理論が<strong>欧米中産階級の育児観を前提としており、世界の多数を占める他の育児慣行を考慮していない</strong>と論じました。同論文は、現地の文化を理解しないまま西洋型の育児を推奨する大規模介入は倫理的に問題があるとまで述べています。
+      </p>
+      <p class="myth-fact">
+        測定手法にも同様の問題があります。ストレンジ・シチュエーション法の国際比較メタ分析（8か国・32標本・約2,000ケース）では、全体では安定型 65%、回避型 21%、抵抗型 14% でしたが、<strong>日本では抵抗型の比率が相対的に高い</strong>ことが知られています。これは日本の子どもが不安定だという意味ではなく、<strong>母子分離の経験頻度が異なる文化に、分離場面を用いた測定法を適用したことによる</strong>と解釈されています。
+      </p>
+      <p class="myth-fact" style="margin-bottom:0">
+        なお同じメタ分析は、<strong>文化間の差より文化内の差のほうが大きい</strong>ことも示しています。「日本人は◯◯型が多い」という語り方は、この点で誤解を招きます。
+      </p>
+      <div class="badge-row" style="margin:14px 0 0">
+        <span class="badge b-low"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><circle cx="12" cy="12" r="9"/><path d="M9.1 9a3 3 0 0 1 5.8 1c0 2-3 3-3 3"/><path d="M12 17h.01"/></svg>確度：低／論争中</span>
+        <span style="font-size:.78rem;color:var(--ink-soft)">普遍性をめぐる論争は継続中。反論も複数発表されている</span>
+      </div>
+    </div>
+
+    <div class="myth rv">
+      <div class="myth-claim">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="m15 9-6 6M9 9l6 6"/></svg>
+        誤用5：「原因は親の育て方にある」
+      </div>
+      <p class="myth-fact">
+        愛着理論は、その歴史のなかで<strong>母親非難（mother blaming）を生みやすい構造</strong>を持ってきました。実務上、これは二重の害をもたらします。第一に養育者への不当な帰責、第二に<strong>「原因は過去にあるので現在は変えられない」という支援の停止</strong>です。
+      </p>
+      <p class="myth-fact">
+        方法論的にも、養育と子どもの特性の関連は因果関係を確定できません。気質や遺伝的要因が、子どもの行動と養育者の応答の両方に影響している可能性が常に残ります。
+      </p>
+      <p class="myth-fact" style="margin-bottom:0">
+        <strong>支援員が生育歴の因果を推論する必要は、実務上まったくありません。</strong>必要なのは「今この関係で何が起きているか」であり、「なぜそうなったか」ではありません。
+      </p>
+    </div>
+
+    <div class="card card-navy rv">
+      <h3 style="margin-bottom:14px">まとめ：この概念でできないこと</h3>
+      <ul style="margin-bottom:0">
+        <li>目の前の人の愛着スタイルを<strong>判定する</strong>こと</li>
+        <li>生育歴や養育の質を<strong>推測する</strong>こと</li>
+        <li>将来の行動や就労可能性を<strong>予測する</strong>こと</li>
+        <li>支援方針を<strong>これ単独で決める</strong>こと</li>
+        <li>本人や関係者に<strong>「あなたは◯◯型です」と伝える</strong>こと</li>
+      </ul>
+    </div>
+
+    <div class="card card-teal rv">
+      <div class="card-title">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#1E6E66" stroke-width="1.7"><path d="M20 6 9 17l-5-5"/></svg>
+        では、何のために使うのか
+      </div>
+      <p style="margin-bottom:0">
+        <strong>支援者側の行動を設計するための仮説として使います。</strong>「相談が来ないのは意欲がないからだ」という説明を、「相談のコストが高い可能性がある」という説明に置き換える。それによって、面談の構造を変える、連絡の予測可能性を上げる、といった<strong>環境側の操作</strong>が可能になります。使用範囲をここに限定すれば、この概念は誤用されずに機能します。
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ S9 ============ -->
+<section id="s9">
+  <div class="wrap">
+    <div class="rv">
+      <div class="eyebrow">明日からの実践</div>
+      <h2>本人を変えるのではなく、環境の予測可能性を上げる</h2>
+      <p class="lead">
+        以下は、愛着の見立てを一切行わずに実行できる操作です。相手の内面を推測する必要がないため、誤用のリスクがありません。
+      </p>
+    </div>
+
+    <div class="card rv" style="padding:10px 28px">
+      <div class="pstep">
+        <div class="pnum">1</div>
+        <div class="pbody">
+          <h4>接触を「本人の判断」から「構造」に移す</h4>
+          <p>「何かあったら言ってください」は、援助要請のコストを本人に負わせる設計です。定時・定曜日の短い枠を固定すると、要請の判断そのものが不要になります。</p>
+          <div class="ex">例：「毎週水曜の11時から10分、状況確認の時間を取ります。話すことがない週も、その旨だけ聞かせてください」</div>
+        </div>
+      </div>
+      <div class="pstep">
+        <div class="pnum">2</div>
+        <div class="pbody">
+          <h4>不在と再開を、必ず予告する</h4>
+          <p>応答が途切れる期間があるとき、事前に長さと再開時期を伝えます。予測可能な不在は、予測不能な不在とはまったく別の体験になります。</p>
+          <div class="ex">例：「来週は研修で不在です。金曜に戻り、その日のうちに連絡します。急ぎの件は◯◯が対応します」</div>
+        </div>
+      </div>
+      <div class="pstep">
+        <div class="pnum">3</div>
+        <div class="pbody">
+          <h4>指摘の前に、関係の継続を明示する</h4>
+          <p>フィードバックが「関係の終わりの兆候」として処理されることを防ぎます。順序を変えるだけで、内容は変えません。</p>
+          <div class="ex">例：「来週も同じ時間に会います。そのうえで、今日の作業でひとつ調整したい点があります」</div>
+        </div>
+      </div>
+      <div class="pstep">
+        <div class="pnum">4</div>
+        <div class="pbody">
+          <h4>指摘を行動レベルに限定する</h4>
+          <p>人物評価の語彙（意欲、姿勢、社会性、コミュニケーション能力）を避け、観察可能な行動と具体的な代替行動に置き換えます。</p>
+          <div class="ex">避ける：「もう少し積極性を持ってほしい」<br>置き換え：「作業が終わったら、次の指示を待たずに◯◯さんに報告してください」</div>
+        </div>
+      </div>
+      <div class="pstep">
+        <div class="pnum">5</div>
+        <div class="pbody">
+          <h4>担当を一人に集中させない</h4>
+          <p>初期から複数名が関わる構造を作ります。担当交代や支援終了で崩れない設計であり、同時に支援者側の負荷分散にもなります。</p>
+          <div class="ex">例：主担当のほかに副担当を明示し、月1回は副担当が面談を担当する</div>
+        </div>
+      </div>
+      <div class="pstep">
+        <div class="pnum">6</div>
+        <div class="pbody">
+          <h4>「戻れる場所」を手続きとして提示する</h4>
+          <p>実習・就職といった探索の場面では、抽象的な励ましより、戻り先の具体性が効きます。</p>
+          <div class="ex">例：「実習中も水曜に連絡します。続けるのが難しいと感じたら、その日を待たずに連絡してください。中断しても支援は続きます」</div>
+        </div>
+      </div>
+      <div class="pstep">
+        <div class="pnum">7</div>
+        <div class="pbody">
+          <h4>チーム内で言語を統一する</h4>
+          <p>「愛着に問題がある」といった記述をケース記録に残さないこと。代わりに、観察された事実と試みた環境調整を記録します。</p>
+          <div class="ex">避ける：「回避型のため相談が来ない」<br>置き換える：「本人からの相談は月1回程度。定時面談を週1回設定したところ、3週目から作業上の困りごとの報告があった」</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="rv">
+      <h3>役割の境界</h3>
+      <p>この線引きは、支援の質と本人の安全の両方を守るためのものです。</p>
+    </div>
+
+    <div class="tablewrap rv">
+      <table>
+        <thead>
+          <tr><th>領域</th><th>支援員ができること</th><th>専門職に委ねること</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><b>見立て</b></td>
+            <td class="td-do">「相談の頻度が少ない」「訂正の後に距離が開く」など、観察された行動を記述する</td>
+            <td class="td-dont">愛着スタイルの判定、愛着障害の診断、生育歴に由来する因果の推論</td>
+          </tr>
+          <tr>
+            <td><b>生育歴</b></td>
+            <td class="td-do">本人が自発的に語った内容を受け止め、必要な範囲で記録する</td>
+            <td class="td-dont">生育歴やトラウマ体験を目的的に聴取・探索すること。処理を促すこと</td>
+          </tr>
+          <tr>
+            <td><b>介入</b></td>
+            <td class="td-do">面談の構造化、連絡の予測可能性、フィードバックの伝え方、環境調整、企業への配慮依頼</td>
+            <td class="td-dont">愛着に焦点を当てた心理療法、トラウマ処理、パーソナリティ水準への介入</td>
+          </tr>
+          <tr>
+            <td><b>本人への説明</b></td>
+            <td class="td-do">「困ったときの相談のしやすさには個人差がある」という一般的な説明</td>
+            <td class="td-dont">「あなたは◯◯型です」という個人への当てはめ。心理検査結果の解釈</td>
+          </tr>
+          <tr>
+            <td><b>つなぐ判断</b></td>
+            <td class="td-do">対人関係の困難が就労を継続的に妨げている場合、専門職への相談を提案する</td>
+            <td class="td-dont">専門職の関与が必要かどうかを、支援員が単独で最終判断すること</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="callout rv">
+      <div class="callout-title">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 8v5M12 16h.01"/></svg>
+        最後に確認したいこと
+      </div>
+      <p>この資料を読んだあと、利用者を見て「この人は◯◯型かもしれない」と考えたなら、それは<strong>この資料の意図した使われ方ではありません</strong>。正しい使い方は、「相談が来ないという事実に対して、意欲以外の説明が立てられるか。だとすれば面談の構造をどう変えられるか」と考えることです。<strong>視線を本人の内面ではなく、支援の設計に向けてください。</strong></p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ SOURCES ============ -->
+<section id="sources">
+  <div class="wrap">
+    <div class="rv">
+      <div class="eyebrow">出典</div>
+      <h2>参照した資料</h2>
+      <p style="font-size:.86rem">
+        以下はすべてリンク先で内容を確認できます。有料論文については、抄録が閲覧可能なページを示しています。
+      </p>
+    </div>
+
+    <div class="src-group rv">
+      <h4>研究者による合意声明（誤用への警告）</h4>
+      <div class="src">
+        Granqvist, P., Sroufe, L. A., Dozier, M., et al. (2017). Disorganized attachment in infancy: a review of the phenomenon and its implications for clinicians and policy-makers. <i>Attachment &amp; Human Development, 19</i>(6), 534–558.<br>
+        <a href="https://www.tandfonline.com/doi/full/10.1080/14616734.2017.1354040" target="_blank" rel="noopener">tandfonline.com（全文公開）</a>
+        <span class="src-note">無秩序型に関する四つの誤解を明示的に否定した合意声明</span>
+      </div>
+      <div class="src">
+        Forslund, T., Granqvist, P., van IJzendoorn, M. H., et al. (2022). Attachment goes to court: child protection and custody issues. <i>Attachment &amp; Human Development, 24</i>(1), 1–52.<br>
+        <a href="https://www.tandfonline.com/doi/full/10.1080/14616734.2020.1840762" target="_blank" rel="noopener">tandfonline.com（全文公開）</a>
+        <span class="src-note">愛着評価の使用範囲を「支援的介入の方向づけ」に限定すべきとした合意声明</span>
+      </div>
+    </div>
+
+    <div class="src-group rv">
+      <h4>測定法の乖離・分類の妥当性</h4>
+      <div class="src">
+        Roisman, G. I., Holland, A., Fortuna, K., Fraley, R. C., Clausell, E., &amp; Clarke, A. (2007). The Adult Attachment Interview and self-reports of attachment style: An empirical rapprochement. <i>Journal of Personality and Social Psychology, 92</i>(4), 678–697.<br>
+        <a href="https://pubmed.ncbi.nlm.nih.gov/17469952/" target="_blank" rel="noopener">PubMed</a>　/　<a href="https://www.web-research-design.net/PDF/RHFFC&amp;C2007.pdf" target="_blank" rel="noopener">著者公開PDF</a>
+        <span class="src-note">AAIと自己報告尺度の相関 r = .09 を報告</span>
+      </div>
+      <div class="src">
+        Fraley, R. C., Hudson, N. W., Heffernan, M. E., &amp; Segal, N. (2015). Are adult attachment styles categorical or dimensional? A taxometric analysis of general and relationship-specific attachment orientations. <i>Journal of Personality and Social Psychology, 109</i>(2), 354–368.<br>
+        <a href="https://www.nathanwhudson.com/vita/pdf/Fraley%20et%20al.,%202015.pdf" target="_blank" rel="noopener">著者公開PDF</a>
+        <span class="src-note">愛着は連続量であり、カテゴリではないことを示した</span>
+      </div>
+      <div class="src">
+        Fraley, R. C., &amp; Spieker, S. J. (2003). Are infant attachment patterns continuously or categorically distributed? A taxometric analysis of strange situation behavior. <i>Developmental Psychology, 39</i>(3), 387–404.<br>
+        <a href="https://pubmed.ncbi.nlm.nih.gov/12760508/" target="_blank" rel="noopener">PubMed</a>
+        <span class="src-note">乳児期についても同様に連続量であることを示した</span>
+      </div>
+    </div>
+
+    <div class="src-group rv">
+      <h4>安定性と変化</h4>
+      <div class="src">
+        Fraley, R. C. (2002). Attachment stability from infancy to adulthood: Meta-analysis and dynamic modeling of developmental mechanisms. <i>Personality and Social Psychology Review, 6</i>(2), 123–151.<br>
+        <a href="https://journals.sagepub.com/doi/10.1207/S15327957PSPR0602_03" target="_blank" rel="noopener">SAGE Journals</a>
+      </div>
+      <div class="src">
+        Opie, J. E., McIntosh, J. E., Esler, T. B., et al. (2021). Early childhood attachment stability and change: a meta-analysis. <i>Attachment &amp; Human Development, 23</i>(6), 897–930.<br>
+        <a href="https://pubmed.ncbi.nlm.nih.gov/32772822/" target="_blank" rel="noopener">PubMed</a>
+        <span class="src-note">測定法を厳密に揃えると、従来報告より低い安定性を示した</span>
+      </div>
+      <div class="src">
+        Gillath, O., Karantzas, G. C., Romano, D., &amp; Karantzas, K. M. (2022). Attachment Security Priming: A Meta-Analysis. <i>Personality and Social Psychology Review, 26</i>(3), 183–241.<br>
+        <a href="https://pubmed.ncbi.nlm.nih.gov/35209765/" target="_blank" rel="noopener">PubMed</a>
+        <span class="src-note">愛着安定性が状態として一時的に変動しうることを示した</span>
+      </div>
+    </div>
+
+    <div class="src-group rv">
+      <h4>職場・支援関係における愛着</h4>
+      <div class="src">
+        Yip, J., Ehrhardt, K., Black, H., &amp; Walker, D. O. (2018). Attachment theory at work: A review and directions for future research. <i>Journal of Organizational Behavior, 39</i>(2), 185–198.<br>
+        <a href="https://onlinelibrary.wiley.com/doi/abs/10.1002/job.2204" target="_blank" rel="noopener">Wiley Online Library</a>
+      </div>
+      <div class="src">
+        Bernecker, S. L., Levy, K. N., &amp; Ellison, W. D. (2014). A meta-analysis of the relation between patient adult attachment style and the working alliance. <i>Psychotherapy Research, 24</i>(1), 12–24.<br>
+        <a href="https://pubmed.ncbi.nlm.nih.gov/23885860/" target="_blank" rel="noopener">PubMed</a>
+        <span class="src-note">愛着不安・回避と作業同盟の弱さの関連を示したメタ分析</span>
+      </div>
+      <div class="src">
+        Levy, K. N., Ellison, W. D., Scott, L. N., &amp; Bernecker, S. L. (2011). Attachment style. <i>Journal of Clinical Psychology, 67</i>(2), 193–203.<br>
+        <a href="https://pubmed.ncbi.nlm.nih.gov/21108315/" target="_blank" rel="noopener">PubMed</a>
+        <span class="src-note">愛着不安が転帰の悪さと関連する一方、回避は転帰と無関連であることを報告</span>
+      </div>
+    </div>
+
+    <div class="src-group rv">
+      <h4>文化的限界</h4>
+      <div class="src">
+        Keller, H. (2018). Universality claim of attachment theory: Children's socioemotional development across cultures. <i>PNAS, 115</i>(45), 11414–11419.<br>
+        <a href="https://www.pnas.org/doi/10.1073/pnas.1720325115" target="_blank" rel="noopener">PNAS</a>　/　<a href="https://pubmed.ncbi.nlm.nih.gov/30397121/" target="_blank" rel="noopener">PubMed</a>
+      </div>
+      <div class="src">
+        van IJzendoorn, M. H., &amp; Kroonenberg, P. M. (1988). Cross-cultural patterns of attachment: A meta-analysis of the strange situation. <i>Child Development, 59</i>(1), 147–156.<br>
+        <a href="https://scholarlypublications.universiteitleiden.nl/handle/1887/11634" target="_blank" rel="noopener">ライデン大学リポジトリ（著者所属機関）</a>
+        <span class="src-note">8か国32標本の比較。文化内変動が文化間変動を上回ることを示した</span>
+      </div>
+    </div>
+
+    <div class="src-group rv">
+      <h4>診断基準</h4>
+      <div class="src">
+        American Psychiatric Association (2022). <i>Diagnostic and Statistical Manual of Mental Disorders, Fifth Edition, Text Revision (DSM-5-TR)</i>. 日本語版：日本精神神経学会 監修『DSM-5-TR 精神疾患の診断・統計マニュアル』医学書院, 2023.<br>
+        <a href="https://www.psychiatry.org/psychiatrists/practice/dsm" target="_blank" rel="noopener">American Psychiatric Association</a>
+        <span class="src-note">反応性アタッチメント症・脱抑制型対人交流症の診断基準および有病率の記載</span>
+      </div>
+      <div class="src">
+        World Health Organization. <i>ICD-11 for Mortality and Morbidity Statistics</i>. 6B44 反応性アタッチメント症 / 6B45 脱抑制型対人交流症<br>
+        <a href="https://icd.who.int/browse11/l-m/en" target="_blank" rel="noopener">ICD-11 ブラウザ（WHO 公式）</a>
+      </div>
+    </div>
+
+    <div class="card card-rust rv" style="margin-top:34px">
+      <div class="card-title" style="color:var(--rust);font-size:.95rem">この資料の限界について</div>
+      <p style="font-size:.85rem;margin-bottom:0">
+        本資料は非臨床職の支援スタッフを対象とした概説であり、原典の内容を要約・再構成したものです。個々の研究の方法論的な詳細、効果量の信頼区間、追試状況などは省略されています。実務上重要な判断を行う際は、上記の一次資料に直接あたるか、身近な専門職にご相談ください。また、愛着研究は現在も議論が続いている領域であり、記載内容は作成時点のものです。
+      </p>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="fname">岡村雄一郎</div>
+    <div>愛着スタイル 実践リファレンス</div>
+  </div>
+</footer>
+
+<script>
+/* ---------- nav ---------- */
+function goSection(id){
+  var el=document.getElementById(id);
+  if(!el)return;
+  var y=el.getBoundingClientRect().top+window.pageYOffset-64;
+  window.scrollTo({top:y,behavior:'smooth'});
+}
+
+var sectionIds=['s1','s2','s3','s4','s5','s6','s7','s8','s9','sources'];
+var navBtns=document.querySelectorAll('.nav-btn');
+
+function onScroll(){
+  var doc=document.documentElement;
+  var total=doc.scrollHeight-doc.clientHeight;
+  var pct=total>0?(window.pageYOffset/total)*100:0;
+  document.getElementById('progressBar').style.width=pct+'%';
+
+  var current=-1;
+  for(var i=0;i<sectionIds.length;i++){
+    var el=document.getElementById(sectionIds[i]);
+    if(el && el.getBoundingClientRect().top<=140) current=i;
+  }
+  navBtns.forEach(function(b,idx){
+    b.classList.toggle('active',idx===current);
+  });
+  if(current>=0){
+    var active=navBtns[current];
+    var box=document.getElementById('navScroll');
+    if(active && box){
+      var aLeft=active.offsetLeft, aRight=aLeft+active.offsetWidth;
+      if(aLeft<box.scrollLeft || aRight>box.scrollLeft+box.clientWidth){
+        box.scrollTo({left:aLeft-24,behavior:'smooth'});
+      }
+    }
+  }
+}
+window.addEventListener('scroll',onScroll,{passive:true});
+onScroll();
+
+/* ---------- reveal ---------- */
+var io=new IntersectionObserver(function(entries){
+  entries.forEach(function(e){
+    if(e.isIntersecting){
+      e.target.classList.add('in');
+      if(e.target.id==='statList'||e.target.querySelector('#statList')){ runStats(); }
+      io.unobserve(e.target);
+    }
+  });
+},{threshold:0.08,rootMargin:'0px 0px -40px 0px'});
+document.querySelectorAll('.rv').forEach(function(el){io.observe(el)});
+
+var statsDone=false;
+function runStats(){
+  if(statsDone)return; statsDone=true;
+  document.querySelectorAll('.stat-fill').forEach(function(f){
+    setTimeout(function(){ f.style.width=f.getAttribute('data-w')+'%'; },140);
+  });
+}
+var sl=document.getElementById('statList');
+if(sl){
+  var io2=new IntersectionObserver(function(es){
+    es.forEach(function(e){ if(e.isIntersecting){ runStats(); io2.unobserve(e.target); } });
+  },{threshold:0.25});
+  io2.observe(sl);
+}
+
+/* ---------- strategy tabs ---------- */
+function showStrat(i,btn){
+  var tabs=document.querySelectorAll('.strat-tab');
+  var panels=document.querySelectorAll('.strat-panel');
+  tabs.forEach(function(t){t.classList.remove('on')});
+  panels.forEach(function(p){p.classList.remove('on')});
+  btn.classList.add('on');
+  if(panels[i]) panels[i].classList.add('on');
+}
+
+/* ---------- accordion ---------- */
+function toggleAcc(btn){
+  var item=btn.parentElement;
+  var body=item.querySelector('.acc-body');
+  var open=item.classList.contains('open');
+  if(open){
+    body.style.maxHeight='0px';
+    item.classList.remove('open');
+  }else{
+    item.classList.add('open');
+    body.style.maxHeight=body.scrollHeight+'px';
+  }
+}
+window.addEventListener('resize',function(){
+  document.querySelectorAll('.acc-item.open .acc-body').forEach(function(b){
+    b.style.maxHeight=b.scrollHeight+'px';
+  });
+});
+
+/* ---------- interactive attachment map ---------- */
+var mapSvg=document.getElementById('attachMap');
+var mapDot=document.getElementById('mapDot');
+var mapHalo=document.getElementById('mapHalo');
+var stateAnx=20, stateAvo=20;
+
+function band(v){
+  if(v<25)return 0;
+  if(v<45)return 1;
+  if(v<58)return 2;
+  if(v<78)return 3;
+  return 4;
+}
+
+var anxText=[
+  '関係が失われる心配はほとんど背景に退いています。応答が遅れても、関係そのものが揺らいだとは受け取りにくい状態です。',
+  '相手の反応は気になるものの、確認せずに待つことができます。返信の遅れを否定的に解釈することは多くありません。',
+  '相手の反応への注意は平均的な水準です。状況次第で気になったり、気にならなかったりします。',
+  '相手の反応への注意が高めに配分されています。応答の遅れや口調の変化が、関係の状態についての情報として読み取られやすくなります。',
+  '関係が失われることへの警戒が強く働いています。応答の遅れ、曖昧な返答、他者との比較などが、拡大して検知されます。落ち着くまでに時間がかかり、確認を重ねることで安心を回復しようとします。'
+];
+var avoText=[
+  '助けを求めることのコストが低く見積もられています。困ったときに人に頼るという選択肢が、自然に浮かびます。',
+  '概ね人に頼ることができますが、場面によっては自分で処理しようとします。',
+  '頼ることへの抵抗は平均的です。相手や状況によって変わります。',
+  '助けを求めることのコストが高く見積もられています。まず自力で処理しようとし、相談は選択肢の後方に置かれます。',
+  '援助要請が強く抑制されています。困難があっても言語化されにくく、「大丈夫です」という応答が続きます。踏み込まれることが侵入として体験されることもあります。'
+];
+
+function regionLabel(a,v){
+  var A=a>=50, V=v>=50;
+  var da=Math.abs(a-50), dv=Math.abs(v-50);
+  var edge=(da<12&&dv<12);
+  if(edge) return '中間の領域（どの目印にも属さない）';
+  if(!A&&!V) return '「安定」と呼ばれる領域の付近';
+  if(A&&!V)  return '「とらわれ」と呼ばれる領域の付近';
+  if(!A&&V)  return '「拒絶・回避」と呼ばれる領域の付近';
+  return '「恐れ・回避」と呼ばれる領域の付近';
+}
+
+function combineNote(a,v){
+  if(a>=62&&v>=62){
+    return '<br><br><strong>両方が高い場合</strong>――人を求める動機と、近づくことへの警戒が同時に働きます。接近と回避が交互に現れ、支援者からは「態度が一貫しない」ように見えることがあります。しかし本人の内部では、どちらも同じ状況への反応です。';
+  }
+  if(a<32&&v<32){
+    return '<br><br>この領域は「問題がない」という意味ではありません。愛着方略と、症状の重さ・就労可能性は別の次元です。';
+  }
+  return '';
+}
+
+function renderMap(){
+  var a=Math.round(stateAnx), v=Math.round(stateAvo);
+  document.getElementById('anxVal').textContent=a;
+  document.getElementById('avoVal').textContent=v;
+  document.getElementById('anxFill').style.width=a+'%';
+  document.getElementById('avoFill').style.width=v+'%';
+  document.getElementById('mapCoords').textContent='見捨てられ不安 '+a+' ／ 親密性回避 '+v;
+  document.getElementById('mapName').textContent=regionLabel(a,v);
+  document.getElementById('mapDesc').innerHTML=
+    '<strong>不安の側：</strong>'+anxText[band(a)]+
+    '<br><br><strong>回避の側：</strong>'+avoText[band(v)]+
+    combineNote(a,v);
+  var cx=v/100*400, cy=400-(a/100*400);
+  mapDot.setAttribute('cx',cx); mapDot.setAttribute('cy',cy);
+  mapHalo.setAttribute('cx',cx); mapHalo.setAttribute('cy',cy);
+}
+
+function setMap(a,v){
+  stateAnx=Math.max(0,Math.min(100,a));
+  stateAvo=Math.max(0,Math.min(100,v));
+  renderMap();
+}
+
+function pointFromEvent(e){
+  var r=mapSvg.getBoundingClientRect();
+  var clientX = e.touches ? e.touches[0].clientX : e.clientX;
+  var clientY = e.touches ? e.touches[0].clientY : e.clientY;
+  var x=(clientX-r.left)/r.width*100;
+  var y=(clientY-r.top)/r.height*100;
+  setMap(100-y, x);
+}
+
+var dragging=false;
+mapSvg.addEventListener('pointerdown',function(e){
+  dragging=true;
+  mapSvg.setPointerCapture(e.pointerId);
+  pointFromEvent(e);
+});
+mapSvg.addEventListener('pointermove',function(e){
+  if(dragging){ e.preventDefault(); pointFromEvent(e); }
+});
+mapSvg.addEventListener('pointerup',function(e){
+  dragging=false;
+  try{ mapSvg.releasePointerCapture(e.pointerId); }catch(err){}
+});
+mapSvg.addEventListener('pointercancel',function(){ dragging=false; });
+
+mapSvg.addEventListener('keydown',function(e){
+  var step=e.shiftKey?10:4, used=true;
+  if(e.key==='ArrowUp')        setMap(stateAnx+step, stateAvo);
+  else if(e.key==='ArrowDown') setMap(stateAnx-step, stateAvo);
+  else if(e.key==='ArrowRight')setMap(stateAnx, stateAvo+step);
+  else if(e.key==='ArrowLeft') setMap(stateAnx, stateAvo-step);
+  else used=false;
+  if(used) e.preventDefault();
+});
+
+renderMap();
+</script>
+<p style="margin:0;padding:20px 24px;background:#eff1f1;color:#2c3235;font:15px/1.9 'Hiragino Sans','Noto Sans JP',sans-serif;text-align:center;position:relative;z-index:1"><a href="/zukai/" style="color:#2f5d73;text-decoration:underline;text-underline-offset:4px">図解の一覧へ戻る</a></p></body>
+</html>
