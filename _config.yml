@@ -24,3 +24,5 @@ defaults:
     values: {layout: page, permalink: /thinking/}
   - scope: {path: "assessment.md"}
     values: {layout: page, permalink: /assessment/}
+webmaster_verifications:
+  google: Q_HO14UyfBwoL-3sXN-i3im0GOYAcGYa_063mzYQimk
