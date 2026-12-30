@@ -24,6 +24,27 @@
       notes: ["shinriteki-anzensei", "dare-mo-iwanakatta"]
     - q: "部下の様子が、いつもと違う"
       notes: ["itsumo-to-chigau", "modotta-hi"]
+- name: 経営を考える
+  id: strategy
+  items:
+    - q: "うちの強みが何か、わからない"
+      notes: ["tsuyomi-keiei", "shinai-koto"]
+    - q: "計画はよいのに、実行されない"
+      notes: ["jikkou", "yosan", "atarimae"]
+    - q: "事業や拠点を広げるか迷っている"
+      notes: ["seichou-kachi", "shikinguri", "mq"]
+      tool: keisan
+    - q: "大きな決定を間違えたくない"
+      notes: ["kimekata", "premortem", "yotei"]
+      tool: hajimeru
+    - q: "新しいことが育たない"
+      notes: ["ryoukiki", "tettai"]
+    - q: "理念と採算がぶつかる"
+      notes: ["shakai-rieki", "suuji-no-mokuteki"]
+    - q: "成功事例をまねしてもうまくいかない"
+      notes: ["seikou-jirei", "konkyo"]
+    - q: "AIをどう取り入れるか決められない"
+      notes: ["ai-soshiki", "yosan"]
 - name: 仕事の進め方
   id: work
   items:
@@ -49,8 +70,8 @@
 - name: お金・営業・採用
   id: money
   items:
-    - q: "値引きするか迷っている"
-      notes: ["nebiki", "mq"]
+    - q: "値引き、値上げで迷っている"
+      notes: ["nebiki", "tsuyomi-keiei", "mq"]
       tool: keisan
     - q: "利益は出ているのに、お金が足りない"
       notes: ["shikinguri", "mq"]
