@@ -41,6 +41,7 @@ content:
       - name: description
         label: 概要（1〜2文。一覧と検索結果に出る）
         type: text
+      - {name: points, label: 要点（3つまで。空でもよい）, type: string, list: true}
       - {name: image, label: 共有用の画像, type: string, hidden: true}
       - name: published
         label: 公開する

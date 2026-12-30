@@ -1,0 +1,12 @@
+---
+layout: default
+title: 道具
+image: /assets/ogp/tools.png
+description: 1on1の質問集、会議の見直し表、採用面接の評価シート、値引きの計算機など、そのまま使える道具です。
+permalink: /tools/
+---
+<div class="in wide">
+  <h1>道具</h1>
+  <p class="sub">ノートに書いたことを、実際に使うための紙と計算機です。画面で書き込んで、印刷できます。書いた内容は、保存も送信もされません。</p>
+  <ul class="notes">{% for t in site.data.tools %}<li><a href="{{ '/tools/' | append: t.id | append: '/' | relative_url }}"><b>{{ t.title }}</b><span class="d">{{ t.description }}</span></a></li>{% endfor %}</ul>
+</div>

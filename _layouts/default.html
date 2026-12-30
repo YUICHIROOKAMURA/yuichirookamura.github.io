@@ -17,7 +17,9 @@
   <nav aria-label="サイト内のページ">
     <a href="{{ '/about/' | relative_url }}"{% if page.url == '/about/' %} aria-current="page"{% endif %}>私について</a>
     <a href="{{ '/thinking/' | relative_url }}"{% if page.url == '/thinking/' %} aria-current="page"{% endif %}>考えていること</a>
+    <a href="{{ '/guide/' | relative_url }}"{% if page.url == '/guide/' %} aria-current="page"{% endif %}>困りごとから探す</a>
     <a href="{{ '/notes/' | relative_url }}"{% if page.url contains '/notes/' %} aria-current="page"{% endif %}>ノート</a>
+    <a href="{{ '/tools/' | relative_url }}"{% if page.url contains '/tools/' %} aria-current="page"{% endif %}>道具</a>
     <a href="{{ '/zukai/' | relative_url }}"{% if page.url == '/zukai/' %} aria-current="page"{% endif %}>図解</a>
     <a href="{{ '/words/' | relative_url }}"{% if page.url == '/words/' %} aria-current="page"{% endif %}>言葉の定義</a>
     {% assign as = site.pages | where: "url", "/assessment/" | first %}{% if as %}<a href="{{ '/assessment/' | relative_url }}"{% if page.url == '/assessment/' %} aria-current="page"{% endif %}>心理検査</a>{% endif %}

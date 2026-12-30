@@ -14,6 +14,7 @@ layout: default
   </div>
   {% if h.photo and h.photo != "" %}<img src="{{ h.photo | relative_url }}" alt="岡村雄一郎の顔写真">{% endif %}
 </section>
+<section class="row"><h2>困りごとから探す</h2><div><ul class="inl">{% for g in site.data.komari %}<li><a href="{{ '/guide/' | relative_url }}#{{ g.id }}">{{ g.name }}</a></li>{% endfor %}</ul><p class="more">印刷して使える<a href="{{ '/tools/' | relative_url }}">質問集や確認シート</a>もあります。</p></div></section>
 <section class="row"><h2>何のために働くか</h2><ul>{% for m in h.mission %}<li>{{ m }}</li>{% endfor %}</ul></section>
 <section class="row"><h2>どんな社会をつくりたいか</h2><ul>{% for m in h.vision %}<li>{{ m }}</li>{% endfor %}</ul></section>
 <section class="row"><h2>信じていること</h2><dl class="val">{% for v in h.values %}<div><dt>{{ v.name }}</dt><dd>{{ v.text }}</dd></div>{% endfor %}</dl></section>

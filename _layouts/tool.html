@@ -1,0 +1,11 @@
+---
+layout: default
+---
+{% assign t = site.data.tools | where: "id", page.tool | first %}
+<div class="in read tool">
+  <h1>{{ page.title }}</h1>
+  <p class="sub noprint">{{ page.lead }}</p>
+  <div class="body">{{ content }}</div>
+  {% unless page.noprint %}<p class="act noprint"><button type="button" onclick="window.print()">印刷する</button><span>書いた内容は、保存も送信もされません。ページを閉じると消えます。</span></p>{% endunless %}
+  {% if page.notes %}<section class="zu noprint"><h2>もとになったノート</h2><ul>{% for s in page.notes %}{% for p in site.posts %}{% if p.slug == s %}<li><a href="{{ p.url | relative_url }}">{{ p.title }}</a></li>{% endif %}{% endfor %}{% endfor %}</ul></section>{% endif %}
+</div>

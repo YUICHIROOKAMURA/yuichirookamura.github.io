@@ -4,7 +4,11 @@ layout: default
 <article class="in read">
   <h1>{{ page.title }}</h1>
   <p class="meta"><time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: "%Y年%-m月%-d日" }}</time>{% if page.category and page.category != "" %}<span>{{ page.category }}</span>{% endif %}</p>
+  {% if page.points %}<section class="points" aria-labelledby="pt"><h2 id="pt">要点</h2><ul>{% for x in page.points %}<li>{{ x }}</li>{% endfor %}</ul></section>{% endif %}
   <div class="body">{{ content }}</div>
+  {% assign ts = "" | split: "" %}{% for g in site.data.komari %}{% for i in g.items %}{% if i.tool and i.notes contains page.slug %}{% unless ts contains i.tool %}{% assign ts = ts | push: i.tool %}{% endunless %}{% endif %}{% endfor %}{% endfor %}{% if ts.size > 0 %}
+  <section class="zu"><h2>使える道具</h2>
+  <ul>{% for t in site.data.tools %}{% if ts contains t.id %}<li><a href="{{ '/tools/' | append: t.id | append: '/' | relative_url }}">{{ t.title }}</a><span>{{ t.description }}</span></li>{% endif %}{% endfor %}</ul></section>{% endif %}
   {% assign zs = "" | split: "" %}{% for z in site.data.zukai %}{% if z.notes contains page.slug %}{% assign zs = zs | push: z %}{% endif %}{% endfor %}{% if zs.size > 0 %}
   <section class="zu"><h2>関連する図解</h2>
   <ul>{% for z in zs %}<li><a href="{{ z.url | relative_url }}">{{ z.title }}</a><span>{{ z.description }}</span></li>{% endfor %}</ul></section>{% endif %}

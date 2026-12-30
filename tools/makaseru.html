@@ -1,0 +1,22 @@
+---
+layout: tool
+tool: makaseru
+title: 仕事を任せるときの一枚
+image: /assets/ogp/tool-makaseru.png
+description: 目的、終わりの形、決めていい範囲を、渡す前に書き出します。
+permalink: /tools/makaseru/
+lead: 頼む前に3分だけ使って書きます。相手と一緒に見ながら話すと、抜けに気づきやすいです。
+notes: ["makaseru", "peter"]
+---
+<h2>渡すこと</h2>
+{% include f.html id="f1" l="目的" h="何のための仕事か。だれが、何に使うのか" r="2" %}
+{% include f.html id="f2" l="終わりの形" h="何ができていれば完了か。前の例があれば、それも渡す" r="2" %}
+{% include f.html id="f3" l="期限" h="本当の締め切りと、途中で一度見せてもらう日" r="1" %}
+{% include f.html id="f4" l="使えるもの" h="予算、資料、聞いていい人" r="2" %}
+<h2>どこまで決めていいか</h2>
+<fieldset><legend>一つ選びます</legend><label><input type="radio" name="lv"> 手順どおりにやってもらう</label><label><input type="radio" name="lv"> 調べて報告してもらう。決めるのは頼む側</label><label><input type="radio" name="lv"> 案を出してもらい、一緒に決める</label><label><input type="radio" name="lv"> 自分で決めて進めてもらう。報告はあとでいい</label><label><input type="radio" name="lv"> 任せきる。ときどき振り返る</label></fieldset>
+{% include f.html id="f5" l="決めていいこと" r="2" %}
+{% include f.html id="f6" l="先に相談してほしいこと" h="金額、外部との約束、個人情報など" r="2" %}
+{% include f.html id="f7" l="困ったときの戻り方" h="だれに、どうやって聞くか。何分考えたら聞くか" r="2" %}
+<h2>渡したあと、相手に聞くこと</h2>
+<ul><li>最初に何をしますか</li><li>足りないもの、心配なところはありますか</li><li>いまの仕事のうち、減らすものはどれにしましょう</li></ul>

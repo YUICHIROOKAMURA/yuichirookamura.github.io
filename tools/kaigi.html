@@ -1,0 +1,20 @@
+---
+layout: tool
+tool: kaigi
+title: 会議の見直し表
+image: /assets/ogp/tool-kaigi.png
+description: いまある会議を並べて、続けるか、減らすか、やめるかを決めます。
+permalink: /tools/kaigi/
+lead: いま出ている会議を、定例のものから順に書きます。6つ書ければ十分です。
+notes: ["kaigi", "dare-mo-iwanakatta"]
+---
+<h2>いまある会議を並べる</h2>
+<table class="fill w5"><thead><tr><th scope="col">会議の名前</th><th scope="col">人数×時間</th><th scope="col">何を決める場か</th><th scope="col">なくなったら、だれが困るか</th><th scope="col">どうするか</th></tr></thead><tbody><tr><td data-l="会議の名前"><textarea rows="2" aria-label="会議の名前（1行め）"></textarea></td><td data-l="人数×時間"><textarea rows="2" aria-label="人数×時間（1行め）"></textarea></td><td data-l="何を決める場か"><textarea rows="2" aria-label="何を決める場か（1行め）"></textarea></td><td data-l="なくなったら、だれが困るか"><textarea rows="2" aria-label="なくなったら、だれが困るか（1行め）"></textarea></td><td data-l="どうするか"><textarea rows="2" aria-label="どうするか（1行め）"></textarea></td></tr><tr><td data-l="会議の名前"><textarea rows="2" aria-label="会議の名前（2行め）"></textarea></td><td data-l="人数×時間"><textarea rows="2" aria-label="人数×時間（2行め）"></textarea></td><td data-l="何を決める場か"><textarea rows="2" aria-label="何を決める場か（2行め）"></textarea></td><td data-l="なくなったら、だれが困るか"><textarea rows="2" aria-label="なくなったら、だれが困るか（2行め）"></textarea></td><td data-l="どうするか"><textarea rows="2" aria-label="どうするか（2行め）"></textarea></td></tr><tr><td data-l="会議の名前"><textarea rows="2" aria-label="会議の名前（3行め）"></textarea></td><td data-l="人数×時間"><textarea rows="2" aria-label="人数×時間（3行め）"></textarea></td><td data-l="何を決める場か"><textarea rows="2" aria-label="何を決める場か（3行め）"></textarea></td><td data-l="なくなったら、だれが困るか"><textarea rows="2" aria-label="なくなったら、だれが困るか（3行め）"></textarea></td><td data-l="どうするか"><textarea rows="2" aria-label="どうするか（3行め）"></textarea></td></tr><tr><td data-l="会議の名前"><textarea rows="2" aria-label="会議の名前（4行め）"></textarea></td><td data-l="人数×時間"><textarea rows="2" aria-label="人数×時間（4行め）"></textarea></td><td data-l="何を決める場か"><textarea rows="2" aria-label="何を決める場か（4行め）"></textarea></td><td data-l="なくなったら、だれが困るか"><textarea rows="2" aria-label="なくなったら、だれが困るか（4行め）"></textarea></td><td data-l="どうするか"><textarea rows="2" aria-label="どうするか（4行め）"></textarea></td></tr><tr><td data-l="会議の名前"><textarea rows="2" aria-label="会議の名前（5行め）"></textarea></td><td data-l="人数×時間"><textarea rows="2" aria-label="人数×時間（5行め）"></textarea></td><td data-l="何を決める場か"><textarea rows="2" aria-label="何を決める場か（5行め）"></textarea></td><td data-l="なくなったら、だれが困るか"><textarea rows="2" aria-label="なくなったら、だれが困るか（5行め）"></textarea></td><td data-l="どうするか"><textarea rows="2" aria-label="どうするか（5行め）"></textarea></td></tr><tr><td data-l="会議の名前"><textarea rows="2" aria-label="会議の名前（6行め）"></textarea></td><td data-l="人数×時間"><textarea rows="2" aria-label="人数×時間（6行め）"></textarea></td><td data-l="何を決める場か"><textarea rows="2" aria-label="何を決める場か（6行め）"></textarea></td><td data-l="なくなったら、だれが困るか"><textarea rows="2" aria-label="なくなったら、だれが困るか（6行め）"></textarea></td><td data-l="どうするか"><textarea rows="2" aria-label="どうするか（6行め）"></textarea></td></tr></tbody></table>
+<p>「どうするか」には、次のどれかを書きます。</p>
+<ul><li>やめる。一か月試して、困ったら戻す</li><li>文書にする。共有だけなら、読めば済む</li><li>短くする。人を減らす</li><li>回数を減らす</li><li>続ける</li></ul>
+<p>人数×時間は、8人で1時間なら「8時間」と書きます。</p>
+<h2>続ける会議の、議題の書き方</h2>
+{% include f.html id="f1" l="今日決めること" h="「〜について」ではなく、「〜するかどうかを決める」の形で書く" r="2" %}
+{% include f.html id="f2" l="決める人" h="話し合いで決めるのか、意見を聞いて一人が決めるのか" r="1" %}
+{% include f.html id="f3" l="先に読んでおくもの" r="1" %}
+{% include f.html id="f4" l="決まったこと、だれが、いつまでに" h="終わる5分前に、その場で書く" r="3" %}

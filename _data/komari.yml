@@ -1,0 +1,145 @@
+# 「困りごとから探す」のページ。notes はノートのファイル名の、日付よりも後ろの部分
+- name: 部下・チーム
+  id: team
+  items:
+    - q: "部下に仕事を任せられない"
+      notes: ["makaseru"]
+      tool: makaseru
+    - q: "1on1が、報告だけで終わる"
+      notes: ["ichitaiichi", "jogen"]
+      tool: ichitaiichi
+    - q: "部下のやる気が見えない"
+      notes: ["yaruki", "sukoshi-susunda"]
+    - q: "どう注意すればいいかわからない"
+      notes: ["feedback", "homeru-shikaru"]
+    - q: "新しく入った人が、なじめていない"
+      notes: ["hajimete-no-90nichi", "natural-support"]
+    - q: "評価に納得してもらえない"
+      notes: ["hyouka", "suuji-no-mokuteki"]
+    - q: "職場でミスがくり返される"
+      notes: ["miss-wa-shikumi", "mondai-toha"]
+    - q: "意見の対立が続いている"
+      notes: ["tairitsu", "koushou"]
+    - q: "言いにくい雰囲気がある"
+      notes: ["shinriteki-anzensei", "dare-mo-iwanakatta"]
+    - q: "部下の様子が、いつもと違う"
+      notes: ["itsumo-to-chigau", "modotta-hi"]
+- name: 仕事の進め方
+  id: work
+  items:
+    - q: "会議が多い、何も決まらない"
+      notes: ["kaigi", "dare-mo-iwanakatta"]
+      tool: kaigi
+    - q: "毎日忙しいのに、大事なことが進まない"
+      notes: ["isogi", "machijikan", "shinai-koto"]
+    - q: "予定どおりに終わらない"
+      notes: ["yotei", "premortem"]
+      tool: hajimeru
+    - q: "やめどきがわからない"
+      notes: ["tettai", "shinai-koto"]
+      tool: hajimeru
+    - q: "提案が通らない"
+      notes: ["nemawashi", "koushou", "sentakushi"]
+    - q: "新しいやり方に反対されている"
+      notes: ["henka", "tairitsu"]
+    - q: "何から手をつければいいかわからない"
+      notes: ["mondai-toha", "nayamu-kangaeru"]
+    - q: "先延ばししてしまう"
+      notes: ["atomawashi", "shukan", "kanpeki"]
+- name: お金・営業・採用
+  id: money
+  items:
+    - q: "値引きするか迷っている"
+      notes: ["nebiki", "mq"]
+      tool: keisan
+    - q: "利益は出ているのに、お金が足りない"
+      notes: ["shikinguri", "mq"]
+    - q: "商談や提案がうまくいかない"
+      notes: ["eigyou", "sentakushi"]
+    - q: "お客さんが離れていく"
+      notes: ["jouren", "kujou"]
+    - q: "苦情への対応に困っている"
+      notes: ["kujou"]
+    - q: "採用した人が、すぐに辞めてしまう"
+      notes: ["saiyou", "hajimete-no-90nichi"]
+      tool: mensetsu
+    - q: "障害のある人を雇いたい"
+      notes: ["trial", "koyouritsu", "natural-support", "gouriteki-hairyo"]
+- name: 働くこと・転職
+  id: career
+  items:
+    - q: "職場が合わないと感じる"
+      notes: ["basho", "moetsuki", "houhou"]
+    - q: "辞めるかどうか迷っている"
+      notes: ["kyushoku", "basho", "nayamu-kangaeru"]
+    - q: "休職したい、休職している"
+      notes: ["kyushoku", "modotta-hi"]
+    - q: "障害や病気のことを、伝えるか迷う"
+      notes: ["kaiji", "hairyo", "gouriteki-hairyo"]
+    - q: "面接が苦手"
+      notes: ["mensetsu", "kincho"]
+    - q: "やりたいことがわからない"
+      notes: ["guuzen", "erabu-kobamu", "bluelock-tsuyomi"]
+    - q: "がんばっているのに、うまくいかない"
+      notes: ["houhou", "genin"]
+- name: 自分の気持ち
+  id: self
+  items:
+    - q: "やる気が出ない"
+      notes: ["ugoku", "act", "shukan"]
+    - q: "自分を責めてしまう"
+      notes: ["yuujin", "jiseki", "genin"]
+    - q: "同じことを、ぐるぐる考えてしまう"
+      notes: ["naze", "kangaenai", "nayamu-kangaeru"]
+    - q: "人の目が気になる"
+      notes: ["hitome", "kincho"]
+    - q: "怒りがおさまらない"
+      notes: ["ikari", "mittsu-no-hannou"]
+    - q: "自信がない"
+      notes: ["jishin", "sukininaranakutemo"]
+    - q: "疲れがとれない、眠れない"
+      notes: ["moetsuki", "nemuri"]
+    - q: "わかっているのに、変えられない"
+      notes: ["schema-toha", "zentei", "loop"]
+    - q: "さみしい、一人がつらい"
+      notes: ["kodoku", "izon"]
+- name: 人を支える
+  id: support
+  items:
+    - q: "面談が進まない"
+      notes: ["nagare", "kankei", "negative-capability"]
+    - q: "本人の希望と、支援者の見立てが違う"
+      notes: ["030000", "hai-no-naka", "genkai"]
+    - q: "変わりたいと言うのに、動けない"
+      notes: ["douki", "ugoku", "act"]
+    - q: "つい助言してしまう"
+      notes: ["jogen", "toikake"]
+    - q: "どう励ませばいいかわからない"
+      notes: ["hagemashi", "soushitsu", "wakaru"]
+    - q: "「死にたい」と言われた"
+      notes: ["shi-wo-kikareta"]
+    - q: "つらい出来事のあった人に会う"
+      notes: ["pfa", "trauma-informed"]
+    - q: "支える側が疲れている"
+      notes: ["moetsuki", "genkai", "rezero"]
+- name: 障害・制度
+  id: system
+  items:
+    - q: "昨日できたことが、今日はできない"
+      notes: ["adhd", "kankaku", "sagyoudai"]
+    - q: "職場で話が伝わらない"
+      notes: ["double-empathy", "asd", "kotoba-no-hako"]
+    - q: "検査の結果をどう読めばいいか"
+      notes: ["wais", "gifted-hsp"]
+    - q: "診察で、うまく話せない"
+      notes: ["gofun"]
+      tool: jushin
+    - q: "調子を崩したときに備えたい"
+      notes: ["ichimai"]
+      tool: ichimai
+    - q: "どの福祉サービスを使えばいいか"
+      notes: ["seido-chizu", "ips"]
+    - q: "障害年金を受け取れるか知りたい"
+      notes: ["shougai-nenkin"]
+    - q: "手帳をとるか迷っている"
+      notes: ["techou"]
