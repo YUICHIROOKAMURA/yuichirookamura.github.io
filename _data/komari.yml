@@ -14,8 +14,6 @@
       notes: ["feedback", "homeru-shikaru"]
     - q: "新しく入った人が、なじめていない"
       notes: ["hajimete-no-90nichi", "natural-support"]
-    - q: "評価に納得してもらえない"
-      notes: ["hyouka", "suuji-no-mokuteki"]
     - q: "職場でミスがくり返される"
       notes: ["miss-wa-shikumi", "mondai-toha"]
     - q: "意見の対立が続いている"
@@ -67,7 +65,7 @@
       notes: ["mondai-toha", "nayamu-kangaeru"]
     - q: "先延ばししてしまう"
       notes: ["atomawashi", "shukan", "kanpeki"]
-- name: お金・営業・採用
+- name: お金・営業
   id: money
   items:
     - q: "値引き、値上げで迷っている"
@@ -81,11 +79,35 @@
       notes: ["jouren", "kujou"]
     - q: "苦情への対応に困っている"
       notes: ["kujou"]
-    - q: "採用した人が、すぐに辞めてしまう"
-      notes: ["saiyou", "hajimete-no-90nichi"]
+- name: 採用と評価
+  id: hire
+  items:
+    - q: "求人を出しても、合う人が来ない"
+      notes: ["kyujin", "saiyou"]
+      tool: kyujinhyou
+    - q: "面接で、何を見ればいいかわからない"
+      notes: ["saiyou", "seikaku-kensa", "kuuhaku"]
       tool: mensetsu
+    - q: "採用した人が、すぐに辞めてしまう"
+      notes: ["kyujin", "saiyou-kekka", "hajimete-no-90nichi"]
+      tool: kyujinhyou
     - q: "障害のある人を雇いたい"
       notes: ["trial", "koyouritsu", "natural-support", "gouriteki-hairyo"]
+    - q: "評価に納得してもらえない"
+      notes: ["nattoku", "hyouka", "jiko-hyouka"]
+      tool: hyoukamendan
+    - q: "自己評価と上司の評価がずれる"
+      notes: ["jiko-hyouka", "nattoku"]
+      tool: hyoukamendan
+    - q: "評価制度をつくりたい、直したい"
+      notes: ["hyouka-tsukuru", "hyouka-mokuteki", "soutai"]
+      tool: hyoukamendan
+    - q: "成果給を入れるか迷っている"
+      notes: ["seikakyuu", "soutai", "homeru-shikaru"]
+    - q: "給料の決め方を説明できない"
+      notes: ["kyuuryou", "hyouka-tsukuru"]
+    - q: "管理職にする人を決めたい"
+      notes: ["peter", "leader-kanri"]
 - name: 働くこと・転職
   id: career
   items:
@@ -97,6 +119,8 @@
       notes: ["kyushoku", "modotta-hi"]
     - q: "障害や病気のことを、伝えるか迷う"
       notes: ["kaiji", "hairyo", "gouriteki-hairyo"]
+    - q: "働いていない期間が気になる"
+      notes: ["kuuhaku", "kaiji"]
     - q: "面接が苦手"
       notes: ["mensetsu", "kincho"]
     - q: "やりたいことがわからない"

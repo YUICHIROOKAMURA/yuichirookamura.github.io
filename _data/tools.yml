@@ -13,6 +13,12 @@
 - id: mensetsu
   title: 採用面接の評価シート
   description: 全員に同じ質問をして、別々に点をつけるための表です。
+- id: kyujinhyou
+  title: 求人票の見直し表
+  description: あいまいな言葉を出来事に直し、大変な点を一つ書きます。
+- id: hyoukamendan
+  title: 評価面談の準備シート
+  description: 上司と本人が同じ紙を書いて、違ったところから話します。
 - id: hajimeru
   title: 始める前の一枚
   description: 失敗の理由と、やめる条件を、始める前に決めておきます。
